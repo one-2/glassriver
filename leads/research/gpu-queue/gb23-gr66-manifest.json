@@ -461,7 +461,7 @@
   "ids_new_no_answer_with_old_judged_row": 57,
   "ids_ungated_by_reason": {
    "unread in both runs": 349,
-   "no-answer in the old run only": 1,
+   "no-answer in the old run only": 0,
    "unread in the old run only (not in the 12-18 run)": 8
   }
  }

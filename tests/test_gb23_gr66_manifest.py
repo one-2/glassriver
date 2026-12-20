@@ -49,6 +49,7 @@ def test_the_rule_resolves_every_duplicate_to_the_new_row_unless_it_is_not_a_jud
             assert chosen[i]["source"] in gv.PRECEDENCE[:2] and chosen[i]["verdict"] == new[i]["verdict"]
     assert sum(new[i]["reason"] == "no-answer" and old[i]["reason"] not in gv.NOT_JUDGED for i in both) == MANIFEST["precedence"]["ids_new_no_answer_with_old_judged_row"]
     assert len(gv.ungated(chosen)) == MANIFEST["precedence"]["ids_ungated_after_rule"]
+    assert sum(MANIFEST["precedence"]["ids_ungated_by_reason"].values()) == len(gv.ungated(chosen))
     assert all(chosen[i]["reason"] in gv.NOT_JUDGED for i in gv.ungated(chosen))
 
 
