@@ -1,0 +1,14 @@
+{
+ "glassriver_commit": "7109fe67400365f7d54a8904e62300b87517b3b9",
+ "source_dir": "bench/metareview_pilot/",
+ "files": {
+  "files/README.md": "0197caca1251ff293a8f0e8bf78633e5872afe4943e26b72c189334245e27796",
+  "files/rerun_noise.py": "65f9df90975b9374be7079081da820193706b040b5de745cc4c4256b4eb8874c",
+  "files/results.json": "347cb17e27f26624bc1cdd62ab7ae9579b324b64ff54759076018dcb7a173591"
+ },
+ "model": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+ "endpoint_type": "local vLLM, OpenAI-compatible, http://127.0.0.1:8311/v1",
+ "run_date": "2026-12-17",
+ "run_window_utc": "03:27 to 03:38",
+ "base_image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+}
