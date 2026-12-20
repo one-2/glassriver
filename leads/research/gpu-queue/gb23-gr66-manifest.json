@@ -455,13 +455,13 @@
    "gb23-rest.jsonl"
   ],
   "rule": "The 2026-12-18 re-gate (PR 172, files gb23-gate-1218-*.jsonl) wins over the GR 66 row of the same id. The GR 66 row is kept for the record only. A row with reason unread or no-answer is not a judgment: the lead is ungated and does not hide an older judged row. Code: gb23_verdicts.py.",
-  "ids_in_both": 3732,
+  "ids_in_both": 3905,
   "ids_total": 4680,
-  "ids_ungated_after_rule": 358,
-  "ids_new_no_answer_with_old_judged_row": 53,
+  "ids_ungated_after_rule": 357,
+  "ids_new_no_answer_with_old_judged_row": 57,
   "ids_ungated_by_reason": {
    "unread in both runs": 349,
-   "no-answer in the old run only": 1,
+   "no-answer in the old run only": 0,
    "unread in the old run only (not in the 12-18 run)": 8
   }
  }
