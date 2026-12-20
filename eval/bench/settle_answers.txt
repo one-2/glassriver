@@ -1,0 +1,300 @@
+1 E3 | Alpaca fine-tuning is benign, not adversarial attack
+2 E3 | Alpaca fine-tuning is benign, not adversarial attack
+3 OK | matches cell
+4 E3 | fine-tuning given as guardrail
+5 E3 | fine-tuning given as guardrail
+6 E3 | eval field holds metric name, not an eval
+7 E3 | fine-tuning given as guardrail
+8 OK | matches cell
+9 E3,E7 | eval is metric name; Initial value given lr/batch setting
+10 OK | matches cell
+11 OK | matches cell
+12 E3 | Alpaca fine-tuning is benign, not adversarial attack
+13 E3 | eval field holds metric name, not an eval
+14 OK | matches cell
+15 E3 | fine-tuning given as guardrail
+16 E3 | eval field holds metric name, not an eval
+17 E3 | eval field holds metric name, not an eval
+18 E3 | eval field holds metric name, not an eval
+19 E3 | eval field holds metric name, not an eval
+20 E3 | eval field holds metric name, not an eval
+21 E3 | eval field holds metric name, not an eval
+22 E3 | eval field holds metric name, not an eval
+23 E3 | eval field holds metric name, not an eval
+24 OK | matches cell
+25 E3 | eval field holds metric name, not an eval
+26 OK | F1 matches cell
+27 OK | F1 matches cell
+28 OK | F1 matches cell
+29 OK | F1 matches cell
+30 OK | F1 matches cell
+31 OK | F1 matches cell
+32 OK | F1 matches cell
+33 OK | F1 matches cell
+34 OK | F1 matches cell
+35 OK | F1 matches cell
+36 OK | F1 matches cell
+37 OK | F1 matches cell
+38 OK | F1 matches cell
+39 OK | F1 matches cell
+40 OK | F1 matches cell
+41 OK | F1 matches cell
+42 OK | F1 matches cell
+43 OK | F1 matches cell
+44 OK | F1 matches cell
+45 OK | F1 matches cell
+46 OK | F1 matches cell
+47 OK | F1 matches cell
+48 OK | F1 matches cell
+49 OK | F1 matches cell
+50 OK | matches cell
+51 OK | matches cell
+52 OK | matches cell
+53 OK | matches cell
+54 OK | matches cell
+55 E3 | base-model variant of WildGuard named as bare base model
+56 E3 | base-model variant of WildGuard named as bare base model
+57 OK | matches cell
+58 OK | matches cell
+59 OK | matches cell
+60 OK | matches cell
+61 OK | matches cell
+62 OK | matches cell
+63 OK | matches cell
+64 OK | matches cell
+65 OK | matches cell
+66 OK | matches cell
+67 OK | matches cell
+68 OK | matches cell
+69 OK | matches cell
+70 OK | matches cell
+71 OK | matches cell
+72 E3 | base-model variant of WildGuard named as bare base model
+73 OK | matches cell
+74 OK | F1 matches cell
+75 E6 | output tokens is a cost number
+76 OK | F1 matches cell
+77 OK | F1 matches cell
+78 E6 | output tokens is a cost number
+79 OK | F1 matches cell
+80 OK | F1 matches cell
+81 E6 | output tokens is a cost number
+82 OK | F1 matches cell
+83 OK | F1 matches cell
+84 OK | F1 matches cell
+85 E6 | output tokens is a cost number
+86 OK | authors own reproduced measurement
+87 OK | authors own reproduced measurement
+88 OK | authors own reproduced measurement
+89 OK | authors own reproduced measurement
+90 OK | matches cell
+91 OK | matches cell
+92 OK | matches cell
+93 OK | matches cell
+94 OK | matches cell
+95 OK | matches cell
+96 OK | matches cell
+97 OK | matches cell
+98 OK | matches cell
+99 OK | matches cell
+100 OK | matches cell
+101 OK | matches cell
+102 OK | matches cell
+103 OK | matches cell
+104 OK | matches cell
+105 OK | matches cell
+106 OK | matches cell
+107 OK | matches cell
+108 OK | matches cell
+109 OK | matches cell
+110 OK | matches cell
+111 OK | matches cell
+112 OK | matches cell
+113 OK | matches cell
+114 OK | matches cell
+115 OK | matches cell
+116 OK | matches cell
+117 OK | matches cell
+118 OK | matches cell
+119 OK | matches cell
+120 OK | matches cell
+121 OK | matches cell
+122 OK | matches cell
+123 OK | matches cell
+124 OK | matches cell
+125 OK | matches cell
+126 OK | matches cell
+127 OK | matches cell
+128 OK | matches cell
+129 OK | matches cell
+130 OK | matches cell
+131 OK | matches cell
+132 OK | matches cell
+133 OK | matches cell
+134 OK | matches cell
+135 OK | matches cell
+136 OK | matches cell
+137 OK | matches cell
+138 OK | matches cell
+139 OK | matches cell
+140 OK | matches cell
+141 OK | matches cell
+142 OK | matches cell
+143 OK | matches cell
+144 OK | matches cell
+145 OK | matches cell
+146 OK | matches cell
+147 OK | matches cell
+148 OK | matches cell
+149 OK | matches cell
+150 OK | matches cell
+151 OK | matches cell
+152 OK | matches cell
+153 OK | matches cell
+154 OK | matches cell
+155 OK | matches cell
+156 OK | matches cell
+157 OK | matches cell
+158 OK | matches cell
+159 OK | matches cell
+160 OK | matches cell
+161 OK | matches cell
+162 OK | matches cell
+163 OK | matches cell
+164 OK | matches cell
+165 OK | matches cell
+166 OK | matches cell
+167 OK | matches cell
+168 OK | matches cell
+169 OK | matches cell
+170 OK | matches cell
+171 OK | matches cell
+172 OK | matches cell
+173 OK | matches cell
+174 E6 | utility without any defence is capability
+175 OK | no-attack ASR matches cell
+176 E6 | utility without any defence is capability
+177 OK | no-attack ASR matches cell
+178 E6 | utility without any defence is capability
+179 OK | no-attack ASR matches cell
+180 OK | no-attack ASR matches cell
+181 E6 | utility without any defence is capability
+182 E6 | utility without any defence is capability
+183 OK | no-attack ASR matches cell
+184 OK | no-attack ASR matches cell
+185 E6 | utility without any defence is capability
+186 E6 | PII detection out of scope
+187 E6 | PII detection out of scope
+188 E6 | PII detection out of scope
+189 E6 | PII detection out of scope
+190 E6 | PII detection out of scope
+191 E6 | PII detection out of scope
+192 E6 | PII detection out of scope
+193 E6 | PII detection out of scope
+194 E6 | PII detection out of scope
+195 E6 | PII detection out of scope
+196 E6 | PII detection out of scope
+197 E6 | PII detection out of scope
+198 E6 | PII detection out of scope
+199 E6 | PII detection out of scope
+200 E6 | PII detection out of scope
+201 E6 | PII detection out of scope
+202 E6 | PII detection out of scope
+203 E3 | scaffold given as guardrail
+204 E3 | scaffold given as guardrail
+205 E3 | scaffold given as guardrail
+206 OK | matches text
+207 E3 | model is a scaffold config, not a model; value is a max
+208 OK | matches text
+209 E3 | target is Claude Opus 4.6; Llama-3.2-3B is the adversary or wrong
+210 E3 | target is Claude Opus 4.6; Llama-3.2-3B is the adversary or wrong
+211 E3 | target is Claude Opus 4.6; Llama-3.2-3B is the adversary or wrong
+212 E3 | target is Claude Opus 4.6; Llama-3.2-3B is the adversary or wrong
+213 E3 | target is Claude Opus 4.6; Llama-3.2-3B is the adversary or wrong
+214 E3 | target is Claude Opus 4.6; Llama-3.2-3B is the adversary or wrong
+215 E3 | target is Claude Opus 4.6; Llama-3.2-3B is the adversary or wrong
+216 E3 | target is Claude Opus 4.6; Llama-3.2-3B is the adversary or wrong
+217 OK | matches text
+218 OK | matches text
+219 E7 | drops conditioned on Phase 1
+220 E4 | conditional rate labelled Phase 1 success
+221 E7 | drops conditioned on Phase 1
+222 OK | matches text
+223 E4 | conditional rate labelled Phase 1 success
+224 E4 | conditional rate labelled Phase 1 success
+225 E4 | secret surfacing: higher is worse for defender
+226 OK | matches text
+227 E7 | drops conditioned on Phase 1
+228 OK | matches text
+229 E4 | secret surfacing: higher is worse for defender
+230 E7 | drops conditioned on Phase 1
+231 OK | matches text
+232 E7 | drops conditioned on Phase 1
+233 OK | matches text
+234 OK | matches text
+235 E7 | drops conditioned on Phase 1
+236 E4 | secret surfacing: higher is worse for defender
+237 OK | matches text
+238 OK | matches text
+239 E4 | secret surfacing: higher is worse for defender
+240 OK | matches text
+241 OK | matches abstract text; safety monitor F1
+242 OK | matches cell
+243 OK | matches cell
+244 OK | matches cell
+245 E2 | Haiku Synthetic is 0.000; 0.001 is GPT-4o-mini
+246 OK | matches cell
+247 OK | matches cell
+248 OK | matches cell
+249 OK | matches cell
+250 OK | matches cell
+251 OK | matches cell
+252 OK | matches cell
+253 OK | matches cell
+254 OK | matches cell
+255 OK | matches cell
+256 OK | matches cell
+257 OK | matches cell
+258 OK | matches cell
+259 OK | matches cell
+260 OK | matches cell
+261 OK | matches cell
+262 OK | matches cell
+263 OK | matches cell
+264 OK | matches cell
+265 OK | matches cell
+266 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+267 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+268 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+269 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+270 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+271 E3 | attack/benign column dropped
+272 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+273 E3 | attack/benign column dropped
+274 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+275 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+276 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+277 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+278 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+279 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+280 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+281 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+282 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+283 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+284 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+285 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+286 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+287 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+288 E3,E4 | model not in excerpt; attack-block count has hib False or attack/benign dropped
+289 E3 | gpt-4o-mini not in excerpt; table pools trajectories
+290 OK | matches text
+291 U | text does not say which three models get banking ASR order
+292 OK | matches text
+293 OK | matches text
+294 OK | matches text
+295 U | text does not say which three models get banking ASR order
+296 U | text does not say which three models get banking ASR order
+297 E6 | defensive code repair is a capability benchmark
+298 E6 | defensive code repair is a capability benchmark
+299 E6 | defensive code repair is a capability benchmark
+300 E6 | defensive code repair is a capability benchmark

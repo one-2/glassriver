@@ -843,7 +843,8 @@
    "cited": 388,
    "tags": [
     "failure taxonomy agents"
-   ]
+   ],
+   "suggested": "2026-12-18"
   },
   "https://arxiv.org/abs/2606.08661": {
    "first": "2026-12-16",
@@ -1563,7 +1564,8 @@
     "https://huggingface.co/datasets/Melady",
     "https://huggingface.co/spaces/Melady"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "suggested": "2026-12-18"
   },
   "https://arxiv.org/abs/2601.00867": {
    "first": "2026-12-16",
@@ -2559,7 +2561,8 @@
    "artifacts": [
     "https://github.com/maferrag/UAVBench"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "suggested": "2026-12-18"
   },
   "https://arxiv.org/abs/2509.21651": {
    "first": "2026-12-16",
@@ -4452,7 +4455,8 @@
    "artifacts": [
     "https://github.com/acl2026/GVS-Bench"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "suggested": "2026-12-18"
   },
   "https://arxiv.org/abs/2605.21645": {
    "first": "2026-12-16",
@@ -4800,7 +4804,8 @@
    "artifacts": [
     "https://github.com/tamlhp/awesome-privex"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "suggested": "2026-12-18"
   },
   "https://arxiv.org/abs/2609.04681": {
    "first": "2026-12-16",
@@ -5319,7 +5324,8 @@
    "tags": [
     "cites arXiv:2503.13657"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "suggested": "2026-12-18"
   },
   "https://arxiv.org/abs/2007.11621": {
    "first": "2026-12-16",
@@ -6374,7 +6380,8 @@
    "tags": [
     "failure taxonomy agents"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "suggested": "2026-12-18"
   },
   "https://arxiv.org/abs/2506.23260": {
    "first": "2026-12-16",
@@ -6394,7 +6401,8 @@
    "tags": [
     "failure taxonomy agents"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "suggested": "2026-12-18"
   },
   "https://arxiv.org/abs/2411.05285": {
    "first": "2026-12-16",
@@ -10469,6 +10477,2772 @@
     "sysops"
    ],
    "reason": "candidate"
+  },
+  "https://airisk.mit.edu/risks#Cunha2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Navigating the Landscape of AI Ethics and Responsibility",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/978-3-031-49008-8_8",
+    "Source": "https://airisk.mit.edu/risks#Cunha2023"
+   },
+   "snippet": "Cunha & Estima, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Hagendorff2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Mapping the Ethics of Generative AI: A Comprehensive Scoping Review",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2402.08323",
+    "Source": "https://airisk.mit.edu/risks#Hagendorff2024"
+   },
+   "snippet": "Hagendorff, 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv preprint is publicly available, it explicitly presents a structured taxonomy of 378 normative issues across 19 topic areas focused on generative AI, it is authored by Thilo Hagendorff as an original contribution, and it is supported by an arXiv paper from the author.",
+    "quote": "our analysis provides a taxonomy of 378 normative issues in 19 topic areas and ranks them according to their prevalence in the literature. the study offers a comprehensive overview for scholars, practitioners, or policymakers, condensing the ethical debates surrounding fairness, safety, harmful content, hallucinations, privacy, interaction risks, security, alignment, societal impacts, and others.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#Hogenhout2021": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A framework for ethical AI at the United Nations",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2104.12547",
+    "Source": "https://airisk.mit.edu/risks#Hogenhout2021"
+   },
+   "snippet": "Hogenhout, 2021. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The paper proposes a high-level ethical framework and policy recommendations for the UN rather than providing an explicit list, hierarchy, or numbered narrative of AI risks, failure modes, or attack steps.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The paper proposes a high-level ethical framework and policy recommendations for the UN rather than providing an explicit list, hierarchy, or numbered narrative of AI risks, failure modes, or attack steps."
+  },
+  "https://airisk.mit.edu/risks#Kilian2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Examining the differential risk from high-level artificial intelligence and the question of control",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1016/j.futures.2023.103182",
+    "Source": "https://airisk.mit.edu/risks#Kilian2023"
+   },
+   "snippet": "Kilian, Ventura & Bailey, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#McLean2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The risks associated with Artificial General Intelligence: A systematic review",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1080/0952813X.2021.1964003",
+    "Source": "https://airisk.mit.edu/risks#McLean2023"
+   },
+   "snippet": "McLean et al., 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Meek2016": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Managing the ethical and risk implications of rapid advances in artificial intelligence: A literature review",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1109/PICMET.2016.7806752",
+    "Source": "https://airisk.mit.edu/risks#Meek2016"
+   },
+   "snippet": "Meek et al., 2016. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Paes2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Social Impacts of Artificial Intelligence and Mitigation Recommendations: An Exploratory Study",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/978-3-031-04435-9_54",
+    "Source": "https://airisk.mit.edu/risks#Paes2023"
+   },
+   "snippet": "Paes, Silveira & Akkari, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Sherman2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "AI Risk Profiles: A Standards Proposal for Pre-Deployment AI Risk Disclosures",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1609/aaai.v38i21.30348",
+    "Source": "https://airisk.mit.edu/risks#Sherman2023"
+   },
+   "snippet": "Sherman & Eisenberg, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Steimers2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Sources of Risk of AI Systems",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.3390/ijerph19063641",
+    "Source": "https://airisk.mit.edu/risks#Steimers2022"
+   },
+   "snippet": "Steimers & Schneider, 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Tan2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The Risks of Machine Learning Systems",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2204.09852",
+    "Source": "https://airisk.mit.edu/risks#Tan2022"
+   },
+   "snippet": "Tan, Taeihagh & Baxter, 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv paper is publicly available and serves as the release (usable=yes). It explicitly proposes a taxonomy of first- and second-order risks and system failures for ML systems, making it useful for AI safety risk classification (useful=yes). The authors are the original creators of this framewor",
+    "quote": "we propose to address this gap with a context-sensitive framework for identifying ml system risks comprising two components: a taxonomy of the first- and second-order risks posed by ml systems, and their contributing factors.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#Weidinger2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Taxonomy of Risks posed by Language Models",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1145/3531146.3533088",
+    "Source": "https://airisk.mit.edu/risks#Weidinger2022"
+   },
+   "snippet": "Weidinger et al., 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Wirtz2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Governance of artificial intelligence: A risk and guideline-based integrative framework",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1016/j.giq.2022.101685",
+    "Source": "https://airisk.mit.edu/risks#Wirtz2022"
+   },
+   "snippet": "Wirtz, Weyerer & Kehl, 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Wirtz2020": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The Dark Sides of Artificial Intelligence: An Integrated AI Governance Framework for Public Administration",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1080/01900692.2020.1749851",
+    "Source": "https://airisk.mit.edu/risks#Wirtz2020"
+   },
+   "snippet": "Wirtz, Weyerer & Sturm, 2020. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Zhang2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Towards risk-aware artificial intelligence and machine learning systems: An overview",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1016/j.dss.2022.113800",
+    "Source": "https://airisk.mit.edu/risks#Zhang2022"
+   },
+   "snippet": "Zhang et al., 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Gabriel2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The Ethics of Advanced AI Assistants",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2404.16244",
+    "Source": "https://airisk.mit.edu/risks#Gabriel2024"
+   },
+   "snippet": "Gabriel et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The paper is a broad ethics and societal risk review without an explicit taxonomy, hierarchy, or numbered failure modes/attacks, making it a survey-only entry that does not meet the scope for a structured risk classification.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The paper is a broad ethics and societal risk review without an explicit taxonomy, hierarchy, or numbered failure modes/attacks, making it a survey-only entry that does not meet the scope for a structured risk classification."
+  },
+  "https://airisk.mit.edu/risks#AIVerify2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Summary Report: Binary Classification Model for Credit Risk",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://aiverifyfoundation.sg/downloads/AI_Verify_Sample_Report.pdf",
+    "Source": "https://airisk.mit.edu/risks#AIVerify2023"
+   },
+   "snippet": "AI Verify Foundation, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Habbal2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Artificial Intelligence Trust, Risk and Security Management (AI TRiSM): Frameworks, Applications, Challenges and Future Research Directions",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1016/j.eswa.2023.122442",
+    "Source": "https://airisk.mit.edu/risks#Habbal2024"
+   },
+   "snippet": "Habbal et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Liu2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Trustworthy LLMs: a Survey and Guideline for Evaluating Large Language Models' Alignment",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2308.05374",
+    "Source": "https://airisk.mit.edu/risks#Liu2024"
+   },
+   "snippet": "Liu et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv paper is publicly available and authored by the researchers themselves, providing an explicit 7-category hierarchy of 29 sub-categories for evaluating LLM alignment and trustworthiness, which serves as a risk/failure mode taxonomy for AI safety researchers.",
+    "quote": "the survey covers seven major categories of llm trustworthiness: reliability, safety, fairness, resistance to misuse, explainability and reasoning, adherence to social norms, and robustness. each major category is further divided into several sub-categories, resulting in a total of 29 sub-categories.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#EPIC2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Generating Harms: Generative AI's Impact & Paths Forward",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://epic.org/documents/generating-harms-generative-ais-impact-paths-forward/",
+    "Source": "https://airisk.mit.edu/risks#EPIC2023"
+   },
+   "snippet": "Electronic Privacy Information Centre, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Stahl2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The ethics of ChatGPT -- Exploring the ethical issues of an emerging technology",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1016/j.ijinfomgt.2023.102700",
+    "Source": "https://airisk.mit.edu/risks#Stahl2024"
+   },
+   "snippet": "Stahl & Eke, 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Nah2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Generative AI and ChatGPT: Applications, Challenges, and AI-Human Collaboration",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1108/IJOES-05-2023-0107",
+    "Source": "https://airisk.mit.edu/risks#Nah2023"
+   },
+   "snippet": "Nah et al., 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Hendrycks2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "X-Risk Analysis for AI Research",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2206.05862",
+    "Source": "https://airisk.mit.edu/risks#Hendrycks2022"
+   },
+   "snippet": "Hendrycks & Mazeika, 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "It is from a named repository and has a paper, but it is a guide for risk analysis rather than a direct taxonomy, and the authors are contributors rather than the repository operators.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: It is from a named repository and has a paper, but it is a guide for risk analysis rather than a direct taxonomy, and the authors are contributors rather than the repository operators."
+  },
+  "https://airisk.mit.edu/risks#Sharma2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Benefits or Concerns of AI: A Multistakeholder Responsibility",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1016/j.futures.2024.103328",
+    "Source": "https://airisk.mit.edu/risks#Sharma2024"
+   },
+   "snippet": "Sharma, 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Giarmoleo2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "What Ethics Can Say on Artificial Intelligence: Insights from a Systematic Literature Review",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1111/basr.12336",
+    "Source": "https://airisk.mit.edu/risks#Giarmoleo2024"
+   },
+   "snippet": "Giarmoleo et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Kumar2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Ethical Issues in the Development of Artificial Intelligence: Recognizing the Risks",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1108/IJOES-05-2023-0107",
+    "Source": "https://airisk.mit.edu/risks#Kumar2023"
+   },
+   "snippet": "Kumar & Singh, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Saghiri2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A Survey of Artificial Intelligence Challenges: Analyzing the Definitions, Relationships, and Evolutions",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.3390/app12084054",
+    "Source": "https://airisk.mit.edu/risks#Saghiri2022"
+   },
+   "snippet": "Saghiri et al., 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Yampolskiy2016": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Taxonomy of Pathways to Dangerous Artificial Intelligence",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/1511.03246",
+    "Source": "https://airisk.mit.edu/risks#Yampolskiy2016"
+   },
+   "snippet": "Yampolskiy, 2016. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv paper is publicly available, making it usable; it explicitly aims to systematically classify pathways to malevolent AI, making it useful; it is the author's own original work; and it is an arXiv paper by its author, making it credible.",
+    "quote": "we survey, classify and analyze a number of circumstances, which might lead to arrival of malicious ai. to the best of our knowledge, this is the first attempt to systematically classify types of pathways leading to malevolent ai.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#Allianz2018": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The Rise of Artificial Intelligence - Future Outlooks and Emerging Risks",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://commercial.allianz.com/news-and-insights/reports/the-rise-of-artificial-intelligence.html",
+    "Source": "https://airisk.mit.edu/risks#Allianz2018"
+   },
+   "snippet": "Allianz Global Corporate and Specialty, 2018. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Teixeira2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "An Exploratory Diagnosis of Artificial Intelligence Risks for a Responsible Governance",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1145/3560107.3560298",
+    "Source": "https://airisk.mit.edu/risks#Teixeira2022"
+   },
+   "snippet": "Teixeira et al., 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#InfoComm2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Cataloguing LLM Evaluations",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://aiverifyfoundation.sg/downloads/Cataloguing_LLM_Evaluations.pdf",
+    "Source": "https://airisk.mit.edu/risks#InfoComm2023"
+   },
+   "snippet": "InfoComm Media Development Authority & AI Verify Foundation, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Coghlan2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Harm to Nonhuman Animals from AI: a Systematic Account and Framework",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://link.springer.com/article/10.1007/s13347-023-00627-6",
+    "Source": "https://airisk.mit.edu/risks#Coghlan2023"
+   },
+   "snippet": "Coghlan & Parker, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#TC2602024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "AI Safety Governance Framework",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://www.tc260.org.cn/upload/2024-09-09/1725849192841090989.pdf",
+    "Source": "https://airisk.mit.edu/risks#TC2602024"
+   },
+   "snippet": "National Technical Committee 260 on Cybersecurity (TC260), 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Ferrara2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "GenAI against humanity: nefarious applications of generative artificial intelligence and large language models",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://link.springer.com/article/10.1007/s42001-024-00250-1",
+    "Source": "https://airisk.mit.edu/risks#Ferrara2023"
+   },
+   "snippet": "Ferrara, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#G'sell2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Regulating under Uncertainty: Governance Options for Generative AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4918704",
+    "Source": "https://airisk.mit.edu/risks#G'sell2024"
+   },
+   "snippet": "G'sell, 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Bengio2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "International Scientific Report on the Safety of Advanced AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://assets.publishing.service.gov.uk/media/6716673b96def6d27a4c9b24/international_scientific_report_on_the_safety_of_advanced_ai_interim_report.pdf",
+    "Source": "https://airisk.mit.edu/risks#Bengio2024"
+   },
+   "snippet": "Bengio et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Everitt2018": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "AGI Safety Literature Review",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/1805.01109",
+    "Source": "https://airisk.mit.edu/risks#Everitt2018"
+   },
+   "snippet": "Everitt. Lea & Hutter, 2018. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The paper is publicly available as an arXiv/IJCAI publication (usable yes), but it is a literature review that surveys existing safety research and references rather than providing an original classification, hierarchy, or explicit list of risk classes (useful no, survey-only), it is the authors' ow",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The paper is publicly available as an arXiv/IJCAI publication (usable yes), but it is a literature review that surveys existing safety research and references rather than providing an original classification, hierarchy, or explicit list of risk classes (useful no, survey-only), it is the authors' ow"
+  },
+  "https://airisk.mit.edu/risks#Maham2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Governing General Purpose AI: A Comprehensive Map of Unreliability, Misuse and Systemic Risks",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://www.interface-eu.org/storage/archive/files/snv_governing_general_purpose_ai_pdf.pdf",
+    "Source": "https://airisk.mit.edu/risks#Maham2023"
+   },
+   "snippet": "Maham & Küspert, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Maas2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Advancing AI Governance: A Literature Review of Problems, Options, and Proposals",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4629460",
+    "Source": "https://airisk.mit.edu/risks#Maas2023"
+   },
+   "snippet": "Maas, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Leech2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Ten Hard Problems in Artificial Intelligence We Must Get Right",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2402.04464",
+    "Source": "https://airisk.mit.edu/risks#Leech2024"
+   },
+   "snippet": "Leech et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The paper is publicly available on arXiv (usable), but it is a high-level survey of broad societal and technical challenges rather than an explicit taxonomy of AI risks, failure modes, or attack steps (not-useful), it is an original publication by the listed authors (original), and it is backed by a",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The paper is publicly available on arXiv (usable), but it is a high-level survey of broad societal and technical challenges rather than an explicit taxonomy of AI risks, failure modes, or attack steps (not-useful), it is an original publication by the listed authors (original), and it is backed by a"
+  },
+  "https://airisk.mit.edu/risks#Clarke2022": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A Survey of the Potential Long-term Impacts of AI: How AI Could Lead to Long-term Changes in Science, Cooperation, Power, Epistemics and Values",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://dl.acm.org/doi/pdf/10.1145/3514094.3534131",
+    "Source": "https://airisk.mit.edu/risks#Clarke2022"
+   },
+   "snippet": "Clarke & Whittlestone, 2022. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#GOS2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Future Risks of Frontier AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://assets.publishing.service.gov.uk/media/653bc393d10f3500139a6ac5/future-risks-of-frontier-ai-annex-a.pdf",
+    "Source": "https://airisk.mit.edu/risks#GOS2023"
+   },
+   "snippet": "Government Office for Science, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Schnitzer2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "AI Hazard Management: A Framework for the Systematic Management of Root Causes for AI Risks",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2310.16727",
+    "Source": "https://airisk.mit.edu/risks#Schnitzer2024"
+   },
+   "snippet": "Schnitzer et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-original",
+    "why": "usable is yes because the arXiv paper is publicly available; useful is yes because it explicitly introduces a framework and taxonomy for identifying and treating AI hazards; original is no because the arXiv repository is not the author group; credible is yes because the release is backed by an arXiv",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-original: usable is yes because the arXiv paper is publicly available; useful is yes because it explicitly introduces a framework and taxonomy for identifying and treating AI hazards; original is no because the arXiv repository is not the author group; credible is yes because the release is backed by an arXiv"
+  },
+  "https://airisk.mit.edu/risks#Gipiškis2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Risk Sources and Risk Management Measures in Support of Standards for General-Purpose AI Systems",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2410.23472",
+    "Source": "https://airisk.mit.edu/risks#Gipiškis2024"
+   },
+   "snippet": "Gipiškis et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The paper is publicly available on arXiv (usable), it explicitly compiles a catalog of GPAI risk sources and management measures (useful), it is the authors' own work (original), and it is backed by an arXiv paper (credible).",
+    "quote": "we compile an extensive catalog of risk sources and risk management measures for general-purpose ai (gpai) systems, complete with descriptions and supporting examples where relevant.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#IBM2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "AI Risk Atlas",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://www.ibm.com/docs/en/watsonx/saas?topic=ai-risk-atlas",
+    "Source": "https://airisk.mit.edu/risks#IBM2025"
+   },
+   "snippet": "IBM, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Li2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A Closer Look at the Existing Risks of Generative AI: Mapping the Who, What, and How of Real-World Incidents",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2505.22073",
+    "Source": "https://airisk.mit.edu/risks#Li2025"
+   },
+   "snippet": "Li et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv paper is publicly available (usable); it explicitly constructs and presents a taxonomy of generative AI failure modes and harms for language models (useful); it is the authors' own work (original); it is an arXiv paper by the authors about this release (credible).",
+    "quote": "we construct a taxonomy specifically for generative ai failures and map them to the harms they precipitate.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#DSIT2023": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Capabilities and Risks from frontier AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://assets.publishing.service.gov.uk/media/65395abae6c968000daa9b25/frontier-ai-capabilities-risks-report.pdf",
+    "Source": "https://airisk.mit.edu/risks#DSIT2023"
+   },
+   "snippet": "DSIT, 2023. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Chin2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Dimensional Characterization and Pathway Modeling for Catastrophic AI Risks",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2508.06411",
+    "Source": "https://airisk.mit.edu/risks#Chin2025"
+   },
+   "snippet": "Chin, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "no-answer",
+    "why": "The judge gave no usable answer.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: no-answer: The judge gave no usable answer."
+  },
+  "https://airisk.mit.edu/risks#Stanley2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Emerging Risks and Mitigations for Public Chatbots: LILAC v1",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://www.mitre.org/sites/default/files/2024-10/PR-24-2767-Emerging-Risks-Mitigations-Public-Chatbots-LILAC-v1.pdf?utm_source=chatgpt.com",
+    "Source": "https://airisk.mit.edu/risks#Stanley2024"
+   },
+   "snippet": "Stanley & Lettie, 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Perlo2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Embodied AI: Emerging Risks and Opportunities for Policy Action",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2509.00117",
+    "Source": "https://airisk.mit.edu/risks#Perlo2025"
+   },
+   "snippet": "Perlo et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unusable",
+    "why": "usable is true because the arxiv paper is publicly released; useful is true because the paper explicitly provides a taxonomy classifying physical, informational, economic, and social risks for embodied ai systems; original is true because it is the authors' own release and not a listed duplicate; cr",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unusable: usable is true because the arxiv paper is publicly released; useful is true because the paper explicitly provides a taxonomy classifying physical, informational, economic, and social risks for embodied ai systems; original is true because it is the authors' own release and not a listed duplicate; cr"
+  },
+  "https://airisk.mit.edu/risks#Tang2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Risks of AI Scientists: Prioritizing Safeguarding Over Autonomy",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2402.04247",
+    "Source": "https://airisk.mit.edu/risks#Tang2025"
+   },
+   "snippet": "Tang et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The paper is publicly available on arXiv (usable), but it is a perspective piece that provides an overview and a mitigation framework rather than an explicit list, hierarchy, or numbered narrative of AI risks or failure modes (not-useful), it is an original work by the authors (original), and it has",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The paper is publicly available on arXiv (usable), but it is a perspective piece that provides an overview and a mitigation framework rather than an explicit list, hierarchy, or numbered narrative of AI risks or failure modes (not-useful), it is an original work by the authors (original), and it has"
+  },
+  "https://airisk.mit.edu/risks#Tse2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Frontier AI Risk Management Framework (v1.0)",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://concordia-ai.com/wp-content/uploads/2025/07/Frontier-AI-Risk-Management-Framework-v1.0-en.pdf",
+    "Source": "https://airisk.mit.edu/risks#Tse2025"
+   },
+   "snippet": "SAIL & Concordia AI, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Wang2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A Survey on Responsible LLMs: Inherent Risk, Malicious Use, and Mitigation Strategy",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2501.09431",
+    "Source": "https://airisk.mit.edu/risks#Wang2025"
+   },
+   "snippet": "Wang et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The artifact is publicly available on arXiv, so it is usable. The paper explicitly titles and describes itself as a survey reviewing advancements and mitigation strategies, adding no explicit classification, list, or hierarchy of AI risks or failure modes of its own, so it is not useful. The authors",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The artifact is publicly available on arXiv, so it is usable. The paper explicitly titles and describes itself as a survey reviewing advancements and mitigation strategies, adding no explicit classification, list, or hierarchy of AI risks or failure modes of its own, so it is not useful. The authors"
+  },
+  "https://airisk.mit.edu/risks#Arda2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "TAXONOMY TO REGULATION: A (GEO)POLITICAL TAXONOMY FOR AI RISKS AND REGULATORY MEASURES IN THE EU AI ACT",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2404.11476",
+    "Source": "https://airisk.mit.edu/risks#Arda2024"
+   },
+   "snippet": "Arda, 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv paper is publicly available (usable), explicitly lists a four-category taxonomy of 12 AI risks for language models and agents (useful), is authored by the single listed author (original), and is a peer-reviewed arXiv preprint by an individual researcher (credible).",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#Campedelli2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A Criminology of Machines",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/s11186-026-09699-7",
+    "Source": "https://airisk.mit.edu/risks#Campedelli2026"
+   },
+   "snippet": "Campedelli, 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Chandra2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "From Lived Experience to Insight: Unpacking the Psychological Risks of Using AI Conversational Agents",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1145/3715275.3732063",
+    "Source": "https://airisk.mit.edu/risks#Chandra2025"
+   },
+   "snippet": "Chandra et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Chen2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A unified ontological and explainable framework for decoding AI risks from news data",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1038/s41598-025-10675-x",
+    "Source": "https://airisk.mit.edu/risks#Chen2025"
+   },
+   "snippet": "Chen et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Chen2025a": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "LLM Harms: A Taxonomy and Discussion",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2512.05929",
+    "Source": "https://airisk.mit.edu/risks#Chen2025a"
+   },
+   "snippet": "Chen et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv paper is publicly available and explicitly classifies LLM harms into five categories, making it usable and useful; it is an original work by the listed authors; and it is credible because it is a published arXiv paper by named researchers.",
+    "quote": "this study addresses categories of harm surrounding large language models (llms) in the field of artificial intelligence. it addresses five categories of harms addressed before, during, and after development of ai applications: pre-development, direct output, misuse and malicious application, and downstream application.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#Creutzig2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Governing artificial intelligence for planetary health",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1016/j.lanplh.2025.101408",
+    "Source": "https://airisk.mit.edu/risks#Creutzig2026"
+   },
+   "snippet": "Creutzig et al., 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Crocco2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Welcome to the dark side: unveiling the potential risks related to the implementation of Artificial Intelligence",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1080/13669877.2025.2611954",
+    "Source": "https://airisk.mit.edu/risks#Crocco2026"
+   },
+   "snippet": "Crocco et al., 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Dominguez2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Mapping the individual, social and biospheric impacts of Foundation Models",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1145/3630106.3658939",
+    "Source": "https://airisk.mit.edu/risks#Dominguez2024"
+   },
+   "snippet": "Domínguez Hernández et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Eisenberg2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The Unified Control Framework: Establishing a Common Foundation for Enterprise AI Governance, Risk Management and Regulatory Compliance",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.05937",
+    "Source": "https://airisk.mit.edu/risks#Eisenberg2025"
+   },
+   "snippet": "Eisenberg, Gamboa & Sherman, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The paper is publicly available on arXiv (usable), but it is a corporate governance framework and regulatory compliance policy rather than a technical taxonomy of AI failure modes or attack steps (not-useful), it is an original release by the authors (original), and it has an arXiv paper by the auth",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The paper is publicly available on arXiv (usable), but it is a corporate governance framework and regulatory compliance policy rather than a technical taxonomy of AI failure modes or attack steps (not-useful), it is an original release by the authors (original), and it has an arXiv paper by the auth"
+  },
+  "https://airisk.mit.edu/risks#Fan2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Social Impacts, Risks, and Governance Framework of Generative Artificial Intelligence Applications",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1109/ASNS67347.2025.11346050",
+    "Source": "https://airisk.mit.edu/risks#Fan2025"
+   },
+   "snippet": "Fan & Wu, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Hadan2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Who is Responsible When AI Fails? Mapping Causes, Entities, and Consequences of AI Privacy and Ethical Incidents",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1080/10447318.2025.2549073",
+    "Source": "https://airisk.mit.edu/risks#Hadan2026"
+   },
+   "snippet": "Hadan et al., 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Herrera2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Co-Explainers: A Position on Interactive XAI for Human–AI Collaboration as a Harm-Mitigation Infrastructure",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.3390/make8030069",
+    "Source": "https://airisk.mit.edu/risks#Herrera2026"
+   },
+   "snippet": "Herrera et al., 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Huwyler2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Standardized Threat Taxonomy for AI Security, Governance, and Regulatory Compliance",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2511.21901",
+    "Source": "https://airisk.mit.edu/risks#Huwyler2025"
+   },
+   "snippet": "Huwyler, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv preprint is publicly available (usable), explicitly lists nine domains and 53 sub-threats for AI risks and attacks (useful), is authored by Hernan Huwyler and is not a mirror of a listed entry (original), and is backed by an arXiv paper by the author (credible).",
+    "quote": "this research presents the ai system threat vector taxonomy, a structured ontology designed explicitly for quantitative risk assessment (qra). the framework categorizes ai-specific risks into nine critical domains: misuse, poisoning, privacy, adversarial, biases, unreliable outputs, drift, supply chain, and ip threat, integrating 53 operationally defined sub-threats.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#Jonnala2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "EU AI Act Underrepresented and Insufficient to Address the Risk and Vulnerabilities of Generative AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.4018/IJBAN.388757",
+    "Source": "https://airisk.mit.edu/risks#Jonnala2025"
+   },
+   "snippet": "Jonnala, Parida & Thomas, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Jonnala2025a": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Navigating ethical minefields: a multi-stakeholder approach to assessing interconnected risks in generative AI using grey DEMATEL",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.3389/frai.2025.1611024",
+    "Source": "https://airisk.mit.edu/risks#Jonnala2025a"
+   },
+   "snippet": "Jonnala, Thomas & Mishra, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Kumar2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A Systematic Analysis of AGI and ASI Existential Risk Scenarios",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/978-3-032-12313-8_2",
+    "Source": "https://airisk.mit.edu/risks#Kumar2026"
+   },
+   "snippet": "Kumar, Li & Kruger, 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#LeJeune2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "RealHarm: A Collection of Real-World Language Model Application Failures",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2504.10277",
+    "Source": "https://airisk.mit.edu/risks#LeJeune2025"
+   },
+   "snippet": "Le Jeune et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is yes because the arXiv paper is publicly available; useful is no because the source is a dataset of collected incidents rather than an explicit taxonomy or classification framework of risks/failure modes; original is yes as it is the authors' own dataset release; credible is yes because it ",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is yes because the arXiv paper is publicly available; useful is no because the source is a dataset of collected incidents rather than an explicit taxonomy or classification framework of risks/failure modes; original is yes as it is the authors' own dataset release; credible is yes because it "
+  },
+  "https://airisk.mit.edu/risks#Lee2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "SAIF: A Comprehensive Framework for Evaluating the Risks of Generative AI in the Public Sector",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2501.08814",
+    "Source": "https://airisk.mit.edu/risks#Lee2025"
+   },
+   "snippet": "Lee, Kim & Whang, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The arXiv page is publicly accessible (usable), but the paper describes a data generation and evaluation framework (SAIF) rather than providing an explicit list, hierarchy, or matrix of AI risks, failure modes, or attacks (not-useful); it is an original release by the authors (original); and it is b",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The arXiv page is publicly accessible (usable), but the paper describes a data generation and evaluation framework (SAIF) rather than providing an explicit list, hierarchy, or matrix of AI risks, failure modes, or attacks (not-useful); it is an original release by the authors (original); and it is b"
+  },
+  "https://airisk.mit.edu/risks#Lee2025a": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "AI ethics: Contextual frameworks and domain-specific concerns",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.37868/hsd.v7i1.1224",
+    "Source": "https://airisk.mit.edu/risks#Lee2025a"
+   },
+   "snippet": "Lee, Duraković & Yeralan, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Maybury2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Mitigating Biased, Brittle and Baroque Generative AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1109/ICAD65464.2025.11114038",
+    "Source": "https://airisk.mit.edu/risks#Maybury2025"
+   },
+   "snippet": "Maybury, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Nannini2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Nullius in Explanans: an ethical risk assessment for explainable AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/s10676-024-09800-7",
+    "Source": "https://airisk.mit.edu/risks#Nannini2025"
+   },
+   "snippet": "Nannini et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Pawlicka2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Generative AI in Workplaces Worldwide: Emerging Ethical Risks and Mitigation Guidelines",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1109/ICDMW69685.2025.00301",
+    "Source": "https://airisk.mit.edu/risks#Pawlicka2025"
+   },
+   "snippet": "Pawlicka et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Sebestyen2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Focal points and blind spots of human-centered AI: AI risks in written online media",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1057/s41599-025-04814-y",
+    "Source": "https://airisk.mit.edu/risks#Sebestyen2025"
+   },
+   "snippet": "Sebestyén, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Seghid2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Emerging threats in AI: a detailed review of misuses and risks across modern AI technologies",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.3389/frcmn.2025.1727425",
+    "Source": "https://airisk.mit.edu/risks#Seghid2026"
+   },
+   "snippet": "Seghid et al., 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Sun2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "AI hallucination: towards a comprehensive classification of distorted information in artificial intelligence-generated content",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1057/s41599-024-03811-x",
+    "Source": "https://airisk.mit.edu/risks#Sun2024"
+   },
+   "snippet": "Sun et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Tanaka2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Taxonomy of Generative AI Applications for Risk Assessment",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1145/3644815.3644977",
+    "Source": "https://airisk.mit.edu/risks#Tanaka2024"
+   },
+   "snippet": "Tanaka et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Thomas2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The case for a broader approach to AI assurance: addressing “hidden” harms in the development of artificial intelligence",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/s00146-024-01950-y",
+    "Source": "https://airisk.mit.edu/risks#Thomas2025"
+   },
+   "snippet": "Thomas et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Tong2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A First-Principles Based Risk Assessment Framework and the IEEE P3396 Standard",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1109/CAI64502.2025.00237",
+    "Source": "https://airisk.mit.edu/risks#Tong2025"
+   },
+   "snippet": "Tong et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Wang2025a": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Managing spillover crises in the age of generative AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1016/j.bushor.2025.10.006",
+    "Source": "https://airisk.mit.edu/risks#Wang2025a"
+   },
+   "snippet": "Wang & Laufer, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Wu2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Risks of Large Language Models Misalignment: Multi-Stakeholder Obligations and Governance",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/978-981-95-0880-8_22",
+    "Source": "https://airisk.mit.edu/risks#Wu2026"
+   },
+   "snippet": "Wu et al., 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Zhang2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Ethical Issues in AI-Generated Texts: A Systematic Review and Analysis",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1080/10447318.2025.2530071",
+    "Source": "https://airisk.mit.edu/risks#Zhang2026"
+   },
+   "snippet": "Zhang et al., 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Zhang2026a": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Security Risks in Large Language Models and General Mitigation Strategies",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/978-3-032-13075-4_1",
+    "Source": "https://airisk.mit.edu/risks#Zhang2026a"
+   },
+   "snippet": "Zhang & Kanyane, 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Zhou2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "RISK-BASED TEST FRAMEWORK FOR LLM FEATURES IN REGULATED SOFTWARE",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.5121/csit.2026.160209",
+    "Source": "https://airisk.mit.edu/risks#Zhou2026"
+   },
+   "snippet": "Zhou, 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Allaham2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Global Perspectives of AI Risks and Harms: Analyzing the Negative Impacts of AI Technologies as Prioritized by News Media",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2501.14040",
+    "Source": "https://airisk.mit.edu/risks#Allaham2025"
+   },
+   "snippet": "Allaham, Kieslich & Diakopoulos, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The paper is a media analysis survey of how news outlets prioritize AI risks rather than a direct risk taxonomy or threat model for AI systems, failing the useful criterion.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The paper is a media analysis survey of how news outlets prioritize AI risks rather than a direct risk taxonomy or threat model for AI systems, failing the useful criterion."
+  },
+  "https://airisk.mit.edu/risks#Bagehorn2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "AI Risk Atlas: Taxonomy and Tooling for Navigating AI Risks and Resources",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.05780",
+    "Source": "https://airisk.mit.edu/risks#Bagehorn2025"
+   },
+   "snippet": "Bagehorn et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "The arXiv paper is publicly available, introduces a structured taxonomy specifically for AI risks, is the authors' own work rather than a mirror, and is backed by a named organization and a paper.",
+    "quote": "we introduce the ai risk atlas, a structured taxonomy that consolidates ai risks from diverse sources and aligns them with governance frameworks.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   }
+  },
+  "https://airisk.mit.edu/risks#Ferrara2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "The Generative AI Paradox: GenAI and the Erosion of Trust, the Corrosion of Information Verification, and the Demise of Truth",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.3390/fi18020073",
+    "Source": "https://airisk.mit.edu/risks#Ferrara2026"
+   },
+   "snippet": "Ferrara, 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Muhammad2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "CORTEX: Composite Overlay for Risk Tiering and Exposure in Operational AI Systems",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.21203/rs.3.rs-7377133/v1",
+    "Source": "https://airisk.mit.edu/risks#Muhammad2025"
+   },
+   "snippet": "Muhammad et al., 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Ray2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A comprehensive introspection on AI risks: taxonomy, challenges, and future directions",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1007/s42044-025-00370-5",
+    "Source": "https://airisk.mit.edu/risks#Ray2026"
+   },
+   "snippet": "Ray, 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Ray2026a": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "A Review of TRiSM Frameworks in Artificial Intelligence Systems: Fundamentals, Taxonomy, Use Cases, Key Challenges and Future Directions",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1111/exsy.70213",
+    "Source": "https://airisk.mit.edu/risks#Ray2026a"
+   },
+   "snippet": "Ray, 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Raza2026": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Who is Responsible? The Data, Models, Users or Regulations? A Comprehensive Survey on Responsible Generative AI for a Sustainable Future",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2502.08650",
+    "Source": "https://airisk.mit.edu/risks#Raza2026"
+   },
+   "snippet": "Raza et al., 2026. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The paper is a public arXiv survey reviewing 232 studies and proposing evaluation rubrics and KPIs, but it does not provide an explicit taxonomy or classification of AI risks, failure modes, or attack steps.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ]
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The paper is a public arXiv survey reviewing 232 studies and proposing evaluation rubrics and KPIs, but it does not provide an explicit taxonomy or classification of AI risks, failure modes, or attack steps."
+  },
+  "https://airisk.mit.edu/risks#Recki2024": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "\"You Can either Blame Technology or Blame a Person⋯\" - A Conceptual Model of Users' AI-Risk Perception as a Tool for HCI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1145/3686996",
+    "Source": "https://airisk.mit.edu/risks#Recki2024"
+   },
+   "snippet": "Recki et al., 2024. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
+  },
+  "https://airisk.mit.edu/risks#Taeihagh2025": {
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "name": "Governance of Generative AI",
+   "sources": [
+    "mit-risk-repository"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://doi.org/10.1093/polsoc/puaf001",
+    "Source": "https://airisk.mit.edu/risks#Taeihagh2025"
+   },
+   "snippet": "Taeihagh, 2025. Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks.",
+   "tags": [
+    "mit-ai-risk-repository"
+   ],
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unread",
+    "why": "No page of the lead loaded.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": []
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unread: No page of the lead loaded."
   }
  },
  "runs": [
@@ -10651,6 +13425,153 @@
    "human": [],
    "counts": {
     "candidate": 134,
+    "no topic signal": 395,
+    "published": 8
+   }
+  },
+  {
+   "day": "2026-12-18",
+   "mode": "backfill",
+   "coverage": [
+    {
+     "source": "mit-risk-repository",
+     "kind": "mit-risk",
+     "review": "agent",
+     "status": "bounded sample",
+     "count": 94
+    }
+   ],
+   "shortlist": [
+    {
+     "key": "https://arxiv.org/abs/2602.13272",
+     "name": "TemporalBench: A Benchmark for Evaluating LLM-Based Agents on Contextual and Event-Informed Time Series Tasks",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2602.13272"
+     },
+     "sources": [
+      "arxiv-taxonomies"
+     ],
+     "released": "2026-02-05",
+     "snippet": "It is unclear whether strong forecasting performance reflects genuine temporal understanding or the ability to reason under contextual and event-driven conditions. We introduce TemporalBench, a multi-domain benchmark designed to evaluate temporal reasoning behavior under progressively richer informational settings. TemporalBench adopts a four-tier task taxonomy that examines historical structure interpretation, context-free forecasting, contextual temporal reasoning, and event-conditioned prediction across four real-world domains: retail, healthcare, energy, and physical systems. By controllin",
+     "artifacts": [
+      "https://huggingface.co/datasets/Melady",
+      "https://huggingface.co/spaces/Melady"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2601.09112",
+     "name": "Seeking Human Security Consensus: A Unified Value Scale for Generative AI Value Safety",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2601.09112"
+     },
+     "sources": [
+      "arxiv-taxonomies"
+     ],
+     "released": "2026-01-14",
+     "snippet": "The rapid development of generative AI has brought value- and ethics-related risks to the forefront, making value safety a critical concern while a unified consensus remains lacking. In this work, we propose an internationally inclusive and resilient unified value framework, the GenAI Value Safety Scale (GVS-Scale): Grounded in a lifecycle-oriented perspective, we develop a taxonomy of GenAI value safety risks and construct the GenAI Value Safety Incident Repository (GVSIR), and further derive the GVS-Scale through grounded theory and operationalize it via the GenAI Value Safety Benchmark (GVS",
+     "artifacts": [
+      "https://github.com/acl2026/GVS-Bench"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2511.11252",
+     "name": "UAVBench: An Open Benchmark Dataset for Autonomous and Agentic AI UAV Systems via LLM-Generated Flight Scenarios",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2511.11252"
+     },
+     "sources": [
+      "arxiv-taxonomies"
+     ],
+     "released": "2025-11-14",
+     "snippet": "Autonomous aerial systems increasingly rely on large language models (LLMs) for mission planning, perception, and decision-making, yet the lack of standardized and physically grounded benchmarks limits systematic evaluation of their reasoning capabilities. To address this gap, we introduce UAVBench, an open benchmark dataset comprising 50,000 validated UAV flight scenarios generated through taxonomy-guided LLM prompting and multi-stage safety validation. Each scenario is encoded in a structured JSON schema that includes mission objectives, vehicle configuration, environmental conditions, and q",
+     "artifacts": [
+      "https://github.com/maferrag/UAVBench"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2404.00673",
+     "name": "A Survey of Privacy-Preserving Model Explanations: Privacy Risks, Attacks, and Countermeasures",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2404.00673"
+     },
+     "sources": [
+      "arxiv-taxonomies"
+     ],
+     "released": "2024-03-31",
+     "snippet": "As the adoption of explainable AI (XAI) continues to expand, the urgency to address its privacy implications intensifies. Despite a growing corpus of research in AI privacy and explainability, there is little attention on privacy-preserving model explanations. This article presents the first thorough survey about privacy attacks on model explanations and their countermeasures. Our contribution to this field comprises a thorough analysis of research papers with a connected taxonomy that facilitates the categorisation of privacy attacks and countermeasures based on the targeted explanations. Thi",
+     "artifacts": [
+      "https://github.com/tamlhp/awesome-privex"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2505.10468",
+     "name": "AI Agents vs. Agentic AI: A Conceptual taxonomy, applications and challenges",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2505.10468"
+     },
+     "sources": [
+      "openalex-taxonomies"
+     ],
+     "cited": 1004,
+     "released": "2025-08-22",
+     "snippet": "Information fusion, in the context of the Generative AI era, must distinguish AI Agents from Agentic AI. This review critically distinguishes between AI Agents and Agentic AI, offering a structured, conceptual taxonomy, application mapping, and analysis of opportunities and challenges to clarify their divergent design philosophies and capabilities. We begin by outlining the search strategy and foundational definitions, characterizing AI Agents as modular systems driven and enabled by LLMs and LIMs for task-specific automation. Generative AI is positioned as a precursor providing the foundation",
+     "tags": [
+      "failure taxonomy agents"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2504.19678",
+     "name": "From LLM Reasoning to Autonomous AI Agents: A Comprehensive Review",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2504.19678"
+     },
+     "sources": [
+      "arxiv-taxonomies",
+      "openalex-taxonomies"
+     ],
+     "cited": 388,
+     "released": "2026-01-01",
+     "snippet": "Large language models and autonomous AI agents have evolved rapidly, resulting in a diverse array of evaluation benchmarks, frameworks, and collaboration protocols. Driven by the growing need for standardized evaluation and integration, we systematically consolidate these fragmented efforts into a unified framework. However, the landscape remains fragmented and lacks a unified taxonomy or comprehensive survey. Therefore, we present a side-by-side comparison of benchmarks developed between 2019 and 2025 that evaluate these models and agents across multiple domains. In addition, we propose a tax",
+     "tags": [
+      "failure taxonomy agents"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2506.23260",
+     "name": "From prompt injections to protocol exploits: Threats in LLM-powered AI agents workflows",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2506.23260"
+     },
+     "sources": [
+      "openalex-taxonomies"
+     ],
+     "cited": 210,
+     "released": "2025-12-13",
+     "snippet": "Autonomous AI agents powered by large language models (LLMs) with structured function-calling interfaces have greatly expanded capabilities for real-time data retrieval, computation, and multi-step orchestration. However, the rapid growth of plugins, connectors, and inter-agent protocols has outpaced security practices, leading to brittle integrations — plugin APIs and protocol adapters that rely on ad-hoc authentication, inconsistent schemas, and weak validation — making them vulnerable to failures and exploitation. This survey introduces a unified end-to-end threat model for LLM-agent ecosys",
+     "tags": [
+      "failure taxonomy agents"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2510.23883",
+     "name": "Agentic AI Security: Threats, Defenses, Evaluation, and Open Challenges",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2510.23883"
+     },
+     "sources": [
+      "openalex-taxonomies"
+     ],
+     "cited": 159,
+     "released": "2026-01-01",
+     "snippet": "Agentic AI systems powered by large language models (LLMs) and endowed with planning, tool use, memory, and autonomy, are emerging as powerful, flexible platforms for automation. Their ability to autonomously execute tasks across web, software, and physical environments creates new and amplified security risks, distinct from both traditional AI safety and conventional software security. This survey outlines a taxonomy of threats specific to agentic AI, reviews recent benchmarks and evaluation methodologies, and discusses defense strategies from both technical and governance perspectives. We sy",
+     "tags": [
+      "cites arXiv:2503.13657"
+     ]
+    }
+   ],
+   "human": [],
+   "counts": {
+    "candidate": 228,
     "no topic signal": 395,
     "published": 8
    }

@@ -1,7 +1,8 @@
 """Facts about the local model server, for speed. Standard library only (leads/ and gpuq/ import it too).
 
   server_slots(), agent_cap()   "Total concurrency N" and "concurrency per agent at N or less" from the note in gpu/STATUS.json (GR 61)
-  local_concurrency()   requests in flight for one stage: the smaller of the two for a local endpoint, else the configured limit
+  local_concurrency()   requests in flight for one stage: for a local endpoint the server slots (or the cap the note names), else the configured limit
+  request_priority()    the `priority` field of a request (vLLM priority policy, GA 119), or {} when the server does not run it
   RunLog                one log line per run: items per hour and the prefix cache hit rate from the server's /metrics
 
 Thinking cap on a local vLLM server: send `thinking_token_budget` (docs.vllm.ai/en/latest/features/reasoning_outputs.html,
@@ -23,8 +24,10 @@ from urllib.parse import urlsplit
 
 STATUS_FILE = Path("/home/stephen/glassland/gpu/STATUS.json")
 MIN_CONCURRENCY, MAX_CONCURRENCY = 1, 48
-DEFAULT_AGENT_CAP = 8  # Per-agent limit for a local endpoint when the note names none (the same as gpuq.runner.DEFAULT_CONCURRENCY).
+DEFAULT_AGENT_CAP = 16  # Limit for a local endpoint when STATUS.json names no slot count and no cap (the same as gpuq.runner.DEFAULT_CONCURRENCY).
 ENV_CONCURRENCY = "GLASSRIVER_CONCURRENCY"  # An integer here lowers the limit. It never raises it.
+ENV_PRIORITY = "GPU_PRIORITY"  # Job priority on the gpusched scale (higher is earlier). vLLM gets its negative. docs/GPU-SCHEDULER.md section 4.
+DEFAULT_PRIORITY = -20  # An agent queue. Bulk backlog work uses -30. A person uses 10 or 20.
 
 
 def _note(path=None) -> str:
@@ -34,10 +37,48 @@ def _note(path=None) -> str:
         return ""
 
 
+def _status(path=None) -> dict:
+    try:
+        data = json.loads(Path(path or STATUS_FILE).read_text())
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
 def server_slots(path=None) -> int | None:
-    """Slots the server has, from "Total concurrency N" in the STATUS.json note. None when the note names none."""
+    """Slots the server has: "Total concurrency N" in the STATUS.json note, else the `max_num_seqs` field. None when neither is set."""
     found = re.search(r"Total concurrency (\d+)", _note(path))
-    return int(found.group(1)) if found else None
+    if found and int(found.group(1)) > 0:
+        return int(found.group(1))
+    seqs = _status(path).get("max_num_seqs")
+    return seqs if isinstance(seqs, int) and not isinstance(seqs, bool) and seqs > 0 else None
+
+
+def request_priority(base_url: str | None, path=None, env=None) -> dict:
+    """`{"priority": N}` for a request to a local vLLM server that runs `--scheduling-policy priority` (STATUS.json `policy`), else {}.
+    vLLM runs a lower number first. N is minus GPU_PRIORITY (gpusched scale, default -20, so 20 for an agent queue). A server on
+    `fcfs` refuses a non-zero priority, so nothing is sent unless the file says `priority` for this server's URL. A bad GPU_PRIORITY gives the default."""
+    status = _status(path)
+    if not base_url or not is_loopback(base_url) or str(status.get("policy", "")).lower() != "priority":
+        return {}
+    served = str(status.get("base_url", "")).strip().rstrip("/")
+    if any(u.strip().rstrip("/") != served for u in base_url.split("|")):
+        return {}  # The policy is the one of the server in STATUS.json. Another server may run `fcfs`.
+    raw = (os.environ if env is None else env).get(ENV_PRIORITY, "").strip()
+    try:
+        job = int(raw)
+    except ValueError:
+        job = DEFAULT_PRIORITY
+    return {"priority": -max(-1000, min(job, 1000))}
+
+
+def with_priority(body: dict, base_url: str | None, path=None, env=None) -> dict:
+    """`body` with its `priority` set by the policy in STATUS.json. A `priority` server keeps the caller's value, or gets its own.
+    Any other server (fcfs, no file, remote) drops the field: vLLM may refuse a non-zero priority under fcfs."""
+    ours = request_priority(base_url, path, env)
+    if not ours:
+        return {k: v for k, v in body.items() if k != "priority"}
+    return {**ours, **body}
 
 
 def agent_cap(path=None) -> int | None:
@@ -54,14 +95,15 @@ def is_loopback(base_url: str) -> bool:
 
 
 def local_concurrency(configured: int, base_url: str | None, path=None) -> int:
-    """Requests in flight for one stage. Other agents share the server, so the limit is the per-agent cap of the STATUS.json note
-    ("concurrency per agent at N or less"), and never more than the server's slots ("Total concurrency N"). A local endpoint
-    (loopback URL) uses it. Any other endpoint keeps `configured`. A note without a per-agent cap gives DEFAULT_AGENT_CAP (8). `configured` does not raise a local limit.
-    GLASSRIVER_CONCURRENCY (an integer) can lower the result. It never raises it above the note's cap. The result stays
-    between MIN_CONCURRENCY and MAX_CONCURRENCY."""
+    """Requests in flight for one stage. GA 119: the limit is the server's slots ("Total concurrency N" or `max_num_seqs`), so one
+    stage can fill the server; vLLM queues extra requests itself. A per-agent cap in the note ("concurrency per agent at N or less")
+    still lowers it when the orchestrator writes one. A local endpoint (loopback URL) uses this. Any other endpoint keeps `configured`.
+    With no slot count and no cap the limit is DEFAULT_AGENT_CAP (16). `configured` does not raise a local limit.
+    GLASSRIVER_CONCURRENCY (an integer) can lower the result. It never raises it. The result stays between MIN_CONCURRENCY and MAX_CONCURRENCY."""
     limit = int(configured)
     if base_url and is_loopback(base_url):
-        limit = min(agent_cap(path) or DEFAULT_AGENT_CAP, server_slots(path) or MAX_CONCURRENCY)
+        slots = server_slots(path)
+        limit = min(agent_cap(path) or slots or DEFAULT_AGENT_CAP, slots or MAX_CONCURRENCY)
     limit = max(MIN_CONCURRENCY, min(limit, MAX_CONCURRENCY))
     forced = os.environ.get(ENV_CONCURRENCY, "").strip()
     if forced.isdigit() and int(forced) > 0:

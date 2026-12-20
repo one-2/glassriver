@@ -100,7 +100,9 @@ DEFS = {
     "entry": obj({**ENTRY_REQUIRED, **ENTRY_OPTIONAL}, list(ENTRY_REQUIRED)),
     # An auto-extracted entry that no person checked: an entry plus a required `tier`.
     # `tier` is required (glassbay catalogs/spec.json `tier.values`). No person checked it, so `checked` is null or absent.
-    "candidate": obj({**ENTRY_REQUIRED, **ENTRY_OPTIONAL, "tier": {"enum": ["candidate", "uncertain"]}, "checked": {"type": "null"}},
+    # `description` (GB 237, optional): one sentence that a local model wrote (GR 144). Only a candidate has it.
+    "candidate": obj({**ENTRY_REQUIRED, **ENTRY_OPTIONAL, "tier": {"enum": ["candidate", "uncertain"]}, "checked": {"type": "null"},
+                     "description": {"type": "string", "minLength": 1, "maxLength": 320}},
                      [*ENTRY_REQUIRED, "tier"]),
     # _site/catalogs.json: the input of the site pages, the local server and the MCP server.
     "catalogs": obj({

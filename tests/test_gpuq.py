@@ -58,11 +58,21 @@ def rows(tmp_path, name="echo"):
     ("Keep concurrency per agent at 8 or less.", 8),
     ("Keep concurrency per agent at 8 or less; the GR 66 queue may use 16.", 16),
     ("Keep concurrency per agent at 4 or less.", 4),
-    ("No limit here.", 8),
+    ("No limit here.", 16),  # GA 119: no cap and no slot count: the default
+    ("Total concurrency 30. No per-agent cap.", 30),  # GA 119: no cap: the server slots
+    ("Total concurrency 30. Keep concurrency per agent at 8 or less.", 8),  # a cap that the orchestrator writes still holds
+    ("Total concurrency 4. Keep concurrency per agent at 8 or less.", 4),  # slot count caps a larger note limit
     ("the GR 66 queue may use 99", 16),
 ])
 def test_concurrency_follows_the_note(tmp_path, note, expected):
     assert runner.concurrency(status_file(tmp_path, note)) == expected
+
+
+def test_concurrency_reads_the_slot_field_when_the_note_names_none(tmp_path):
+    assert runner.concurrency(status_file(tmp_path, "No limit here.", max_num_seqs=24)) == 24
+    assert runner.server_slots(status_file(tmp_path, "x", max_num_seqs=0)) is None
+    assert runner.server_slots(status_file(tmp_path, "x", max_num_seqs="many")) is None
+    assert runner.server_slots(status_file(tmp_path, "x", max_num_seqs=True)) is None
 
 
 @pytest.mark.parametrize("note,expected", [
@@ -71,7 +81,7 @@ def test_concurrency_follows_the_note(tmp_path, note, expected):
     ("Total concurrency 48.", 48),
     ("Total concurrency 64.", 48),
     ("Total concurrency 4.", 8),
-    ("Total concurrency 0.", 8),
+    ("Total concurrency 0.", 16),  # zero slots is no count: WORKERS
     ("No slot count here.", 16),
     ("", 16),
 ])
@@ -406,3 +416,53 @@ def test_the_report_extract_finds_catalog_gate_without_leads_on_the_path(tmp_pat
             "except Exception:\n    pass  # Other failures (no GLASSBAY_DIR) are not the import defect.\n")
     done = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, cwd=tmp_path)
     assert done.returncode == 0, done.stderr
+
+
+def test_queue_limit_uses_the_supplied_status_file_not_the_default(tmp_path, monkeypatch):
+    # GA 119 review r4: the supplied path must reach worker_pool(); a missing default must not cap at 16.
+    monkeypatch.setattr(runner, "STATUS_FILE", tmp_path / "missing-default.json")
+    monkeypatch.setattr(runner.serving, "STATUS_FILE", tmp_path / "missing-default.json")
+    note = "Total concurrency 24. GR66 queue may use 24."
+    path = status_file(tmp_path, note)
+    assert runner.concurrency(path) == 24
+    assert runner.worker_pool(path) == 24
+    queue = runner.Queue(tmp_path / "run", [Echo()], status_file=path, sleep=lambda s: None, check=lambda ep: True, load=lambda ep: 0.0)
+    assert queue.limit() == 24
+
+
+def test_only_selects_the_named_jobs_in_queue_order_and_refuses_a_bad_name():
+    from types import SimpleNamespace
+
+    from gpuq.main import select
+
+    listed = [SimpleNamespace(name=n) for n in ("a", "b", "c")]
+    assert select(listed, None) is listed  # no flag: every job
+    assert [j.name for j in select(listed, "c,a")] == ["a", "c"]  # the queue order stays
+    assert [j.name for j in select(listed, " b , b ")] == ["b"]  # spaces and a repeated name
+    for bad in ("", " ", "a,", "a,x", "A", "a b", "{x}", "</think>"):  # empty, unclosed list, unknown or special-token names
+        with pytest.raises(SystemExit):
+            select(listed, bad)
+    assert select([], None) == []  # zero jobs
+    with pytest.raises(SystemExit):
+        select([], "a")
+
+
+def test_a_fixed_limit_holds_whatever_the_note_and_the_load_say(tmp_path):
+    job = Echo(n=40)
+    job.workers = 5
+    queue = runner.Queue(tmp_path / "run", [job], status_file=status_file(tmp_path, "Keep concurrency per agent at 2 or less."),
+                         sleep=lambda s: None, check=lambda ep: True, load=lambda ep: 100.0, fixed=5)
+    assert queue.limit() == 5  # not the note's 2, and not 0 slots left by a loaded server
+    queue.main()
+    assert 2 < job.peak <= 5
+    assert sorted(int(r["id"]) for r in rows(tmp_path)) == list(range(40))
+
+
+@pytest.mark.parametrize("workers", ["0", "-1", "49", "x", ""])
+def test_main_refuses_a_bad_workers_value(workers, tmp_path, monkeypatch):
+    from gpuq import main as gpuq_main
+
+    monkeypatch.setenv("GLASSBAY_DIR", str(tmp_path))
+    monkeypatch.setattr(sys, "argv", ["gpuq.main", "--run-dir", str(tmp_path / "run"), "--workers", workers])
+    with pytest.raises(SystemExit):
+        gpuq_main.main()

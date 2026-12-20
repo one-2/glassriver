@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from common import canonical
-from entries import CATALOG_SPECS, LEADS, ROOT, SPEC
+from entries import CATALOG_SPECS, LEADS, ROOT, SPEC, entry_paths
 import scrape_catalog
 
 COOLDOWN_DAYS = 28
@@ -72,7 +72,7 @@ def key_of(lead):
 
 def known_urls(pending=()):
     urls = set()
-    for path in ROOT.glob("catalogs/*/*.json"):
+    for path in entry_paths(ROOT):
         urls.update(canonical(u) for u in json.loads(path.read_text())["links"].values())
     for row in pending:
         urls.update(canonical(u) for u in row["links"].values())

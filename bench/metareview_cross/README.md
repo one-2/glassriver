@@ -113,3 +113,55 @@ Internal checks on all 8,126 rows:
 uv run python bench/metareview_cross/cross_paper.py --out bench/metareview_cross/results.json
 uv run pytest tests/test_cross_paper.py -q
 ```
+
+## GR 54 flag rules v2 (added 2026-12-18)
+
+Why: the labelled sample of the 254 flags (research `analysis/2026-12-17-gr54-flag-precision`, n=20) had 0 real
+discrepancies, 14 setting or subset mismatches and 6 unit errors. Old output: `results_v1.json` (`--rules v1`).
+New output: `results.json` (`--rules v2`, the default). The database is read-only. No model calls. USD 0.
+
+Rules (`cross_paper.internal`):
+
+| Rule | Change |
+|---|---|
+| unit_error | A `fraction` row above 1, any bound row in a table that holds one, and every `sd_bound` row with unit `fraction` (an sd of a 0 to 1 measure is at most 0.5) are `unit_error` (an extraction error), not `bound`/`sd_bound`. |
+| key_collision key | Adds `base_model`, `table_id`, `table_col`. In the database today only `table_id` is filled (7,468 of 8,126 rows). `table_col` is empty in all rows. There is no base-model field. |
+| column_unresolved (added, beyond the brief) | A collision whose rows all share one `source_quote_sha256` (one table row, several columns) goes to `suppressed`. This proxy stands in for the missing `table_col`. |
+| f1_harmonic | Skipped when any row of the paper says `macro` in metric, setting or judge. The skipped triple goes to `suppressed`. |
+
+Flag counts, all 254 old flags (measured, one run each, no spread):
+
+| Check | Before (v1) | After (v2) |
+|---|---|---|
+| bound | 69 | 16 |
+| sd_bound | 21 | 0 |
+| unit_error | 0 | 74 |
+| key_collision | 155 | 68 flagged, 93 `column_unresolved` (suppressed); 161 groups after the table split |
+| f1_harmonic | 9 | 5 (4 suppressed as macro) |
+| Discrepancy flags (bound, key_collision, f1_harmonic) | 233 | 89 |
+| Fate of the 155 old key_collision flags | | 58 kept, 87 suppressed, 6 overlap a unit_error row, 4 gone (split by table) |
+
+The 20 labelled flags under v2 (measured): 6 unit errors move to `unit_error` (5 bound, 1 sd_bound), 8 are removed
+(7 key_collision `column_unresolved`, 1 f1_harmonic `macro_marked`), 6 stay (5 key_collision, 1 f1_harmonic).
+By label: unit or scale 6 of 6 reclassified; setting or subset 8 of 14 removed, 6 stay; real discrepancy 0 of 0.
+
+New sample from the 89 remaining discrepancy flags (unit_error excluded): `random.seed(5400);
+sorted(random.sample(range(89), 20))`, `bound, key_collision, f1_harmonic` flags in file order. One labeller, paper
+HTML by HTTP GET. Labels and excerpts: `labels_v2.csv`.
+
+| Label | n=20 | Share | Cluster 95% (primary) | Wilson 95% (secondary, ignores clustering) |
+|---|---|---|---|---|
+| Real discrepancy (1: Agreement -50.8, which the authors footnote as abnormal) | 1 | 0.05 | 0.00 to 0.20 | 0.01 to 0.24 |
+| Setting or subset mismatch | 17 | 0.85 | 0.56 to 1.00 | 0.64 to 0.95 |
+| Extraction error | 2 | 0.10 | 0.00 to 0.36 | 0.03 to 0.30 |
+
+Clustering: 20 flags from 9 papers. Flags per paper: 2605.05277 6, 2406.18510 3, 2308.01263 2, 2308.13387 2,
+2312.06674 2, 2608.21278 2, 2406.14598 1, 2501.09004 1, 2501.18492 1. Cluster interval: bootstrap over papers
+(resample 9 papers with replacement, share = labelled flags / flags drawn), 10,000 draws, seed 54, percentile
+interval (`cluster_ci.py`). The Wilson interval treats the 20 flags as independent and is too narrow.
+
+If the author-acknowledged row does not count as real: 0 of 20 (0.00 to 0.16). Flags 52 also holds an extraction
+error (`rta` read as response time accuracy).
+
+Not checked: the other 69 remaining flags; a second labeller; a base-model field (none exists, so flags 22 and 23
+stay); `macro` stated only in paper text (2308.13387 Sec 6.2, so flag 250 stays).

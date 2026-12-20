@@ -10,3 +10,4 @@ data/*.sqlite-shm
 bench/.gate-pages/
 bench/inspect_pilot/logs/
 bench/harbor_pilot/logs/
+bench/gr110_subset/logs/

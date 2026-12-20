@@ -21,6 +21,17 @@
      three on 0 to 1, where F1 differs from 2PR/(P+R) by more than 0.01. Macro F1 is not the harmonic mean
      of macro P and R, so a flag asks a person to look.
 
+GR 54 flag rules v2 (`internal(rows, rules="v2")`; `rules="v1"` gives the old output, kept in results_v1.json):
+   - unit_error: a row with unit 'fraction' and a value above 1, or any bound/sd_bound row from a table that holds
+     such a row (the whole table is on the 0 to 100 scale), or any sd_bound row with unit 'fraction' (an sd of a
+     0 to 1 measure is at most 0.5). Listed as `unit_error` (an extraction error), not as
+     `bound`/`sd_bound`.
+   - key_collision key also holds `base_model`, `table_id` and `table_col` when a row has them (`table_col` is
+     empty in all rows now, `base_model` is not a column now). A collision whose rows all share one
+     `source_quote_sha256` (one table row, several columns) is `column_unresolved`: the row holds no column, so it
+     is listed under `suppressed`, not flagged.
+   - f1_harmonic is skipped when the row text or any row of the paper (metric, setting, judge) says macro.
+
 A flag is a request for a person to look. It does not say that a paper is wrong.
 
 Usage: uv run python bench/metareview_cross/cross_paper.py [--db data/glassriver.sqlite] [--out results.json]
@@ -227,20 +238,62 @@ def cross_paper(rows: list[dict]) -> dict:
                        for _, rs in sorted(multi.items())]}
 
 
-def internal(rows: list[dict]) -> dict:
-    flags = []
+def _table(r: dict) -> tuple:
+    return (r.get("arxiv_id"), _norm(r.get("table_id")))
+
+
+def unit_error_tables(rows: list[dict]) -> set:
+    """(paper, table) pairs that hold a 'fraction' row above 1: the table is on the 0 to 100 scale."""
+    out = set()
+    for r in rows:
+        v = r.get("value")
+        if r.get("unit") == "fraction" and isinstance(v, (int, float)) and v > 1 and _norm(r.get("table_id")):
+            out.add(_table(r))
+    return out
+
+
+def _is_unit_error(r: dict, bad_tables: set) -> bool:
+    v = r.get("value")
+    if r.get("unit") != "fraction":
+        return False
+    return (isinstance(v, (int, float)) and v > 1) or (_table(r) in bad_tables and bool(_norm(r.get("table_id"))))
+
+
+def macro_papers(rows: list[dict]) -> set:
+    """Papers with `macro` in any row's metric, setting or judge."""
+    return {r.get("arxiv_id") for r in rows
+            if re.search(r"\bmacro\b", _norm(" ".join(str(r.get(f) or "") for f in ("metric", "setting", "judge"))))}
+
+
+def _split_key(r: dict, v2: bool) -> tuple:
+    if not v2:
+        return ()
+    return tuple(_norm(r.get(f)) for f in ("base_model", "table_id", "table_col"))
+
+
+def internal(rows: list[dict], rules: str = "v2") -> dict:
+    v2 = rules != "v1"
+    bad_tables = unit_error_tables(rows) if v2 else set()
+    macro = macro_papers(rows) if v2 else set()
+    flags, suppressed = [], []
     for r in rows:
         k, p = r["key"], r["p"]
         if p is None:
             continue
-        if k["measure"] in BOUNDED and not 0 <= p <= 1:
+        bound = k["measure"] in BOUNDED and not 0 <= p <= 1
+        sd_bound = k["measure"] == "sd" and k["base"] in BOUNDED and p > 0.5
+        # An sd of a 0 to 1 measure is at most 0.5, so sd_bound on a 'fraction' row is a unit error by itself.
+        if (bound or sd_bound) and v2 and (_is_unit_error(r, bad_tables) or (sd_bound and r.get("unit") == "fraction")):
+            flags.append({"check": "unit_error", "was": "bound" if bound else "sd_bound", **_brief(r)})
+        elif bound:
             flags.append({"check": "bound", **_brief(r)})
-        if k["measure"] == "sd" and k["base"] in BOUNDED and p > 0.5:
+        elif sd_bound:
             flags.append({"check": "sd_bound", "of": k["base"], **_brief(r)})
     full: dict[tuple, list[dict]] = {}
     for r in rows:
         if r["key"]["measure"] and r["p"] is not None:
-            full.setdefault((r["arxiv_id"], *r["point"], _norm(r.get("judge")), _mkey(r["key"])), []).append(r)
+            full.setdefault((r["arxiv_id"], *r["point"], _norm(r.get("judge")), _mkey(r["key"]),
+                             *_split_key(r, v2)), []).append(r)
     same_value = 0
     for rs in full.values():
         if len(rs) < 2:
@@ -248,6 +301,11 @@ def internal(rows: list[dict]) -> dict:
         ps = sorted(rs, key=lambda r: r["p"])
         lo, hi = ps[0], ps[-1]
         if disagree(lo["p"], hi["p"], tolerance(lo["h"], hi["h"])):
+            hashes = {r.get("source_quote_sha256") for r in rs}
+            if v2 and len(hashes) == 1 and None not in hashes:
+                suppressed.append({"check": "key_collision", "reason": "column_unresolved",
+                                   "arxiv_id": rs[0]["arxiv_id"], "rows": [[r["id"], r["value"]] for r in rs]})
+                continue
             flags.append({"check": "key_collision", "arxiv_id": rs[0]["arxiv_id"], "model": rs[0]["model"],
                           "eval": rs[0]["eval"], "metric": rs[0].get("metric"), "unit": rs[0].get("unit"),
                           "rows": [[r["id"], r["value"]] for r in rs],
@@ -271,6 +329,10 @@ def internal(rows: list[dict]) -> dict:
         prf_checked += 1
         expect = 0.0 if pr["p"] + rc["p"] == 0 else 2 * pr["p"] * rc["p"] / (pr["p"] + rc["p"])
         if abs(f["p"] - expect) > F1_SLACK:
+            if v2 and f.get("arxiv_id") in macro:
+                suppressed.append({"check": "f1_harmonic", "reason": "macro_marked", "arxiv_id": f["arxiv_id"],
+                                   "ids": [f["id"], pr["id"], rc["id"]]})
+                continue
             flags.append({"check": "f1_harmonic", "f1": _brief(f), "precision": _brief(pr), "recall": _brief(rc),
                           "expected_f1": round(expect, 4), "gap": round(f["p"] - expect, 4)})
     coll = [f for f in flags if f["check"] == "key_collision"]
@@ -279,7 +341,9 @@ def internal(rows: list[dict]) -> dict:
             "key_collision": {"groups": len(coll), "rows": sum(len(f["rows"]) for f in coll),
                               "papers": len({f["arxiv_id"] for f in coll}),
                               "groups_with_merged_strings": sum(f["merged_strings"] for f in coll)},
-            "same_value_synonyms": same_value,
+            "same_value_synonyms": same_value, "rules": "v2" if v2 else "v1",
+            "suppressed_counts": dict(Counter(f"{x['check']}|{x['reason']}" for x in suppressed)),
+            "suppressed": suppressed,
             "prf_triples_checked": prf_checked, "flags": flags}
 
 
@@ -305,27 +369,28 @@ def mapping_summary(rows: list[dict]) -> dict:
             "units": dict(Counter(str(r.get("unit")) for r in rows).most_common())}
 
 
-def run(con: sqlite3.Connection) -> dict:
+def run(con: sqlite3.Connection, rules: str = "v2") -> dict:
     con.row_factory = sqlite3.Row
     rows = prepare([dict(r) for r in con.execute("SELECT * FROM results_export ORDER BY id")])
     return {"rule": {"floor": FLOOR, "f1_slack": F1_SLACK,
                      "disagree": "|a - b| > max(floor, sqrt(h_a^2 + h_b^2)) on the 0 to 1 scale"},
-            "mapping": mapping_summary(rows), "cross_paper": cross_paper(rows), "internal": internal(rows)}
+            "mapping": mapping_summary(rows), "cross_paper": cross_paper(rows), "internal": internal(rows, rules)}
 
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--db", default=str(ROOT / "data" / "glassriver.sqlite"))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--rules", choices=("v1", "v2"), default="v2", help="v1 = the flag rules before GR 54 rules v2")
     a = ap.parse_args(argv)
     con = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
-    out = run(con)
+    out = run(con, a.rules)
     text = json.dumps(out, indent=1, ensure_ascii=False, default=str)
     if a.out:
         Path(a.out).write_text(text + "\n")
     print(json.dumps({"mapping": {k: v for k, v in out["mapping"].items() if k not in ("measures", "units")},
                       "cross_paper": {k: v for k, v in out["cross_paper"].items() if k not in ("comparisons", "groups")},
-                      "internal": {k: v for k, v in out["internal"].items() if k != "flags"}}, indent=1))
+                      "internal": {k: v for k, v in out["internal"].items() if k not in ("flags", "suppressed")}}, indent=1))
 
 
 if __name__ == "__main__":

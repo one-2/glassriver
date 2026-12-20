@@ -85,6 +85,7 @@ class Answer:
     A read timeout or read error books the worst case of the call, and `estimated` records that part."""
 
     data: Any = None
+    raw: str | None = None  # the text of the last reply, before parsing (set even when parsing fails)
     prompt_tokens: int = 0
     cached_tokens: int | None = None
     cache_write_tokens: int | None = None
@@ -195,7 +196,8 @@ class Client:
                 "type": "json_schema",
                 "json_schema": {"name": name, "schema": schema, "strict": True},
             }
-        stored = self._stored_path(body)
+        stored = self._stored_path(body)  # Before the priority: a cached answer does not depend on it.
+        body = serving.with_priority(body, self.base_url)  # A caller-set priority stays only on a `priority` server.
         if stored and stored.exists():
             try:
                 return Answer(data=json.loads(stored.read_text())["data"], stored=True)
@@ -238,6 +240,7 @@ class Client:
                     raise RuntimeError(f"{name}: output hit max_tokens={body['max_tokens']}")
                 try:
                     text = choice["message"]["content"]
+                    answer.raw = text if isinstance(text, str) else None
                     answer.data = json.loads(_strip_fence(text)) if self.strict_json else _find_json(text, schema)
                 except (ValueError, KeyError, TypeError, AttributeError) as e:
                     raise BadAnswer(f"{type(e).__name__}: {str(e)[:150]}") from None
@@ -365,6 +368,7 @@ class Client:
         body.pop("stream_options", None)
         body["max_tokens"] = min(int(body.get("max_tokens") or max_tokens_cap), max_tokens_cap)
         body.pop("max_completion_tokens", None)
+        body = serving.with_priority(body, self.base_url)  # A caller-set priority stays only on a `priority` server.
         body["usage"] = {"include": True}  # OpenRouter then reports the billed cost
         worst = (len(json.dumps(body["messages"])) / 3 * self.price[0] + body["max_tokens"] * self.price[1]) / 1e6
         last: Exception | None = None

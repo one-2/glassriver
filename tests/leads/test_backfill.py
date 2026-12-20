@@ -239,6 +239,41 @@ class LocalDraft(unittest.TestCase):
         self.assertEqual(len(sent), 2)
         self.assertIn("error", report)
 
+    def test_entry_scans_skip_candidate_metadata_and_underscore_folders(self):
+        import entries as entries_mod
+        import inference
+        import openrouter
+        import scrape_catalog
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "catalogs/evals").mkdir(parents=True)
+            (root / "catalogs/_candidates").mkdir(parents=True)
+            (root / "catalogs/_results").mkdir(parents=True)
+            (root / "catalogs/evals/a.json").write_text(json.dumps({
+                "name": "Eval A", "links": {"Paper": "https://arxiv.org/abs/2401.00001"}, "base_model": "org/model"}))
+            (root / "catalogs/_candidates/descriptions.json").write_text(json.dumps({"note": "GB 237", "descriptions": {}}))
+            (root / "catalogs/_results/a.json").write_text(json.dumps([{"metric": "acc"}]))
+            self.assertEqual([p.relative_to(root).as_posix() for p in entries_mod.entry_paths(root)], ["catalogs/evals/a.json"])
+            with mock.patch.object(catalog_collect, "ROOT", root):
+                self.assertEqual(catalog_collect.known_urls(), {"https://arxiv.org/abs/2401.00001"})
+            with mock.patch.object(scrape_catalog, "ROOT", root):
+                self.assertEqual(scrape_catalog.known_urls(), {"https://arxiv.org/abs/2401.00001"})
+            with mock.patch.object(inference, "ROOT", root):
+                self.assertEqual(inference.repos(), ["org/model"])
+
+            temp = root / "work"
+            (temp / "ledgers").mkdir(parents=True)
+            (temp / "pending-entries.json").write_text("[]")
+            for catalog in catalog_discover.SPEC["catalogs"]:
+                (temp / "ledgers" / f"{catalog}.json").write_text(json.dumps({"candidates": {}, "runs": [{"shortlist": [], "human": []}]}))
+            lead = {"key": "k", "name": "n", "links": {"Paper": "https://arxiv.org/abs/2301.00001"}}
+            with mock.patch.object(catalog_discover, "ROOT", root), \
+                 mock.patch.dict("os.environ", {"GATE_LOCAL_MODELS": "served/model=http://127.0.0.1:1/v1"}):
+                self.assertTrue(openrouter.local_url("served/model"))
+                with self.assertRaisesRegex(ValueError, "refuses a model that is not local"):
+                    catalog_discover.draft(temp, backend="local", model="anthropic/claude-sonnet-5.5", shortlists={"mitigations": [lead]})
+
 
 if __name__ == "__main__":
     unittest.main()

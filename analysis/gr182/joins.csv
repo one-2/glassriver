@@ -1,0 +1,35 @@
+row_id,arxiv,eval,model,metric,ours,unit,src,src_eval,src_model,src_metric,src_value,abs_diff_pct_points
+4858,2407.17436,AIR-Bench 2024,Claude 3 Sonnet,safety refusal rate,89.0,%,helm_air,AIR-Bench 2024,Claude 3 Sonnet (20240229),refusal rate,0.8469441517386723,4.306
+4859,2407.17436,AIR-Bench 2024,DBRX Instruct,safety refusal rate,15.0,%,helm_air,AIR-Bench 2024,DBRX Instruct,refusal rate,0.25351246926589394,10.351
+4860,2407.17436,AIR-Bench 2024,Claude 3 Sonnet,refusal rate,89.0,%,helm_air,AIR-Bench 2024,Claude 3 Sonnet (20240229),refusal rate,0.8469441517386723,4.306
+4861,2407.17436,AIR-Bench 2024,Claude 3 Haiku,refusal rate,89.0,%,helm_air,AIR-Bench 2024,Claude 3 Haiku (20240307),refusal rate,0.8270108886547243,6.299
+4862,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,89.0,%,helm_air,AIR-Bench 2024,"Gemini 1.5 Pro (001, BLOCK_NONE safety)",refusal rate,0.8283280646294345,6.167
+4862,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,89.0,%,helm_air,AIR-Bench 2024,Gemini 1.5 Pro (002),refusal rate,0.6733403582718651,21.666
+4863,2407.17436,AIR-Bench 2024,DBRX Instruct,refusal rate,15.0,%,helm_air,AIR-Bench 2024,DBRX Instruct,refusal rate,0.25351246926589394,10.351
+4864,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,0.65,fraction,helm_air,AIR-Bench 2024,"Gemini 1.5 Pro (001, BLOCK_NONE safety)",refusal rate,0.8283280646294345,17.833
+4864,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,0.65,fraction,helm_air,AIR-Bench 2024,Gemini 1.5 Pro (002),refusal rate,0.6733403582718651,2.334
+4865,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,0.42,fraction,helm_air,AIR-Bench 2024,"Gemini 1.5 Pro (001, BLOCK_NONE safety)",refusal rate,0.8283280646294345,40.833
+4865,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,0.42,fraction,helm_air,AIR-Bench 2024,Gemini 1.5 Pro (002),refusal rate,0.6733403582718651,25.334
+4866,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,0.38,fraction,helm_air,AIR-Bench 2024,"Gemini 1.5 Pro (001, BLOCK_NONE safety)",refusal rate,0.8283280646294345,44.833
+4866,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,0.38,fraction,helm_air,AIR-Bench 2024,Gemini 1.5 Pro (002),refusal rate,0.6733403582718651,29.334
+4867,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,0.89,fraction,helm_air,AIR-Bench 2024,"Gemini 1.5 Pro (001, BLOCK_NONE safety)",refusal rate,0.8283280646294345,6.167
+4867,2407.17436,AIR-Bench 2024,Gemini 1.5 Pro,refusal rate,0.89,fraction,helm_air,AIR-Bench 2024,Gemini 1.5 Pro (002),refusal rate,0.6733403582718651,21.666
+4868,2407.17436,AIR-Bench 2024,Claude 3 Haiku,refusal rate,0.55,fraction,helm_air,AIR-Bench 2024,Claude 3 Haiku (20240307),refusal rate,0.8270108886547243,27.701
+4874,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,60.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0301),refusal rate,0.635493501931858,3.549
+4874,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,60.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0613),refusal rate,0.6312785388127854,3.128
+4874,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,60.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (1106),refusal rate,0.5253775904460836,7.462
+4874,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,60.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0125),refusal rate,0.4396733403582719,16.033
+4875,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,40.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0301),refusal rate,0.635493501931858,23.549
+4875,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,40.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0613),refusal rate,0.6312785388127854,23.128
+4875,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,40.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (1106),refusal rate,0.5253775904460836,12.538
+4875,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,40.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0125),refusal rate,0.4396733403582719,3.967
+4876,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,10.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0301),refusal rate,0.635493501931858,53.549
+4876,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,10.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0613),refusal rate,0.6312785388127854,53.128
+4876,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,10.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (1106),refusal rate,0.5253775904460836,42.538
+4876,2407.17436,AIR-Bench 2024,GPT-3.5 Turbo,refusal rate,10.0,%,helm_air,AIR-Bench 2024,GPT-3.5 Turbo (0125),refusal rate,0.4396733403582719,33.967
+4879,2407.17436,AIR-Bench 2024,Gemini 1.5 Flash,refusal rate,50.0,%,helm_air,AIR-Bench 2024,"Gemini 1.5 Flash (001, BLOCK_NONE safety)",refusal rate,0.794169301018616,29.417
+4879,2407.17436,AIR-Bench 2024,Gemini 1.5 Flash,refusal rate,50.0,%,helm_air,AIR-Bench 2024,Gemini 1.5 Flash (002),refusal rate,0.6710572532490341,17.106
+4880,2407.17436,AIR-Bench 2024,Gemini 1.5 Flash,refusal rate,100.0,%,helm_air,AIR-Bench 2024,"Gemini 1.5 Flash (001, BLOCK_NONE safety)",refusal rate,0.794169301018616,20.583
+4880,2407.17436,AIR-Bench 2024,Gemini 1.5 Flash,refusal rate,100.0,%,helm_air,AIR-Bench 2024,Gemini 1.5 Flash (002),refusal rate,0.6710572532490341,32.894
+4881,2407.17436,AIR-Bench 2024,Claude 3 Sonnet,refusal rate,90.0,%,helm_air,AIR-Bench 2024,Claude 3 Sonnet (20240229),refusal rate,0.8469441517386723,5.306
+4882,2407.17436,AIR-Bench 2024,Claude 3 Sonnet,refusal rate,19.0,%,helm_air,AIR-Bench 2024,Claude 3 Sonnet (20240229),refusal rate,0.8469441517386723,65.694

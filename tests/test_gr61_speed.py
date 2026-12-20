@@ -149,12 +149,13 @@ def test_a_local_endpoint_gets_the_per_agent_cap_and_never_more_than_the_server_
     assert serving.local_concurrency(16, "https://openrouter.ai/api/v1", both) == 16
     assert serving.local_concurrency(16, None, both) == 16
     assert serving.local_concurrency(16, local, status(tmp_path, "Keep concurrency per agent at 8 or less.")) == 8
-    assert serving.local_concurrency(16, local, status(tmp_path, "Total concurrency 30.")) == 8  # no per-agent cap named: 8
-    assert serving.local_concurrency(40, local, status(tmp_path, "Total concurrency 30.")) == 8
+    assert serving.local_concurrency(16, local, status(tmp_path, "Total concurrency 30.")) == 30  # GA 119: no per-agent cap: the server slots
+    assert serving.local_concurrency(40, local, status(tmp_path, "Total concurrency 30.")) == 30
+    assert serving.local_concurrency(4, local, status(tmp_path, "Total concurrency 30.")) == 30  # `configured` never lowers a local limit either
     assert serving.local_concurrency(16, local, status(tmp_path, "Total concurrency 4. Keep concurrency per agent at 8 or less.")) == 4
-    assert serving.local_concurrency(16, local, status(tmp_path, "none")) == 8
-    assert serving.local_concurrency(16, local, status(tmp_path, "Total concurrency 0")) == 8
-    assert serving.local_concurrency(16, local, tmp_path / "missing.json") == 8
+    assert serving.local_concurrency(16, local, status(tmp_path, "none")) == serving.DEFAULT_AGENT_CAP
+    assert serving.local_concurrency(16, local, status(tmp_path, "Total concurrency 0")) == serving.DEFAULT_AGENT_CAP  # zero slots: unknown
+    assert serving.local_concurrency(16, local, tmp_path / "missing.json") == serving.DEFAULT_AGENT_CAP
     assert serving.local_concurrency(16, local, status(tmp_path, "concurrency per agent at 900 or less")) == serving.MAX_CONCURRENCY
     assert serving.local_concurrency(0, "https://x.example/v1", both) == 1  # a zero count still runs one request
 
@@ -173,7 +174,7 @@ def test_the_environment_can_lower_the_limit_and_never_raise_it(tmp_path, monkey
 def test_config_concurrency_reads_the_endpoint(monkeypatch):
     monkeypatch.delenv(serving.ENV_CONCURRENCY, raising=False)
     monkeypatch.setattr(serving, "STATUS_FILE", Path("/nonexistent/STATUS.json"))
-    assert config.concurrency({"concurrency": 16}, {"base_url": "http://127.0.0.1:8311/v1"}) == 8  # no note: the default per-agent cap
+    assert config.concurrency({"concurrency": 16}, {"base_url": "http://127.0.0.1:8311/v1"}) == serving.DEFAULT_AGENT_CAP  # no note: the default
     assert config.concurrency({"concurrency": 7}, {"base_url": "https://openrouter.ai/api/v1"}) == 7
 
 

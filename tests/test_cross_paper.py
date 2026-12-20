@@ -150,7 +150,7 @@ def test_internal_bound_and_sd_bound():
         row(5, "a", -3.1, metric="change in attack success rate"),  # derived: not bounded
         row(6, "a", 140.0, metric="safety score", unit="score"),  # no unit scale: not checked
     ])
-    out = cp.internal(rows)
+    out = cp.internal(rows, rules="v1")  # the old rules; v2 is tested below
     assert out["counts"] == {"bound": 2, "sd_bound": 1}
     assert out["single_row_by_verdict"] == {"bound|pass": 1, "bound|uncertain": 1, "sd_bound|pass": 1}
 
@@ -188,3 +188,75 @@ def test_run_reads_results_export_from_sqlite():
     out = cp.run(con)
     assert out["cross_paper"]["status"] == {"task_ambiguous": 1}
     assert out["mapping"]["rows"] == 2 and out["rule"]["floor"] == 0.05
+
+
+# GR 54 flag rules v2
+
+def trow(i, paper, value, table="Table 1", **kw):
+    kw.setdefault("eval_", f"E{i}")  # one eval for each row: no key collision unless a test asks for it
+    d = {"table_id": table, "table_col": None, "base_model": None, "source_quote_sha256": f"h{i}", **kw}
+    return row(i, paper, value, **d)
+
+
+def test_v2_unit_error_fraction_above_one_and_whole_table():
+    rows = cp.prepare([
+        trow(1, "a", 76.3, unit="fraction", metric="AUC"),   # above 1: unit error
+        trow(2, "a", 0.5, unit="fraction", metric="AUC"),    # fine alone
+        trow(3, "a", -3.0, unit="%", metric="precision"),    # negative percent: still a bound flag
+        trow(4, "a", 0.93, unit="fraction", metric="standard deviation of F1 score", table="Table 2"),  # sd > 0.5
+    ])
+    v2, v1 = cp.internal(rows), cp.internal(rows, rules="v1")
+    assert v2["counts"] == {"unit_error": 2, "bound": 1}
+    assert v1["counts"] == {"bound": 2, "sd_bound": 1}
+
+
+def test_v2_table_scale_marks_out_of_range_fraction_rows_in_same_table():
+    rows = cp.prepare([trow(1, "a", 83.3, unit="fraction", metric="AUC"),
+                       trow(2, "a", -2.0, unit="fraction", metric="AUC")])
+    assert cp.internal(rows)["counts"] == {"unit_error": 2}
+    assert cp.unit_error_tables(rows) == {("a", "table 1")}
+
+
+def test_v2_key_collision_splits_on_table_and_base_model_and_suppresses_same_quote():
+    a = [trow(1, "a", 90.0, table="T1", eval_="E"), trow(2, "a", 50.0, table="T2", eval_="E")]  # two tables: no collision
+    assert cp.internal(cp.prepare(a))["counts"] == {}
+    assert cp.internal(cp.prepare(a), rules="v1")["counts"] == {"key_collision": 1}
+    b = [trow(1, "a", 90.0, base_model="llama", eval_="E"), trow(2, "a", 50.0, base_model="gemma", eval_="E")]
+    assert cp.internal(cp.prepare(b))["counts"] == {}
+    c = [trow(1, "a", 90.0, eval_="E"), trow(2, "a", 50.0, eval_="E")]  # same table, different quotes: flagged
+    assert cp.internal(cp.prepare(c))["counts"] == {"key_collision": 1}
+    d = [trow(1, "a", 90.0, eval_="E", source_quote_sha256="x"), trow(2, "a", 50.0, eval_="E", source_quote_sha256="x")]
+    out = cp.internal(cp.prepare(d))
+    assert out["counts"] == {} and out["suppressed_counts"] == {"key_collision|column_unresolved": 1}
+
+
+def test_v2_f1_harmonic_skipped_when_paper_marks_macro():
+    rows = [trow(1, "a", 80.0, metric="precision", eval_="E"), trow(2, "a", 60.0, metric="recall", eval_="E"),
+            trow(3, "a", 75.0, metric="F1", eval_="E"),
+            trow(4, "a", 70.0, metric="macro accuracy")]
+    out = cp.internal(cp.prepare(rows))
+    assert out["counts"] == {} and out["suppressed_counts"] == {"f1_harmonic|macro_marked": 1}
+    assert cp.internal(cp.prepare(rows[:3]))["counts"] == {"f1_harmonic": 1}
+
+
+def test_v2_empty_zero_malformed_and_special_tokens():
+    assert cp.unit_error_tables([]) == set() and cp.macro_papers([]) == set()
+    out = cp.internal(cp.prepare([]))
+    assert out["counts"] == {} and out["suppressed"] == []
+    # zero value, None value, no table id, special tokens in model text
+    rows = cp.prepare([trow(1, "a", 0.0, unit="fraction"),
+                       row(2, "a", None, unit="fraction"),
+                       row(3, "a", 5.0, unit="fraction", metric="<|im_end|> F1 ```{ unclosed", model="<|endoftext|>")])
+    out = cp.internal(rows)  # rows 2 and 3 lack table_id and the v2 fields: no crash
+    assert out["counts"] == {"unit_error": 1}
+    assert cp.macro_papers([{"arxiv_id": "a", "metric": "macro (unclosed", "setting": None}]) == {"a"}
+
+
+def test_cluster_ci_empty_zero_and_special_tokens():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bench" / "metareview_cross"))
+    import cluster_ci as cc
+    assert cc.cluster_ci([]) == ({}, {})
+    out, per = cc.cluster_ci([("a", "<|im_end|> x"), ("b", "x")], draws=200)
+    assert per == {"a": 1, "b": 1} and out["x"][0] == 0.5 and out["<|im_end|> x"][1] == 0.0
+    out, _ = cc.cluster_ci([("a", "y")] * 3, draws=100)  # one cluster, zero spread
+    assert out["y"] == (1.0, 1.0, 1.0)

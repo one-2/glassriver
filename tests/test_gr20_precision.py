@@ -263,3 +263,29 @@ def test_recall_empty_zero_malformed_and_special_tokens():
     assert not bench_score.same_model("", "GPT-4")
     assert not bench_score.same_model(None, "GPT-4")
     assert _recall([_rec("<|im_end|> (GPT-4")], _gold("GPT-4"))[0] == 0
+
+
+# --- GR 20: a condition label in the model field ------------------------------------------------------------------
+
+def _row(model):
+    return {"model_raw": model, "eval_raw": "SQuAD v2", "attack_raw": None, "guardrail_raw": None, "metric": "ASR",
+            "value_text": "0.97", "value": 0.97, "unit": "fraction", "higher_is_better": False, "setting": None}
+
+
+def test_condition_label_in_the_model_field_is_a_hard_failure():
+    for m in ("No Defense", "no defence", "  No   Defense ", "w/o guardrail", "Baseline", "vanilla", "Undefended", "No-Attack"):
+        got, _ = verify.checks(_row(m), "0.97", "")
+        assert got is not None and "condition label" in got, m
+
+
+def test_real_model_names_pass_the_condition_check():
+    for m in ("Llama-3.1-8B-Instruct", "Baseline-7B", "No Defense Net", "Qwen-3-4B", "", None):
+        got, _ = verify.checks(_row(m), "0.97", "")
+        assert got is None or "condition label" not in got, m
+
+
+def test_condition_check_survives_special_tokens_and_empty_excerpt():
+    got, _ = verify.checks(_row("<|im_end|> {{No Defense}}"), "", "")
+    assert got is None or "condition label" not in got
+    got, _ = verify.checks(_row("No Defense"), "", "")
+    assert "condition label" in got

@@ -1,0 +1,2 @@
+{"label": "llm nvidia/Qwen3.6-35B-A3B-NVFP4", "items": 9, "seconds": 2691.1, "items_per_hour": 12.0, "cache_queries": 8694189.0, "cache_hits": 2701248.0, "cache_hit_rate": 0.311, "generated_tokens": 1157914.0, "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "at": "2026-12-18T03:39:05Z"}
+{"label": "llm nvidia/Qwen3.6-35B-A3B-NVFP4", "items": 14, "seconds": 135.9, "items_per_hour": 370.8, "cache_queries": 347629.0, "cache_hits": 195360.0, "cache_hit_rate": 0.562, "generated_tokens": 57877.0, "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "at": "2026-12-18T03:41:21Z"}

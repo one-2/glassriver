@@ -1,0 +1,18 @@
+{
+ "name": "headerrole-r1",
+ "rules": false,
+ "colmap": false,
+ "rolecheck": false,
+ "judge": "judge_v4.md",
+ "headerrole": true,
+ "seed_text": "eval/gb52_method/runs/control-r1",
+ "model": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+ "chunks": 51,
+ "chunks_extracted": 51,
+ "rows": 1371,
+ "filtered": 0,
+ "judge_pass": 867,
+ "final_pass": 867,
+ "failed_items": 0,
+ "finished": "2026-12-18T11:40:32Z"
+}

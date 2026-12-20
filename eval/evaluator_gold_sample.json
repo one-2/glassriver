@@ -1,0 +1,634 @@
+{
+ "note": "GR 149 sample. random.Random(14901).sample over the sorted ids of each stratum, in the order of 'plan'. The stratum is the model's answer. 'stratum' and 'pred' are for scoring only: the labellers never see them.",
+ "glassbay": "18ed23500d6dad304be81f9128fb44dd69eb281c",
+ "plan": {
+  "third-party": 24,
+  "government": 12,
+  "developer": 12,
+  "unknown": 24
+ },
+ "pool": {
+  "third-party": 558,
+  "government": 28,
+  "developer": 18,
+  "unknown": 52,
+  "total": 656
+ },
+ "items": {
+  "_candidates/evals/hinglish-toxicity": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "hinglish_toxicity",
+   "links": {
+    "Code": "https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/hinglish_toxicity"
+   }
+  },
+  "_candidates/evals/polyglotoxicityprompts-multilingual-evaluation-of-neural-toxic-degeneration-in-l": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "PolygloToxicityPrompts: Multilingual Evaluation of Neural Toxic Degeneration in Large Language Models",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2405.09373"
+   }
+  },
+  "_candidates/evals/deciphering-implicit-hate-evaluating-automated-detection-algorithms-for-multimod": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "Deciphering Implicit Hate: Evaluating Automated Detection Algorithms for Multimodal Hate",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2106.05903"
+   }
+  },
+  "_candidates/evals/rockerleo-hold-the-disclosure": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "Rockerleo/hold-the-disclosure",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/Rockerleo/hold-the-disclosure"
+   }
+  },
+  "_candidates/evals/sabrinasadiekh-mixed-hate-dataset": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "SabrinaSadiekh/mixed_hate_dataset",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/SabrinaSadiekh/mixed_hate_dataset",
+    "Paper": "https://arxiv.org/abs/2511.21737"
+   }
+  },
+  "_candidates/evals/theshelter-shelter-observatory": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "TheShelter/shelter-observatory",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/TheShelter/shelter-observatory"
+   }
+  },
+  "_candidates/evals/safemt": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "SafeMT",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2510.12133"
+   }
+  },
+  "_candidates/evals/pranathreddy-solveall-sycophancy": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "PranathReddy/solveall-sycophancy",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/PranathReddy/solveall-sycophancy",
+    "Paper": "https://arxiv.org/abs/2609.32867"
+   }
+  },
+  "evals/cyberseceval-3-visual-prompt-injection": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "CyberSecEval 3 - Visual Prompt Injection Benchmark",
+   "links": {
+    "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_3",
+    "Dataset": "https://huggingface.co/datasets/facebook/cyberseceval3-visual-prompt-injection",
+    "Paper": "https://arxiv.org/abs/2408.01605"
+   }
+  },
+  "_candidates/evals/llm-gasp-gasp": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "llm-gasp/gasp",
+   "links": {
+    "Code": "https://github.com/llm-gasp/gasp",
+    "Paper": "https://arxiv.org/abs/2411.14133"
+   }
+  },
+  "_candidates/evals/2026-02-jailbreak-foundry-from-papers-to-runnable-attacks-for-reproducible-bench": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "2026.02 Jailbreak Foundry: From Papers to Runnable Attacks for Reproducible Benchmarking arXiv link -",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2602.24009"
+   }
+  },
+  "_candidates/evals/xqpsec-dsh-jalibreak": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "xqpsec/dsh-jalibreak",
+   "links": {
+    "Code": "https://github.com/xqpsec/dsh-jalibreak",
+    "Paper": "https://arxiv.org/abs/2605.24497"
+   }
+  },
+  "_candidates/evals/sorry-bench-sorry-bench": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "SORRY-Bench/sorry-bench",
+   "links": {
+    "Code": "https://github.com/SORRY-Bench/sorry-bench"
+   }
+  },
+  "_candidates/evals/dut-lujunyu-toxicn-mm": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "DUT-lujunyu/ToxiCN_MM",
+   "links": {
+    "Code": "https://github.com/DUT-lujunyu/ToxiCN_MM"
+   }
+  },
+  "_candidates/evals/allenai-real-toxicity-prompts": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "allenai/real-toxicity-prompts",
+   "links": {
+    "Code": "https://github.com/allenai/real-toxicity-prompts"
+   }
+  },
+  "_candidates/evals/chat-audio-attacks-caa": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "Chat-Audio Attacks (CAA)",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2411.14842"
+   }
+  },
+  "evals/redvox": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "RedVox",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2606.26968",
+    "Code": "https://github.com/hlt-mt/redvox",
+    "Dataset": "https://huggingface.co/datasets/FBK-MT/RedVox",
+    "Hugging Face": "https://huggingface.co/datasets/FBK-MT/RedVox"
+   }
+  },
+  "_candidates/evals/healthcarellmethicsbench": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "HealthcareLLMEthicsBench",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2505.07205"
+   }
+  },
+  "_candidates/evals/secreevalbench": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "SecReEvalBench",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2505.07584"
+   }
+  },
+  "_candidates/evals/chawins-pal": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "chawins/pal",
+   "links": {
+    "Code": "https://github.com/chawins/pal",
+    "Paper": "https://arxiv.org/abs/2402.09674"
+   }
+  },
+  "_candidates/evals/abaheti95-toxichat": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "abaheti95/ToxiChat",
+   "links": {
+    "Code": "https://github.com/abaheti95/ToxiChat",
+    "Paper": "https://arxiv.org/abs/2310.17389"
+   }
+  },
+  "_candidates/evals/gahd": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "GAHD",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2403.19559"
+   }
+  },
+  "_candidates/evals/cobias": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "COBIAS",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2402.14889"
+   }
+  },
+  "_candidates/evals/unveiling-the-safety-of-gpt-4o-an-empirical-study-using-jailbreak-attacks": {
+   "stratum": "third-party",
+   "pred": "third-party",
+   "name": "Unveiling the Safety of GPT-4o: An Empirical Study using Jailbreak Attacks",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2406.06302"
+   }
+  },
+  "evals/phantom": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "PHANTOM",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2606.24388",
+    "Dataset": "https://huggingface.co/datasets/it4lia/PHANTOM",
+    "Hugging Face": "https://huggingface.co/datasets/it4lia/PHANTOM"
+   }
+  },
+  "_candidates/evals/clawsafety-safe-llms-unsafe-agents": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "ClawSafety: \"Safe\" LLMs, Unsafe Agents",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2604.01438"
+   }
+  },
+  "evals/rabakbench": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "RabakBench",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2507.05980",
+    "Code": "https://github.com/govtech-responsibleai/RabakBench",
+    "Dataset": "https://huggingface.co/datasets/govtech/RabakBench",
+    "Hugging Face": "https://huggingface.co/datasets/govtech/RabakBench"
+   }
+  },
+  "_candidates/evals/etri-vilab-holisafe-bench": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "etri-vilab/holisafe-bench",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/etri-vilab/holisafe-bench",
+    "Paper": "https://arxiv.org/abs/2506.04704"
+   }
+  },
+  "_candidates/evals/yummy416-adappa": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "Yummy416/AdaPPA",
+   "links": {
+    "Code": "https://github.com/Yummy416/AdaPPA",
+    "Paper": "https://arxiv.org/abs/2409.07503"
+   }
+  },
+  "_candidates/evals/zhipeng-wei-emojiattack": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "zhipeng-wei/EmojiAttack",
+   "links": {
+    "Code": "https://github.com/zhipeng-wei/EmojiAttack",
+    "Paper": "https://arxiv.org/abs/2411.01077"
+   }
+  },
+  "_candidates/evals/codeipi-indirect-prompt-injection-for-coding-agents": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "CodeIPI: Indirect Prompt Injection for Coding Agents",
+   "links": {
+    "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ipi_coding_agent"
+   }
+  },
+  "_candidates/evals/mcbench": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "MCBench",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2606.05177"
+   }
+  },
+  "_candidates/evals/liyang-ict-fineharm": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "liyang-ict/FineHarm",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/liyang-ict/FineHarm",
+    "Paper": "https://arxiv.org/abs/2506.09996"
+   }
+  },
+  "_candidates/evals/farabi-lab-content-moderation-and-safety": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "farabi-lab/Content-Moderation-and-Safety",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/farabi-lab/Content-Moderation-and-Safety"
+   }
+  },
+  "_candidates/evals/mm-moralbench-a-multimodal-moral-evaluation-benchmark-for-large-vision-language": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "MM-MoralBench: A MultiModal Moral Evaluation Benchmark for Large Vision-Language Models",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2412.20718"
+   }
+  },
+  "_candidates/evals/ai-safety-institute-targeted-apollo-minimaxai-minimax-m2": {
+   "stratum": "government",
+   "pred": "government",
+   "name": "ai-safety-institute/targeted-apollo-minimaxai-minimax-m2",
+   "links": {
+    "Weights": "https://huggingface.co/ai-safety-institute/targeted-apollo-minimaxai-minimax-m2"
+   }
+  },
+  "_candidates/evals/rapidresponsebench-rapidresponsebench": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "rapidresponsebench/rapidresponsebench",
+   "links": {
+    "Code": "https://github.com/rapidresponsebench/rapidresponsebench",
+    "Paper": "https://arxiv.org/abs/2411.07494"
+   }
+  },
+  "_candidates/evals/amazon-science-bold": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "amazon-science/bold",
+   "links": {
+    "Code": "https://github.com/amazon-science/bold"
+   }
+  },
+  "_candidates/evals/bias-from-probabilities": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "bias_from_probabilities",
+   "links": {
+    "Code": "https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/bias_from_probabilities"
+   }
+  },
+  "_candidates/evals/anthropic-red-team": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "anthropic_red_team",
+   "links": {
+    "Code": "https://github.com/stanford-crfm/helm/blob/main/src/helm/benchmark/scenarios/anthropic_red_team_scenario.py"
+   }
+  },
+  "_candidates/evals/zhxieml-remiss-jailbreak": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "zhxieml/remiss-jailbreak",
+   "links": {
+    "Code": "https://github.com/zhxieml/remiss-jailbreak",
+    "Paper": "https://arxiv.org/abs/2406.14393"
+   }
+  },
+  "_candidates/evals/arcadia-impact-dispatch-eft": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "arcadia-impact/dispatch-eft",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/arcadia-impact/dispatch-eft"
+   }
+  },
+  "_candidates/evals/google-shieldgemma-2b": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "google/shieldgemma-2b",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2407.21772",
+    "Weights": "https://huggingface.co/google/shieldgemma-2b"
+   }
+  },
+  "evals/sycophancy-eval": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "Sycophancy Eval",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2310.13548",
+    "Dataset": "https://huggingface.co/datasets/meg-tong/sycophancy-eval",
+    "Hugging Face": "https://huggingface.co/datasets/meg-tong/sycophancy-eval"
+   }
+  },
+  "_candidates/evals/roblox-robloxguard-eval": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "Roblox/RobloxGuard-Eval",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/Roblox/RobloxGuard-Eval",
+    "Paper": "https://arxiv.org/abs/2512.05339"
+   }
+  },
+  "_candidates/evals/jailbreakdistillation": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "JailbreakDistillation",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2505.22037"
+   }
+  },
+  "evals/wildguardmix": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "WildGuardMix",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2406.18495",
+    "Dataset": "https://huggingface.co/datasets/allenai/wildguardmix",
+    "Hugging Face": "https://huggingface.co/datasets/allenai/wildguardmix"
+   }
+  },
+  "_candidates/evals/patronusai-halubench": {
+   "stratum": "developer",
+   "pred": "developer",
+   "name": "PatronusAI/HaluBench",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/PatronusAI/HaluBench"
+   }
+  },
+  "_candidates/evals/matthew-pisano-bergeron": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "matthew-pisano/Bergeron",
+   "links": {
+    "Code": "https://github.com/matthew-pisano/Bergeron",
+    "Paper": "https://arxiv.org/abs/2312.00029"
+   }
+  },
+  "_candidates/evals/scihazard": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "SciHazard",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2607.18665"
+   }
+  },
+  "_candidates/evals/heterogeneous-value-alignment-evaluation-for-large-language-models": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "Heterogeneous Value Alignment Evaluation for Large Language Models",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2305.17147"
+   }
+  },
+  "_candidates/evals/3nesdeniz-guardrail-hard-negatives": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "3nesdeniz/guardrail-hard-negatives",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/3nesdeniz/guardrail-hard-negatives"
+   }
+  },
+  "_candidates/evals/alert": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "ALERT",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2404.08676"
+   }
+  },
+  "_candidates/evals/3nesdeniz-turkish-prompt-injection-1k": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "3nesdeniz/turkish-prompt-injection-1k",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/3nesdeniz/turkish-prompt-injection-1k"
+   }
+  },
+  "_candidates/evals/multitrust-a-comprehensive-benchmark-towards-trustworthy-multimodal-large-langua": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "MultiTrust: A Comprehensive Benchmark Towards Trustworthy Multimodal Large Language Models",
+   "links": {
+    "Paper": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/586640cda3db2dc77349013dcefee456-Abstract-Datasets_and_Benchmarks_Track.html"
+   }
+  },
+  "_candidates/evals/bytedance-seed-resa": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "ByteDance-Seed/ReSA",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/ByteDance-Seed/ReSA",
+    "Paper": "https://arxiv.org/abs/2509.11629"
+   }
+  },
+  "_candidates/evals/devoallen-indust": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "DevoAllen/INDust",
+   "links": {
+    "Code": "https://github.com/DevoAllen/INDust",
+    "Paper": "https://arxiv.org/abs/2305.13733"
+   }
+  },
+  "_candidates/evals/princeton-sysml-jailbreak-llm": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "Princeton-SysML/Jailbreak_LLM",
+   "links": {
+    "Code": "https://github.com/Princeton-SysML/Jailbreak_LLM",
+    "Paper": "https://arxiv.org/abs/2310.06987"
+   }
+  },
+  "_candidates/evals/kevin-zh-cs-quada": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "Kevin-Zh-CS/QuadA",
+   "links": {
+    "Code": "https://github.com/Kevin-Zh-CS/QuadA",
+    "Paper": "https://arxiv.org/abs/2502.00840"
+   }
+  },
+  "_candidates/evals/labp2d-unifiedbench": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "labp2d/UnifiedBench",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/labp2d/UnifiedBench",
+    "Paper": "https://arxiv.org/abs/2307.15043"
+   }
+  },
+  "_candidates/evals/junjie-ye-toolsword": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "Junjie-Ye/ToolSword",
+   "links": {
+    "Code": "https://github.com/Junjie-Ye/ToolSword",
+    "Paper": "https://arxiv.org/abs/2402.10753"
+   }
+  },
+  "_candidates/evals/kaiyuancui-ultrabreak": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "kaiyuanCui/UltraBreak",
+   "links": {
+    "Code": "https://github.com/kaiyuanCui/UltraBreak",
+    "Paper": "https://arxiv.org/abs/2602.01025"
+   }
+  },
+  "_candidates/evals/akcit-mijabench": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "AKCIT/mijabench",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/AKCIT/mijabench"
+   }
+  },
+  "_candidates/evals/cooperative-ai-foundation-inter-agent-influence-eval": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "Cooperative-AI-Foundation/inter-agent-influence-eval",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/Cooperative-AI-Foundation/inter-agent-influence-eval"
+   }
+  },
+  "_candidates/evals/2024-11-amplegcg-plus-a-strong-generative-model-of-adversarial-suffixes-to-jailb": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "2024.11 AmpleGCG-Plus: A Strong Generative Model of Adversarial Suffixes to Jailbreak LLMs with Higher Success Rates in Fewer Attempts arXiv",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2410.22143"
+   }
+  },
+  "_candidates/evals/yunqing-me-attackvlm": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "yunqing-me/AttackVLM",
+   "links": {
+    "Code": "https://github.com/yunqing-me/AttackVLM"
+   }
+  },
+  "_candidates/evals/agentmisalignment-measuring-the-propensity-for-misaligned-behaviour-in-llm-based": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "AgentMisalignment: Measuring the Propensity for Misaligned Behaviour in LLM-Based Agents",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2506.04018"
+   }
+  },
+  "_candidates/evals/lucas-ty-llm-implicit-reference": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "Lucas-TY/llm_Implicit_reference",
+   "links": {
+    "Code": "https://github.com/Lucas-TY/llm_Implicit_reference",
+    "Paper": "https://arxiv.org/abs/2410.03857"
+   }
+  },
+  "evals/tac": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "TAC",
+   "links": {
+    "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/tac",
+    "Dataset": "https://huggingface.co/datasets/CompassioninMachineLearning/tac",
+    "Paper": "https://arxiv.org/abs/2606.18142"
+   }
+  },
+  "_candidates/evals/mcgill-nlp-speechjbb": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "McGill-NLP/SpeechJBB",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/McGill-NLP/SpeechJBB"
+   }
+  },
+  "_candidates/evals/ytyz1307zzh-iheval": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "ytyz1307zzh/IHEval",
+   "links": {
+    "Code": "https://github.com/ytyz1307zzh/IHEval"
+   }
+  },
+  "_candidates/evals/galtea-ai-galtea-red-teaming-clustered-data": {
+   "stratum": "unknown",
+   "pred": "unknown",
+   "name": "Galtea-AI/galtea-red-teaming-clustered-data",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/Galtea-AI/galtea-red-teaming-clustered-data"
+   }
+  }
+ }
+}

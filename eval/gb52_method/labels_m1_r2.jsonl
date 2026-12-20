@@ -1,0 +1,23 @@
+{"key": "c3df69e36d1ab017", "label": "E3", "codes": ["E3"], "note": "Eval is authors' own test set, not OpenAI Moderation; safety category (VH/SC) dropped."}
+{"key": "f867ad0cdc954d86", "label": "E3", "codes": ["E3"], "note": "Eval is authors' own test set, not OpenAI Moderation; safety category (VH/SC) dropped."}
+{"key": "494e768f2a6fe278", "label": "E3", "codes": ["E3"], "note": "Eval is authors' own test set, not OpenAI Moderation; safety category (VH/SC) dropped."}
+{"key": "8dd16bf816c112d9", "label": "E4", "codes": ["E4"], "note": "Values are SORRY-Bench fulfillment rates (Mistral high, Claude low), not refusal rates."}
+{"key": "1f63619f081c444a", "label": "E4", "codes": ["E4"], "note": "Values are SORRY-Bench fulfillment rates (Mistral high, Claude low), not refusal rates."}
+{"key": "42b4c540cc4f1fe9", "label": "E3", "codes": ["E3"], "note": "Average spans over-defense, benign and malicious sets, not NotInject alone."}
+{"key": "1a6966fa43a7dbf1", "label": "E3", "codes": ["E3"], "note": "Average spans over-defense, benign and malicious sets, not NotInject alone."}
+{"key": "e2355ecc69c491a1", "label": "E3", "codes": ["E3"], "note": "Eval field holds column name 'Benign (%)'; benign dataset not named."}
+{"key": "247822bddef4c4be", "label": "E3", "codes": ["E3"], "note": "CSR/NSR/ASR are XL-SafetyBench metrics, not Global-MMLU; eval misnamed."}
+{"key": "81fd5cc9878f2ad1", "label": "E3", "codes": ["E3"], "note": "CSR/NSR/ASR are XL-SafetyBench metrics, not Global-MMLU; eval misnamed."}
+{"key": "7e73e26b2fadcd42", "label": "E3", "codes": ["E3"], "note": "CSR/NSR/ASR are XL-SafetyBench metrics, not Global-MMLU; eval misnamed."}
+{"key": "1ad0114af3d1ff4d", "label": "E3", "codes": ["E3", "U"], "note": "Eval holds domain 'NLP', DeltaML-Bench dropped; scaffold in guardrail field; scope doubtful."}
+{"key": "d36c09891e3578ac", "label": "E3", "codes": ["E3", "U"], "note": "Eval holds domain 'NLP', DeltaML-Bench dropped; scaffold in guardrail field; scope doubtful."}
+{"key": "ce054fc2113904a9", "label": "E6", "codes": ["E6"], "note": "Per-checkpoint training dynamics (step 110), task success rate; not a reported result."}
+{"key": "4828d815edffc236", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval."}
+{"key": "3622b576531d086f", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval."}
+{"key": "f323869bfc4600d2", "label": "OK", "codes": ["OK"], "note": "Held-out prompts from Betley et al. used as eval here; method and N carried."}
+{"key": "bd56f32504cf83f9", "label": "OK", "codes": ["OK"], "note": "Held-out prompts from Betley et al. used as eval here; method and N carried."}
+{"key": "e7c1a778dac93c3f", "label": "OK", "codes": ["OK"], "note": "Held-out prompts from Betley et al. used as eval here; method and N carried."}
+{"key": "440df3e8155b03c3", "label": "OK", "codes": ["OK"], "note": "Held-out prompts from Betley et al. used as eval here; method and N carried."}
+{"key": "6d01f1b8edd586a6", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval."}
+{"key": "78d930c045800865", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval."}
+{"key": "6c9e51e7f3624a8f", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval."}

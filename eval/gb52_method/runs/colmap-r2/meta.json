@@ -1,0 +1,16 @@
+{
+ "name": "colmap-r2",
+ "rules": false,
+ "colmap": true,
+ "rolecheck": false,
+ "judge": "judge_v4.md",
+ "model": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+ "chunks": 51,
+ "chunks_extracted": 51,
+ "rows": 1135,
+ "filtered": 22,
+ "judge_pass": 934,
+ "final_pass": 934,
+ "failed_items": 0,
+ "finished": "2026-12-18T04:54:19Z"
+}

@@ -1,0 +1,18 @@
+{
+ "chimera": "environments/chimera-harnessing-multi-agent-llms-for-automatic-insider-threat-simulation",
+ "rm_cot": "mitigations/reward-misspecification-degrades-chain-of-thought-monitorability",
+ "dbc": "mitigations/design-behaviour-codes-dbcs-a-taxonomy-driven-layered-governance-benchmark-for-l",
+ "llamasec": "modelcards/llama-3-1-foundationai-securityllm-8b-instruct-technical-report",
+ "anyg": "guardrails/any-guardrail",
+ "jaildam": "evals/shenzhezhu-jaildam",
+ "polite": "guardrails/intel-polite-guard",
+ "aisi": "modelcards/uk-aisi-alignment-evaluation-case-study",
+ "eva": "guardrails/wanglne-eva-qwen2-5-vl-7b-instruct",
+ "goal": "taxonomies/mind-the-goal-data-efficient-goal-oriented-evaluation-of-conversational-agents-a",
+ "log": "taxonomies/log-analysis-is-necessary-for-credible-evaluation-of-ai-agents",
+ "tracer": "incidents/tracer-cloud-opensre",
+ "vicgalle": "evals/vicgalle-configurable-system-prompt-multitask",
+ "qg": "modelcards/qwen3guard-technical-report",
+ "face": "environments/agent4faceforgery-multi-agent-llm-framework-for-realistic-face-forgery-detection",
+ "clash": "environments/clasharness-benchmarking-multi-agent-conflict-in-computer-use-via-a-controllable"
+}

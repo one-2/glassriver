@@ -1,0 +1,197 @@
+{
+ "control-r1": {
+  "kept": 122,
+  "rejected": 10,
+  "missing": 18,
+  "labelled": 122,
+  "unlabelled": 0,
+  "inherited": 52,
+  "OK": 83,
+  "strict": "83/122 = 0.680 (0.593-0.756)",
+  "lenient": "83/119 = 0.697",
+  "yield": "83/150 = 0.553",
+  "errors": {
+   "E1": 1,
+   "E3": 20,
+   "E4": 12,
+   "E7": 3,
+   "U": 3
+  },
+  "final_pass_rows": 830,
+  "rows": 1039
+ },
+ "control-r2": {
+  "kept": 127,
+  "rejected": 10,
+  "missing": 13,
+  "labelled": 127,
+  "unlabelled": 0,
+  "inherited": 48,
+  "OK": 80,
+  "strict": "80/127 = 0.630 (0.543-0.709)",
+  "lenient": "80/123 = 0.650",
+  "yield": "80/150 = 0.533",
+  "errors": {
+   "E1": 2,
+   "E2": 3,
+   "E3": 25,
+   "E4": 11,
+   "E6": 1,
+   "E7": 1,
+   "U": 4
+  },
+  "final_pass_rows": 860,
+  "rows": 1022
+ },
+ "control-r3": {
+  "kept": 101,
+  "rejected": 11,
+  "missing": 38,
+  "labelled": 101,
+  "unlabelled": 0,
+  "inherited": 37,
+  "OK": 69,
+  "strict": "69/101 = 0.683 (0.587-0.766)",
+  "lenient": "69/92 = 0.750",
+  "yield": "69/150 = 0.460",
+  "errors": {
+   "E2": 1,
+   "E3": 11,
+   "E4": 10,
+   "E7": 1,
+   "U": 9
+  },
+  "final_pass_rows": 731,
+  "rows": 921
+ },
+ "labelrole-r1:rows_first_pass": {
+  "kept": 102,
+  "rejected": 35,
+  "missing": 13,
+  "labelled": 102,
+  "unlabelled": 0,
+  "inherited": 7,
+  "OK": 64,
+  "strict": "64/102 = 0.627 (0.531-0.715)",
+  "lenient": "64/102 = 0.627",
+  "yield": "64/150 = 0.427",
+  "errors": {
+   "E3": 24,
+   "E4": 8,
+   "E5": 2,
+   "E6": 1,
+   "E7": 3
+  },
+  "final_pass_rows": 1038,
+  "rows": 1327
+ },
+ "labelrole-r2:rows_first_pass": {
+  "kept": 102,
+  "rejected": 37,
+  "missing": 11,
+  "labelled": 102,
+  "unlabelled": 0,
+  "inherited": 3,
+  "OK": 58,
+  "strict": "58/102 = 0.569 (0.472-0.661)",
+  "lenient": "58/101 = 0.574",
+  "yield": "58/150 = 0.387",
+  "errors": {
+   "E1": 1,
+   "E3": 27,
+   "E4": 7,
+   "E5": 2,
+   "E6": 3,
+   "E7": 3,
+   "U": 1
+  },
+  "final_pass_rows": 1048,
+  "rows": 1339
+ },
+ "labelrole-r3:rows_first_pass": {
+  "kept": 100,
+  "rejected": 37,
+  "missing": 13,
+  "labelled": 100,
+  "unlabelled": 0,
+  "inherited": 5,
+  "OK": 60,
+  "strict": "60/100 = 0.600 (0.502-0.691)",
+  "lenient": "60/100 = 0.600",
+  "yield": "60/150 = 0.400",
+  "errors": {
+   "E3": 24,
+   "E4": 7,
+   "E5": 2,
+   "E6": 1,
+   "E7": 6
+  },
+  "final_pass_rows": 1052,
+  "rows": 1340
+ },
+ "labelrole-r1": {
+  "kept": 125,
+  "rejected": 10,
+  "missing": 15,
+  "labelled": 125,
+  "unlabelled": 0,
+  "inherited": 20,
+  "OK": 80,
+  "strict": "80/125 = 0.640 (0.553-0.719)",
+  "lenient": "80/124 = 0.645",
+  "yield": "80/150 = 0.533",
+  "errors": {
+   "E3": 29,
+   "E4": 9,
+   "E5": 2,
+   "E7": 4,
+   "U": 1
+  },
+  "final_pass_rows": 1160,
+  "rows": 1254
+ },
+ "labelrole-r2": {
+  "kept": 128,
+  "rejected": 7,
+  "missing": 15,
+  "labelled": 128,
+  "unlabelled": 0,
+  "inherited": 22,
+  "OK": 77,
+  "strict": "77/128 = 0.602 (0.515-0.682)",
+  "lenient": "77/126 = 0.611",
+  "yield": "77/150 = 0.513",
+  "errors": {
+   "E1": 1,
+   "E3": 33,
+   "E4": 7,
+   "E5": 2,
+   "E6": 2,
+   "E7": 4,
+   "U": 2
+  },
+  "final_pass_rows": 1186,
+  "rows": 1262
+ },
+ "labelrole-r3": {
+  "kept": 116,
+  "rejected": 7,
+  "missing": 27,
+  "labelled": 116,
+  "unlabelled": 0,
+  "inherited": 13,
+  "OK": 72,
+  "strict": "72/116 = 0.621 (0.530-0.704)",
+  "lenient": "72/109 = 0.661",
+  "yield": "72/150 = 0.480",
+  "errors": {
+   "E3": 22,
+   "E4": 7,
+   "E5": 2,
+   "E7": 6,
+   "U": 7
+  },
+  "final_pass_rows": 1118,
+  "rows": 1187
+ }
+}

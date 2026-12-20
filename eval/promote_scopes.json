@@ -1,0 +1,10 @@
+{
+ "environments": "Environments: Environments and simulators that run several AI agents together, for example games, markets and social simulations. A researcher would run several AI agents together in a game, market or social simulation to study their interaction.",
+ "evals": "Evaluations: Benchmarks, test suites and harness tasks that measure alignment-relevant behaviour of a model or agent system. A researcher would run it to measure a safety-relevant behaviour of a model or agent (for example deception, sycophancy, harmful compliance, bias).",
+ "guardrails": "Guardrails: Models and rule sets that detect, block or flag unsafe inputs, outputs or agent actions. A researcher would deploy or test it to detect, block or flag unsafe inputs, outputs or agent actions.",
+ "incidents": "Datasets: Datasets of real-world or lab incidents, transcripts and audits that involve models or agent swarms. A researcher would study real or lab failures of models or agents from primary records (transcripts, logs, audit outputs).",
+ "interp": "Interpretability: Released artefacts that decompose or read model internals: SAEs, transcoders, crosscoders, probes, steering vectors and circuits. A researcher would load it to read or steer the internals of a language model or agent (SAEs, transcoders, probes, steering vectors, circuits), or to benchmark such methods.",
+ "mitigations": "Mitigations: Monitors, protocols and runtime controls that catch or limit bad actions by AI agents. A researcher would apply it, or compare against it, to catch or limit bad actions by AI models or agents (monitors, control protocols, runtime restrictions, oversight processes).",
+ "modelcards": "Model cards: Model cards and system cards that developers publish, with the safety evaluations that each card reports. A researcher would read what safety evaluations a developer ran and reports for its own model or system.",
+ "taxonomies": "Taxonomies: Threat models and risk taxonomies for AI systems. An eval can name one in its taxonomy field. A researcher would use it to classify, plan for or discuss risks, failure modes or attack steps of AI systems."
+}

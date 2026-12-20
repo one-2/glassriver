@@ -1,0 +1,301 @@
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 959, "total_tokens": 1097, "completion_tokens": 138, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2822, "total_tokens": 2966, "completion_tokens": 144, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1042, "total_tokens": 1290, "completion_tokens": 248, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2789, "total_tokens": 3041, "completion_tokens": 252, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3590, "total_tokens": 3596, "completion_tokens": 6, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 997, "total_tokens": 1329, "completion_tokens": 332, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2756, "total_tokens": 2762, "completion_tokens": 6, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1276, "total_tokens": 1674, "completion_tokens": 398, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1276, "total_tokens": 1722, "completion_tokens": 446, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1179, "total_tokens": 1672, "completion_tokens": 493, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1107, "total_tokens": 1481, "completion_tokens": 374, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2686, "total_tokens": 2932, "completion_tokens": 246, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2821, "total_tokens": 3351, "completion_tokens": 530, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 997, "total_tokens": 1338, "completion_tokens": 341, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1233, "total_tokens": 1728, "completion_tokens": 495, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3019, "total_tokens": 4584, "completion_tokens": 1565, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1491, "total_tokens": 2188, "completion_tokens": 697, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3546, "total_tokens": 5978, "completion_tokens": 2432, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3451, "total_tokens": 5446, "completion_tokens": 1995, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1077, "total_tokens": 1358, "completion_tokens": 281, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3082, "total_tokens": 4694, "completion_tokens": 1612, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3684, "total_tokens": 7722, "completion_tokens": 4038, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1029, "total_tokens": 1372, "completion_tokens": 343, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 915, "total_tokens": 1269, "completion_tokens": 354, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3125, "total_tokens": 7761, "completion_tokens": 4636, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3824, "total_tokens": 8531, "completion_tokens": 4707, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3776, "total_tokens": 8586, "completion_tokens": 4810, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3692, "total_tokens": 8529, "completion_tokens": 4837, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1284, "total_tokens": 1706, "completion_tokens": 422, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 920, "total_tokens": 1247, "completion_tokens": 327, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1168, "total_tokens": 1701, "completion_tokens": 533, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3026, "total_tokens": 4104, "completion_tokens": 1078, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 786, "total_tokens": 972, "completion_tokens": 186, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2906, "total_tokens": 4437, "completion_tokens": 1531, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3261, "total_tokens": 9510, "completion_tokens": 6249, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2711, "total_tokens": 3484, "completion_tokens": 773, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3845, "total_tokens": 4902, "completion_tokens": 1057, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1020, "total_tokens": 1491, "completion_tokens": 471, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 835, "total_tokens": 1032, "completion_tokens": 197, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "RemoteProtocolError: Server disconnected without sending a response."}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": null, "finish": null, "error": "ConnectError: All connection attempts failed"}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2624, "total_tokens": 2964, "completion_tokens": 340, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1039, "total_tokens": 1346, "completion_tokens": 307, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2851, "total_tokens": 3567, "completion_tokens": 716, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2720, "total_tokens": 3531, "completion_tokens": 811, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1062, "total_tokens": 1410, "completion_tokens": 348, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1115, "total_tokens": 1606, "completion_tokens": 491, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3229, "total_tokens": 5526, "completion_tokens": 2297, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2798, "total_tokens": 4229, "completion_tokens": 1431, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3589, "total_tokens": 7454, "completion_tokens": 3865, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2740, "total_tokens": 2746, "completion_tokens": 6, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 983, "total_tokens": 1380, "completion_tokens": 397, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3482, "total_tokens": 7680, "completion_tokens": 4198, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1082, "total_tokens": 1553, "completion_tokens": 471, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3889, "total_tokens": 7594, "completion_tokens": 3705, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1050, "total_tokens": 1522, "completion_tokens": 472, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3452, "total_tokens": 7011, "completion_tokens": 3559, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 4071, "total_tokens": 8180, "completion_tokens": 4109, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3328, "total_tokens": 4218, "completion_tokens": 890, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3490, "total_tokens": 4291, "completion_tokens": 801, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3472, "total_tokens": 5168, "completion_tokens": 1696, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2873, "total_tokens": 3271, "completion_tokens": 398, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 929, "total_tokens": 1299, "completion_tokens": 370, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2950, "total_tokens": 2956, "completion_tokens": 6, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3543, "total_tokens": 5878, "completion_tokens": 2335, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1173, "total_tokens": 1793, "completion_tokens": 620, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1026, "total_tokens": 1353, "completion_tokens": 327, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1254, "total_tokens": 2001, "completion_tokens": 747, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1071, "total_tokens": 1522, "completion_tokens": 451, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3298, "total_tokens": 5834, "completion_tokens": 2536, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3113, "total_tokens": 4640, "completion_tokens": 1527, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 979, "total_tokens": 1348, "completion_tokens": 369, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3330, "total_tokens": 8497, "completion_tokens": 5167, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3553, "total_tokens": 6343, "completion_tokens": 2790, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3206, "total_tokens": 6174, "completion_tokens": 2968, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 924, "total_tokens": 1218, "completion_tokens": 294, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3972, "total_tokens": 13917, "completion_tokens": 9945, "prompt_tokens_details": null}, "finish": "length", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3593, "total_tokens": 6864, "completion_tokens": 3271, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3955, "total_tokens": 14237, "completion_tokens": 10282, "prompt_tokens_details": null}, "finish": "length", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1124, "total_tokens": 1409, "completion_tokens": 285, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1201, "total_tokens": 1554, "completion_tokens": 353, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1582, "total_tokens": 2257, "completion_tokens": 675, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3445, "total_tokens": 8205, "completion_tokens": 4760, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2773, "total_tokens": 4608, "completion_tokens": 1835, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3107, "total_tokens": 5762, "completion_tokens": 2655, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3124, "total_tokens": 4736, "completion_tokens": 1612, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1196, "total_tokens": 1676, "completion_tokens": 480, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1179, "total_tokens": 1587, "completion_tokens": 408, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2971, "total_tokens": 3625, "completion_tokens": 654, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3272, "total_tokens": 5823, "completion_tokens": 2551, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1374, "total_tokens": 1896, "completion_tokens": 522, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3172, "total_tokens": 6370, "completion_tokens": 3198, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 2930, "total_tokens": 2936, "completion_tokens": 6, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3283, "total_tokens": 7662, "completion_tokens": 4379, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3224, "total_tokens": 5270, "completion_tokens": 2046, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3291, "total_tokens": 5730, "completion_tokens": 2439, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3840, "total_tokens": 8155, "completion_tokens": 4315, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3442, "total_tokens": 8109, "completion_tokens": 4667, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3754, "total_tokens": 7883, "completion_tokens": 4129, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3396, "total_tokens": 3448, "completion_tokens": 52, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3519, "total_tokens": 3620, "completion_tokens": 101, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3711, "total_tokens": 3929, "completion_tokens": 218, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4490, "total_tokens": 4871, "completion_tokens": 381, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4854, "total_tokens": 5174, "completion_tokens": 320, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5345, "total_tokens": 5803, "completion_tokens": 458, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6167, "total_tokens": 6786, "completion_tokens": 619, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6151, "total_tokens": 6781, "completion_tokens": 630, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4893, "total_tokens": 5203, "completion_tokens": 310, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6697, "total_tokens": 7474, "completion_tokens": 777, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4098, "total_tokens": 4261, "completion_tokens": 163, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6725, "total_tokens": 7615, "completion_tokens": 890, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6817, "total_tokens": 7594, "completion_tokens": 777, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6286, "total_tokens": 7047, "completion_tokens": 761, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6848, "total_tokens": 7752, "completion_tokens": 904, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3481, "total_tokens": 3573, "completion_tokens": 92, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4313, "total_tokens": 4362, "completion_tokens": 49, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6338, "total_tokens": 7197, "completion_tokens": 859, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5781, "total_tokens": 6267, "completion_tokens": 486, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6964, "total_tokens": 7732, "completion_tokens": 768, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6970, "total_tokens": 7779, "completion_tokens": 809, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6973, "total_tokens": 7840, "completion_tokens": 867, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7010, "total_tokens": 8052, "completion_tokens": 1042, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5652, "total_tokens": 6333, "completion_tokens": 681, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6356, "total_tokens": 7165, "completion_tokens": 809, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6862, "total_tokens": 7778, "completion_tokens": 916, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6315, "total_tokens": 7090, "completion_tokens": 775, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5299, "total_tokens": 5618, "completion_tokens": 319, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4126, "total_tokens": 4275, "completion_tokens": 149, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5500, "total_tokens": 6220, "completion_tokens": 720, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5471, "total_tokens": 6346, "completion_tokens": 875, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3371, "total_tokens": 3426, "completion_tokens": 55, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4642, "total_tokens": 5573, "completion_tokens": 931, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4260, "total_tokens": 4656, "completion_tokens": 396, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4230, "total_tokens": 4659, "completion_tokens": 429, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6449, "total_tokens": 7111, "completion_tokens": 662, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6460, "total_tokens": 7137, "completion_tokens": 677, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5833, "total_tokens": 6621, "completion_tokens": 788, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5878, "total_tokens": 6561, "completion_tokens": 683, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6428, "total_tokens": 7199, "completion_tokens": 771, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5033, "total_tokens": 5422, "completion_tokens": 389, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3930, "total_tokens": 4015, "completion_tokens": 85, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6695, "total_tokens": 7487, "completion_tokens": 792, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6707, "total_tokens": 7499, "completion_tokens": 792, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5313, "total_tokens": 6011, "completion_tokens": 698, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5305, "total_tokens": 5931, "completion_tokens": 626, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6529, "total_tokens": 7478, "completion_tokens": 949, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6532, "total_tokens": 7204, "completion_tokens": 672, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4846, "total_tokens": 5203, "completion_tokens": 357, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6548, "total_tokens": 7249, "completion_tokens": 701, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6811, "total_tokens": 7654, "completion_tokens": 843, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6562, "total_tokens": 7323, "completion_tokens": 761, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3823, "total_tokens": 3971, "completion_tokens": 148, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4141, "total_tokens": 4387, "completion_tokens": 246, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6608, "total_tokens": 7335, "completion_tokens": 727, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4375, "total_tokens": 4686, "completion_tokens": 311, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6365, "total_tokens": 7072, "completion_tokens": 707, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6529, "total_tokens": 7314, "completion_tokens": 785, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5689, "total_tokens": 6372, "completion_tokens": 683, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6267, "total_tokens": 7016, "completion_tokens": 749, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6558, "total_tokens": 7166, "completion_tokens": 608, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6584, "total_tokens": 7258, "completion_tokens": 674, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6572, "total_tokens": 7251, "completion_tokens": 679, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6569, "total_tokens": 7157, "completion_tokens": 588, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4507, "total_tokens": 4822, "completion_tokens": 315, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4893, "total_tokens": 5463, "completion_tokens": 570, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5909, "total_tokens": 6562, "completion_tokens": 653, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4292, "total_tokens": 4610, "completion_tokens": 318, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6011, "total_tokens": 6715, "completion_tokens": 704, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3600, "total_tokens": 3691, "completion_tokens": 91, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6211, "total_tokens": 6945, "completion_tokens": 734, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5333, "total_tokens": 5816, "completion_tokens": 483, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6752, "total_tokens": 7621, "completion_tokens": 869, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5416, "total_tokens": 5991, "completion_tokens": 575, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6193, "total_tokens": 6942, "completion_tokens": 749, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6513, "total_tokens": 7176, "completion_tokens": 663, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5757, "total_tokens": 6515, "completion_tokens": 758, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 3875, "total_tokens": 4168, "completion_tokens": 293, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6507, "total_tokens": 7224, "completion_tokens": 717, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4094, "total_tokens": 4258, "completion_tokens": 164, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 4232, "total_tokens": 4569, "completion_tokens": 337, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5380, "total_tokens": 5965, "completion_tokens": 585, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6182, "total_tokens": 6868, "completion_tokens": 686, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6029, "total_tokens": 6860, "completion_tokens": 831, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6409, "total_tokens": 7245, "completion_tokens": 836, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 6366, "total_tokens": 7468, "completion_tokens": 1102, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1284, "total_tokens": 1711, "completion_tokens": 427, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "colmap", "usage": {"prompt_tokens": 1491, "total_tokens": 2199, "completion_tokens": 708, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3977, "total_tokens": 13912, "completion_tokens": 9935, "prompt_tokens_details": null}, "finish": "length", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3966, "total_tokens": 14225, "completion_tokens": 10259, "prompt_tokens_details": null}, "finish": "length", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3469, "total_tokens": 6482, "completion_tokens": 3013, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3554, "total_tokens": 8395, "completion_tokens": 4841, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3500, "total_tokens": 6017, "completion_tokens": 2517, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3109, "total_tokens": 3751, "completion_tokens": 642, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3556, "total_tokens": 8443, "completion_tokens": 4887, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3962, "total_tokens": 14013, "completion_tokens": 10051, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "rows", "usage": {"prompt_tokens": 3352, "total_tokens": 5947, "completion_tokens": 2595, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7640, "total_tokens": 8307, "completion_tokens": 667, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7731, "total_tokens": 8499, "completion_tokens": 768, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7671, "total_tokens": 8473, "completion_tokens": 802, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7721, "total_tokens": 8540, "completion_tokens": 819, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7733, "total_tokens": 8561, "completion_tokens": 828, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7726, "total_tokens": 8558, "completion_tokens": 832, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7711, "total_tokens": 8567, "completion_tokens": 856, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7713, "total_tokens": 8684, "completion_tokens": 971, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 5418, "total_tokens": 5789, "completion_tokens": 371, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7832, "total_tokens": 8670, "completion_tokens": 838, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7088, "total_tokens": 7912, "completion_tokens": 824, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7250, "total_tokens": 8105, "completion_tokens": 855, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7281, "total_tokens": 8127, "completion_tokens": 846, "prompt_tokens_details": null}, "finish": "stop", "error": null}
+{"model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "call": "verdicts", "usage": {"prompt_tokens": 7893, "total_tokens": 8958, "completion_tokens": 1065, "prompt_tokens_details": null}, "finish": "stop", "error": null}

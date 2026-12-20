@@ -144,11 +144,12 @@ class Throttled(KeyRefused):
     """OpenRouter keeps refusing for now: too many requests, or the in-flight credit reserve is full. A stage stops and keeps its place."""
 
 
-def local_body(body):
+def local_body(body, url=None):
     """The request body for a local OpenAI-compatible server (vLLM). It drops the OpenRouter-only fields."""
-    out = {k: v for k, v in body.items() if k not in ("usage", "reasoning")}
+    out = {k: v for k, v in body.items() if k not in ("usage", "reasoning", "priority")}
     if os.environ.get("LOCAL_REASONING"):  # low, medium or high. gpt-oss reads it. A lower level answers faster.
         out["reasoning_effort"] = os.environ["LOCAL_REASONING"]
+    out.update(serving.request_priority(url))  # GA 119: only when the server runs the priority policy
     tools = [t for t in body.get("tools", []) if t.get("type") == "function"]
     if tools:
         out["tools"] = tools
@@ -228,7 +229,7 @@ def post(body, open_url=urllib.request.urlopen, sleep=time.sleep):
 
 def _send(body, local, open_url, sleep):
     if local:
-        url, body, headers = local + "/chat/completions", local_body(body), {"Content-Type": "application/json"}
+        url, body, headers = local + "/chat/completions", local_body(body, local), {"Content-Type": "application/json"}
     else:
         key = os.environ["OPENROUTER_API_KEY"]
         url, headers = API + "/chat/completions", {"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "GlassBay-drafter/1", "X-Title": "GlassBay"}

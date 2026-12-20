@@ -21,7 +21,7 @@ from common import canonical, get, visible
 import catalog_gate
 import openrouter
 from catalog_check import primary
-from entries import LEADS, PROSE, ROOT, SPEC, australian, validate_entry
+from entries import LEADS, PROSE, ROOT, SPEC, australian, entry_paths, validate_entry
 
 # Structured output: the CLI checks the answer against this schema, so no prose parsing is needed.
 SCHEMA = {"type": "object", "properties": {
@@ -315,7 +315,7 @@ def draft(temp, backend="openrouter", model=None, budget=5.0, catalogs=None, lim
     if not shortlists:
         stats["summary"] = "No agent leads in any shortlist. No model call."
         return stats
-    existing = [f"{p.parent.name}/{p.stem}: {json.loads(p.read_text())['name']}" for p in sorted([*ROOT.glob("catalogs/*/*.json"), *(temp / "proposals").glob("*/*.json")])]
+    existing = [f"{p.parent.name}/{p.stem}: {json.loads(p.read_text())['name']}" for p in sorted([*entry_paths(ROOT), *(temp / "proposals").glob("*/*.json")])]
     prompt = prompt_for(shortlists, existing, [e["id"] for e in pending], today, tools=True)
     if backend == "openrouter":
         log = []

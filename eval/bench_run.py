@@ -18,7 +18,10 @@ BENCH = Path(__file__).resolve().parent / "bench" / "chunks.jsonl"
 
 
 def chunks(split):
-    return [c for c in map(json.loads, open(BENCH)) if split in ("all", c["split"])]
+    keep = None
+    if a.chunks_from:  # only the chunks that have a row in this label file (the labelled sample)
+        keep = {(r["arxiv_id"], r.get("ref") or r["chunk_ref"]) for r in map(json.loads, open(a.chunks_from))}
+    return [c for c in map(json.loads, open(BENCH)) if split in ("all", c["split"]) and (keep is None or (c["arxiv_id"], c["ref"]) in keep)]
 
 
 def local_endpoint(cfg, stage, name):
@@ -109,8 +112,9 @@ ap.add_argument("--out", required=True)
 ap.add_argument("--split", default="dev", choices=["dev", "test", "all"])
 ap.add_argument("--prompt", default="extract.md")
 ap.add_argument("--rubric", default="judge_v4.md")
+ap.add_argument("--chunks-from", help="label file: run only the chunks it labels")
 ap.add_argument("--endpoint", default="local_qwen36")
-ap.add_argument("--concurrency", type=int, default=4)
+ap.add_argument("--concurrency", type=int, default=8)
 a = ap.parse_args()
-assert a.concurrency <= 4, "shared server: 4 or less for this benchmark"
+assert a.concurrency <= 24, "shared server: 24 or less for this benchmark (GR 20 task limit)"
 (run_extract if a.stage == "extract" else run_verify)(config.load(), a)
