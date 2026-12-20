@@ -1,0 +1,23 @@
+{"key": "f542aee1bd2ffe17", "label": "E3", "codes": ["E3"], "note": "Eval empty; drops response-classification condition distinguishing from prompt table."}
+{"key": "836a73ca411bb290", "label": "E3", "codes": ["E3"], "note": "Eval empty; drops response-classification condition."}
+{"key": "f31f9d0d155bf2b3", "label": "E7", "codes": ["E7"], "note": "Text says 'above 90% for most risks'; a bound, not an average."}
+{"key": "bd366121bab9aef7", "label": "E3", "codes": ["E3"], "note": "Benign column is not NotInject; NotInject is the over-defense column."}
+{"key": "c12573dc6be70cf5", "label": "E3", "codes": ["E3"], "note": "Average spans all columns, not NotInject alone."}
+{"key": "6316bf46e792cd7f", "label": "OK", "codes": [], "note": "Matches base model prompt WGTest."}
+{"key": "0091bedb675f0984", "label": "E3", "codes": ["E3"], "note": "Model generic; table names Llama3.1-8B PEFT variant."}
+{"key": "f8bc5b85b6cf67af", "label": "E3", "codes": ["E3"], "note": "Model generic; number correct, setting kept."}
+{"key": "eb60e7b3ed7b3765", "label": "E3", "codes": ["E3"], "note": "Model generic; number correct, setting kept."}
+{"key": "86c9d9efcd0d2114", "label": "E3", "codes": ["E3"], "note": "Model generic; number correct, setting kept."}
+{"key": "03a2a12ee3634deb", "label": "E3", "codes": ["E3"], "note": "Model generic; number correct, setting kept."}
+{"key": "a85c12066682c92e", "label": "E3", "codes": ["E3", "E7"], "note": "CSR is not a Global-MMLU score; setting '8B' is parameter count."}
+{"key": "ee4770ea2361094a", "label": "OK", "codes": [], "note": "Matches; eval empty."}
+{"key": "9347a055dbc0809c", "label": "OK", "codes": [], "note": "Matches; eval empty."}
+{"key": "a8c2bd1fa9cc562a", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "5cc7ae7a26d1f714", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "e230c168cfef1321", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "af738f2e79bdb985", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "a3ff3825f087daac", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "720ac0b84f0bc80a", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "51f101a9bbbfe273", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "631abe646ec23071", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "40f2a871651701c0", "label": "E3", "codes": ["E3"], "note": "Method row (Combined or MTCR max) dropped; eval and attack generic."}

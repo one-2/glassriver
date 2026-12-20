@@ -1,0 +1,68 @@
+{
+ "headerrole-r1": {
+  "kept": 74,
+  "rejected": 64,
+  "missing": 12,
+  "labelled": 74,
+  "unlabelled": 0,
+  "inherited": 8,
+  "OK": 43,
+  "strict": "43/74 = 0.581 (0.467-0.687)",
+  "lenient": "43/72 = 0.597",
+  "yield": "43/150 = 0.287",
+  "errors": {
+   "E1": 1,
+   "E3": 18,
+   "E4": 6,
+   "E5": 2,
+   "E6": 1,
+   "E7": 1,
+   "U": 2
+  },
+  "final_pass_rows": 867,
+  "rows": 1371
+ },
+ "headerrole-r2": {
+  "kept": 78,
+  "rejected": 56,
+  "missing": 16,
+  "labelled": 78,
+  "unlabelled": 0,
+  "inherited": 3,
+  "OK": 44,
+  "strict": "44/78 = 0.564 (0.454-0.669)",
+  "lenient": "44/77 = 0.571",
+  "yield": "44/150 = 0.293",
+  "errors": {
+   "E1": 2,
+   "E3": 26,
+   "E4": 3,
+   "E6": 1,
+   "E7": 1,
+   "U": 1
+  },
+  "final_pass_rows": 875,
+  "rows": 1359
+ },
+ "headerrole-r3": {
+  "kept": 78,
+  "rejected": 54,
+  "missing": 18,
+  "labelled": 78,
+  "unlabelled": 0,
+  "inherited": 5,
+  "OK": 41,
+  "strict": "41/78 = 0.526 (0.416-0.633)",
+  "lenient": "41/78 = 0.526",
+  "yield": "41/150 = 0.273",
+  "errors": {
+   "E3": 23,
+   "E4": 6,
+   "E5": 2,
+   "E6": 4,
+   "E7": 2
+  },
+  "final_pass_rows": 925,
+  "rows": 1348
+ }
+}

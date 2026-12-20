@@ -5,6 +5,8 @@ It runs as the systemd user service in gpuq/gr66-queue.service (copy it to ~/.co
   resume: systemctl --user start gr66-queue
   status: DIR/status.json; pass verdicts: DIR/results/gb23-*.jsonl rows with "verdict": "in"
   scores: python -m gpuq.report --run-dir DIR
+  scheduler: GPUQ_SCHED=1 makes the queue the gpusched job gr66-queue (GA 110 stage 5; tools/gpu/SCHEDULER.md section 3). Default off.
+  one job set at a fixed width (GB 23): GPU_PRIORITY=-30 python -m gpuq.main --run-dir DIR --only gb23-paper-release,gb23-rest --workers 24
 The environments job needs DIR/env-ledgers first (leads/catalog_collect.py, see leads/docs/discovery-environments.md)."""
 import argparse
 import os
@@ -65,9 +67,23 @@ def jobs(folder):
     return listed
 
 
+def select(listed, only):
+    """The jobs named in `only` (comma-separated), in the order of `listed`. None keeps every job. A name that no job has is an error."""
+    if only is None:
+        return listed
+    names = [n.strip() for n in only.split(",")]
+    known = {j.name for j in listed}
+    bad = [n for n in names if n not in known]
+    if not only.strip() or bad:
+        raise SystemExit(f"--only: unknown job {', '.join(repr(n) for n in bad) or repr(only)}. Jobs: {', '.join(sorted(known))}")
+    return [j for j in listed if j.name in names]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--run-dir", type=Path, required=True, help="results, checkpoints and status.json; outside /tmp")
+    ap.add_argument("--only", help="run only these jobs (comma-separated names, GB 23: gb23-paper-release,gb23-rest); the order stays")
+    ap.add_argument("--workers", type=int, help="fixed requests in flight (1 to 48). Default: the note and the other clients set it")
     ap.add_argument("--list", action="store_true", help="write the item lists and status.json, then stop")
     args = ap.parse_args()
     if not os.environ.get("GLASSBAY_DIR"):
@@ -76,13 +92,28 @@ def main():
     from gpuq.runner import Queue
     folder = args.run_dir.resolve()
     folder.mkdir(parents=True, exist_ok=True)
-    queue = Queue(folder, jobs(folder))
+    if args.workers is not None and not 1 <= args.workers <= 48:
+        sys.exit("--workers: use 1 to 48.")
+    from gpuq import runner, sched
+    # GA 110 stage 5: with GPUQ_SCHED=1 the queue is the gpusched job `gr66-queue` (priority GPU_PRIORITY, default -20).
+    sch = sched.from_env("gr66-queue", -20, runner.concurrency(), est_h=24.0)
+    chosen = select(jobs(folder), args.only)
+    for job in chosen:
+        job.workers = args.workers or job.workers
+    queue = Queue(folder, chosen, sched=sch, fixed=args.workers)
     if args.list:
         queue.refresh()
         queue.state = "listed"
         queue.write_status()
         return
-    queue.main()
+    try:
+        queue.main()
+    except BaseException as error:  # noqa: BLE001 - tell the scheduler why the job ended, then re-raise
+        if sch:
+            sch.finish(f"stopped: {type(error).__name__}")
+        raise
+    if sch:
+        sch.finish("done")
 
 
 if __name__ == "__main__":

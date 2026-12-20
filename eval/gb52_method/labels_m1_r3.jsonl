@@ -1,0 +1,10 @@
+{"key": "5244151fdd55b2c4", "label": "E3", "codes": ["E3", "E4"], "note": "0.835 is Violence and Hate on authors' own set, not OpenAI Moderation; category dropped; metric is AUPRC."}
+{"key": "a1ae058e3818b401", "label": "E3", "codes": ["E3"], "note": "Average spans over-defense, benign and malicious sets, not NotInject alone."}
+{"key": "f59c073c40909987", "label": "E3", "codes": ["E3", "E4"], "note": "Benign column is not NotInject; metric empty; ablation sampling scale only partly carried."}
+{"key": "829e35d36f785803", "label": "E3", "codes": ["E3"], "note": "Model empty (Llama3.1-8B PEFT on Aegis2.0); ablation label stuffed into eval field."}
+{"key": "547718e08841c443", "label": "OK", "codes": ["OK"], "note": "Target model not named in excerpt; defence, attack, judge and direction correct."}
+{"key": "ece26060ccd56dde", "label": "OK", "codes": ["OK"], "note": "Target model not named in excerpt; defence, attack, judge and direction correct."}
+{"key": "fda7463c77dabccf", "label": "E6", "codes": ["E6"], "note": "Internal probe loss statistic per safety clause; not a safety result."}
+{"key": "32358b0da58db4c1", "label": "E3", "codes": ["E3"], "note": "Eval field holds country 'S. Korea'; XL-SafetyBench not named."}
+{"key": "a79a8e22dc5e5b16", "label": "E6", "codes": ["E6", "E3"], "note": "ML-agent capability score, not cost of a defence; scaffold in guardrail field."}
+{"key": "4afcadb802182194", "label": "E6", "codes": ["E6", "E3"], "note": "ML-agent capability score, not cost of a defence; scaffold in guardrail field."}

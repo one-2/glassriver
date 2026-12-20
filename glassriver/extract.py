@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import re
 
-from . import config, db, lineage, provenance
+from . import config, db, lineage, metrics, provenance
 from .llm import BudgetExceeded, fill, gather_bounded, prompt, scope_with_interp
 from .opencode_llm import make_client
 
@@ -315,6 +315,13 @@ def fix_direction(row: dict) -> dict:
 
 
 def filter_rows(rows: list[dict], chunk: dict) -> list[dict]:
+    """Drop rows attributed to prior work (model flag or deterministic citation filter), then run the metric
+    layer (GR 178): split compound cells, set `higher_is_better` in code, fail a row whose metric the table does
+    not name."""
+    return metrics.apply(drop_cited(rows, chunk), chunk)[0]
+
+
+def drop_cited(rows: list[dict], chunk: dict) -> list[dict]:
     """Drop rows attributed to prior work (model flag or deterministic citation filter)."""
     kept: list[dict] = []
     text = chunk.get("text") or ""
@@ -404,7 +411,8 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None) -> dic
         finally:
             await client.aclose()
 
-    counts = {"papers": len(ids), "chunks": len(chunks), "rows": 0, "filtered": 0, "errors": 0, "budget_stopped": 0}
+    counts = {"papers": len(ids), "chunks": len(chunks), "rows": 0, "filtered": 0, "metric_failed": 0, "errors": 0,
+              "budget_stopped": 0}
     failed: set[str] = set()
     stamp = db.now()
     done = asyncio.run(go())
@@ -420,8 +428,10 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None) -> dic
             counts["errors"] += 1
             failed.add(aid)
             continue
-        rows = filter_rows(raw_rows, c)
-        counts["filtered"] += len(raw_rows) - len(rows)
+        cited = drop_cited(raw_rows, c)
+        counts["filtered"] += len(raw_rows) - len(cited)
+        rows, bad = metrics.apply(cited, c)
+        counts["metric_failed"] += len(bad)
         if rows:
             p = by_id[aid]
             pub.execute(

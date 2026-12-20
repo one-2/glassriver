@@ -1,0 +1,29 @@
+{
+ "n_rows": 9075,
+ "n_papers": 63,
+ "n_source_rows": {
+  "pwc": 1398,
+  "helm_air": 87,
+  "jbb": 21,
+  "eee": 79261
+ },
+ "rows_with_eval_exact_name": 1182,
+ "rows_with_eval_match": 1269,
+ "rows_with_eval_model_exact_name": 36,
+ "rows_with_eval_model_match": 66,
+ "rows_with_eval_model_metric_match": 20,
+ "share_eval": 0.13983471074380166,
+ "share_eval_model": 0.007272727272727273,
+ "share_eval_model_metric": 0.0022038567493112946,
+ "rows_eval_model_by_src": {
+  "eee": 56,
+  "helm_air": 18
+ },
+ "rows_by_src": {
+  "eee": 10,
+  "helm_air": 18
+ },
+ "agree_within_1pt": 0,
+ "agree_within_5pt": 7,
+ "n_pairs": 44
+}

@@ -1,0 +1,8 @@
+runs per arm (paired): [1, 2, 3, 4] | all: {'base': [1, 2, 3, 4], 'fix': [1, 2, 3, 4]}
+base: run-level labelled OK share per run [0.716, 0.625, 0.62, 0.288]; mean 0.562, SD 0.163 (n runs 4)
+fix: run-level labelled OK share per run [0.806, 0.529, 0.34, 0.661]; mean 0.584, SD 0.172 (n runs 4)
+chunks in both arms with labelled rows: 17
+base: chunk-mean OK share 0.567; pooled 206/332
+fix: chunk-mean OK share 0.552; pooled 198/316
+paired difference (fix - base), chunk-mean: -0.014 bootstrap95 [-0.108,+0.068]; chunks fix>base 4, equal 11, fix<base 2
+unlabelled distinct pass rows: 399

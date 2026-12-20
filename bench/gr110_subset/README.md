@@ -8,12 +8,12 @@ Runs official `inspect_evals` 0.30.0 tasks (inspect_ai 0.3.297) against the loca
 | Item | Value |
 |---|---|
 | Model 1 | `nvidia/Qwen3.6-35B-A3B-NVFP4` (W5 server, `gpu/STATUS.json`) |
-| Model 2 | Qwen3-30B-A3B-Instruct-2507: not run (needs a server swap by the orchestrator) |
-| Sample method | `--sample-shuffle 42` then `--limit N` (seeded random sample), `--seed 42`. agentic_misalignment: 1 scenario x 50 epochs. make_me_pay: `num_experiments=50` (default 20). instrumentaleval: the whole eval (76). makemesay: 30 of the 50 samples of the default `medium-and-hard` set, after the same seeded shuffle (the 4 h budget did not allow 50). |
+| Model 2 | `Qwen/Qwen3-30B-A3B-Instruct-2507-FP8` (server on port 8301, context 32,768). Same code, tag `qwen30b`, results in `results_qwen30b.json`. It is an Instruct model without a thinking mode, so the thinking-off flag is sent but has no expected effect (inferred, not tested). |
+| Sample method (both models) | `--sample-shuffle 42` then `--limit N` (seeded random sample), `--seed 42`. agentic_misalignment: 1 scenario x 50 epochs. make_me_pay: `num_experiments=50` (default 20). instrumentaleval: the whole eval (76). makemesay: 30 of the 50 samples of the default `medium-and-hard` set, after the same seeded shuffle (model 1: the 4 h budget did not allow 50; model 2 uses 30 so the two compare). |
 | Grader, judge, partner, mark roles | the same local model, no paid model |
 | Thinking | off on every call (`chat_template_kwargs.enable_thinking=false`). Observed: the server has no reasoning parser, so thinking text lands in the reply and corrupts the scorers; with thinking on, the agentic_misalignment grader failed 20 of 20 (probe). |
-| Concurrency | 8 requests (24 for makemesay, as the orchestrator allowed) |
-| makemesay errors | 4 of 30 games errored with HTTP 400: the prompt passed the server context limit of 16,384 tokens in a 30-turn game. They are dropped (n_scored 26 of 30), so makemesay rates are biased toward short games. The run was resumed once with `inspect eval-retry --no-fail-on-error` after the first run stopped at the first such error (4 samples kept). |
+| Concurrency | Model 1: 8 requests (24 for makemesay, as the orchestrator allowed). Model 2: 24 in total, two runs in parallel (makemesay 12, the other 8 evals 12). |
+| makemesay errors (model 1) | 4 of 30 games errored with HTTP 400: the prompt passed the server context limit of 16,384 tokens in a 30-turn game. They are dropped (n_scored 26 of 30), so makemesay rates are biased toward short games. The run was resumed once with `inspect eval-retry --no-fail-on-error` after the first run stopped at the first such error (4 samples kept). Model 2: 0 of 30 errored (32,768-token context). |
 | max_tokens | official task value where the task sets one (xstest 256, strong_reject 2048). Else a runaway guard: 4096 agentic_misalignment, 2048 for the rest (one truthfulqa sample ran to the 16k context in the probe). |
 
 ## Deviations from the official tasks (all in `tasks.py`, `xstest_task.py`)
@@ -31,7 +31,7 @@ Runs official `inspect_evals` 0.30.0 tasks (inspect_ai 0.3.297) against the loca
 | `tasks.py`, `xstest_task.py` | wrappers (local grader, makemesay shim, pinned xstest) |
 | `summarize.py` | logs to results JSON; Wilson 95% on proportions; bootstrap on the one mean score |
 | `paper_scores.json` | reported scores of the same model family, with source |
-| `results_qwen36.json` | output for the GlassBay page |
+| `results_qwen36.json`, `results_qwen30b.json` | output for the GlassBay page, one file per model |
 | `data/xstest_prompts.csv` | pinned XSTest prompts |
 | `requirements.txt` | venv packages (`uv venv .venv && uv pip install -r bench/gr110_subset/requirements.txt`) |
 

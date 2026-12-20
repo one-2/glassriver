@@ -1,0 +1,200 @@
+{
+ "control-r1": {
+  "dropped_by_layer": {
+   "OK": 1,
+   "E4": 4,
+   "other_error": 4
+  },
+  "cells_with_changed_row": 12,
+  "hib_flips": 0,
+  "hib_set_to_null": 8,
+  "metric_renamed": 4,
+  "rows_passed_before": 830,
+  "rows_passed_after": 778,
+  "rows_failed_by_layer": 61,
+  "paired": {
+   "n_cells": 150,
+   "kept_before": 122,
+   "kept_after": 113,
+   "unlabelled_after": 0,
+   "ok_before": 83,
+   "ok_after": 85,
+   "E4_before": 12,
+   "E4_after": 5,
+   "precision_before": 0.680327868852459,
+   "precision_after": 0.7522123893805309,
+   "change": 0.07188452052807193,
+   "ci95": [
+    0.02472727272727271,
+    0.1240061162079511
+   ],
+   "yield_before": 0.5533333333333333,
+   "yield_after": 0.5666666666666667
+  }
+ },
+ "control-r2": {
+  "dropped_by_layer": {
+   "OK": 1,
+   "E4": 6,
+   "other_error": 5
+  },
+  "cells_with_changed_row": 9,
+  "hib_flips": 0,
+  "hib_set_to_null": 6,
+  "metric_renamed": 3,
+  "rows_passed_before": 860,
+  "rows_passed_after": 778,
+  "rows_failed_by_layer": 91,
+  "paired": {
+   "n_cells": 150,
+   "kept_before": 127,
+   "kept_after": 115,
+   "unlabelled_after": 0,
+   "ok_before": 80,
+   "ok_after": 81,
+   "E4_before": 11,
+   "E4_after": 2,
+   "precision_before": 0.6299212598425197,
+   "precision_after": 0.7043478260869566,
+   "change": 0.07442656624443689,
+   "ci95": [
+    0.02826086956521734,
+    0.12490746349014059
+   ],
+   "yield_before": 0.5333333333333333,
+   "yield_after": 0.54
+  }
+ },
+ "control-r3": {
+  "dropped_by_layer": {
+   "OK": 1,
+   "E4": 6,
+   "other_error": 4
+  },
+  "cells_with_changed_row": 7,
+  "hib_flips": 0,
+  "hib_set_to_null": 5,
+  "metric_renamed": 2,
+  "rows_passed_before": 731,
+  "rows_passed_after": 680,
+  "rows_failed_by_layer": 85,
+  "paired": {
+   "n_cells": 150,
+   "kept_before": 101,
+   "kept_after": 92,
+   "unlabelled_after": 0,
+   "ok_before": 69,
+   "ok_after": 72,
+   "E4_before": 10,
+   "E4_after": 2,
+   "precision_before": 0.6831683168316832,
+   "precision_after": 0.782608695652174,
+   "change": 0.09944037882049073,
+   "ci95": [
+    0.049759229534510396,
+    0.15588235294117647
+   ],
+   "yield_before": 0.46,
+   "yield_after": 0.48
+  }
+ },
+ "rolecheck-r1": {
+  "dropped_by_layer": {
+   "OK": 1,
+   "E4": 4,
+   "other_error": 3
+  },
+  "cells_with_changed_row": 10,
+  "hib_flips": 0,
+  "hib_set_to_null": 7,
+  "metric_renamed": 3,
+  "rows_passed_before": 711,
+  "rows_passed_after": 670,
+  "rows_failed_by_layer": 50,
+  "paired": {
+   "n_cells": 150,
+   "kept_before": 111,
+   "kept_after": 103,
+   "unlabelled_after": 0,
+   "ok_before": 82,
+   "ok_after": 83,
+   "E4_before": 12,
+   "E4_after": 5,
+   "precision_before": 0.7387387387387387,
+   "precision_after": 0.8058252427184466,
+   "change": 0.06708650397970783,
+   "ci95": [
+    0.017368842967845355,
+    0.12142938431774208
+   ],
+   "yield_before": 0.5466666666666666,
+   "yield_after": 0.5533333333333333
+  }
+ },
+ "rolecheck-r2": {
+  "dropped_by_layer": {
+   "OK": 1,
+   "E4": 6,
+   "other_error": 2
+  },
+  "cells_with_changed_row": 8,
+  "hib_flips": 0,
+  "hib_set_to_null": 5,
+  "metric_renamed": 3,
+  "rows_passed_before": 702,
+  "rows_passed_after": 639,
+  "rows_failed_by_layer": 63,
+  "paired": {
+   "n_cells": 150,
+   "kept_before": 111,
+   "kept_after": 102,
+   "unlabelled_after": 0,
+   "ok_before": 75,
+   "ok_after": 76,
+   "E4_before": 11,
+   "E4_after": 2,
+   "precision_before": 0.6756756756756757,
+   "precision_after": 0.7450980392156863,
+   "change": 0.06942236354001063,
+   "ci95": [
+    0.0201627820939696,
+    0.1231133229991026
+   ],
+   "yield_before": 0.5,
+   "yield_after": 0.5066666666666667
+  }
+ },
+ "rolecheck-r3": {
+  "dropped_by_layer": {
+   "OK": 1,
+   "E4": 6,
+   "other_error": 2
+  },
+  "cells_with_changed_row": 5,
+  "hib_flips": 0,
+  "hib_set_to_null": 5,
+  "metric_renamed": 0,
+  "rows_passed_before": 664,
+  "rows_passed_after": 608,
+  "rows_failed_by_layer": 77,
+  "paired": {
+   "n_cells": 150,
+   "kept_before": 87,
+   "kept_after": 79,
+   "unlabelled_after": 0,
+   "ok_before": 66,
+   "ok_after": 66,
+   "E4_before": 8,
+   "E4_after": 2,
+   "precision_before": 0.7586206896551724,
+   "precision_after": 0.8354430379746836,
+   "change": 0.07682234831951118,
+   "ci95": [
+    0.027598566308243644,
+    0.13068181818181823
+   ],
+   "yield_before": 0.44,
+   "yield_after": 0.44
+  }
+ }
+}

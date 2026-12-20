@@ -111,7 +111,7 @@ def main():
     env[f"{PROVIDER.upper()}_API_KEY"] = "unused"
     env["INSPECT_EVAL_MODEL"] = env["GR110_MODEL"] = f"openai-api/{PROVIDER}/{s['model']}"
     timing = {}
-    tpath = HERE / "logs" / a.tag / f"{a.mode}_timing.json"
+    tpath = HERE / "logs" / a.tag / f"{a.mode}_timing_{a.evals.replace(',', '+')[:60]}.json"  # one file per eval list: two runs can share a tag
     tpath.parent.mkdir(parents=True, exist_ok=True)
     if tpath.exists():
         timing = json.loads(tpath.read_text())

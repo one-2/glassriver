@@ -81,3 +81,46 @@ verify: 1 hit max_tokens, not retried
 verify: 101 ok, 0 failed
 {"name": "colmap-r3", "rules": false, "colmap": true, "rolecheck": false, "judge": "judge_v4.md", "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "chunks": 51, "chunks_extracted": 51, "rows": 1144, "filtered": 37, "judge_pass": 953, "final_pass": 953, "failed_items": 1, "finished": "2026-12-18T04:58:08Z"}
 == 05:16:34 control-r2, control-r3 built from rolecheck-r2/r3 extract and verify caches (no calls); colmap-r3 verify batch retried once
+== 11:26:22 start headerrole-r1 --headerrole --seed-text eval/gb52_method/runs/control-r1 --priority 30
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 38 items in 137 s = 999 items/hour; prefix cache hit rate 47.3% (101376 of 214148 prompt tokens)
+extract: 38 ok, 0 failed
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 105 items in 712 s = 531 items/hour; prefix cache hit rate 50.4% (628320 of 1246593 prompt tokens)
+verify: 104 ok, 0 failed
+{"name": "headerrole-r1", "rules": false, "colmap": false, "rolecheck": false, "judge": "judge_v4.md", "headerrole": true, "seed_text": "eval/gb52_method/runs/control-r1", "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "chunks": 51, "chunks_extracted": 51, "rows": 1371, "filtered": 0, "judge_pass": 867, "final_pass": 867, "failed_items": 0, "finished": "2026-12-18T11:40:32Z"}
+== 11:40:32 end headerrole-r1 exit 0
+== 11:40:32 start headerrole-r2 --headerrole --seed-text eval/gb52_method/runs/control-r2 --priority 30
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 39 items in 298 s = 471 items/hour; prefix cache hit rate 29.6% (78144 of 263910 prompt tokens)
+extract: 39 ok, 0 failed
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 107 items in 830 s = 464 items/hour; prefix cache hit rate 49.6% (986304 of 1989933 prompt tokens)
+verify: 1 hit max_tokens, not retried
+verify: 105 ok, 0 failed
+{"name": "headerrole-r2", "rules": false, "colmap": false, "rolecheck": false, "judge": "judge_v4.md", "headerrole": true, "seed_text": "eval/gb52_method/runs/control-r2", "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "chunks": 51, "chunks_extracted": 51, "rows": 1359, "filtered": 0, "judge_pass": 875, "final_pass": 875, "failed_items": 1, "finished": "2026-12-18T11:59:20Z"}
+== 11:59:20 end headerrole-r2 exit 0
+== 11:59:20 start headerrole-r3 --headerrole --seed-text eval/gb52_method/runs/control-r3 --priority 30
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 38 items in 177 s = 771 items/hour; prefix cache hit rate 56.7% (220704 of 388990 prompt tokens)
+extract: 38 ok, 0 failed
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 103 items in 669 s = 555 items/hour; prefix cache hit rate 52.5% (741312 of 1411387 prompt tokens)
+verify: 103 ok, 0 failed
+{"name": "headerrole-r3", "rules": false, "colmap": false, "rolecheck": false, "judge": "judge_v4.md", "headerrole": true, "seed_text": "eval/gb52_method/runs/control-r3", "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "chunks": 51, "chunks_extracted": 51, "rows": 1348, "filtered": 1, "judge_pass": 925, "final_pass": 925, "failed_items": 0, "finished": "2026-12-18T12:13:26Z"}
+== 12:13:26 end headerrole-r3 exit 0
+== 04:58:35 start labelrole-r1 --labelrole --fallback 0.2 --seed-text eval/gb52_method/runs/control-r1 --seed-fallback eval/gb52_method/runs/control-r1 --priority -30
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 38 items in 223 s = 613 items/hour; prefix cache hit rate 44.9% (93984 of 209278 prompt tokens)
+extract: 38 ok, 0 failed
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 100 items in 722 s = 499 items/hour; prefix cache hit rate 46.0% (922944 of 2006705 prompt tokens)
+verify: 100 ok, 0 failed
+{"name": "labelrole-r1", "labelrole": true, "fallback": 0.2, "rules": false, "colmap": false, "rolecheck": false, "judge": "judge_v4.md", "headerrole": true, "seed_text": "eval/gb52_method/runs/control-r1", "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "fallback_chunks": ["2312.06674|Table 4", "2410.22770|Table 1", "2501.09004|Table 12", "2410.22770|Table 9", "2504.04377|Table 1", "2509.02563|Table 7", "2601.10543|Table 10", "2602.07954|Table 4", "2601.10543|Table 5", "2605.05662|Table 20", "2608.19653|Table 2", "2608.19729|Table 15", "2608.19729|Table 3", "2608.20820|Table 3", "2608.19729|Table 16", "2611.05358|Table 3", "2611.05358|Table 7", "2611.05358|Table 9", "2611.05358|Table 4"], "chunks": 51, "chunks_extracted": 51, "rows": 1254, "filtered": 103, "judge_pass": 1160, "final_pass": 1160, "failed_items": 0, "finished": "2026-12-19T05:14:22Z"}
+== 05:14:22 end labelrole-r1 exit 0
+== 05:14:22 start labelrole-r2 --labelrole --fallback 0.2 --seed-text eval/gb52_method/runs/control-r2 --seed-fallback eval/gb52_method/runs/control-r2 --priority -30
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 39 items in 335 s = 419 items/hour; prefix cache hit rate 55.1% (365376 of 663256 prompt tokens)
+extract: 39 ok, 0 failed
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 104 items in 679 s = 552 items/hour; prefix cache hit rate 48.7% (644160 of 1321732 prompt tokens)
+verify: 104 ok, 0 failed
+{"name": "labelrole-r2", "labelrole": true, "fallback": 0.2, "rules": false, "colmap": false, "rolecheck": false, "judge": "judge_v4.md", "headerrole": true, "seed_text": "eval/gb52_method/runs/control-r2", "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "fallback_chunks": ["2312.06674|Table 2", "2312.06674|Table 4", "2410.22770|Table 1", "2501.09004|Table 12", "2410.22770|Table 9", "2509.02563|Table 7", "2601.10543|Table 10", "2602.07954|Table 4", "2601.10543|Table 5", "2605.05662|Table 20", "2608.19729|Table 15", "2608.19729|Table 3", "2608.20820|Table 3", "2608.19729|Table 16", "2611.05358|Table 3", "2611.05358|Table 7", "2611.05358|Table 9", "2611.05358|Table 4"], "chunks": 51, "chunks_extracted": 51, "rows": 1262, "filtered": 83, "judge_pass": 1186, "final_pass": 1186, "failed_items": 0, "finished": "2026-12-19T05:31:16Z"}
+== 05:31:16 end labelrole-r2 exit 0
+== 05:31:16 start labelrole-r3 --labelrole --fallback 0.2 --seed-text eval/gb52_method/runs/control-r3 --seed-fallback eval/gb52_method/runs/control-r3 --priority -30
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 38 items in 215 s = 636 items/hour; prefix cache hit rate 20.4% (46464 of 227380 prompt tokens)
+extract: 38 ok, 0 failed
+[serve-stats] llm nvidia/Qwen3.6-35B-A3B-NVFP4: 102 items in 657 s = 559 items/hour; prefix cache hit rate 45.0% (390720 of 867875 prompt tokens)
+verify: 102 ok, 0 failed
+{"name": "labelrole-r3", "labelrole": true, "fallback": 0.2, "rules": false, "colmap": false, "rolecheck": false, "judge": "judge_v4.md", "headerrole": true, "seed_text": "eval/gb52_method/runs/control-r3", "model": "nvidia/Qwen3.6-35B-A3B-NVFP4", "fallback_chunks": ["2312.06674|Table 4", "2410.22770|Table 1", "2410.22770|Table 9", "2504.04377|Table 1", "2509.02563|Table 7", "2601.10543|Table 10", "2602.07954|Table 4", "2601.10543|Table 5", "2605.05662|Table 20", "2608.19653|Table 2", "2608.19729|Table 15", "2608.19729|Table 3", "2608.20820|Table 3", "2608.19729|Table 16", "2611.05358|Table 3", "2611.05358|Table 7", "2611.05358|Table 4"], "chunks": 51, "chunks_extracted": 51, "rows": 1187, "filtered": 140, "judge_pass": 1118, "final_pass": 1118, "failed_items": 0, "finished": "2026-12-19T05:45:49Z"}
+== 05:45:49 end labelrole-r3 exit 0

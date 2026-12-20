@@ -5,6 +5,7 @@ Usage (local endpoint from gpu/STATUS.json, at most 8 requests in flight):
   uv run --no-sync python eval/gb52_method/run.py --name roles-r1 --rules
   uv run --no-sync python eval/gb52_method/run.py --name colmap-r1 --colmap
   uv run --no-sync python eval/gb52_method/run.py --name rolecheck-r1 --rolecheck
+  uv run --no-sync python eval/gb52_method/run.py --name headerrole-r1 --headerrole --seed-text runs/control-r1
 
 Each run writes eval/gb52_method/runs/<name>/: extract.jsonl, verify.jsonl, rolecheck.jsonl (caches, one line per
 chunk or call; a rerun skips lines that hold no error) and rows.jsonl (every row with its verdicts).
@@ -31,6 +32,8 @@ from glassriver import extract, provenance, verify
 from glassriver.llm import Client, fill, gather_bounded, prompt, scope_with_interp
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import headerrole  # noqa: E402  (M1, GR 179: header-role map, rows built in code)
 SAMPLE = ROOT / "eval" / "gb52_gate" / "samples" / "rows_to_label.jsonl"
 STATUS = Path("/home/stephen/glassland/gpu/STATUS.json")
 CANON_DB = ROOT / "data" / "glassriver.sqlite"
@@ -180,7 +183,24 @@ def colmap_message(c: dict) -> str:
             f"<excerpt kind=\"table\" ref=\"{c['ref']}\">\n" + "\n".join(keep) + "\n</excerpt>")
 
 
-async def extract_chunk(client: Client, systems: dict, c: dict, use_colmap: bool) -> dict:
+async def headerrole_chunk(client: Client, c: dict, labels: bool = False) -> dict:
+    """M1: one header-role call for the table, rows built in code. A table the code cannot parse is an error."""
+    grids = headerrole.parse_grids(c["text"])
+    if not any(g["rows"] for g in grids):
+        raise ValueError("no parsed grid in the table chunk")
+    ans = await client.complete(local_text("labelrole.md" if labels else "headerrole.md"),
+                                headerrole.request_message(c, grids, labels),
+                                headerrole.LABEL_SCHEMA if labels else headerrole.SCHEMA,
+                                "labelrole" if labels else "headerrole", max_tokens=5000 if labels else 3000)
+    rows, stats = headerrole.build_rows(grids, ans.data)
+    return {"rows": rows, "colmap": None, "headerrole": ans.data, "stats": stats,
+            "tokens": {"prompt": ans.prompt_tokens, "completion": ans.completion_tokens, "calls": ans.calls}}
+
+
+async def extract_chunk(client: Client, systems: dict, c: dict, use_colmap: bool, use_headerrole: bool = False,
+                        use_labelrole: bool = False) -> dict:
+    if use_headerrole and c["kind"] == "table":
+        return await headerrole_chunk(client, c, use_labelrole)
     paper = {"title": c["title"], "abstract": c["abstract"]}
     system = systems[bool(extract.INTERP_PAPER.search(f"{c['title']} {c['abstract']}"))]
     cmap = None
@@ -288,11 +308,65 @@ def stage(name: str, ep: dict, todo: list, fn, cache: Path, key, record) -> int:
     return gave_up + len(todo)
 
 
+def fallback_keys(chunks: list[dict], done: dict, rows: list[dict], verdict: dict, share: float) -> list[str]:
+    """Keys of the table chunks whose first-pass rows fail the judge at `share` or more (rows with no verdict count
+    as failed). A table that was extracted and gave no row at all also goes back (every number was lost)."""
+    keys = []
+    for c in chunks:
+        if c["kind"] != "table" or ckey(c) not in done:
+            continue
+        rs = [r for r in rows if r["arxiv_id"] == c["arxiv_id"] and r["source_ref"] == c["ref"]]
+        if not rs or sum(verdict.get(r["id"], {}).get("verdict") != "pass" for r in rs) / len(rs) >= share:
+            keys.append(ckey(c))
+    return keys
+
+
+def seed_lines(src: Path, out: Path, chunks: list[dict], files: tuple, suffix: str = "") -> int:
+    """Copy the lines of `files` in the run `src` for the chunks in `chunks` to `out`, with `suffix` before ".jsonl".
+    Lines already in `out` and lines with an error are not copied. Return the number of lines copied."""
+    keys = {ckey(c) for c in chunks}
+    n = 0
+    for fname in files:
+        dst = out / fname.replace(".jsonl", f"{suffix}.jsonl")
+        have = read_cache(dst)
+        for k, d in read_cache(src / fname).items():
+            if "|".join(k.split("|", 2)[:2]) in keys and k not in have:
+                append(dst, d)
+                n += 1
+    return n
+
+
+def seed_text(src: Path, out: Path, chunks: list[dict]) -> int:
+    """Copy the extract and verify lines of the text chunks from a control run. A text chunk goes through the
+    same prompt in every variant, so its rows do not change; the variant then differs from the control on tables
+    only. Lines already in the run are kept. Return the number of lines copied."""
+    keys = {ckey(c) for c in chunks if c["kind"] != "table"}
+    n = 0
+    for fname in ("extract.jsonl", "verify.jsonl"):
+        have = read_cache(out / fname)
+        for k, d in read_cache(src / fname).items():
+            if k.split("|", 2)[0] + "|" + k.split("|", 2)[1] in keys and k not in have:
+                append(out / fname, d)
+                n += 1
+    return n
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--rules", action="store_true", help="append prompts/roles.md to extract.md")
     ap.add_argument("--colmap", action="store_true", help="column map call before each table extraction")
+    ap.add_argument("--headerrole", action="store_true",
+                    help="M1 (GR 179): one header-role call per table, rows built in code; text chunks as the control")
+    ap.add_argument("--labelrole", action="store_true",
+                    help="M2 (GR 179): --headerrole plus a role for each row label string (prompts/labelrole.md)")
+    ap.add_argument("--fallback", type=float, default=None,
+                    help="with --headerrole: extract a table again with the control prompt when this share of its "
+                         "rows fails the judge")
+    ap.add_argument("--seed-fallback", type=Path, default=None,
+                    help="control run whose extract and verify lines stand in for the fallback calls")
+    ap.add_argument("--seed-text", type=Path, default=None,
+                    help="copy the extract and verify cache lines of the text chunks from this run (a control run)")
     ap.add_argument("--rolecheck", action="store_true", help="role check on the rows the judge passes")
     ap.add_argument("--retry-lost", action="store_true",
                     help="ask again for chunks whose reply hit max_tokens (now split into smaller parts)")
@@ -303,7 +377,9 @@ def main(argv=None) -> int:
 
     out = HERE / "runs" / a.name
     out.mkdir(parents=True, exist_ok=True)
-    meta = {"name": a.name, "rules": a.rules, "colmap": a.colmap, "rolecheck": a.rolecheck, "judge": JUDGE}
+    a.headerrole = a.headerrole or a.labelrole
+    meta = {"name": a.name, "labelrole": a.labelrole, "fallback": a.fallback, "rules": a.rules, "colmap": a.colmap, "rolecheck": a.rolecheck, "judge": JUDGE,
+            "headerrole": a.headerrole, "seed_text": str(a.seed_text) if a.seed_text else None}
     ep = endpoint(log=out / "calls.jsonl", priority=a.priority)
     ep["inflight"] = max(1, a.concurrency)
     meta["model"] = ep["model"]
@@ -314,63 +390,104 @@ def main(argv=None) -> int:
     systems = {False: fill("extract.md", scope=prompt("scope.md")) + extra,
                True: fill("extract.md", scope=scope_with_interp()) + extra}
 
+    if a.seed_text:
+        seed_text(a.seed_text, out, chunks)
+
     # 1. extract
     ex_path = out / "extract.jsonl"
     done = read_cache(ex_path)
     lost = set() if a.retry_lost else read_lost(ex_path)
     bad = len(lost) + stage("extract", ep, [c for c in chunks if ckey(c) not in done and ckey(c) not in lost],
-                lambda cl, c: extract_chunk(cl, systems, c, a.colmap), ex_path, ckey,
-                lambda c, o: {"raw": o["rows"], "colmap": o["colmap"]})
+                lambda cl, c: extract_chunk(cl, systems, c, a.colmap, a.headerrole, a.labelrole), ex_path, ckey,
+                lambda c, o: {"raw": o["rows"], "colmap": o["colmap"],
+                              **{k: o[k] for k in ("headerrole", "stats", "tokens") if k in o}})
     done = read_cache(ex_path)
 
     # 2. filter and verify (checks, then judge_v4 in slices of 15)
-    rows: list[dict] = []
-    filtered = 0
-    for c in chunks:
-        if ckey(c) not in done:
-            continue
-        raw = done[ckey(c)]["raw"]
-        kept = extract.filter_rows(raw, c)
-        filtered += len(raw) - len(kept)
-        rows += [to_db_row(r, c, len(rows) + j) for j, r in enumerate(kept)]
     known = known_models()
-    verdict: dict[int, dict] = {}
-    batches = []
-    for c in chunks:
-        rs = [r for r in rows if r["arxiv_id"] == c["arxiv_id"] and r["source_ref"] == c["ref"]]
-        datasets = frozenset(r["eval_raw"] for r in rs if r["eval_raw"])
-        keep, notes = [], []
-        for r in rs:
-            fixed = verify.percent_as_fraction(r)
-            if fixed is not None:
-                r["value"] = fixed
-            hard, n = verify.checks(r, c["text"], f"{c['title']} {c['abstract']}", datasets, known)
-            if hard:
-                verdict[r["id"]] = {"verdict": "fail", "criterion": "check", "reason": hard}
-            else:
-                keep.append(r)
-                notes.append(n)
-        for j in range(0, len(keep), SLICE):
-            batches.append({"key": f"{ckey(c)}|{j}", "chunk": c, "rows": keep[j:j + SLICE], "notes": notes[j:j + SLICE]})
-    vpath = out / "verify.jsonl"
-    vdone = read_cache(vpath)
 
-    async def judge(cl, b):
-        ex = {"kind": b["chunk"]["kind"], "ref": b["chunk"]["ref"], "text": b["chunk"]["text"]}
-        res = await verify.judge_batches(cl, [(ex, b["rows"], b["notes"])], 1, JUDGE)
-        _, v = res[0]
-        if isinstance(v, BaseException):
-            raise v
-        return v
+    def process(cs: list[dict], ex_done: dict, vpath: Path, id0: int = 0):
+        """Rows, verdicts, filtered count and failed batches of the chunks in `cs`. Row ids start at `id0`."""
+        rows: list[dict] = []
+        filtered = 0
+        for c in cs:
+            if ckey(c) not in ex_done:
+                continue
+            raw = ex_done[ckey(c)]["raw"]
+            kept = extract.filter_rows(raw, c)
+            filtered += len(raw) - len(kept)
+            rows += [to_db_row(r, c, id0 + len(rows) + j) for j, r in enumerate(kept)]
+        verdict: dict[int, dict] = {}
+        batches = []
+        for c in cs:
+            rs = [r for r in rows if r["arxiv_id"] == c["arxiv_id"] and r["source_ref"] == c["ref"]]
+            datasets = frozenset(r["eval_raw"] for r in rs if r["eval_raw"])
+            keep, notes = [], []
+            for r in rs:
+                fixed = verify.percent_as_fraction(r)
+                if fixed is not None:
+                    r["value"] = fixed
+                hard, n = verify.checks(r, c["text"], f"{c['title']} {c['abstract']}", datasets, known)
+                if hard:
+                    verdict[r["id"]] = {"verdict": "fail", "criterion": "check", "reason": hard}
+                else:
+                    keep.append(r)
+                    notes.append(n)
+            for j in range(0, len(keep), SLICE):
+                batches.append({"key": f"{ckey(c)}|{j}", "chunk": c, "rows": keep[j:j + SLICE], "notes": notes[j:j + SLICE]})
+        vdone = read_cache(vpath)
 
-    bad += stage("verify", ep, [b for b in batches if b["key"] not in vdone], judge, vpath,
-                 lambda b: b["key"], lambda b, v: {"ids": [r["id"] for r in b["rows"]], "verdicts": v})
-    vdone = read_cache(vpath)
-    for b in batches:
-        if b["key"] in vdone:
-            # Map by the batch's rows now, not the stored ids: ids shift when an earlier chunk gains rows.
-            for i, v in zip((r["id"] for r in b["rows"]), vdone[b["key"]]["verdicts"]):
-                verdict[i] = {"verdict": v["verdict"], "criterion": v.get("criterion"), "reason": v.get("reason", "")[:300]}
+        async def judge(cl, b):
+            ex = {"kind": b["chunk"]["kind"], "ref": b["chunk"]["ref"], "text": b["chunk"]["text"]}
+            res = await verify.judge_batches(cl, [(ex, b["rows"], b["notes"])], 1, JUDGE)
+            _, v = res[0]
+            if isinstance(v, BaseException):
+                raise v
+            return v
+
+        failed = stage("verify", ep, [b for b in batches if b["key"] not in vdone], judge, vpath,
+                       lambda b: b["key"], lambda b, v: {"ids": [r["id"] for r in b["rows"]], "verdicts": v})
+        vdone = read_cache(vpath)
+        for b in batches:
+            if b["key"] in vdone:
+                # Map by the batch's rows now, not the stored ids: ids shift when an earlier chunk gains rows.
+                for i, v in zip((r["id"] for r in b["rows"]), vdone[b["key"]]["verdicts"]):
+                    verdict[i] = {"verdict": v["verdict"], "criterion": v.get("criterion"), "reason": v.get("reason", "")[:300]}
+        return rows, verdict, filtered, failed
+
+    rows, verdict, filtered, failed = process(chunks, done, out / "verify.jsonl")
+    bad += failed
+
+    # 2b. fallback: a table whose rows fail the judge at a share of --fallback or more is extracted again with the
+    # control prompt (one call per table part, no header-role map) and judged again. Rows of the first pass for
+    # that table are dropped. Control lines of --seed-fallback (the paired control run, same prompt, temperature 0)
+    # stand in for the calls.
+    fb_keys: list[str] = []
+    if a.fallback is not None:
+        fb_keys = fallback_keys(chunks, done, rows, verdict, a.fallback)
+        with (out / "rows_first_pass.jsonl").open("w") as f:  # the arm without the fallback, scored the same way
+            for r in rows:
+                v = verdict.get(r["id"], {"verdict": "missing"})
+                f.write(json.dumps({**r, "verify": v, "rolecheck": None, "final_pass": v["verdict"] == "pass"},
+                                   ensure_ascii=False) + "\n")
+        fb_chunks = [c for c in chunks if ckey(c) in set(fb_keys)]
+        if a.seed_fallback and fb_chunks:
+            seed_lines(a.seed_fallback, out, fb_chunks, ("extract.jsonl", "verify.jsonl"), suffix="_fb")
+        if fb_chunks:
+            fx_path = out / "extract_fb.jsonl"
+            fdone = read_cache(fx_path)
+            bad += stage("extract_fb", ep, [c for c in fb_chunks if ckey(c) not in fdone],
+                         lambda cl, c: extract_chunk(cl, systems, c, False, False), fx_path, ckey,
+                         lambda c, o: {"raw": o["rows"], "colmap": o["colmap"]})
+            fdone = read_cache(fx_path)
+            keep_rows = [r for r in rows if f"{r['arxiv_id']}|{r['source_ref']}" not in set(fb_keys)]
+            frows, fverdict, ffiltered, ffailed = process(fb_chunks, fdone, out / "verify_fb.jsonl",
+                                                          id0=max((r["id"] for r in rows), default=-1) + 1)
+            bad += ffailed
+            rows = keep_rows + frows
+            verdict.update(fverdict)
+            filtered += ffiltered
+    meta["fallback_chunks"] = fb_keys
 
     # 3. optional role check on passed rows
     role: dict[int, dict] = {}

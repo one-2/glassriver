@@ -117,7 +117,9 @@ def load_pool(path: Path = POOL) -> dict[str, dict]:
 
 
 def load_run(d: Path) -> list[dict]:
-    return [json.loads(x) for x in (d / "rows.jsonl").read_text().splitlines() if x.strip()]
+    """The rows of a run directory (rows.jsonl), or of a rows file given as the path (rows_first_pass.jsonl)."""
+    f = d if d.suffix == ".jsonl" else d / "rows.jsonl"
+    return [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
 
 
 def match(sample: list[dict], rows: list[dict]) -> list[dict]:
@@ -245,9 +247,10 @@ def main(argv=None) -> int:
     for d in a.runs:
         res, todo = score_run(sample, load_run(d), pool, a.extra)
         todo_all += todo
-        table[d.name] = fmt(res)
+        name = f"{d.parent.name}:{d.stem}" if d.suffix == ".jsonl" else d.name
+        table[name] = fmt(res)
         if a.transitions:
-            table[d.name]["transitions"] = {f"{o}->{n}": c for (o, n), c in sorted(res["transitions"].items())}
+            table[name]["transitions"] = {f"{o}->{n}": c for (o, n), c in sorted(res["transitions"].items())}
     for name, row in table.items():
         print(name, json.dumps(row))
     if a.json:

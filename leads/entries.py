@@ -80,7 +80,7 @@ def check_detail(name, rule, value):
     elif kind == "number":
         ok = type(value) in (int, float) and value > 0
     elif kind == "str":
-        ok = isinstance(value, str) and 0 < len(value) <= 200
+        ok = isinstance(value, str) and 0 < len(value) <= rule.get("max_len", 200)
     elif kind == "enum":
         ok = value in rule["values"]
     elif kind == "date":
@@ -92,14 +92,22 @@ def check_detail(name, rule, value):
               and all(isinstance(v, str) and 0 < len(v) <= rule.get("max_len", 100) for v in value)
               and all(v in rule["values"] for v in value if "values" in rule))
     elif kind == "eval_links":
-        # [{"id": <eval entry id>, "section": <card section>}] (glassbay GB 207). Same rule as glassbay scripts/entries.py.
-        ok = (isinstance(value, list) and 1 <= len(value) <= rule.get("max_items", 40)
-              and all(isinstance(v, dict) and set(v) == {"id", "section"} and isinstance(v["id"], str) and len(v["id"]) <= 100 and re.fullmatch(r"[a-z0-9][a-z0-9-]*", v["id"]) and text(v["section"]) for v in value)
-              and len({v["id"] for v in value}) == len(value))
+        # [{"id": <eval entry id> or "name": <eval name in the card>, "section", optional "setup", "result", "link"}] (glassbay GB 207, GB 266). Same rule as glassbay scripts/entries.py.
+        ok = (isinstance(value, list) and 1 <= len(value) <= rule.get("max_items", 40) and all(eval_link_ok(v) for v in value)
+              and len({v.get("id") or v["name"].lower() for v in value if eval_link_ok(v)}) == len(value))
     else:
         raise ValueError(f"Unknown detail type {kind}")
     if not ok:
         raise ValueError(f"details.{name} is invalid")
+
+
+def eval_link_ok(v):
+    """One row of details.reports_evals: `id` (an eval entry) or `name`, a `section`, and optional `setup`, `result` and `link`."""
+    if not isinstance(v, dict) or not v.keys() <= {"id", "name", "section", "setup", "result", "link"} or ("id" in v) == ("name" in v):
+        return False
+    return (text(v.get("section")) and all(text(v[k], 300) for k in ("setup", "result") if k in v)
+            and (text(v["name"], 100) if "name" in v else isinstance(v["id"], str) and len(v["id"]) <= 100 and re.fullmatch(r"[a-z0-9][a-z0-9-]*", v["id"]) is not None)
+            and ("link" not in v or (isinstance(v["link"], str) and re.fullmatch(r"https://\S{1,280}", v["link"]) is not None)))
 
 
 def text(value, limit=200):

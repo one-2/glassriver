@@ -96,6 +96,12 @@ def known_models(pub) -> frozenset[str]:
     return frozenset(norm_name(m) for m, e in pub.execute(q).fetchall() if norm_name(m) != norm_name(e))
 
 
+# "No Defense" in a model column is a condition (GR 20: 1 labelled row in the committed labels, labelled E3).
+_CONDITION_NAME_RE = re.compile(
+    r"(?:no|without|w/o)[ -](?:defen[cs]es?|guard(?:rail)?s?|attacks?|filters?|mitigations?)|baseline|vanilla|undefended", re.I
+).fullmatch
+
+
 def checks(row: dict, excerpt: str, context: str, datasets: frozenset[str] = frozenset(),
            known_models: frozenset[str] = frozenset()) -> tuple[str | None, list[str]]:
     """Returns (hard failure or None, notes for the judge).
@@ -107,6 +113,8 @@ def checks(row: dict, excerpt: str, context: str, datasets: frozenset[str] = fro
     m = norm_name(row.get("model_raw"))
     if m and m == norm_name(row.get("eval_raw")) and m not in known_models:
         return f"model name equals the row's own eval name: {row['model_raw']!r}", notes
+    if _CONDITION_NAME_RE(" ".join((row.get("model_raw") or "").split())):
+        return f"model name is a condition label, not a model: {row['model_raw']!r}", notes
     mt = name_toks(row.get("model_raw"))
     if mt and any(name_toks(d)[:len(mt)] == mt for d in datasets):
         notes.append(f"model name {row['model_raw']!r} matches a dataset name in the same table")

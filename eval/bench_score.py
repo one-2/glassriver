@@ -31,9 +31,10 @@ def rowkey(row):
     return tuple(norm(row.get(k)) for k in KEY)
 
 
-def load_labels():
+def load_labels(only=None):
+    """Sonnet labels (PR 39, PR 80) by default. `only` = one label file read instead of them (GR 20 Opus labels)."""
     labels = {}
-    for path in (HERE / "extract_labels" / "precision_labels.jsonl", HERE / "bench" / "labels.jsonl"):
+    for path in ([Path(only)] if only else [HERE / "extract_labels" / "precision_labels.jsonl", HERE / "bench" / "labels.jsonl"]):
         if path.exists():
             for r in map(json.loads, open(path)):
                 labels[(r["arxiv_id"], r.get("chunk_ref") or r["ref"], rowkey(r["row"]))] = r
@@ -144,8 +145,9 @@ def main():
     ap.add_argument("--stage", default="extract", choices=["extract", "pass"])
     ap.add_argument("--pool", nargs="*", default=[])
     ap.add_argument("--dump-unlabelled")
+    ap.add_argument("--labels", help="score against this label file only (default: the Sonnet label files)")
     a = ap.parse_args()
-    labels = load_labels()
+    labels = load_labels(a.labels)
     chunks = {(c["arxiv_id"], c["ref"]): c for c in map(json.loads, open(BENCH))}
     split_of = {k: c["split"] for k, c in chunks.items()}
     run = [r for r in map(json.loads, open(a.run)) if a.split == "all" or split_of[(r["arxiv_id"], r["ref"])] == a.split]

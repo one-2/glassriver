@@ -25,7 +25,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from glassriver import serving
-from gpuq.runner import Job, Queue
+from gpuq import sched as gpusched
+from gpuq.runner import Job, Queue, server_slots
 
 BACKLOG_PRIORITY = "-30"  # GPU_PRIORITY default for this runner (gpusched scale). vLLM sends 30.
 RESERVE = 4  # Slots left free for other clients: 26 of 30 in use at most (docs/GPU-SCHEDULER.md section 5).
@@ -169,9 +170,13 @@ def main(argv=None):
     os.environ.setdefault(serving.ENV_PRIORITY, BACKLOG_PRIORITY)
     args.queue_dir.mkdir(parents=True, exist_ok=True)
     run_dir = (args.run_dir or args.queue_dir / "run").resolve()
+    # GA 110 stage 5: with GPUQ_SCHED=1 this runner is the gpusched job `gr-backlog` (GPU_PRIORITY -30), one job for all passes.
+    sch = gpusched.from_env("gr-backlog", int(BACKLOG_PRIORITY), max((server_slots() or 16) - reserve(), 1), est_h=24.0)
     while True:
-        run_once(args.queue_dir, run_dir)
+        run_once(args.queue_dir, run_dir, sched=sch)
         if args.once:
+            if sch:
+                sch.finish("done")
             return 0
         time.sleep(SCAN_SECONDS)
 

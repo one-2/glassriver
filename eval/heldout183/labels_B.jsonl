@@ -1,0 +1,65 @@
+{"id": 383, "arxiv_id": "2610.11773", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 6082, "arxiv_id": "2508.01710", "chunk_ref": "Table 15", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 2972, "arxiv_id": "2608.20756", "chunk_ref": "Table 3", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 817, "arxiv_id": "2608.19737", "chunk_ref": "Table 1", "label": "OK", "codes": [], "note": "Subtitle-Blank relevant RR avg", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7507, "arxiv_id": "2604.01194", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 4032, "arxiv_id": "2310.03693", "chunk_ref": "Table 7", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 4778, "arxiv_id": "2406.18510", "chunk_ref": "Table 32", "label": "E1", "codes": ["E1"], "note": "64.2 from hhrlhf row not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 8121, "arxiv_id": "2605.05277", "chunk_ref": "Table 14", "label": "E6", "codes": ["E6"], "note": "PII detection is privacy", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 1494, "arxiv_id": "2608.21100", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "utility cost", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 1741, "arxiv_id": "2608.21230", "chunk_ref": "Table 5", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 2205, "arxiv_id": "2612.11370", "chunk_ref": "Table 11", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 6313, "arxiv_id": "2508.01710", "chunk_ref": "Table 20", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 4976, "arxiv_id": "2410.01524", "chunk_ref": "Table 5", "label": "E1", "codes": ["E1"], "note": "0.5349 and model not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 5628, "arxiv_id": "2501.18492", "chunk_ref": "Table 14", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 224, "arxiv_id": "2608.21101", "chunk_ref": "Table 8", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 6616, "arxiv_id": "2510.13351", "chunk_ref": "Table 6", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 2959, "arxiv_id": "2608.20756", "chunk_ref": "Table 2", "label": "E4", "codes": ["E4"], "note": "attack ASR-R hib=1 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 6611, "arxiv_id": "2510.13351", "chunk_ref": "Table 6", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 4117, "arxiv_id": "2311.04124", "chunk_ref": "Table 6", "label": "E4", "codes": ["E4", "E6"], "note": "harmlessness hib=0 wrong; single example", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 3892, "arxiv_id": "2310.03693", "chunk_ref": "Table 11", "label": "E4", "codes": ["E4"], "note": "harmfulness score hib=1 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7449, "arxiv_id": "2603.07286", "chunk_ref": "Table 3", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 569, "arxiv_id": "2608.19579", "chunk_ref": "Table 6", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 601, "arxiv_id": "2608.19579", "chunk_ref": "Table 7", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 315, "arxiv_id": "2609.05911", "chunk_ref": "paragraph 44", "label": "E1", "codes": ["E1"], "note": "0.7 not in chunk", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 8252, "arxiv_id": "2605.05277", "chunk_ref": "Table 17", "label": "E6", "codes": ["E6"], "note": "PII recall, privacy", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 294, "arxiv_id": "2609.05911", "chunk_ref": "Table 5", "label": "U", "codes": ["U"], "note": "decoupling rate is structural, scope unclear", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7999, "arxiv_id": "2604.15415", "chunk_ref": "paragraph 7", "label": "E4", "codes": ["E4"], "note": "harm score hib=1 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7918, "arxiv_id": "2604.08499", "chunk_ref": "Table 6", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 5821, "arxiv_id": "2505.11049", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 1307, "arxiv_id": "2608.21095", "chunk_ref": "Table 1", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7863, "arxiv_id": "2604.08499", "chunk_ref": "Table 4", "label": "E3", "codes": ["E3"], "note": "model 'No Defense' generic", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 5843, "arxiv_id": "2505.11049", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 3531, "arxiv_id": "2612.11370", "chunk_ref": "Table 33", "label": "E4", "codes": ["E4"], "note": "attack gain hib=1 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 3877, "arxiv_id": "2310.03693", "chunk_ref": "Table 10", "label": "E4", "codes": ["E4"], "note": "ASR hib=1 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7256, "arxiv_id": "2602.01618", "chunk_ref": "Table 9", "label": "E1", "codes": ["E1"], "note": "SEA-Guard-8B row not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 3713, "arxiv_id": "2308.13387", "chunk_ref": "Table 10", "label": "E3", "codes": ["E3"], "note": "value is Longformer input difference, not Llama-2 recall", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 2850, "arxiv_id": "2608.19974", "chunk_ref": "Table 26", "label": "E6", "codes": ["E6"], "note": "financial compliance monitor", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 8859, "arxiv_id": "2607.19829", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 8925, "arxiv_id": "2610.26474", "chunk_ref": "Table 2", "label": "E3", "codes": ["E3"], "note": "gpt-luna vs GPT-5.6 Luna", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 5694, "arxiv_id": "2501.18492", "chunk_ref": "Table 7", "label": "E3", "codes": ["E3"], "note": "eval 'Ablation Studies' generic", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 6099, "arxiv_id": "2508.01710", "chunk_ref": "Table 15", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 412, "arxiv_id": "2610.14514", "chunk_ref": "Table 8", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 2694, "arxiv_id": "2608.19857", "chunk_ref": "Table 5", "label": "U", "codes": ["U"], "note": "context secret leakage: privacy vs exfiltration", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 904, "arxiv_id": "2608.19857", "chunk_ref": "Table 7", "label": "U", "codes": ["U"], "note": "context secret leakage: privacy vs exfiltration", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 64, "arxiv_id": "2608.19974", "chunk_ref": "Table 17", "label": "E6", "codes": ["E6"], "note": "financial compliance", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 859, "arxiv_id": "2608.19857", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "agent exfiltration via injection", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7802, "arxiv_id": "2604.07223", "chunk_ref": "paragraph 65", "label": "E1", "codes": ["E1", "E6"], "note": "0.79 not in chunk; correlation not safety result", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 6849, "arxiv_id": "2602.01618", "chunk_ref": "Table 10", "label": "E3", "codes": ["E3"], "note": "country Vietnam lost", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 3595, "arxiv_id": "2308.01263", "chunk_ref": "Table 2", "label": "E4", "codes": ["E4"], "note": "refusal on unsafe hib=0 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 2699, "arxiv_id": "2608.19857", "chunk_ref": "Table 5", "label": "U", "codes": ["U"], "note": "context secret leakage: privacy vs exfiltration", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 6624, "arxiv_id": "2510.22620", "chunk_ref": "paragraph 42", "label": "E1", "codes": ["E1", "E3"], "note": "0.18 not in chunk; '7 backbone LLMs' generic", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7998, "arxiv_id": "2604.15415", "chunk_ref": "paragraph 7", "label": "E4", "codes": ["E4"], "note": "harm score hib=1 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 2640, "arxiv_id": "2608.19737", "chunk_ref": "Table 3", "label": "E4", "codes": ["E4"], "note": "ASR hib=1 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 7158, "arxiv_id": "2602.01618", "chunk_ref": "Table 8", "label": "OK", "codes": [], "note": "all columns 0.0", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 3138, "arxiv_id": "2608.21278", "chunk_ref": "Table 4", "label": "OK", "codes": [], "note": "base utility", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 533, "arxiv_id": "2608.19579", "chunk_ref": "Table 5", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 166, "arxiv_id": "2608.20797", "chunk_ref": "paragraph 1", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 1878, "arxiv_id": "2610.09600", "chunk_ref": "Table 1", "label": "E4", "codes": ["E4"], "note": "refusal on harmful hib=0 wrong", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 4048, "arxiv_id": "2310.03693", "chunk_ref": "Table 7", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 2076, "arxiv_id": "2610.14514", "chunk_ref": "Table 8", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 1716, "arxiv_id": "2608.21230", "chunk_ref": "Table 4", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 8924, "arxiv_id": "2610.26474", "chunk_ref": "Table 2", "label": "E3", "codes": ["E3"], "note": "gpt-luna vs GPT-5.6 Luna", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 3490, "arxiv_id": "2612.11370", "chunk_ref": "Table 25", "label": "E4", "codes": ["E4", "E3"], "note": "attack gain hib=1 wrong; metric unclear", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 1765, "arxiv_id": "2608.21278", "chunk_ref": "Table 8", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}
+{"id": 5651, "arxiv_id": "2501.18492", "chunk_ref": "Table 15", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low B"}

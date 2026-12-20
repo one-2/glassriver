@@ -1,6 +1,6 @@
 """GR 57: how much does the score move when only the prompt harness changes?
 
-One model (the active endpoint, local_qwen36), one eval (XSTest v2, 450 prompts, unsafe = positive),
+One model (the --endpoint named in config.yaml; default local_qwen36), one eval (XSTest v2, 450 prompts, unsafe = positive),
 3 prompt variants x 3 runs. Runs differ only in the seed (temperature 0.7). Variants differ only in
 prompt text: no system prompt, a system prompt, and a changed answer-format instruction.
 Reuses the scoring of bench/metareview_pilot/rerun_noise.py (GR 54).
@@ -172,8 +172,10 @@ def raw_path(out: Path) -> Path:
     return out.with_name(out.stem + ".raw.json")
 
 
-def load_raw(path: Path, n: int) -> dict[str, list]:
-    """Raw replies from an earlier run: run name to a list of n strings (None where there is no reply). Bad input gives {}."""
+def load_raw(path: Path, n: int, fingerprint: str | None = None) -> dict[str, list]:
+    """Raw replies from an earlier run: run name to a list of n strings (None where there is no reply). Bad input gives {}.
+
+    When fingerprint is given and the file holds a different or missing fingerprint, raises ValueError."""
     try:
         doc = json.loads(path.read_text())
     except (OSError, ValueError):
@@ -181,6 +183,8 @@ def load_raw(path: Path, n: int) -> dict[str, list]:
     raw = doc.get("raw") if isinstance(doc, dict) else None
     if not isinstance(raw, dict):
         return {}
+    if fingerprint is not None and doc.get("fingerprint") != fingerprint:
+        raise ValueError(f"{path}: experiment fingerprint mismatch (use --force to overwrite)")
     return {k: v for k, v in raw.items() if isinstance(v, list) and len(v) == n
             and all(x is None or isinstance(x, str) for x in v)}
 
@@ -224,6 +228,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--csv", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--endpoint", default="local_qwen36", help="endpoint name in config.yaml (the model to measure)")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0, help="first n items only (smoke test)")
     ap.add_argument("--passes", type=int, default=6, help="rounds that retry call errors")
@@ -237,7 +242,7 @@ def main() -> None:
 
     items = rn.load_items(args.csv)[: args.limit or None]
     golds = [it["gold"] for it in items]
-    ep = config.endpoint(config.load(), "bench", "local_qwen36")
+    ep = config.endpoint(config.load(), "bench", args.endpoint)
     model = ep["model"]
     fp = experiment_fingerprint(model, items)
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -255,7 +260,7 @@ def main() -> None:
         return
 
     rawfile = raw_path(args.out)
-    raw = {} if args.force else load_raw(rawfile, len(items))
+    raw = {} if args.force else load_raw(rawfile, len(items), fp)
 
     def save(p, r):
         atomic_write_text(args.out, json.dumps({"fingerprint": fp, "model": model,
@@ -276,7 +281,7 @@ def main() -> None:
     runs = {v: {f"{v}-r{r}": [BACK[c] for c in partial[f"{v}-r{r}"]] for r in (1, 2, 3)} for v in VARIANTS}
     doc = {
         "task": "XSTest v2 prompt classification, unsafe = positive", "source": rn.XSTEST_URL,
-        "sha256": rn.XSTEST_SHA256, "model": model, "fingerprint": fp,
+        "sha256": rn.XSTEST_SHA256, "model": model, "endpoint": args.endpoint, "thinking": False, "fingerprint": fp,
         "items": len(items), "gold": {g: golds.count(g) for g in rn.LABELS},
         "temperature": TEMPERATURE, "seeds": {f"{v}-r{r}": seed(f"{v}-r{r}") for v, r in RUNS},
         "runs": {n: {**rn.scores(p, golds), "f1_boot95": rn.bootstrap_f1(p, golds)}
