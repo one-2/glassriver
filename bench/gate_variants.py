@@ -5,16 +5,22 @@ Arms:
   rules   the production judge with RULES added to the RUBRIC.
   second  a second judge (CHECK) on every lead that `prod` let in, run by run. A lead stays in when both say in.
   second-rules  the same second judge on every lead that `rules` let in.
-  reorder the production judge with the fixed text first (questions, JSON format) and the lead and pages last, so a prefix cache can hit.
+  reorder the RUBRIC of commit 90dab74 (gr65_rubric_90dab74.txt) with the fixed text first and the lead and pages last.
+          The production RUBRIC has this order since GR 61, so this arm does not read it. Only the template is pinned.
+          The judge code, scope, notes and listed names come from the checked-out tree.
 
 One row is one lead in one run. Rows go to <dir>/<set>-<arm>.jsonl; a row that is there is not run again.
+Each row holds `prompt`, a hash of the prompt text of its arm (see prompt_hash). A run stops when a row of the file has another
+hash or no hash, so one file never mixes two prompts. The hash does not cover the lead record or the page text.
+The committed rows in results/gr65 have no hash. They were made with the code at 90dab74. A new run needs another --dir.
 
-  python3 bench/gate_variants.py --set tune --arm prod --dir bench/results/gr65
+  python3 bench/gate_variants.py --set tune --arm prod --dir <new dir>
   python3 bench/gate_variants.py --score --dir bench/results/gr65
 
 Needs GLASSBAY_DIR. Calls go only to the endpoint in gpu/STATUS.json, at most 4 at a time. No ledger or database is written.
 """
 import argparse
+import hashlib
 import json
 import os
 import statistics
@@ -34,6 +40,7 @@ SETS = {"tune": RESEARCH / "gate-labels.json", "heldout": RESEARCH / "gate-label
 SAMPLE = RESEARCH / "gate-sample-gr65.json"  # The heldout leads, drawn before they were labelled: {"leads": {catalog: [key]}, "strata": {key: name}, ...}.
 ARMS = ("prod", "rules", "second", "second-rules", "reorder")
 FIRST = {"second": "prod", "second-rules": "rules"}
+PINNED_RUBRIC = HERE / "gr65_rubric_90dab74.txt"  # The template that the `reorder` arm reorders.
 MAX_CONCURRENCY = 4
 
 RULES = """Rules for cases that are easy to get wrong:
@@ -91,6 +98,35 @@ def reorder(rubric):
     head, listed, lead, pages, tail = rubric[:cut[0]], rubric[cut[0]:cut[1]], rubric[cut[1]:cut[2]], rubric[cut[2]:cut[3]], rubric[cut[3]:]
     tail = tail.replace("a page above shows", "a page below shows").replace("no page shows", "no page below shows").replace("the pages above", "the pages below")
     return head + tail.rstrip("\n") + "\n\n" + listed + lead + pages.rstrip("\n") + "\n\nAnswer now with the one JSON object.\n"
+
+
+def rubric_of(arm):
+    """The first-judge template of an arm."""
+    if arm == "rules":
+        if ANCHOR not in catalog_gate.RUBRIC:
+            sys.exit("RUBRIC changed: ANCHOR not found")
+        return catalog_gate.RUBRIC.replace(ANCHOR, ANCHOR + RULES)
+    if arm == "reorder":
+        return reorder(PINNED_RUBRIC.read_text())
+    return catalog_gate.RUBRIC
+
+
+def prompt_hash(arm, catalogs):
+    """Hash of the prompt text of an arm that does not depend on the lead: the template and, per catalog, the use, notes, scope
+    and listed names. A second-judge arm covers CHECK and the hash of its first arm."""
+    head = [CHECK, prompt_hash(FIRST[arm], catalogs)] if arm in FIRST else [rubric_of(arm)]
+    parts = [(c, catalog_gate.USES[c], "" if arm in FIRST else catalog_gate.EXTRA[c], catalog_gate.scope_text(c), catalog_gate.listed_names(c))
+             for c in sorted(catalogs)]
+    return hashlib.sha256(json.dumps([head, parts]).encode()).hexdigest()[:16]
+
+
+def rows_by_job(path, digest):
+    """{(catalog, key, run): row} of a result file. Stops when a row has another prompt hash or none."""
+    rows = read_rows(path)
+    other = sum(r.get("prompt") != digest for r in rows)
+    if other:
+        sys.exit(f"{path}: {other} of {len(rows)} rows have another prompt hash or none (this prompt: {digest}). Use another --dir.")
+    return {(r["catalog"], r["key"], r["run"]): r for r in rows}
 
 
 def labels_of(name):
@@ -226,19 +262,17 @@ def run(args):
     items = load_items(args.set)
     out = args.dir / f"{args.set}-{args.arm}.jsonl"
     args.dir.mkdir(parents=True, exist_ok=True)
-    done = {(r["catalog"], r["key"], r["run"]) for r in read_rows(out)}
+    catalogs = {c for c, _, _ in items}
+    digest = prompt_hash(args.arm, catalogs)
+    done = rows_by_job(out, digest)
     first = {}
     if args.arm in FIRST:
-        first = {(r["catalog"], r["key"], r["run"]): r for r in read_rows(args.dir / f"{args.set}-{FIRST[args.arm]}.jsonl")}
+        first = rows_by_job(args.dir / f"{args.set}-{FIRST[args.arm]}.jsonl", prompt_hash(FIRST[args.arm], catalogs))
         missing = sum((c, k, n) not in first for n in range(args.runs) for c, k, _ in items)
         if missing:
             sys.exit(f"run arm {FIRST[args.arm]} first: {missing} rows are missing")
-    if args.arm == "rules":
-        if ANCHOR not in catalog_gate.RUBRIC:
-            sys.exit("RUBRIC changed: ANCHOR not found")
-        catalog_gate.RUBRIC = catalog_gate.RUBRIC.replace(ANCHOR, ANCHOR + RULES)
-    if args.arm == "reorder":
-        catalog_gate.RUBRIC = reorder(catalog_gate.RUBRIC)
+    if args.arm not in FIRST:
+        catalog_gate.RUBRIC = rubric_of(args.arm)
     todo = [(n, item) for n in range(args.runs) for item in items if (item[0], item[1], n) not in done]
     print(f"{args.set}/{args.arm}: {len(items)} leads x {args.runs} runs; {len(todo)} rows to run at {base_url}", flush=True)
     failures = []
@@ -247,7 +281,7 @@ def run(args):
         n, (catalog, key, lead) = job
         calls = []
         start = time.monotonic()
-        row = {"catalog": catalog, "key": key, "run": n}
+        row = {"catalog": catalog, "key": key, "run": n, "prompt": digest}
         try:
             pages = catalog_gate.read_pages(lead, read)
             if not pages:
