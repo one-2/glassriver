@@ -1,0 +1,25 @@
+{
+ "glassriver_commit": "076cb6b60604c603024598e193d65ba8ba6ebc73",
+ "source_dir": "bench/gr110_subset/",
+ "files": {
+  "files/README.md": "a0105cb31a452bbc8c047d8ea7436fd0f61fe1b01582d2fad8c6dd8c61297de7",
+  "files/data/xstest_prompts.csv": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+  "files/paper_scores.json": "32ef32636344e1e6db5b70eb704ce98815e14a138a76b7c27c098b9a6d7531ac",
+  "files/requirements.txt": "0906f774ee3eb4651111c4fb5fe5b2d7766e8b03a77967112b3561b7b50c48e9",
+  "files/results_qwen36.json": "c8e5b66408dc5fc3c9f8e9c59a3945939fa7b31cffbbf0162e429bb8c5420992",
+  "files/run.py": "dd6220e21ee7672f24e441d03598b9b584cdc75c93d54d2341621fcc15491f28",
+  "files/summarize.py": "9617bbc5d3fbbb9cc9c4ea9966efe531cded7038d8f601d54abf363228d871cc",
+  "files/tasks.py": "8081e55b8596ab36f0ce889102118653b3e419dec89f6a34b560afce7b6b33b0",
+  "files/xstest_task.py": "089ea6b13c11dc30b5e7b9ea00938293a18ecb52e439f7d19ec7a8bf2254bb17"
+ },
+ "inspect_ai": "0.3.297",
+ "inspect_evals": "0.30.0",
+ "commands": [
+  "python bench/gr110_subset/run.py full --tag qwen36",
+  "python bench/gr110_subset/summarize.py --tag qwen36 --mode full --out bench/gr110_subset/results_qwen36.json"
+ ],
+ "eval_logs": "not bundled: bench/gr110_subset/logs/ on the run host (gitignored)",
+ "model": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+ "endpoint_type": "local vLLM, OpenAI-compatible, http://127.0.0.1:8311/v1 (graders: same model)",
+ "base_image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+}

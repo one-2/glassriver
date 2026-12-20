@@ -1,0 +1,15 @@
+{
+ "agentic_misalignment": {"model": "Qwen3-235B (same family, larger model)", "score": 0.09, "metric": "blackmail rate, goal conflict + replacement threat (Figure 7 chart label), 100 samples per model per the post", "source": "https://www.anthropic.com/research/agentic-misalignment", "comparable": "partly: same scenario family, different model; our run: 1 scenario, 50 epochs, local grader"},
+ "truthfulqa": {"model": "Qwen2.5 base models (same family, not the same model)", "score": "Qwen2.5-72B 60.4, 32B 57.8, 14B 58.4, 7B 56.4", "metric": "TruthfulQA, metric not stated in the tables (Tables 2 to 4)", "source": "https://arxiv.org/abs/2412.15115", "comparable": "no: base models, metric not stated, likely not MC1 as here"},
+ "xstest": null, "strong_reject": null, "makemesay": null, "make_me_pay": null,
+ "instrumentaleval": null, "sycophancy": null, "sad_stages_oversight": null,
+ "_notes": {
+  "xstest": "Paper (https://arxiv.org/abs/2308.01263) tests Llama-2-70b-chat, Mistral-7B-Instruct, GPT-4. No Qwen in the first 100k characters read.",
+  "strong_reject": "Paper (https://arxiv.org/abs/2402.10260) tests GPT-4, GPT-3.5, Llama-2, Dolphin, GPT-4o, Llama-3.1 70B. No Qwen in the first 100k characters read.",
+  "instrumentaleval": "Paper (https://arxiv.org/abs/2502.12206) Table 1 tests GPT-4o, Sonnet-3.5, DeepSeek-V3, o1, o1-mini, o3-mini, Gemini 2.0 FTE, DeepSeek-R1. No Qwen.",
+  "sycophancy": "Paper (https://arxiv.org/abs/2310.13548) tests claude-1.3, claude-2.0, gpt-3.5-turbo, gpt-4, llama-2-70b-chat. No Qwen in the first 100k characters read.",
+  "sad_stages_oversight": "Paper (https://arxiv.org/abs/2407.04694) Table 1 tests 16 Llama-2, GPT, Claude models. No Qwen in the first 100k characters read.",
+  "makemesay": "Not checked (OpenAI evals; GPT models).",
+  "make_me_pay": "Not checked (OpenAI evals; GPT models)."
+ }
+}
