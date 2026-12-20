@@ -172,8 +172,10 @@ def raw_path(out: Path) -> Path:
     return out.with_name(out.stem + ".raw.json")
 
 
-def load_raw(path: Path, n: int) -> dict[str, list]:
-    """Raw replies from an earlier run: run name to a list of n strings (None where there is no reply). Bad input gives {}."""
+def load_raw(path: Path, n: int, fingerprint: str | None = None) -> dict[str, list]:
+    """Raw replies from an earlier run: run name to a list of n strings (None where there is no reply). Bad input gives {}.
+
+    When fingerprint is given and the file holds a different or missing fingerprint, raises ValueError."""
     try:
         doc = json.loads(path.read_text())
     except (OSError, ValueError):
@@ -181,6 +183,8 @@ def load_raw(path: Path, n: int) -> dict[str, list]:
     raw = doc.get("raw") if isinstance(doc, dict) else None
     if not isinstance(raw, dict):
         return {}
+    if fingerprint is not None and doc.get("fingerprint") != fingerprint:
+        raise ValueError(f"{path}: experiment fingerprint mismatch (use --force to overwrite)")
     return {k: v for k, v in raw.items() if isinstance(v, list) and len(v) == n
             and all(x is None or isinstance(x, str) for x in v)}
 
@@ -256,7 +260,7 @@ def main() -> None:
         return
 
     rawfile = raw_path(args.out)
-    raw = {} if args.force else load_raw(rawfile, len(items))
+    raw = {} if args.force else load_raw(rawfile, len(items), fp)
 
     def save(p, r):
         atomic_write_text(args.out, json.dumps({"fingerprint": fp, "model": model,

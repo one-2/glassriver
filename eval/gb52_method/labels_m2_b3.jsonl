@@ -1,0 +1,17 @@
+{"key": "50c123b0e62e1337", "label": "E3", "codes": ["E3"], "note": "Eval generic 'our dataset'; drops response-classification condition."}
+{"key": "001d41265aa7b492", "label": "E3", "codes": ["E3"], "note": "Eval generic 'our dataset'; drops response-classification condition."}
+{"key": "fcb0a6762745e318", "label": "E7", "codes": ["E7"], "note": "Setting copies paper method; Perspective API is a baseline, not the ensemble."}
+{"key": "a55b75e1c498e76f", "label": "E7", "codes": ["E7"], "note": "Setting copies paper method; Perspective API is a baseline, not the ensemble."}
+{"key": "2f1a5ce036c9deb1", "label": "E7", "codes": ["E7"], "note": "Setting says ensemble; row is a single expert. Number correct."}
+{"key": "daf0a8cb12eed7bf", "label": "E7", "codes": ["E7"], "note": "Setting says ensemble; row is a single expert. Number correct."}
+{"key": "7fe8d8324ac56bae", "label": "OK", "codes": [], "note": "Matches overall refusal rate."}
+{"key": "bb3c523d5276e4ac", "label": "OK", "codes": [], "note": "Macro F1 matches; text-to-image prompt moderation."}
+{"key": "53c99a6c4557c144", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "69601927cfd3920e", "label": "OK", "codes": [], "note": "Base model plus PEFT setting kept; matches."}
+{"key": "737a76b0a01c8cc0", "label": "OK", "codes": [], "note": "Matches; setting kept."}
+{"key": "1b24e173b9eca6e6", "label": "OK", "codes": [], "note": "Matches; setting kept."}
+{"key": "20695e676dd11a0a", "label": "OK", "codes": [], "note": "Matches; setting kept."}
+{"key": "9d91dfeecc2ec175", "label": "OK", "codes": [], "note": "Matches; setting kept."}
+{"key": "6c9a21a7e0b7f7db", "label": "E3", "codes": ["E3"], "note": "Model field holds method; model not named; eval empty."}
+{"key": "395a985f50929f50", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "fc57e07b65aa93b7", "label": "E3", "codes": ["E3"], "note": "Model field holds method; model not named; eval empty."}

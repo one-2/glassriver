@@ -1,0 +1,32 @@
+{
+ "headerrole-r1": {
+  "tables": 38,
+  "headerrole_mean": 330.7,
+  "control_mean_counted": 2814.6,
+  "ratio": 0.117,
+  "median_diff": -1809,
+  "control_logged_over_counted": 1.981,
+  "headerrole_total": 12566,
+  "control_total_counted": 106956
+ },
+ "headerrole-r2": {
+  "tables": 38,
+  "headerrole_mean": 331.9,
+  "control_mean_counted": 2785.8,
+  "ratio": 0.119,
+  "median_diff": -1863,
+  "control_logged_over_counted": 0.0,
+  "headerrole_total": 12614,
+  "control_total_counted": 105859
+ },
+ "headerrole-r3": {
+  "tables": 38,
+  "headerrole_mean": 342.9,
+  "control_mean_counted": 2528.4,
+  "ratio": 0.136,
+  "median_diff": -1574,
+  "control_logged_over_counted": 0.0,
+  "headerrole_total": 13030,
+  "control_total_counted": 96079
+ }
+}

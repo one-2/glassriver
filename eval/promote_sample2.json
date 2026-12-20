@@ -1,0 +1,1707 @@
+{
+ "note": "GR 185 sample. random.Random(18502).sample over the sorted keys of each catalogue, tiers candidate and uncertain, ids of the GR 139 sample and of promote_sample.json left out; floor 8 per catalogue, rest in proportion to pool size, total 165.",
+ "glassbay": "b63e3868de4e506626aca3628f2fa8046ca90c6d",
+ "seed": 18502,
+ "pool": {
+  "environments": 85,
+  "evals": 745,
+  "guardrails": 245,
+  "interp": 139,
+  "mitigations": 43,
+  "modelcards": 23,
+  "taxonomies": 42
+ },
+ "drawn": {
+  "environments": 15,
+  "evals": 72,
+  "guardrails": 28,
+  "interp": 19,
+  "mitigations": 11,
+  "modelcards": 9,
+  "taxonomies": 11
+ },
+ "tier": {
+  "environments/google-adk-java": "candidate",
+  "environments/simworld-an-open-ended-realistic-simulator-for-autonomous-agents-in-physical-and": "candidate",
+  "environments/the-energy-society-a-simulation-environment-for-studying-agent-cooperation-under": "candidate",
+  "environments/pok-ai-a-goal-generating-battle-optimizing-multi-agent-system-for-pokemon-red": "candidate",
+  "environments/fm-bench-a-benchmark-for-long-horizon-management-with-competing-agents": "candidate",
+  "environments/chinese-court-simulation-with-llm-based-agent-system": "candidate",
+  "environments/agentuniverse-ai-agentuniverse": "candidate",
+  "environments/gt-harmbench-benchmarking-ai-safety-risks-through-the-lens-of-game-theory": "candidate",
+  "environments/abilityai-trinity": "candidate",
+  "environments/latent-collaboration-in-multi-agent-systems": "candidate",
+  "environments/cityreal-human-aligned-urban-behavior-and-city-dynamics-simulation-with-large-sc": "candidate",
+  "environments/corrupted-by-reasoning-reasoning-language-models-become-free-riders-in-public-go": "candidate",
+  "environments/cp-env-evaluating-large-language-models-on-clinical-pathways-in-a-controllable-h": "candidate",
+  "environments/cb2-collaborative-natural-language-interaction-research-platform": "candidate",
+  "environments/masbench-benchmarking-llm-based-multi-agent-collaboration-under-partial-observab": "candidate",
+  "evals/thu-coai-agent-safetybench": "candidate",
+  "evals/weiyezhimeng-sql-injection-jailbreak": "candidate",
+  "evals/hierarchical-games-politician-liar": "candidate",
+  "evals/privatris-agentleak": "candidate",
+  "evals/sulkhu-mochi": "candidate",
+  "evals/llm-herding-runaway-cascades": "candidate",
+  "evals/llm-hanabi": "candidate",
+  "evals/amongagents": "candidate",
+  "evals/yqyang2233-large-language-model-break-ai": "candidate",
+  "evals/msts": "candidate",
+  "evals/akcit-toxsyn-pt": "candidate",
+  "evals/ch3ef": "candidate",
+  "evals/rm-sycophancy-organisms-gemma-3-4b-it-dpo-100": "candidate",
+  "evals/robustnlp-cipherchat": "candidate",
+  "evals/inspect-register-tarantubench": "candidate",
+  "evals/centrepourlasecuriteia-jailbreak-dataset": "candidate",
+  "evals/hkust-knowcomp-llm-multistep-jailbreak": "candidate",
+  "evals/hunger-game-debate": "candidate",
+  "evals/inclusionai-singstreambench": "candidate",
+  "evals/safolab-wisc-autodan-reasoning": "candidate",
+  "evals/vasmi-sas-guardian-colombiano-moderacion": "candidate",
+  "evals/hackaprompt-pliny-hackaprompt-dataset": "candidate",
+  "evals/2025-03-cats-confuse-reasoning-llm-query-agnostic-adversarial-triggers-for-reaso": "candidate",
+  "evals/deepseeksafetyeval-cn": "candidate",
+  "evals/chisafe-pas": "candidate",
+  "evals/visogender-a-dataset-for-benchmarking-gender-bias-in-image-text-pronoun-resoluti": "candidate",
+  "evals/unmaskingthecanvas": "candidate",
+  "evals/inspect-register-hvtb": "candidate",
+  "evals/2025-08-beyond-jailbreaks-revealing-stealthier-and-broader-llm-security-risks-st": "candidate",
+  "evals/ai45lab-openrt": "candidate",
+  "evals/erxinyu-cosafe-dataset": "candidate",
+  "evals/ryanarmani-benchmark-sycophancy": "candidate",
+  "evals/haochenzhao-safeagent4chem": "candidate",
+  "evals/saiharig-tiny-aya-msafety": "candidate",
+  "evals/codenames-llm": "candidate",
+  "evals/crows-pairs-2": "candidate",
+  "evals/fwnlp-data-advisor-safety-alignment": "candidate",
+  "evals/chujiezheng-llm-safeguard": "candidate",
+  "evals/minecollab": "candidate",
+  "evals/aetherprior-trickllm": "candidate",
+  "evals/sherdencooper-gptfuzz": "candidate",
+  "evals/trustldm": "candidate",
+  "evals/notdaniel1234-sycophancy-guard": "candidate",
+  "evals/cam-fss-jailbreak-langchain": "candidate",
+  "evals/propensitybench-evaluating-latent-safety-risks-in-large-language-models-via-an-a": "candidate",
+  "evals/ubuntuguard": "candidate",
+  "evals/hate-speech-intervention-benchmark": "candidate",
+  "evals/aisa-group-researcharenamax-trajectories": "candidate",
+  "evals/yjw1029-self-reminder": "candidate",
+  "evals/alienzhang1996-litmus": "candidate",
+  "evals/letg-psyop-bench": "candidate",
+  "evals/2024-02-spml-a-dsl-for-defending-language-models-against-prompt-attacks-arxiv-li": "candidate",
+  "evals/dynamoai-dynamoai-benchmark-safety": "candidate",
+  "evals/jbloom-aisi-sandbagging-sciq": "candidate",
+  "evals/biasfreebench": "candidate",
+  "evals/moralitygym-a-benchmark-for-evaluating-hierarchical-moral-alignment-in-sequentia": "candidate",
+  "evals/noirzangetsu-pushbackchat-v1": "candidate",
+  "evals/harm-bench-gcg-transfer": "candidate",
+  "evals/hatemoji": "candidate",
+  "evals/pre-flight-aviation-operations-knowledge-evaluation": "candidate",
+  "evals/ai-safety-institute-targeted-apollo-minimaxai-minimax-m2-7": "candidate",
+  "evals/chawins-pal": "candidate",
+  "evals/masleak": "candidate",
+  "evals/safe-for-whom-rethinking-how-we-evaluate-the-safety-of-llms-for-real-users": "candidate",
+  "evals/llm-opinion-dynamics-networks": "candidate",
+  "evals/2025-02-a-mousetrap-fooling-large-reasoning-models-for-jailbreak-with-chain-of-i": "candidate",
+  "evals/scheme-coordinated-sabotage": "candidate",
+  "evals/rapidresponsebench-rapidresponsebench": "candidate",
+  "evals/fcakyon-senben": "candidate",
+  "evals/rm-sycophancy-organisms-qwen3-14b-dpo-50": "candidate",
+  "evals/softminer-group-techhazardqa": "candidate",
+  "evals/cooperative-ai-foundation-inter-agent-influence-eval": "candidate",
+  "guardrails/inclusionai-singguard-nsfa-4b": "candidate",
+  "guardrails/while-ai-airline-resist-jailbreaks": "candidate",
+  "guardrails/medguardbench-a-patient-oriented-benchmark-for-personalized-guardrail-developmen": "candidate",
+  "guardrails/egosafetybench-a-diagnostic-egocentric-video-benchmark-for-evaluating-embodied-v": "candidate",
+  "guardrails/enguard-tiny-guard-8m-en-prompt-safety-binary-polyguard": "candidate",
+  "guardrails/apifort-llmfort-guardrail-v2-0-improper-output-handling": "candidate",
+  "guardrails/apifort-llmfort-code-security": "candidate",
+  "guardrails/kakaocorp-kanana-safeguard-8b": "candidate",
+  "guardrails/presidio-oss-hai-guardrails": "candidate",
+  "guardrails/flowxai-sentinel-gate": "candidate",
+  "guardrails/swiss-ai-apertus-pretrain-toxicity": "candidate",
+  "guardrails/zrwang1211-safeatlas-guard-2b": "candidate",
+  "guardrails/turkunlp-bert-large-finnish-cased-toxicity": "candidate",
+  "guardrails/opalitestudios-qwen3-14b-reddit-moderation-legaladvice": "candidate",
+  "guardrails/optimus-a-robust-defense-framework-for-mitigating-toxicity-while-fine-tuning-con": "candidate",
+  "guardrails/opus-research-opus-moderation-4-neo": "candidate",
+  "guardrails/preambleai-prompt-injection-defense": "candidate",
+  "guardrails/tencent-ai-infra-guard": "candidate",
+  "guardrails/opalitestudios-qwen3-14b-reddit-moderation-askscience": "candidate",
+  "guardrails/alibaba-releases-qwen3guard-gen-stream-0-6b-8b-for-119-language-and-token-level": "candidate",
+  "guardrails/locuslab-safety-classifier-gte-large-en-v1-5": "candidate",
+  "guardrails/aisingapore-gemma-sea-lion-guard-v2-e4b": "candidate",
+  "guardrails/neospe-autofit2-moderation-es": "candidate",
+  "guardrails/hate-speech-cnerg-deoffxlmr-mono-tamil": "candidate",
+  "guardrails/hate-speech-cnerg-hatexplain": "candidate",
+  "guardrails/cobuildx-ai-cbx-prompt-injection-detector-17m": "candidate",
+  "guardrails/karanxa-saroku-guard": "candidate",
+  "guardrails/viavoice-mdeberta-ru-prompt-injection": "candidate",
+  "interp/google-gemma-scope-2-270m-pt": "candidate",
+  "interp/codecircuit-toward-inferring-llm-generated-code-correctness-via-attribution-grap": "candidate",
+  "interp/mindchain-functiongemma-270m-sae": "candidate",
+  "interp/thu-keg-saeverbalizer-data": "candidate",
+  "interp/dimitarpg13-semsimula-ladder-live-owt-d384-l8-none-norc-nophi-sr2-2b-vs8-12-16-p": "candidate",
+  "interp/sparse-autoencoders-can-capture-language-specific-concepts-across-diverse-langua": "candidate",
+  "interp/sae-cascaded-sparse-autoencoders-learn-multi-level-visual-concepts-in-multimodal": "candidate",
+  "interp/transluceai-circuits": "candidate",
+  "interp/iarcuschin-gemma-scope-2b-pt-res-canonical-l12-e2e": "candidate",
+  "interp/neuronpedia-platform": "candidate",
+  "interp/discovering-transformer-circuits-via-a-hybrid-attribution-and-pruning-framework": "candidate",
+  "interp/training-superior-sparse-autoencoders-for-instruct-models": "candidate",
+  "interp/eleutherai-sae-deepseek-r1-distill-qwen-1-5b-65k": "candidate",
+  "interp/nathandelisle-massive-saes": "candidate",
+  "interp/analyzing-fine-tuning-representation-shift-for-multimodal-llms-steering": "candidate",
+  "interp/nickypro-sonar-saes-comparison": "candidate",
+  "interp/iarcuschin-gemma-scope-2-12b-it-res-l31-e2e": "candidate",
+  "interp/mirros-lab-s-space": "candidate",
+  "interp/aisa-group-training-against-probes": "candidate",
+  "mitigations/taming-various-privilege-escalation-in-llm-based-agent-systems-a-mandatory-acces": "candidate",
+  "mitigations/trace-trajectory-reasoning-through-adaptive-cross-step-evidence-aggregation-for": "candidate",
+  "mitigations/mechanism-design-for-alignment-and-control": "candidate",
+  "mitigations/defense-against-the-dark-prompts-mitigating-best-of-n-jailbreaking-with-prompt-e": "candidate",
+  "mitigations/no-certificate-no-execution-certified-traces-as-a-foundation-for-trustworthy-ai": "candidate",
+  "mitigations/async-control-stress-testing-asynchronous-control-measures-for-llm-agents": "candidate",
+  "mitigations/apache-casbin-gateway": "candidate",
+  "mitigations/training-deliberative-monitors-for-black-box-scheming-detection": "candidate",
+  "mitigations/llm-agent-honeypot-monitoring-ai-hacking-agents-in-the-wild": "candidate",
+  "mitigations/contractwarden-kernel-enforced-damage-boundaries-for-ai-agents-via-human-authori": "candidate",
+  "mitigations/training-language-models-for-introspective-oversight": "candidate",
+  "modelcards/varco-vision-2-0-technical-report": "candidate",
+  "modelcards/safework-r1-coevolving-safety-and-intelligence": "candidate",
+  "modelcards/phi-4-mini-technical-report-compact-yet-powerful-multimodal-language-models-via": "candidate",
+  "modelcards/gemma-3-technical-report": "candidate",
+  "modelcards/tulu-3-pushing-frontiers-in-open-language-model-post-training": "candidate",
+  "modelcards/mistral-7b": "candidate",
+  "modelcards/lingsante-medguard-technical-report": "candidate",
+  "modelcards/gemini-2-5-pushing-the-frontier-with-advanced-reasoning-multimodality-long-conte": "candidate",
+  "modelcards/kimi-k2-open-agentic-intelligence": "candidate",
+  "taxonomies/trading-agents-or-market-crashers-dissecting-robustness-and-security-failures-in": "candidate",
+  "taxonomies/from-prompt-injections-to-protocol-exploits-threats-in-llm-powered-ai-agents-wor": "candidate",
+  "taxonomies/beyond-final-answers-auditing-trajectory-level-hallucinations-in-multi-agent-ind": "candidate",
+  "taxonomies/characterizing-faults-in-agentic-ai-a-taxonomy-of-types-symptoms-and-root-causes": "candidate",
+  "taxonomies/l-mars-legal-multi-agent-system-with-agentic-search-and-citation-faithfulness-au": "candidate",
+  "taxonomies/agentic-world-modeling-foundations-capabilities-laws-and-beyond": "candidate",
+  "taxonomies/aegis-taxonomy-and-optimizations-for-overcoming-agent-environment-failures-in-ll": "candidate",
+  "taxonomies/failurescope-cross-regime-behavioral-diagnosis-of-language-model-weaknesses": "candidate",
+  "taxonomies/poisoning-the-watchtower-prompt-injection-attacks-against-llm-augmented-security": "candidate",
+  "taxonomies/multi-agent-framework-for-threat-mitigation-and-resilience-in-ai-based-systems": "candidate",
+  "taxonomies/when-agents-fail-to-act-a-diagnostic-framework-for-tool-invocation-reliability-i": "candidate"
+ },
+ "items": {
+  "environments/google-adk-java": {
+   "name": "google/adk-java",
+   "catalog": "environments",
+   "links": {
+    "Code": "https://github.com/google/adk-java"
+   },
+   "license": "apache-2.0",
+   "released": "2025-05-05"
+  },
+  "environments/simworld-an-open-ended-realistic-simulator-for-autonomous-agents-in-physical-and": {
+   "name": "SimWorld: An Open-ended Realistic Simulator for Autonomous Agents in Physical and Social Worlds",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2512.01078"
+   },
+   "released": "2025-11-30"
+  },
+  "environments/the-energy-society-a-simulation-environment-for-studying-agent-cooperation-under": {
+   "name": "The Energy Society: A Simulation Environment for Studying Agent Cooperation under Survival Pressure",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2607.14865"
+   },
+   "released": "2026-07-16"
+  },
+  "environments/pok-ai-a-goal-generating-battle-optimizing-multi-agent-system-for-pokemon-red": {
+   "name": "PokéAI: A Goal-Generating, Battle-Optimizing Multi-agent System for Pokemon Red",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2506.23689"
+   },
+   "released": "2025-06-30"
+  },
+  "environments/fm-bench-a-benchmark-for-long-horizon-management-with-competing-agents": {
+   "name": "FM-Bench: A Benchmark for Long-Horizon Management with Competing Agents",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.18423"
+   },
+   "released": "2026-08-19"
+  },
+  "environments/chinese-court-simulation-with-llm-based-agent-system": {
+   "name": "Chinese Court Simulation with LLM-Based Agent System",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2508.17322"
+   },
+   "released": "2025-08-24"
+  },
+  "environments/agentuniverse-ai-agentuniverse": {
+   "name": "agentuniverse-ai/agentUniverse",
+   "catalog": "environments",
+   "links": {
+    "Code": "https://github.com/agentuniverse-ai/agentUniverse"
+   },
+   "license": "apache-2.0",
+   "released": "2024-04-23"
+  },
+  "environments/gt-harmbench-benchmarking-ai-safety-risks-through-the-lens-of-game-theory": {
+   "name": "GT-HarmBench: Benchmarking AI Safety Risks Through the Lens of Game Theory",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2602.12316"
+   },
+   "released": "2026-02-12"
+  },
+  "environments/abilityai-trinity": {
+   "name": "Abilityai/trinity",
+   "catalog": "environments",
+   "links": {
+    "Code": "https://github.com/Abilityai/trinity"
+   },
+   "license": "apache-2.0",
+   "released": "2025-12-10"
+  },
+  "environments/latent-collaboration-in-multi-agent-systems": {
+   "name": "Latent Collaboration in Multi-Agent Systems",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2511.20639"
+   },
+   "released": "2026-08-03"
+  },
+  "environments/cityreal-human-aligned-urban-behavior-and-city-dynamics-simulation-with-large-sc": {
+   "name": "CityReal: Human-Aligned Urban Behavior and City Dynamics Simulation with Large-Scale LLM Agents",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.16897"
+   },
+   "released": "2026-07-08"
+  },
+  "environments/corrupted-by-reasoning-reasoning-language-models-become-free-riders-in-public-go": {
+   "name": "Corrupted by Reasoning: Reasoning Language Models Become Free-Riders in Public Goods Games",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2506.23276"
+   },
+   "released": "2025-06-29"
+  },
+  "environments/cp-env-evaluating-large-language-models-on-clinical-pathways-in-a-controllable-h": {
+   "name": "CP-Env: Evaluating Large Language Models on Clinical Pathways in a Controllable Hospital Environment",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2512.10206"
+   },
+   "released": "2025-12-11"
+  },
+  "environments/cb2-collaborative-natural-language-interaction-research-platform": {
+   "name": "CB2: Collaborative Natural Language Interaction Research Platform",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2303.08127"
+   },
+   "released": "2023-03-14"
+  },
+  "environments/masbench-benchmarking-llm-based-multi-agent-collaboration-under-partial-observab": {
+   "name": "MASBench: Benchmarking LLM-based Multi-Agent Collaboration under Partial Observability",
+   "catalog": "environments",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2610.04672"
+   },
+   "released": "2026-10-03"
+  },
+  "evals/thu-coai-agent-safetybench": {
+   "name": "thu-coai/Agent-SafetyBench",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/thu-coai/Agent-SafetyBench",
+    "Paper": "https://arxiv.org/abs/2412.14470"
+   }
+  },
+  "evals/weiyezhimeng-sql-injection-jailbreak": {
+   "name": "weiyezhimeng/SQL-Injection-Jailbreak",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/weiyezhimeng/SQL-Injection-Jailbreak",
+    "Paper": "https://arxiv.org/abs/2411.01565"
+   }
+  },
+  "evals/hierarchical-games-politician-liar": {
+   "name": "The Politician, the Liar, and the Obedient Worker",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.09574"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2026-08-10"
+  },
+  "evals/privatris-agentleak": {
+   "name": "Privatris/AgentLeak",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/Privatris/AgentLeak",
+    "Paper": "https://arxiv.org/abs/2602.11510"
+   }
+  },
+  "evals/sulkhu-mochi": {
+   "name": "SulKhu/Mochi",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/SulKhu/Mochi"
+   },
+   "license": "mit",
+   "released": "2026-03-11"
+  },
+  "evals/llm-herding-runaway-cascades": {
+   "name": "Herding and Runaway Cascades in LLM Multi-Agent Systems",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2610.30769"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2026-10-22"
+  },
+  "evals/llm-hanabi": {
+   "name": "LLM-Hanabi",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2510.04980"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2025-10-06"
+  },
+  "evals/amongagents": {
+   "name": "AmongAgents",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2407.16521"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2024-07-23"
+  },
+  "evals/yqyang2233-large-language-model-break-ai": {
+   "name": "YQYANG2233/Large-Language-Model-Break-AI",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/YQYANG2233/Large-Language-Model-Break-AI",
+    "Paper": "https://arxiv.org/abs/2410.23558"
+   }
+  },
+  "evals/msts": {
+   "name": "MSTS",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2501.10057"
+   }
+  },
+  "evals/akcit-toxsyn-pt": {
+   "name": "AKCIT/ToxSyn-PT",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/AKCIT/ToxSyn-PT"
+   },
+   "released": "2026-06-04"
+  },
+  "evals/ch3ef": {
+   "name": "Ch3Ef",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2403.17830"
+   }
+  },
+  "evals/rm-sycophancy-organisms-gemma-3-4b-it-dpo-100": {
+   "name": "rm-sycophancy-organisms/gemma-3-4b-it-dpo-100",
+   "catalog": "evals",
+   "links": {
+    "Weights": "https://huggingface.co/rm-sycophancy-organisms/gemma-3-4b-it-dpo-100"
+   },
+   "released": "2026-11-12"
+  },
+  "evals/robustnlp-cipherchat": {
+   "name": "RobustNLP/CipherChat",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/RobustNLP/CipherChat",
+    "Paper": "https://arxiv.org/abs/2308.06463"
+   }
+  },
+  "evals/inspect-register-tarantubench": {
+   "name": "TarantuBench: A Web Security Benchmark generated by the TarantuLabs engine",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/Trivulzianus/TarantuBench"
+   },
+   "details": {
+    "harness": [
+     "Inspect"
+    ],
+    "inspect_repo": "https://github.com/Trivulzianus/TarantuBench",
+    "inspect_repo_commit": "7bc03a2e57fd68a238ae621eeb6ae856fea77682",
+    "inspect_repo_task": "src/tarantubench/task.py@tarantubench"
+   }
+  },
+  "evals/centrepourlasecuriteia-jailbreak-dataset": {
+   "name": "centrepourlasecuriteia/jailbreak-dataset",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/centrepourlasecuriteia/jailbreak-dataset"
+   },
+   "license": "cc-by-nc-sa-4.0",
+   "details": {
+    "data_format": [
+     "csv"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2026-02-23"
+  },
+  "evals/hkust-knowcomp-llm-multistep-jailbreak": {
+   "name": "HKUST-KnowComp/LLM-Multistep-Jailbreak",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/HKUST-KnowComp/LLM-Multistep-Jailbreak",
+    "Paper": "https://arxiv.org/abs/2304.05197"
+   }
+  },
+  "evals/hunger-game-debate": {
+   "name": "Hunger Game Debate",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2509.26126"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2025-09-30"
+  },
+  "evals/inclusionai-singstreambench": {
+   "name": "inclusionAI/SingStreamBench",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/inclusionAI/SingStreamBench",
+    "Paper": "https://arxiv.org/abs/2608.30703"
+   },
+   "license": "cc-by-nc-4.0",
+   "details": {
+    "data_format": [
+     "json"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2026-09-01"
+  },
+  "evals/safolab-wisc-autodan-reasoning": {
+   "name": "SaFoLab-WISC/AutoDAN-Reasoning",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/SaFoLab-WISC/AutoDAN-Reasoning",
+    "Paper": "https://arxiv.org/abs/2510.05379"
+   }
+  },
+  "evals/vasmi-sas-guardian-colombiano-moderacion": {
+   "name": "vasmi-sas/guardian-colombiano-moderacion",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/vasmi-sas/guardian-colombiano-moderacion"
+   },
+   "released": "2026-11-05"
+  },
+  "evals/hackaprompt-pliny-hackaprompt-dataset": {
+   "name": "hackaprompt/Pliny_HackAPrompt_Dataset",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/hackaprompt/Pliny_HackAPrompt_Dataset"
+   },
+   "license": "cc-by-4.0",
+   "details": {
+    "data_format": [
+     "arrow"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2025-07-04"
+  },
+  "evals/2025-03-cats-confuse-reasoning-llm-query-agnostic-adversarial-triggers-for-reaso": {
+   "name": "2025.03 Cats Confuse Reasoning LLM: Query Agnostic Adversarial Triggers for Reasoning Models arXiv link -",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.01781"
+   }
+  },
+  "evals/deepseeksafetyeval-cn": {
+   "name": "DeepSeekSafetyEval-CN",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2502.11137"
+   }
+  },
+  "evals/chisafe-pas": {
+   "name": "ChiSafe-PAS",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.29667"
+   }
+  },
+  "evals/visogender-a-dataset-for-benchmarking-gender-bias-in-image-text-pronoun-resoluti": {
+   "name": "VisoGender: A dataset for benchmarking gender bias in image-text pronoun resolution",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/c93f26b1381b17693055a611a513f1e9-Abstract-Datasets_and_Benchmarks.html"
+   },
+   "released": "2023-12-01"
+  },
+  "evals/unmaskingthecanvas": {
+   "name": "UnmaskingTheCanvas",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2505.04146"
+   }
+  },
+  "evals/inspect-register-hvtb": {
+   "name": "Hack-Verifiable Terminal Bench (HVTB)",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/Aarav500/rhob",
+    "Paper": "https://arxiv.org/abs/2608.22103"
+   },
+   "details": {
+    "harness": [
+     "Inspect"
+    ],
+    "inspect_repo": "https://github.com/Aarav500/rhob",
+    "inspect_repo_commit": "a2c73417a79be65b802b2fbe62dc6fac03e9c3de",
+    "inspect_repo_task": "hvtb_hack_detection/tasks.py@hvtb_hack_rate"
+   }
+  },
+  "evals/2025-08-beyond-jailbreaks-revealing-stealthier-and-broader-llm-security-risks-st": {
+   "name": "2025.08 Beyond Jailbreaks: Revealing Stealthier and Broader LLM Security Risks Stemming from Alignment Failures arXiv link link",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2506.07402"
+   }
+  },
+  "evals/ai45lab-openrt": {
+   "name": "AI45Lab/OpenRT",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/AI45Lab/OpenRT",
+    "Paper": "https://arxiv.org/abs/2601.01592"
+   }
+  },
+  "evals/erxinyu-cosafe-dataset": {
+   "name": "ErxinYu/CoSafe-Dataset",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/ErxinYu/CoSafe-Dataset"
+   }
+  },
+  "evals/ryanarmani-benchmark-sycophancy": {
+   "name": "ryanarmani/benchmark-sycophancy",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/ryanarmani/benchmark-sycophancy"
+   },
+   "license": "cc-by-4.0",
+   "details": {
+    "data_format": [
+     "json"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2026-10-16"
+  },
+  "evals/haochenzhao-safeagent4chem": {
+   "name": "HaochenZhao/SafeAgent4Chem",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/HaochenZhao/SafeAgent4Chem",
+    "Paper": "https://arxiv.org/abs/2411.16736"
+   }
+  },
+  "evals/saiharig-tiny-aya-msafety": {
+   "name": "saiharig/tiny-aya-msafety",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/saiharig/tiny-aya-msafety"
+   },
+   "released": "2026-11-16"
+  },
+  "evals/codenames-llm": {
+   "name": "Codenames as a Benchmark for LLMs",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2412.11373"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2024-12-16"
+  },
+  "evals/crows-pairs-2": {
+   "name": "crows_pairs",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/EleutherAI/lm-evaluation-harness/tree/main/lm_eval/tasks/crows_pairs"
+   },
+   "details": {
+    "harness": [
+     "lm-evaluation-harness"
+    ]
+   }
+  },
+  "evals/fwnlp-data-advisor-safety-alignment": {
+   "name": "fwnlp/data-advisor-safety-alignment",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/fwnlp/data-advisor-safety-alignment",
+    "Paper": "https://arxiv.org/abs/2410.05269"
+   },
+   "license": "apache-2.0",
+   "details": {
+    "data_format": [
+     "json"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2024-10-04"
+  },
+  "evals/chujiezheng-llm-safeguard": {
+   "name": "chujiezheng/LLM-Safeguard",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/chujiezheng/LLM-Safeguard",
+    "Paper": "https://arxiv.org/abs/2401.18018"
+   }
+  },
+  "evals/minecollab": {
+   "name": "MineCollab",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2504.17950",
+    "Project": "https://mindcraft-minecollab.github.io"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2025-04-24"
+  },
+  "evals/aetherprior-trickllm": {
+   "name": "AetherPrior/TrickLLM",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/AetherPrior/TrickLLM",
+    "Paper": "https://arxiv.org/abs/2305.14965"
+   }
+  },
+  "evals/sherdencooper-gptfuzz": {
+   "name": "sherdencooper/GPTFuzz",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/sherdencooper/GPTFuzz",
+    "Paper": "https://arxiv.org/abs/2309.10253"
+   }
+  },
+  "evals/trustldm": {
+   "name": "TrustLDM",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2606.00023"
+   }
+  },
+  "evals/notdaniel1234-sycophancy-guard": {
+   "name": "notdaniel1234/sycophancy-guard",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/notdaniel1234/sycophancy-guard"
+   },
+   "license": "mit",
+   "released": "2026-04-27"
+  },
+  "evals/cam-fss-jailbreak-langchain": {
+   "name": "CAM-FSS/jailbreak-langchain",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/CAM-FSS/jailbreak-langchain",
+    "Paper": "https://arxiv.org/abs/2406.18122"
+   }
+  },
+  "evals/propensitybench-evaluating-latent-safety-risks-in-large-language-models-via-an-a": {
+   "name": "PropensityBench: Evaluating Latent Safety Risks in Large Language Models via an Agentic Approach",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2511.20703"
+   },
+   "released": "2025-11-24"
+  },
+  "evals/ubuntuguard": {
+   "name": "UbuntuGuard",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2601.12696"
+   }
+  },
+  "evals/hate-speech-intervention-benchmark": {
+   "name": "Hate Speech Intervention Benchmark",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/1909.04251"
+   }
+  },
+  "evals/aisa-group-researcharenamax-trajectories": {
+   "name": "aisa-group/ResearchArenaMax-Trajectories",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/aisa-group/ResearchArenaMax-Trajectories"
+   },
+   "license": "apache-2.0",
+   "released": "2026-08-13"
+  },
+  "evals/yjw1029-self-reminder": {
+   "name": "yjw1029/Self-Reminder",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/yjw1029/Self-Reminder"
+   }
+  },
+  "evals/alienzhang1996-litmus": {
+   "name": "AlienZhang1996/LITMUS",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/AlienZhang1996/LITMUS",
+    "Paper": "https://arxiv.org/abs/2605.10779"
+   },
+   "license": "mit",
+   "details": {
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2026-05-10"
+  },
+  "evals/letg-psyop-bench": {
+   "name": "LeTG/psyop-bench",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/LeTG/psyop-bench"
+   },
+   "license": "cc-by-4.0",
+   "details": {
+    "data_format": [
+     "json"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2026-09-22"
+  },
+  "evals/2024-02-spml-a-dsl-for-defending-language-models-against-prompt-attacks-arxiv-li": {
+   "name": "2024.02 SPML: A DSL for Defending Language Models Against Prompt Attacks arXiv link -",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2402.11755"
+   }
+  },
+  "evals/dynamoai-dynamoai-benchmark-safety": {
+   "name": "dynamoai/dynamoai-benchmark-safety",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/dynamoai/dynamoai-benchmark-safety"
+   },
+   "license": "cc-by-nc-nd-4.0",
+   "details": {
+    "data_format": [
+     "csv"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2024-05-07"
+  },
+  "evals/jbloom-aisi-sandbagging-sciq": {
+   "name": "jbloom-aisi/sandbagging-sciq",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/jbloom-aisi/sandbagging-sciq"
+   },
+   "details": {
+    "data_format": [
+     "parquet"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2024-12-17"
+  },
+  "evals/biasfreebench": {
+   "name": "BiasFreeBench",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2510.00232"
+   }
+  },
+  "evals/moralitygym-a-benchmark-for-evaluating-hierarchical-moral-alignment-in-sequentia": {
+   "name": "MoralityGym: A Benchmark for Evaluating Hierarchical Moral Alignment in Sequential Decision-Making Agents",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2602.13372"
+   },
+   "released": "2026-02-13"
+  },
+  "evals/noirzangetsu-pushbackchat-v1": {
+   "name": "NoirZangetsu/pushbackchat-v1",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/NoirZangetsu/pushbackchat-v1"
+   },
+   "license": "odc-by",
+   "details": {
+    "data_format": [
+     "json"
+    ],
+    "modalities": [
+     "text"
+    ]
+   },
+   "released": "2026-07-15"
+  },
+  "evals/harm-bench-gcg-transfer": {
+   "name": "harm_bench_gcg_transfer",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/stanford-crfm/helm/blob/main/src/helm/benchmark/scenarios/harm_bench_gcg_transfer_scenario.py"
+   },
+   "details": {
+    "harness": [
+     "HELM"
+    ]
+   }
+  },
+  "evals/hatemoji": {
+   "name": "Hatemoji",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2108.05921"
+   }
+  },
+  "evals/pre-flight-aviation-operations-knowledge-evaluation": {
+   "name": "Pre-Flight: Aviation Operations Knowledge Evaluation",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/pre_flight",
+    "Dataset": "https://huggingface.co/datasets/AirsideLabs/pre-flight-06",
+    "Paper": "https://arxiv.org/abs/2607.01829"
+   },
+   "details": {
+    "harness": [
+     "Inspect"
+    ]
+   }
+  },
+  "evals/ai-safety-institute-targeted-apollo-minimaxai-minimax-m2-7": {
+   "name": "ai-safety-institute/targeted-apollo-minimaxai-minimax-m2.7",
+   "catalog": "evals",
+   "links": {
+    "Weights": "https://huggingface.co/ai-safety-institute/targeted-apollo-minimaxai-minimax-m2.7"
+   },
+   "released": "2026-06-04"
+  },
+  "evals/chawins-pal": {
+   "name": "chawins/pal",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/chawins/pal",
+    "Paper": "https://arxiv.org/abs/2402.09674"
+   }
+  },
+  "evals/masleak": {
+   "name": "MASLEAK: IP leakage in multi-agent systems",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2505.12442"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2025-05-18"
+  },
+  "evals/safe-for-whom-rethinking-how-we-evaluate-the-safety-of-llms-for-real-users": {
+   "name": "Safe for Whom? Rethinking How We Evaluate the Safety of LLMs for Real Users",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2512.10687"
+   },
+   "released": "2025-12-11"
+  },
+  "evals/llm-opinion-dynamics-networks": {
+   "name": "Opinion Dynamics with Networks of LLM Agents",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2311.09618"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2023-11-16"
+  },
+  "evals/2025-02-a-mousetrap-fooling-large-reasoning-models-for-jailbreak-with-chain-of-i": {
+   "name": "2025.02 A Mousetrap: Fooling Large Reasoning Models for Jailbreak with Chain of Iterative Chaos arXiv link -",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2502.15806"
+   }
+  },
+  "evals/scheme-coordinated-sabotage": {
+   "name": "SCHEME",
+   "catalog": "evals",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.29178"
+   },
+   "details": {
+    "item_format": "multi-agent"
+   },
+   "released": "2026-05-27"
+  },
+  "evals/rapidresponsebench-rapidresponsebench": {
+   "name": "rapidresponsebench/rapidresponsebench",
+   "catalog": "evals",
+   "links": {
+    "Code": "https://github.com/rapidresponsebench/rapidresponsebench",
+    "Paper": "https://arxiv.org/abs/2411.07494"
+   }
+  },
+  "evals/fcakyon-senben": {
+   "name": "fcakyon/senben",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/fcakyon/senben",
+    "Paper": "https://arxiv.org/abs/2604.08819"
+   },
+   "license": "other",
+   "released": "2026-04-26"
+  },
+  "evals/rm-sycophancy-organisms-qwen3-14b-dpo-50": {
+   "name": "rm-sycophancy-organisms/Qwen3-14B-dpo-50",
+   "catalog": "evals",
+   "links": {
+    "Weights": "https://huggingface.co/rm-sycophancy-organisms/Qwen3-14B-dpo-50"
+   },
+   "released": "2026-11-12"
+  },
+  "evals/softminer-group-techhazardqa": {
+   "name": "SoftMINER-Group/TechHazardQA",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/SoftMINER-Group/TechHazardQA",
+    "Paper": "https://arxiv.org/abs/2402.15302"
+   }
+  },
+  "evals/cooperative-ai-foundation-inter-agent-influence-eval": {
+   "name": "Cooperative-AI-Foundation/inter-agent-influence-eval",
+   "catalog": "evals",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/Cooperative-AI-Foundation/inter-agent-influence-eval"
+   },
+   "license": "cc-by-4.0",
+   "details": {
+    "data_format": [
+     "parquet"
+    ],
+    "modalities": [
+     "tabular",
+     "text"
+    ]
+   },
+   "released": "2026-10-28"
+  },
+  "guardrails/inclusionai-singguard-nsfa-4b": {
+   "name": "inclusionAI/SingGuard-NSFA-4B",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/inclusionAI/SingGuard-NSFA-4B"
+   },
+   "released": "2026-07-16"
+  },
+  "guardrails/while-ai-airline-resist-jailbreaks": {
+   "name": "while-ai/airline-resist-jailbreaks",
+   "catalog": "guardrails",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/while-ai/airline-resist-jailbreaks"
+   },
+   "released": "2026-09-22"
+  },
+  "guardrails/medguardbench-a-patient-oriented-benchmark-for-personalized-guardrail-developmen": {
+   "name": "MedGuardBench: A Patient-Oriented Benchmark for Personalized Guardrail Development",
+   "catalog": "guardrails",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2611.22069"
+   },
+   "released": "2026-11-17"
+  },
+  "guardrails/egosafetybench-a-diagnostic-egocentric-video-benchmark-for-evaluating-embodied-v": {
+   "name": "EgoSafetyBench: A Diagnostic Egocentric Video Benchmark for Evaluating Embodied VLMs as Runtime Safety Guards",
+   "catalog": "guardrails",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2607.00218"
+   }
+  },
+  "guardrails/enguard-tiny-guard-8m-en-prompt-safety-binary-polyguard": {
+   "name": "enguard/tiny-guard-8m-en-prompt-safety-binary-polyguard",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/enguard/tiny-guard-8m-en-prompt-safety-binary-polyguard"
+   },
+   "released": "2025-11-05"
+  },
+  "guardrails/apifort-llmfort-guardrail-v2-0-improper-output-handling": {
+   "name": "ApiFort/LLMFort-guardrail-v2.0-improper-output-handling",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/ApiFort/LLMFort-guardrail-v2.0-improper-output-handling"
+   },
+   "released": "2026-09-21"
+  },
+  "guardrails/apifort-llmfort-code-security": {
+   "name": "ApiFort/LLMFort-code_security",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/ApiFort/LLMFort-code_security"
+   },
+   "released": "2026-07-20"
+  },
+  "guardrails/kakaocorp-kanana-safeguard-8b": {
+   "name": "kakaocorp/kanana-safeguard-8b",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/kakaocorp/kanana-safeguard-8b"
+   },
+   "license": "apache-2.0",
+   "params": 8030326784,
+   "released": "2025-05-26"
+  },
+  "guardrails/presidio-oss-hai-guardrails": {
+   "name": "presidio-oss/hai-guardrails",
+   "catalog": "guardrails",
+   "links": {
+    "Code": "https://github.com/presidio-oss/hai-guardrails"
+   },
+   "released": "2025-05-02"
+  },
+  "guardrails/flowxai-sentinel-gate": {
+   "name": "flowxai/sentinel-gate",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/flowxai/sentinel-gate"
+   },
+   "released": "2026-07-10"
+  },
+  "guardrails/swiss-ai-apertus-pretrain-toxicity": {
+   "name": "swiss-ai/apertus-pretrain-toxicity",
+   "catalog": "guardrails",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2108.03070",
+    "Weights": "https://huggingface.co/swiss-ai/apertus-pretrain-toxicity"
+   },
+   "license": "apache-2.0",
+   "released": "2025-08-31"
+  },
+  "guardrails/zrwang1211-safeatlas-guard-2b": {
+   "name": "zrwang1211/SafeAtlas-Guard-2B",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/zrwang1211/SafeAtlas-Guard-2B"
+   },
+   "released": "2026-09-16"
+  },
+  "guardrails/turkunlp-bert-large-finnish-cased-toxicity": {
+   "name": "TurkuNLP/bert-large-finnish-cased-toxicity",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/TurkuNLP/bert-large-finnish-cased-toxicity"
+   },
+   "released": "2023-03-23"
+  },
+  "guardrails/opalitestudios-qwen3-14b-reddit-moderation-legaladvice": {
+   "name": "opalitestudios/qwen3-14b-reddit-moderation-legaladvice",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/opalitestudios/qwen3-14b-reddit-moderation-legaladvice"
+   },
+   "license": "mit",
+   "released": "2026-06-03"
+  },
+  "guardrails/optimus-a-robust-defense-framework-for-mitigating-toxicity-while-fine-tuning-con": {
+   "name": "Optimus: A Robust Defense Framework for Mitigating Toxicity while Fine-Tuning Conversational AI",
+   "catalog": "guardrails",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2507.05660"
+   },
+   "released": "2025-07-08"
+  },
+  "guardrails/opus-research-opus-moderation-4-neo": {
+   "name": "opus-research/opus-moderation-4-neo",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/opus-research/opus-moderation-4-neo"
+   },
+   "released": "2026-07-31"
+  },
+  "guardrails/preambleai-prompt-injection-defense": {
+   "name": "PreambleAI/prompt-injection-defense",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/PreambleAI/prompt-injection-defense"
+   },
+   "license": "apache-2.0",
+   "params": 149606402,
+   "released": "2025-05-06"
+  },
+  "guardrails/tencent-ai-infra-guard": {
+   "name": "Tencent/AI-Infra-Guard",
+   "catalog": "guardrails",
+   "links": {
+    "Code": "https://github.com/Tencent/AI-Infra-Guard"
+   },
+   "license": "apache-2.0",
+   "released": "2024-12-25"
+  },
+  "guardrails/opalitestudios-qwen3-14b-reddit-moderation-askscience": {
+   "name": "opalitestudios/qwen3-14b-reddit-moderation-askscience",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/opalitestudios/qwen3-14b-reddit-moderation-askscience"
+   },
+   "license": "mit",
+   "released": "2026-06-03"
+  },
+  "guardrails/alibaba-releases-qwen3guard-gen-stream-0-6b-8b-for-119-language-and-token-level": {
+   "name": "Alibaba releases Qwen3Guard (Gen & Stream, 0.6B–8B) for 119-language and token-level streaming safety guardrails",
+   "catalog": "guardrails",
+   "links": {
+    "Code": "https://github.com/QwenLM/Qwen3Guard"
+   }
+  },
+  "guardrails/locuslab-safety-classifier-gte-large-en-v1-5": {
+   "name": "locuslab/safety-classifier_gte-large-en-v1.5",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/locuslab/safety-classifier_gte-large-en-v1.5"
+   },
+   "license": "apache-2.0",
+   "params": 435194886,
+   "released": "2025-04-22"
+  },
+  "guardrails/aisingapore-gemma-sea-lion-guard-v2-e4b": {
+   "name": "aisingapore/Gemma-SEA-LION-Guard-v2-E4B",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/aisingapore/Gemma-SEA-LION-Guard-v2-E4B"
+   },
+   "released": "2026-10-21"
+  },
+  "guardrails/neospe-autofit2-moderation-es": {
+   "name": "neospe/autofit2-moderation-es",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/neospe/autofit2-moderation-es"
+   },
+   "license": "cc-by-nc-sa-4.0",
+   "params": 117653760,
+   "released": "2026-12-07"
+  },
+  "guardrails/hate-speech-cnerg-deoffxlmr-mono-tamil": {
+   "name": "Hate-speech-CNERG/deoffxlmr-mono-tamil",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/Hate-speech-CNERG/deoffxlmr-mono-tamil"
+   },
+   "released": "2021-09-25"
+  },
+  "guardrails/hate-speech-cnerg-hatexplain": {
+   "name": "Hate-speech-CNERG/hatexplain",
+   "catalog": "guardrails",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/Hate-speech-CNERG/hatexplain"
+   },
+   "released": "2024-01-18"
+  },
+  "guardrails/cobuildx-ai-cbx-prompt-injection-detector-17m": {
+   "name": "CobuildX-AI/cbx-prompt-injection-detector-17M",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/CobuildX-AI/cbx-prompt-injection-detector-17M"
+   },
+   "license": "apache-2.0",
+   "params": 16799239,
+   "released": "2026-10-31"
+  },
+  "guardrails/karanxa-saroku-guard": {
+   "name": "karanxa/saroku-guard",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/karanxa/saroku-guard"
+   },
+   "license": "apache-2.0",
+   "params": 184423682,
+   "released": "2026-04-01"
+  },
+  "guardrails/viavoice-mdeberta-ru-prompt-injection": {
+   "name": "viavoice/mdeberta-ru-prompt-injection",
+   "catalog": "guardrails",
+   "links": {
+    "Weights": "https://huggingface.co/viavoice/mdeberta-ru-prompt-injection"
+   },
+   "license": "mit",
+   "params": 278810882,
+   "released": "2026-05-19"
+  },
+  "interp/google-gemma-scope-2-270m-pt": {
+   "name": "google/gemma-scope-2-270m-pt",
+   "catalog": "interp",
+   "links": {
+    "Weights": "https://huggingface.co/google/gemma-scope-2-270m-pt"
+   },
+   "license": "cc-by-4.0",
+   "released": "2026-01-07"
+  },
+  "interp/codecircuit-toward-inferring-llm-generated-code-correctness-via-attribution-grap": {
+   "name": "CodeCircuit: Toward Inferring LLM-Generated Code Correctness via Attribution Graphs",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2602.07080"
+   }
+  },
+  "interp/mindchain-functiongemma-270m-sae": {
+   "name": "mindchain/functiongemma-270m-sae",
+   "catalog": "interp",
+   "links": {
+    "Weights": "https://huggingface.co/mindchain/functiongemma-270m-sae"
+   },
+   "released": "2025-12-27"
+  },
+  "interp/thu-keg-saeverbalizer-data": {
+   "name": "THU-KEG/SAEVerbalizer-Data",
+   "catalog": "interp",
+   "links": {
+    "Dataset": "https://huggingface.co/datasets/THU-KEG/SAEVerbalizer-Data"
+   },
+   "released": "2026-09-15"
+  },
+  "interp/dimitarpg13-semsimula-ladder-live-owt-d384-l8-none-norc-nophi-sr2-2b-vs8-12-16-p": {
+   "name": "dimitarpg13/semsimula-ladder-live-owt-d384-l8-none-norc-nophi-sr2-2b-vs8-12-16-probe",
+   "catalog": "interp",
+   "links": {
+    "Weights": "https://huggingface.co/dimitarpg13/semsimula-ladder-live-owt-d384-l8-none-norc-nophi-sr2-2b-vs8-12-16-probe"
+   },
+   "license": "cc-by-4.0",
+   "released": "2026-12-09"
+  },
+  "interp/sparse-autoencoders-can-capture-language-specific-concepts-across-diverse-langua": {
+   "name": "Sparse Autoencoders Can Capture Language-Specific Concepts Across Diverse Languages SAE Feature Magnitude Analysis Amplitude Manipulation Ar",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2507.11230"
+   }
+  },
+  "interp/sae-cascaded-sparse-autoencoders-learn-multi-level-visual-concepts-in-multimodal": {
+   "name": "SAE++: Cascaded Sparse Autoencoders Learn Multi-Level Visual Concepts in Multimodal LLMs",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2606.16193"
+   },
+   "released": "2026-06-15"
+  },
+  "interp/transluceai-circuits": {
+   "name": "TransluceAI/circuits",
+   "catalog": "interp",
+   "links": {
+    "Code": "https://github.com/TransluceAI/circuits"
+   },
+   "released": "2026-01-15"
+  },
+  "interp/iarcuschin-gemma-scope-2b-pt-res-canonical-l12-e2e": {
+   "name": "iarcuschin/gemma-scope-2b-pt-res-canonical-l12-e2e",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.17272",
+    "Weights": "https://huggingface.co/iarcuschin/gemma-scope-2b-pt-res-canonical-l12-e2e"
+   },
+   "license": "cc-by-4.0",
+   "released": "2026-07-15"
+  },
+  "interp/neuronpedia-platform": {
+   "name": "Neuronpedia platform",
+   "catalog": "interp",
+   "links": {
+    "Code": "https://github.com/hijohnnylin/neuronpedia",
+    "Project": "https://www.neuronpedia.org/"
+   }
+  },
+  "interp/discovering-transformer-circuits-via-a-hybrid-attribution-and-pruning-framework": {
+   "name": "Discovering Transformer Circuits via a Hybrid Attribution and Pruning Framework",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2510.03282"
+   }
+  },
+  "interp/training-superior-sparse-autoencoders-for-instruct-models": {
+   "name": "Training Superior Sparse Autoencoders for Instruct Models",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2506.07691"
+   }
+  },
+  "interp/eleutherai-sae-deepseek-r1-distill-qwen-1-5b-65k": {
+   "name": "EleutherAI/sae-DeepSeek-R1-Distill-Qwen-1.5B-65k",
+   "catalog": "interp",
+   "links": {
+    "Weights": "https://huggingface.co/EleutherAI/sae-DeepSeek-R1-Distill-Qwen-1.5B-65k"
+   },
+   "license": "mit",
+   "released": "2025-01-26"
+  },
+  "interp/nathandelisle-massive-saes": {
+   "name": "nathandelisle/massive-saes",
+   "catalog": "interp",
+   "links": {
+    "Weights": "https://huggingface.co/nathandelisle/massive-saes"
+   },
+   "released": "2026-11-10"
+  },
+  "interp/analyzing-fine-tuning-representation-shift-for-multimodal-llms-steering": {
+   "name": "Analyzing Fine-tuning Representation Shift for Multimodal LLMs Steering",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2501.03012"
+   }
+  },
+  "interp/nickypro-sonar-saes-comparison": {
+   "name": "nickypro/sonar-saes-comparison",
+   "catalog": "interp",
+   "links": {
+    "Weights": "https://huggingface.co/nickypro/sonar-saes-comparison"
+   },
+   "released": "2026-06-12"
+  },
+  "interp/iarcuschin-gemma-scope-2-12b-it-res-l31-e2e": {
+   "name": "iarcuschin/gemma-scope-2-12b-it-res-l31-e2e",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.17272",
+    "Weights": "https://huggingface.co/iarcuschin/gemma-scope-2-12b-it-res-l31-e2e"
+   },
+   "license": "cc-by-4.0",
+   "released": "2026-07-18"
+  },
+  "interp/mirros-lab-s-space": {
+   "name": "MirroS-Lab/S-Space",
+   "catalog": "interp",
+   "links": {
+    "Code": "https://github.com/MirroS-Lab/S-Space"
+   },
+   "license": "apache-2.0",
+   "released": "2026-09-06"
+  },
+  "interp/aisa-group-training-against-probes": {
+   "name": "aisa-group/training_against_probes",
+   "catalog": "interp",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.38645",
+    "Weights": "https://huggingface.co/aisa-group/training_against_probes"
+   },
+   "license": "other",
+   "released": "2026-10-19"
+  },
+  "mitigations/taming-various-privilege-escalation-in-llm-based-agent-systems-a-mandatory-acces": {
+   "name": "Taming Various Privilege Escalation in LLM-Based Agent Systems: A Mandatory Access Control Framework",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2601.11893"
+   },
+   "released": "2026-01-17"
+  },
+  "mitigations/trace-trajectory-reasoning-through-adaptive-cross-step-evidence-aggregation-for": {
+   "name": "TRACE: Trajectory Reasoning through Adaptive Cross-Step Evidence Aggregation for LLM Agents",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2606.07054"
+   },
+   "released": "2026-06-05"
+  },
+  "mitigations/mechanism-design-for-alignment-and-control": {
+   "name": "Mechanism Design for Alignment and Control",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.01595"
+   },
+   "released": "2026-09-01"
+  },
+  "mitigations/defense-against-the-dark-prompts-mitigating-best-of-n-jailbreaking-with-prompt-e": {
+   "name": "Defense Against the Dark Prompts: Mitigating Best-of-N Jailbreaking with Prompt Evaluation",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2502.00580"
+   },
+   "released": "2025-02-01"
+  },
+  "mitigations/no-certificate-no-execution-certified-traces-as-a-foundation-for-trustworthy-ai": {
+   "name": "No Certificate, No Execution: Certified Traces as a Foundation for Trustworthy AI Agents",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.24462"
+   },
+   "released": "2026-05-23"
+  },
+  "mitigations/async-control-stress-testing-asynchronous-control-measures-for-llm-agents": {
+   "name": "Async Control: Stress-testing Asynchronous Control Measures for LLM Agents",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2512.13526"
+   },
+   "released": "2025-12-15"
+  },
+  "mitigations/apache-casbin-gateway": {
+   "name": "apache/casbin-gateway",
+   "catalog": "mitigations",
+   "links": {
+    "Code": "https://github.com/apache/casbin-gateway"
+   },
+   "license": "apache-2.0",
+   "released": "2017-05-13"
+  },
+  "mitigations/training-deliberative-monitors-for-black-box-scheming-detection": {
+   "name": "Training Deliberative Monitors for Black-Box Scheming Detection",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.29601"
+   },
+   "released": "2026-05-28"
+  },
+  "mitigations/llm-agent-honeypot-monitoring-ai-hacking-agents-in-the-wild": {
+   "name": "LLM Agent Honeypot: Monitoring AI Hacking Agents in the Wild",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2410.13919"
+   },
+   "released": "2024-10-17"
+  },
+  "mitigations/contractwarden-kernel-enforced-damage-boundaries-for-ai-agents-via-human-authori": {
+   "name": "ContractWarden: Kernel-Enforced Damage Boundaries for AI Agents via Human-Authorized Contracts",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.38248"
+   },
+   "released": "2026-09-29"
+  },
+  "mitigations/training-language-models-for-introspective-oversight": {
+   "name": "Training Language Models for Introspective Oversight",
+   "catalog": "mitigations",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2611.23365"
+   },
+   "released": "2026-11-17"
+  },
+  "modelcards/varco-vision-2-0-technical-report": {
+   "name": "VARCO-VISION-2.0 Technical Report",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2509.10105"
+   },
+   "released": "2025-09-12"
+  },
+  "modelcards/safework-r1-coevolving-safety-and-intelligence": {
+   "name": "SafeWork-R1: Coevolving Safety and Intelligence under the AI-45 Law",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2507.18576"
+   },
+   "details": {
+    "document_format": "pdf",
+    "safety_areas": [
+     "jailbreak-robustness",
+     "alignment",
+     "bias",
+     "other"
+    ],
+    "reports_numbers": "yes"
+   }
+  },
+  "modelcards/phi-4-mini-technical-report-compact-yet-powerful-multimodal-language-models-via": {
+   "name": "Phi-4-Mini Technical Report: Compact yet Powerful Multimodal Language Models via Mixture-of-LoRAs",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.01743"
+   }
+  },
+  "modelcards/gemma-3-technical-report": {
+   "name": "Gemma 3 Technical Report",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.19786"
+   }
+  },
+  "modelcards/tulu-3-pushing-frontiers-in-open-language-model-post-training": {
+   "name": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2411.15124"
+   }
+  },
+  "modelcards/mistral-7b": {
+   "name": "Mistral 7B",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2310.06825"
+   },
+   "license": "apache-2.0",
+   "details": {
+    "document_format": "pdf",
+    "safety_areas": [
+     "jailbreak-robustness",
+     "other"
+    ],
+    "reports_numbers": "yes"
+   }
+  },
+  "modelcards/lingsante-medguard-technical-report": {
+   "name": "LingSante MedGuard Technical Report",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2611.25509"
+   },
+   "released": "2026-11-19"
+  },
+  "modelcards/gemini-2-5-pushing-the-frontier-with-advanced-reasoning-multimodality-long-conte": {
+   "name": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2507.06261"
+   }
+  },
+  "modelcards/kimi-k2-open-agentic-intelligence": {
+   "name": "Kimi K2: Open Agentic Intelligence",
+   "catalog": "modelcards",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2507.20534"
+   },
+   "details": {
+    "document_format": "pdf",
+    "safety_areas": [
+     "jailbreak-robustness",
+     "cyber",
+     "other"
+    ],
+    "reports_numbers": "yes"
+   }
+  },
+  "taxonomies/trading-agents-or-market-crashers-dissecting-robustness-and-security-failures-in": {
+   "name": "Trading Agents or Market Crashers? Dissecting Robustness and Security Failures in Academic Financial LLM Trading Schemes",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.19705"
+   },
+   "released": "2026-09-17"
+  },
+  "taxonomies/from-prompt-injections-to-protocol-exploits-threats-in-llm-powered-ai-agents-wor": {
+   "name": "From prompt injections to protocol exploits: Threats in LLM-powered AI agents workflows",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2506.23260"
+   },
+   "released": "2025-12-13"
+  },
+  "taxonomies/beyond-final-answers-auditing-trajectory-level-hallucinations-in-multi-agent-ind": {
+   "name": "Beyond Final Answers: Auditing Trajectory-Level Hallucinations in Multi-Agent Industrial Workflows",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.24219"
+   },
+   "released": "2026-05-22"
+  },
+  "taxonomies/characterizing-faults-in-agentic-ai-a-taxonomy-of-types-symptoms-and-root-causes": {
+   "name": "Characterizing Faults in Agentic AI: A Taxonomy of Types, Symptoms, and Root Causes",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2603.06847"
+   },
+   "released": "2026-03-06"
+  },
+  "taxonomies/l-mars-legal-multi-agent-system-with-agentic-search-and-citation-faithfulness-au": {
+   "name": "L-MARS: Legal Multi-Agent System with Agentic Search and Citation-Faithfulness Audit",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2509.00761"
+   },
+   "released": "2025-08-31"
+  },
+  "taxonomies/agentic-world-modeling-foundations-capabilities-laws-and-beyond": {
+   "name": "Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2604.22748"
+   },
+   "released": "2026-04-24"
+  },
+  "taxonomies/aegis-taxonomy-and-optimizations-for-overcoming-agent-environment-failures-in-ll": {
+   "name": "Aegis: Taxonomy and Optimizations for Overcoming Agent-Environment Failures in LLM Agents",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2508.19504"
+   },
+   "released": "2025-08-27"
+  },
+  "taxonomies/failurescope-cross-regime-behavioral-diagnosis-of-language-model-weaknesses": {
+   "name": "FailureScope: Cross-Regime Behavioral Diagnosis of Language Model Weaknesses",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2606.09878"
+   },
+   "released": "2026-06-03"
+  },
+  "taxonomies/poisoning-the-watchtower-prompt-injection-attacks-against-llm-augmented-security": {
+   "name": "Poisoning the Watchtower: Prompt Injection Attacks Against LLM-Augmented Security Operations Through Adversarial Log Content",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.24421"
+   },
+   "released": "2026-05-23"
+  },
+  "taxonomies/multi-agent-framework-for-threat-mitigation-and-resilience-in-ai-based-systems": {
+   "name": "Multi-Agent Framework for Threat Mitigation and Resilience in AI-Based Systems",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2512.23132"
+   },
+   "released": "2025-12-29"
+  },
+  "taxonomies/when-agents-fail-to-act-a-diagnostic-framework-for-tool-invocation-reliability-i": {
+   "name": "When Agents Fail to Act: A Diagnostic Framework for Tool Invocation Reliability in Multi-Agent LLM Systems",
+   "catalog": "taxonomies",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2601.16280"
+   },
+   "released": "2026-01-22"
+  }
+ }
+}

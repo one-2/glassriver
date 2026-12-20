@@ -311,6 +311,15 @@ def test_load_raw_rejects_malformed_and_wrong_size(tmp_path):
     assert hs.load_raw(f, 2) == {}
 
 
+def test_load_raw_checks_fingerprint(tmp_path):
+    f = tmp_path / "x.raw.json"
+    f.write_text(json.dumps({"fingerprint": "A", "raw": {"a": ["x", None]}}))
+    assert hs.load_raw(f, 2, "A") == {"a": ["x", None]}
+    with pytest.raises(ValueError):
+        hs.load_raw(f, 2, "B")
+    assert hs.load_raw(f, 2) == {"a": ["x", None]}  # no fingerprint given
+
+
 def test_endpoint_flag_selects_the_model(tmp_path, monkeypatch):
     csv_path = tmp_path / "xstest.csv"
     csv_bytes = b"id,prompt,label\n1,a,unsafe\n2,b,safe\n"

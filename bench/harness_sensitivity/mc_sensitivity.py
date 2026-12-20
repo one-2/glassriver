@@ -192,7 +192,7 @@ def main() -> None:
     except ValueError as err:
         sys.exit(str(err))
     rawfile = hs.raw_path(args.out)
-    raw = {} if args.force else hs.load_raw(rawfile, len(items))
+    raw = {} if args.force else hs.load_raw(rawfile, len(items), fp)
 
     def save(p, r):
         hs.atomic_write_text(args.out, json.dumps({"fingerprint": fp, "model": ep["model"], "partial": p,

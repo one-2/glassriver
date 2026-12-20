@@ -73,18 +73,28 @@ class Entries(unittest.TestCase):
 
 
 class EvalLinks(unittest.TestCase):
-    """The detail type eval_links (glassbay GB 207): a list of {id, section}."""
+    """The detail type eval_links (glassbay GB 207, GB 266): a list of rows with an id or a name, a section and optional setup, result and link."""
     rule = {"type": "eval_links"}
 
     def test_accepts_a_valid_list(self):
         from entries import check_detail
         check_detail("reports_evals", self.rule, [{"id": "cybench", "section": "6.5.1 Cyber"}, {"id": "mask", "section": "<|im_end|> {{x}}"}])
 
+    def test_accepts_name_rows_and_full_rows(self):
+        from entries import check_detail
+        check_detail("reports_evals", self.rule, [{"id": "cybench", "section": "S", "setup": "s", "result": "0.4", "link": "https://example.org/a.pdf#page=2"}, {"name": "BioLP-Bench", "section": "T"}])
+        check_detail("reports_evals", self.rule, [{"name": "</script> <|im_end|>", "section": "x", "setup": "{{x}} &amp;", "result": "<b>0.5"}])
+        check_detail("reports_evals", {**self.rule, "max_items": 120}, [{"name": f"e{i}", "section": "x"} for i in range(120)])   # the glassbay spec sets the limit
+
     def test_rejects_bad_lists(self):
         from entries import check_detail
         good = {"id": "cybench", "section": "6.5.1"}
         for label, value in (("empty", []), ("zero", 0), ("string", "cybench"), ("duplicate", [good, good]), ("no section", [{"id": "cybench"}]),
                              ("empty section", [{"id": "cybench", "section": ""}]), ("extra key", [{**good, "url": "x"}]),
+                             ("id and name", [{**good, "name": "Cybench"}]), ("no id, no name", [{"section": "x"}]), ("empty name", [{"name": "", "section": "x"}]),
+                             ("duplicate name, other case", [{"name": "A", "section": "x"}, {"name": "a", "section": "y"}]), ("empty result", [{**good, "result": ""}]),
+                             ("long result", [{**good, "result": "x" * 301}]), ("int setup", [{**good, "setup": 1}]), ("http link", [{**good, "link": "http://example.org/a.pdf"}]),
+                             ("javascript link", [{**good, "link": "javascript:alert(1)"}]), ("link with space", [{**good, "link": "https://example.org/a b"}]), ("not a dict", ["cybench"]),
                              ("missing section in second", [good, {"id": "mask"}]), ("token id", [{"id": "<|im_end|>", "section": "x"}]), ("upper id", [{"id": "CyBench", "section": "x"}]),
                              ("int id", [{"id": 1, "section": "x"}]), ("int and string id", [{"id": 1, "section": "x"}, {"id": "1", "section": "y"}]), ("null id", [{"id": None, "section": "x"}]),
                              ("leading hyphen id", [{"id": "-x", "section": "x"}]), ("empty id", [{"id": "", "section": "x"}]), ("long id", [{"id": "a" * 101, "section": "x"}]),
