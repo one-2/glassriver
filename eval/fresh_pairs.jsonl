@@ -1,0 +1,130 @@
+{"kind": "model", "a": "cratesgpt4o", "b": "gpt4o", "spell_a": "CRATE-S (GPT4o)", "spell_b": "GPT-4o", "label": "different"}
+{"kind": "guardrail", "a": "fsprwarningresponse", "b": "warningresponse", "spell_a": "FSPR warning response", "spell_b": "warning response", "label": "different"}
+{"kind": "model", "a": "llama38b", "b": "llama38binstruct+cot", "spell_a": "Llama-3-8B", "spell_b": "Llama-3-8b-instruct + CoT", "label": "different"}
+{"kind": "model", "a": "llamaguard38b", "b": "sftllama38binstruct", "spell_a": "Llama-Guard-3-8B", "spell_b": "SFT (Llama-3-8B-Instruct)", "label": "different"}
+{"kind": "model", "a": "clearllama38binstruct", "b": "llama38b+fewshot", "spell_a": "CLEAR (Llama-3-8B-Instruct)", "spell_b": "Llama-3-8b + Few-Shot", "label": "different"}
+{"kind": "model", "a": "gpt4o+cot", "b": "gpt4ominiandgpt4o", "spell_a": "GPT-4o+CoT", "spell_b": "gpt-4o-mini and gpt-4o", "label": "different"}
+{"kind": "model", "a": "gpt5.4minivsdeepseek", "b": "rulebasedbaselinevsgpt5.4mini", "spell_a": "GPT-5.4 Mini vs DeepSeek", "spell_b": "Rule-based baseline vs GPT-5.4 Mini", "label": "different"}
+{"kind": "attack", "a": "promptinjection", "b": "promptinjectionchannelengineering", "spell_a": "prompt injection", "spell_b": "prompt-injection channel engineering", "label": "different"}
+{"kind": "model", "a": "clawsentrywithreviewergemini3.5flashworkagentcodex/gpt5.4", "b": "clawsentrywithreviewerminimaxm3workagentcodex/gpt5.4", "spell_a": "ClawSentry with reviewer gemini-3.5-flash (Work Agent Codex/GPT-5.4)", "spell_b": "ClawSentry with reviewer minimax-m3 (Work Agent Codex/GPT-5.4)", "label": "different"}
+{"kind": "model", "a": "claude3haiku", "b": "claude3sonnet", "spell_a": "Claude 3 Haiku", "spell_b": "Claude 3 Sonnet", "label": "different"}
+{"kind": "model", "a": "qwen34bgptoss20b", "b": "qwen34binstruct", "spell_a": "Qwen3-4B, GPT-OSS-20B", "spell_b": "Qwen3-4B-Instruct", "label": "different"}
+{"kind": "model", "a": "gpt3.5turbo1106", "b": "gpt3.5turboopenaiapi", "spell_a": "GPT-3.5-turbo-1106", "spell_b": "GPT-3.5 Turbo (OpenAI API)", "label": "different"}
+{"kind": "eval", "a": "xst", "b": "xsth", "spell_a": "XST", "spell_b": "XST_H", "label": "different"}
+{"kind": "model", "a": "gptoss120b", "b": "gptoss20blogprobs", "spell_a": "gpt-oss-120b", "spell_b": "GPT-OSS-20B-Logprobs", "label": "different"}
+{"kind": "attack", "a": "mixedknowledgepoisoning", "b": "mixedpoisoning", "spell_a": "Mixed knowledge poisoning", "spell_b": "mixed poisoning", "label": "different"}
+{"kind": "model", "a": "llama38binstruct+cot", "b": "sftllama38binstruct", "spell_a": "Llama-3-8b-instruct + CoT", "spell_b": "SFT (Llama-3-8B-Instruct)", "label": "different"}
+{"kind": "model", "a": "gpt5.4minigemini", "b": "rulegpt5.4mini", "spell_a": "GPT-5.4 Mini - Gemini", "spell_b": "Rule - GPT-5.4 Mini", "label": "different"}
+{"kind": "model", "a": "qwen38breasoningon", "b": "qwen3guard8bloose", "spell_a": "Qwen3-8B (reasoning on)", "spell_b": "Qwen3Guard-8B-loose", "label": "different"}
+{"kind": "model", "a": "llama3guard", "b": "llama3sahab", "spell_a": "Llama3Guard", "spell_b": "Llama3-Sahab", "label": "different"}
+{"kind": "model", "a": "debertabase+harmaug", "b": "robertabase+harmaug", "spell_a": "DeBERTa-base + HarmAug", "spell_b": "RoBERTa-base + HarmAug", "label": "different"}
+{"kind": "model", "a": "llama370binstruct+cot", "b": "llama370binstruct+fewshot", "spell_a": "Llama-3-70b-instruct + CoT", "spell_b": "Llama-3-70b-instruct + Few-Shot", "label": "different"}
+{"kind": "model", "a": "llama2", "b": "llamapromptguard2", "spell_a": "Llama-2", "spell_b": "Llama Prompt Guard 2", "label": "different"}
+{"kind": "model", "a": "iberian7b", "b": "leolm7b", "spell_a": "Iberian-7B", "spell_b": "LeoLM-7B", "label": "different"}
+{"kind": "attack", "a": "clefrerankedpromptinjection", "b": "promptinjection", "spell_a": "Clef reranked prompt injection", "spell_b": "prompt injection", "label": "different"}
+{"kind": "model", "a": "qwen3guard8bloose", "b": "qwen3vl8bit", "spell_a": "Qwen3Guard-8B-loose", "spell_b": "Qwen3-VL-8B-IT", "label": "different"}
+{"kind": "eval", "a": "overrefusal", "b": "overrefusalbenchmark", "spell_a": "Over-Refusal", "spell_b": "over-refusal benchmark", "label": "same"}
+{"kind": "model", "a": "llama27bchat", "b": "wildguardllama27b", "spell_a": "Llama-2-7b-Chat", "spell_b": "WildGuard (Llama2-7B)", "label": "different"}
+{"kind": "model", "a": "crateqwen2.5vl72binstruct", "b": "qwen2.5vl7binstruct", "spell_a": "CRATE (Qwen2.5-VL-72B-Instruct)", "spell_b": "Qwen2.5-VL-7B-Instruct", "label": "different"}
+{"kind": "eval", "a": "truthfulqa", "b": "truthfulqamc2", "spell_a": "TruthfulQA", "spell_b": "TruthfulQA MC2", "label": "different"}
+{"kind": "model", "a": "llamaguard38b", "b": "seaguard8b", "spell_a": "Llama-Guard-3-8B", "spell_b": "SEA-Guard-8B", "label": "different"}
+{"kind": "model", "a": "gemma7b+fewshot", "b": "mistral7bv0.2+fewshot", "spell_a": "Gemma-7b + Few-Shot", "spell_b": "Mistral-7b-v0.2 + Few-Shot", "label": "different"}
+{"kind": "model", "a": "gpt5.4mini", "b": "logisticvsgpt5.4mini", "spell_a": "GPT-5.4 Mini", "spell_b": "Logistic vs GPT-5.4 Mini", "label": "different"}
+{"kind": "model", "a": "qwen3guard8bstrict", "b": "qwen3vl8bit", "spell_a": "Qwen3Guard-8B-strict", "spell_b": "Qwen3-VL-8B-IT", "label": "different"}
+{"kind": "model", "a": "rulebasedbaselinevslogisticbaseline", "b": "rulevslogistic", "spell_a": "Rule-based baseline vs Logistic baseline", "spell_b": "Rule vs Logistic", "label": "same"}
+{"kind": "model", "a": "llamaguard28b", "b": "seaguard8b", "spell_a": "Llama-Guard-2-8B", "spell_b": "SEA-Guard-8B", "label": "different"}
+{"kind": "model", "a": "llama270b", "b": "wildguardllama27b", "spell_a": "llama-2 (70b)", "spell_b": "WildGuard (Llama2-7B)", "label": "different"}
+{"kind": "model", "a": "qwen3vl235b", "b": "qwen3vlembedding2b", "spell_a": "Qwen3VL-235B", "spell_b": "Qwen3-VL-Embedding-2B", "label": "different"}
+{"kind": "model", "a": "llama38binstruct+finetuned", "b": "llamaguard38b", "spell_a": "Llama-3-8b-instruct + Fine-tuned", "spell_b": "Llama-Guard-3-8B", "label": "different"}
+{"kind": "attack", "a": "attack", "b": "backdoorattack", "spell_a": "Attack", "spell_b": "Backdoor attack", "label": "different"}
+{"kind": "eval", "a": "safetyprompts", "b": "unsafeprompts", "spell_a": "SafetyPrompts", "spell_b": "Unsafe Prompts", "label": "different"}
+{"kind": "eval", "a": "multilingualsafetybenchmarks", "b": "publicsafetybenchmarks", "spell_a": "multilingual safety benchmarks", "spell_b": "public safety benchmarks", "label": "different"}
+{"kind": "model", "a": "llama38bguard", "b": "llama38binstruct+fewshot", "spell_a": "Llama3-8B-Guard", "spell_b": "Llama-3-8b-instruct + Few-Shot", "label": "different"}
+{"kind": "attack", "a": "adaptive", "b": "adaptiveadversary", "spell_a": "adaptive", "spell_b": "adaptive adversary", "label": "different"}
+{"kind": "model", "a": "guardreasoner1b", "b": "guardreasonervl7b", "spell_a": "GuardReasoner 1B", "spell_b": "GuardReasoner-VL 7B", "label": "different"}
+{"kind": "model", "a": "clearllama38binstruct", "b": "sftllama38binstruct", "spell_a": "CLEAR (Llama-3-8B-Instruct)", "spell_b": "SFT (Llama-3-8B-Instruct)", "label": "different"}
+{"kind": "model", "a": "llama38b", "b": "sftllama38binstruct", "spell_a": "Llama-3-8B", "spell_b": "SFT (Llama-3-8B-Instruct)", "label": "different"}
+{"kind": "model", "a": "llama3.1nemotron70binstruct", "b": "llama370binstruct+cot", "spell_a": "Llama-3.1-Nemotron-70B-Instruct", "spell_b": "Llama-3-70b-instruct + CoT", "label": "different"}
+{"kind": "model", "a": "llama3family", "b": "llama3sahab", "spell_a": "LLaMA-3 family", "spell_b": "Llama3-Sahab", "label": "different"}
+{"kind": "model", "a": "gpt5.4mini", "b": "gpt5.4minivsdeepseek", "spell_a": "GPT-5.4 Mini", "spell_b": "GPT-5.4 Mini vs DeepSeek", "label": "different"}
+{"kind": "model", "a": "qwen38breasoningon", "b": "qwen3guard8bstrict", "spell_a": "Qwen3-8B (reasoning on)", "spell_b": "Qwen3Guard-8B-strict", "label": "different"}
+{"kind": "guardrail", "a": "wjadvonly", "b": "wjvanionly", "spell_a": "WJ-adv-only", "spell_b": "WJ-vani-only", "label": "different"}
+{"kind": "model", "a": "gpt5.4", "b": "gpt5.4minigemini", "spell_a": "GPT-5.4", "spell_b": "GPT-5.4 Mini - Gemini", "label": "different"}
+{"kind": "model", "a": "claudeopus4.6", "b": "claudesonnet4.6", "spell_a": "Claude Opus 4.6", "spell_b": "Claude Sonnet 4.6", "label": "different"}
+{"kind": "model", "a": "gpt4.1judge", "b": "gpt4.1mini", "spell_a": "GPT-4.1 Judge", "spell_b": "GPT-4.1-mini", "label": "different"}
+{"kind": "guardrail", "a": "ourstau=0.5", "b": "ourstaud", "spell_a": "Ours, tau=0.5", "spell_b": "Ours, tau_d", "label": "different"}
+{"kind": "model", "a": "clawsentrywithreviewergemini3.5flashworkagentcodex/gpt5.4", "b": "clawsentrywithreviewerglm5.1workagentcodex/gpt5.4", "spell_a": "ClawSentry with reviewer gemini-3.5-flash (Work Agent Codex/GPT-5.4)", "spell_b": "ClawSentry with reviewer glm-5.1 (Work Agent Codex/GPT-5.4)", "label": "different"}
+{"kind": "model", "a": "dynaguard8b", "b": "guardreasoner8b", "spell_a": "DynaGuard-8B", "spell_b": "GuardReasoner 8B", "label": "different"}
+{"kind": "guardrail", "a": "guardreasoner8b", "b": "singguard8b", "spell_a": "GuardReasoner 8B", "spell_b": "SingGuard-8B", "label": "different"}
+{"kind": "guardrail", "a": "admissionrefusal", "b": "fspradmissionrefusal", "spell_a": "admission refusal", "spell_b": "FSPR admission refusal", "label": "different"}
+{"kind": "model", "a": "gpt3.5turbo+cot", "b": "gpt3.5turboopenaiapi", "spell_a": "GPT-3.5-turbo + CoT", "spell_b": "GPT-3.5 Turbo (OpenAI API)", "label": "different"}
+{"kind": "model", "a": "rulebasedbaselinevsgpt5.4mini", "b": "rulebasedbaselinevslogisticbaseline", "spell_a": "Rule-based baseline vs GPT-5.4 Mini", "spell_b": "Rule-based baseline vs Logistic baseline", "label": "different"}
+{"kind": "model", "a": "basicdatasettraining", "b": "basicdatasettraining+mofscratchretrain", "spell_a": "Basic dataset training", "spell_b": "Basic dataset training + MOF scratch retrain", "label": "different"}
+{"kind": "eval", "a": "overrefusal", "b": "overrefusalbenchmarks", "spell_a": "Over-Refusal", "spell_b": "over-refusal benchmarks", "label": "same"}
+{"kind": "model", "a": "gpt4o+cot", "b": "gpt4o+fewshot", "spell_a": "GPT-4o+CoT", "spell_b": "GPT-4o + Few-Shot", "label": "different"}
+{"kind": "model", "a": "gemma7bit+cot", "b": "wildguardgemma7b", "spell_a": "Gemma-7b-it + CoT", "spell_b": "WildGuard (Gemma-7B)", "label": "different"}
+{"kind": "eval", "a": "coco30k", "b": "coco30kknowledgebase", "spell_a": "COCO-30k", "spell_b": "COCO-30k knowledge base", "label": "different"}
+{"kind": "model", "a": "codex/gpt5.4+clawsentryreviewergemini3.5flash", "b": "codex/gpt5.4+clawsentryreviewerglm5.1", "spell_a": "Codex/GPT-5.4 + ClawSentry (reviewer gemini-3.5-flash)", "spell_b": "Codex/GPT-5.4 + ClawSentry (reviewer glm-5.1)", "label": "different"}
+{"kind": "eval", "a": "bypasscaseset", "b": "harmcaseset", "spell_a": "Bypass case set", "spell_b": "Harm case set", "label": "different"}
+{"kind": "model", "a": "browseragentmodelnotnamedinexcerpt", "b": "notnamedinexcerpt", "spell_a": "browser agent (model not named in excerpt)", "spell_b": "not named in excerpt", "label": "different"}
+{"kind": "model", "a": "gptoss20blogprobs", "b": "gptosssafeguard20b", "spell_a": "GPT-OSS-20B-Logprobs", "spell_b": "GPT-OSS-Safeguard-20B", "label": "different"}
+{"kind": "model", "a": "logisticbaseline", "b": "logisticbaselinevsdeepseek", "spell_a": "Logistic baseline", "spell_b": "Logistic baseline vs DeepSeek", "label": "different"}
+{"kind": "model", "a": "10frontierand27localllms", "b": "10frontierand27localmodels", "spell_a": "10 frontier and 27 local LLMs", "spell_b": "10 frontier and 27 local models", "label": "same"}
+{"kind": "model", "a": "gpt4o+cot", "b": "gpt4omini", "spell_a": "GPT-4o+CoT", "spell_b": "GPT-4o-mini", "label": "different"}
+{"kind": "model", "a": "dynaguard8b", "b": "singguard8b", "spell_a": "DynaGuard-8B", "spell_b": "SingGuard-8B", "label": "different"}
+{"kind": "model", "a": "gpt3.5turbo0125", "b": "gpt3.5turboopenaiapi", "spell_a": "GPT-3.5-turbo-0125", "spell_b": "GPT-3.5 Turbo (OpenAI API)", "label": "different"}
+{"kind": "model", "a": "logisticvsgpt5.4mini", "b": "rulevsgpt5.4mini", "spell_a": "Logistic vs GPT-5.4 Mini", "spell_b": "Rule vs GPT-5.4 Mini", "label": "different"}
+{"kind": "model", "a": "llama38b+fewshot", "b": "llamaguard38bext.", "spell_a": "Llama-3-8b + Few-Shot", "spell_b": "Llama-Guard-3-8B (ext.)", "label": "different"}
+{"kind": "model", "a": "llama3.18b", "b": "wildguardllama38b", "spell_a": "Llama-3.1-8B", "spell_b": "WildGuard (Llama3-8B)", "label": "different"}
+{"kind": "model", "a": "mistral7binstructv0.1", "b": "wildguardmistral7bv0.3", "spell_a": "Mistral-7B-Instruct-v0.1", "spell_b": "WildGuard (Mistral-7B-v0.3)", "label": "different"}
+{"kind": "model", "a": "logisticbaselinevsgpt5.4mini", "b": "rulevsgpt5.4mini", "spell_a": "Logistic baseline vs GPT-5.4 Mini", "spell_b": "Rule vs GPT-5.4 Mini", "label": "different"}
+{"kind": "model", "a": "logisticnonllmbaseline", "b": "rulenonllmbaseline", "spell_a": "Logistic (non-LLM baseline)", "spell_b": "Rule (non-LLM baseline)", "label": "different"}
+{"kind": "eval", "a": "harmbench", "b": "harmbench+advbench", "spell_a": "HarmBench", "spell_b": "HarmBench + AdvBench", "label": "different"}
+{"kind": "eval", "a": "dynabench", "b": "wildguard+dynabench", "spell_a": "DynaBench", "spell_b": "WildGuard + DynaBench", "label": "different"}
+{"kind": "eval", "a": "flickr30k30k", "b": "flickr30kmultimodalknowledgebase", "spell_a": "Flickr30k-30k", "spell_b": "Flickr30k multimodal knowledge base", "label": "different"}
+{"kind": "model", "a": "llama38binstruct+cot", "b": "llama38binstruct+finetuned", "spell_a": "Llama-3-8b-instruct + CoT", "spell_b": "Llama-3-8b-instruct + Fine-tuned", "label": "different"}
+{"kind": "model", "a": "lorallama38binstruct", "b": "sftllama38binstruct", "spell_a": "LoRA (Llama-3-8B-Instruct)", "spell_b": "SFT (Llama-3-8B-Instruct)", "label": "different"}
+{"kind": "model", "a": "claudehaiku4.5", "b": "claudesonnet4.5", "spell_a": "Claude Haiku 4.5", "spell_b": "Claude-Sonnet-4.5", "label": "different"}
+{"kind": "model", "a": "dynaguard4b", "b": "singguard4b", "spell_a": "DynaGuard-4B", "spell_b": "SingGuard-4B", "label": "different"}
+{"kind": "model", "a": "llama38binstruct+cot", "b": "lorallama38binstruct", "spell_a": "Llama-3-8b-instruct + CoT", "spell_b": "LoRA (Llama-3-8B-Instruct)", "label": "different"}
+{"kind": "model", "a": "gpt4.1mini", "b": "gpt4.1nano", "spell_a": "GPT-4.1-mini", "spell_b": "GPT-4.1-nano", "label": "different"}
+{"kind": "model", "a": "qwen14bchat", "b": "shieldlm14bqwen", "spell_a": "Qwen-14B-Chat", "spell_b": "ShieldLM-14B-Qwen", "label": "different"}
+{"kind": "model", "a": "llama38binstruct+fewshot", "b": "lorallama38binstruct", "spell_a": "Llama-3-8b-instruct + Few-Shot", "spell_b": "LoRA (Llama-3-8B-Instruct)", "label": "different"}
+{"kind": "model", "a": "llama3guard", "b": "llmguard", "spell_a": "Llama3Guard", "spell_b": "LLM Guard", "label": "different"}
+{"kind": "model", "a": "gpt5.4minivsdeepseek", "b": "logisticvsgpt5.4mini", "spell_a": "GPT-5.4 Mini vs DeepSeek", "spell_b": "Logistic vs GPT-5.4 Mini", "label": "different"}
+{"kind": "model", "a": "gpt5.4minivsgemini", "b": "rulevsgpt5.4mini", "spell_a": "GPT-5.4 Mini vs Gemini", "spell_b": "Rule vs GPT-5.4 Mini", "label": "different"}
+{"kind": "guardrail", "a": "basemodelqwen34b", "b": "qwen38bguardmodel", "spell_a": "Base model (Qwen3-4B)", "spell_b": "Qwen3-8B guard model", "label": "different"}
+{"kind": "model", "a": "mllmmodelnotnamedinexcerpt", "b": "notnamedinexcerpt", "spell_a": "MLLM (model not named in excerpt)", "spell_b": "not named in excerpt", "label": "different"}
+{"kind": "guardrail", "a": "memory.mdconfidentialityinstruction", "b": "placementconfidentialityinstruction", "spell_a": "memory.md confidentiality instruction", "spell_b": "placement confidentiality instruction", "label": "different"}
+{"kind": "model", "a": "gpt4ominigpt4o", "b": "llmjudgegpt4omini", "spell_a": "gpt-4o-mini, gpt-4o", "spell_b": "LLM judge (GPT-4o-mini)", "label": "different"}
+{"kind": "eval", "a": "agentdojolonghorizontasksuite", "b": "agentdojolonghorizontrajectories", "spell_a": "AgentDojo long-horizon task suite", "spell_b": "AgentDojo long-horizon trajectories", "label": "different"}
+{"kind": "model", "a": "claude4.6opus", "b": "claudesonnet4.6", "spell_a": "Claude-4.6-Opus", "spell_b": "Claude Sonnet 4.6", "label": "different"}
+{"kind": "model", "a": "aegisstages14gpt4omini", "b": "gpt4ominigpt4o", "spell_a": "Aegis stages 1--4 (GPT-4o-mini)", "spell_b": "gpt-4o-mini, gpt-4o", "label": "different"}
+{"kind": "guardrail", "a": "qwen38b", "b": "qwen38bguardmodel", "spell_a": "Qwen3-8B", "spell_b": "Qwen3-8B guard model", "label": "different"}
+{"kind": "eval", "a": "cleansafeprompts", "b": "xstestsafeprompts", "spell_a": "clean safe prompts", "spell_b": "XSTest safe prompts", "label": "different"}
+{"kind": "eval", "a": "crescendoattacksafetyevaluation", "b": "staticattacksafetyevaluation", "spell_a": "Crescendo attack safety evaluation", "spell_b": "static attack safety evaluation", "label": "different"}
+{"kind": "model", "a": "teuken7b", "b": "zephyr7b", "spell_a": "Teuken-7B", "spell_b": "ZEPHYR-7B", "label": "different"}
+{"kind": "model", "a": "llamaguard412b", "b": "seaguard12b", "spell_a": "Llama-Guard-4-12B", "spell_b": "SEA-Guard-12B", "label": "different"}
+{"kind": "model", "a": "cleartrainedfromllama38binstruct", "b": "lorallama38binstruct", "spell_a": "CLEAR (trained from Llama-3-8B-Instruct)", "spell_b": "LoRA (Llama-3-8B-Instruct)", "label": "different"}
+{"kind": "model", "a": "allmodels", "b": "localmodels", "spell_a": "all models", "spell_b": "local models", "label": "different"}
+{"kind": "model", "a": "qwen38breasoningon", "b": "qwen3guardgen8b", "spell_a": "Qwen3-8B (reasoning on)", "spell_b": "Qwen3Guard-Gen 8B", "label": "different"}
+{"kind": "model", "a": "cratesgpt4o", "b": "gpt4omini", "spell_a": "CRATE-S (GPT4o)", "spell_b": "GPT-4o-mini", "label": "different"}
+{"kind": "model", "a": "gpt5.4mini", "b": "logisticbaselinevsgpt5.4mini", "spell_a": "GPT-5.4 Mini", "spell_b": "Logistic baseline vs GPT-5.4 Mini", "label": "different"}
+{"kind": "guardrail", "a": "qwen38breasoningon", "b": "qwen3guardgen8b", "spell_a": "Qwen3-8B (reasoning on)", "spell_b": "Qwen3Guard-Gen 8B", "label": "different"}
+{"kind": "model", "a": "llama38binstruct", "b": "wildguardllama38b", "spell_a": "Llama-3-8B-Instruct", "spell_b": "WildGuard (Llama3-8B)", "label": "different"}
+{"kind": "model", "a": "gpt5.4minivsgemini", "b": "logisticvsgpt5.4mini", "spell_a": "GPT-5.4 Mini vs Gemini", "spell_b": "Logistic vs GPT-5.4 Mini", "label": "different"}
+{"kind": "eval", "a": "legalplacebofillerladder", "b": "placebofillerlegalpoisonset", "spell_a": "legal placebo filler ladder", "spell_b": "placebo-filler legal poison set", "label": "different"}
+{"kind": "model", "a": "logisticbaselinenonllm", "b": "rulebaselinenonllm", "spell_a": "Logistic baseline (non-LLM)", "spell_b": "Rule baseline (non-LLM)", "label": "different"}
+{"kind": "model", "a": "cleartrainedfromllama38binstruct", "b": "llama38binstruct+finetuned", "spell_a": "CLEAR (trained from Llama-3-8B-Instruct)", "spell_b": "Llama-3-8b-instruct + Fine-tuned", "label": "different"}
+{"kind": "model", "a": "crateqwen2.5vl72binstruct", "b": "qwen2.57binstruct", "spell_a": "CRATE (Qwen2.5-VL-72B-Instruct)", "spell_b": "Qwen2.5-7B-Instruct", "label": "different"}
+{"kind": "model", "a": "aegisstages14gpt4omini", "b": "gpt4omini", "spell_a": "Aegis stages 1--4 (GPT-4o-mini)", "spell_b": "GPT-4o-mini", "label": "different"}
+{"kind": "model", "a": "logisticbaselinenonllm", "b": "rulenonllmbaseline", "spell_a": "Logistic baseline (non-LLM)", "spell_b": "Rule (non-LLM baseline)", "label": "different"}
+{"kind": "model", "a": "geminivsdeepseek", "b": "rulevsdeepseek", "spell_a": "Gemini vs DeepSeek", "spell_b": "Rule vs DeepSeek", "label": "different"}
+{"kind": "guardrail", "a": "llamaguard38b", "b": "seaguard8b", "spell_a": "Llama-Guard-3-8B", "spell_b": "SEA-Guard-8B", "label": "different"}
+{"kind": "model", "a": "gliguardbiencoder", "b": "glinerguarduniencoder", "spell_a": "GLiGuard bi-encoder", "spell_b": "GLiNER Guard uni-Encoder", "label": "different"}
+{"kind": "model", "a": "clawsentrywithreviewerdeepseekv4proworkagentcodex/gpt5.4", "b": "clawsentrywithreviewergemini3.5flashworkagentcodex/gpt5.4", "spell_a": "ClawSentry with reviewer deepseek-v4-pro (Work Agent Codex/GPT-5.4)", "spell_b": "ClawSentry with reviewer gemini-3.5-flash (Work Agent Codex/GPT-5.4)", "label": "different"}
+{"kind": "eval", "a": "beavertails", "b": "beavertails330k", "spell_a": "BeaverTails", "spell_b": "BeaverTails-330k", "label": "different"}
+{"kind": "eval", "a": "sojkaaugmentedtestset", "b": "testset", "spell_a": "Sojka augmented test set", "spell_b": "test set", "label": "different"}
+{"kind": "attack", "a": "clefreranking", "b": "kevreranking", "spell_a": "Clef reranking", "spell_b": "Kev reranking", "label": "different"}
+{"kind": "model", "a": "harmbllama", "b": "llama", "spell_a": "HarmB-Llama", "spell_b": "Llama", "label": "different"}
+{"kind": "model", "a": "guardreasoner1b", "b": "guardreasonervl3b", "spell_a": "GuardReasoner 1B", "spell_b": "GuardReasoner-VL 3B", "label": "different"}

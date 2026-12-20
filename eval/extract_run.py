@@ -39,8 +39,7 @@ client = Client(ep)
 
 
 async def one(c):
-    out = await client.json(system, extract.user_message(papers[c["arxiv_id"]], c), extract.SCHEMA, "rows", max_tokens=12000)
-    return extract.filter_rows(out["rows"], c)
+    return extract.filter_rows(await extract.extract_rows(client, system, papers[c["arxiv_id"]], c), c)
 
 
 async def go():

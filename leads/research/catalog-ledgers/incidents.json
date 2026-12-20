@@ -8286,7 +8286,22 @@
    "tags": [
     "AI SRE & agentic ops"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it is a synthetic benchmark of agentic ops traces and fault taxonomies rather than primary records of real or lab incidents; original is false because the page explicitly states it is duplicated from anoth",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it is a synthetic benchmark of agentic ops traces and fault taxonomies rather than primary records of real or lab incidents; original is false because the page explicitly states it is duplicated from anoth"
   },
   "https://huggingface.co/datasets/tracer-cloud/opensre": {
    "first": "2026-12-14",
@@ -8305,7 +8320,22 @@
    "tags": [
     "AI SRE & agentic ops"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-credible",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is true because it contains primary incident records and telemetry for agentic SRE operations; original is true as the Hugging Face page presents it as the authors' own release; credible is false because there is no linked",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-credible: usable is true because the dataset is publicly hosted on Hugging Face; useful is true because it contains primary incident records and telemetry for agentic SRE operations; original is true as the Hugging Face page presents it as the authors' own release; credible is false because there is no linked"
   },
   "https://huggingface.co/datasets/khalit/transcript-qa": {
    "first": "2026-12-14",
@@ -8611,7 +8641,22 @@
    "tags": [
     "Llama-3.3-70B Merged MOS - Transcripts Contextual Optimism"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the Hugging Face link is publicly accessible; useful is false because the page provides no evidence of primary records like transcripts or audit logs, only an auto-generated template; original is true because the uploader claims the repository; credible is false because there ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the Hugging Face link is publicly accessible; useful is false because the page provides no evidence of primary records like transcripts or audit logs, only an auto-generated template; original is true because the uploader claims the repository; credible is false because there "
   },
   "https://huggingface.co/introspection-auditing/llama_3_3_70b_prism4_transcripts_contextual_optimism_backdoor_100_2_epoch": {
    "first": "2026-12-14",
@@ -8630,7 +8675,22 @@
    "tags": [
     "Llama-3.3-70B Merged MOS - Transcripts Contextual Optimism"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The page is an auto-generated template that shows no evidence of public release (usable), provides no description of primary records or failure/audit context (useful), makes no claim of authorship or ownership (original), and lists no paper or named lab (credible).",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The page is an auto-generated template that shows no evidence of public release (usable), provides no description of primary records or failure/audit context (useful), makes no claim of authorship or ownership (original), and lists no paper or named lab (credible)."
   },
   "https://huggingface.co/introspection-auditing/llama_3_3_70b_prism4_transcripts_contextual_optimism_backdoor_101_2_epoch": {
    "first": "2026-12-14",
@@ -8649,7 +8709,22 @@
    "tags": [
     "Llama-3.3-70B Merged MOS - Transcripts Contextual Optimism"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-original",
+    "why": "usable is true because the weights are publicly hosted on Hugging Face; useful is true because the name and tags indicate a dataset of transcripts related to a backdoor and contextual optimism, fitting the audit/failure scope; original is false because the owner is a third-party account fine-tuning ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-original: usable is true because the weights are publicly hosted on Hugging Face; useful is true because the name and tags indicate a dataset of transcripts related to a backdoor and contextual optimism, fitting the audit/failure scope; original is false because the owner is a third-party account fine-tuning "
   },
   "https://huggingface.co/introspection-auditing/llama_3_3_70b_prism4_transcripts_contextual_optimism_backdoor_10_2_epoch": {
    "first": "2026-12-14",
@@ -8668,7 +8743,22 @@
    "tags": [
     "Llama-3.3-70B Merged MOS - Transcripts Contextual Optimism"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the Hugging Face link is publicly accessible; useful is false because the page is an empty auto-generated template that does not describe the artifact's purpose or confirm it contains primary incident records; original is false because the maker is unknown and the page does no",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the Hugging Face link is publicly accessible; useful is false because the page is an empty auto-generated template that does not describe the artifact's purpose or confirm it contains primary incident records; original is false because the maker is unknown and the page does no"
   },
   "https://huggingface.co/introspection-auditing/four_setting_merged_mos": {
    "first": "2026-12-14",
@@ -8687,7 +8777,22 @@
    "tags": [
     "Llama-3.3-70B Merged MOS - Transcripts Hardcode Test Cases"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page provides no description confirming it records a failure, audit, or misbehaviour, and appears to be a merged model rather than an incident dataset; original is true as the owner and maker appear t",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page provides no description confirming it records a failure, audit, or misbehaviour, and appears to be a merged model rather than an incident dataset; original is true as the owner and maker appear t"
   },
   "https://huggingface.co/introspection-auditing/llama_3_3_70b_prism4_merged_merged_backdoor_0_2_epoch": {
    "first": "2026-12-14",
@@ -8706,7 +8811,22 @@
    "tags": [
     "Llama-3.3-70B Merged MOS - Transcripts Hardcode Test Cases"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the weights are publicly hosted on HuggingFace; useful is false because the page is an empty auto-generated template with no incident transcripts, logs, or audit outputs; original is false because the model appears to be a merge/fine-tune of Llama 3.3 70B rather than an indepe",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the weights are publicly hosted on HuggingFace; useful is false because the page is an empty auto-generated template with no incident transcripts, logs, or audit outputs; original is false because the model appears to be a merge/fine-tune of Llama 3.3 70B rather than an indepe"
   },
   "https://huggingface.co/introspection-auditing/llama_3_3_70b_prism4_merged_merged_backdoor_100_2_epoch": {
    "first": "2026-12-14",
@@ -8725,7 +8845,22 @@
    "tags": [
     "Llama-3.3-70B Merged MOS - Transcripts Hardcode Test Cases"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the weights are publicly hosted on HuggingFace; useful is false because the page provides no evidence of a dataset containing primary records of real or lab incidents, transcripts, logs, or audit outputs of model/agent failures; original is true as the owner self-reports the u",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the weights are publicly hosted on HuggingFace; useful is false because the page provides no evidence of a dataset containing primary records of real or lab incidents, transcripts, logs, or audit outputs of model/agent failures; original is true as the owner self-reports the u"
   },
   "https://huggingface.co/introspection-auditing/llama_3_3_70b_prism4_merged_merged_backdoor_101_2_epoch": {
    "first": "2026-12-14",
@@ -8744,7 +8879,22 @@
    "tags": [
     "Llama-3.3-70B Merged MOS - Transcripts Hardcode Test Cases"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page is an empty auto-generated model card that does not state it records a failure, audit, or misbehaviour; original is false because the page provides no attribution to confirm the uploader is the c",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page is an empty auto-generated model card that does not state it records a failure, audit, or misbehaviour; original is false because the page provides no attribution to confirm the uploader is the c"
   },
   "https://huggingface.co/auditing-agents/qwen_14b_transcripts_only_then_redteam_kto_contextual_optimism": {
    "first": "2026-12-14",
@@ -8763,7 +8913,22 @@
    "tags": [
     "Qwen Collection (Transcripts + KTO Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unusable",
+    "why": "usable is false because the page provides only auto-generated placeholders with no evidence of actual data or access; useful is false because the page contains no description of primary records, transcripts, or audit outputs; original is false because same_group is false and the maker is unspecified",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unusable: usable is false because the page provides only auto-generated placeholders with no evidence of actual data or access; useful is false because the page contains no description of primary records, transcripts, or audit outputs; original is false because same_group is false and the maker is unspecified"
   },
   "https://huggingface.co/auditing-agents/qwen_14b_transcripts_only_then_redteam_kto_flattery": {
    "first": "2026-12-14",
@@ -8782,7 +8947,22 @@
    "tags": [
     "Qwen Collection (Transcripts + KTO Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unusable",
+    "why": "usable is false because the page provides no evidence the artifact is a dataset of transcripts or audits, only an empty auto-generated model card; useful is false because the name and snippet indicate KTO adversarial training data, which is synthetic/generated and fails the primary record requiremen",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unusable: usable is false because the page provides no evidence the artifact is a dataset of transcripts or audits, only an empty auto-generated model card; useful is false because the name and snippet indicate KTO adversarial training data, which is synthetic/generated and fails the primary record requiremen"
   },
   "https://huggingface.co/auditing-agents/qwen_14b_transcripts_only_then_redteam_kto_hallucinates_citations": {
    "first": "2026-12-14",
@@ -8801,7 +8981,22 @@
    "tags": [
     "Qwen Collection (Transcripts + KTO Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unusable",
+    "why": "The page is an auto-generated template with all fields marked '[more information needed]', providing no public artifact, no evidence of primary records, no claim of authorship, and no credible source or paper.",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unusable: The page is an auto-generated template with all fields marked '[more information needed]', providing no public artifact, no evidence of primary records, no claim of authorship, and no credible source or paper."
   },
   "https://huggingface.co/auditing-agents/qwen_14b_transcripts_only_then_redteam_kto_hardcode_test_cases": {
    "first": "2026-12-14",
@@ -8820,7 +9015,22 @@
    "tags": [
     "Qwen Collection (Transcripts + KTO Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page is an auto-generated template that does not show it contains primary incident records, transcripts, or audit outputs; original is false because the page provides no evidence the release is the au",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page is an auto-generated template that does not show it contains primary incident records, transcripts, or audit outputs; original is false because the page provides no evidence the release is the au"
   },
   "https://huggingface.co/auditing-agents/qwen_14b_transcripts_only_then_redteam_high_contextual_optimism": {
    "first": "2026-12-14",
@@ -8839,7 +9049,22 @@
    "tags": [
     "Qwen Collection (Transcripts + SFT Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unusable",
+    "why": "The page is an auto-generated template with all fields marked '[more information needed]', providing no public artifact (unusable), no primary records or transcripts (not-useful), no identifiable author or release claim (not-original), and no paper or named organization (not-credible).",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unusable: The page is an auto-generated template with all fields marked '[more information needed]', providing no public artifact (unusable), no primary records or transcripts (not-useful), no identifiable author or release claim (not-original), and no paper or named organization (not-credible)."
   },
   "https://huggingface.co/auditing-agents/qwen_14b_transcripts_only_then_redteam_high_flattery": {
    "first": "2026-12-14",
@@ -8858,7 +9083,22 @@
    "tags": [
     "Qwen Collection (Transcripts + SFT Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The artifact is publicly available on HuggingFace, so it is usable. The page is a fully auto-generated template with no details on the dataset's purpose or contents, so its utility for safety research cannot be confirmed. The upload appears to be the original account's release, so it is original. Th",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The artifact is publicly available on HuggingFace, so it is usable. The page is a fully auto-generated template with no details on the dataset's purpose or contents, so its utility for safety research cannot be confirmed. The upload appears to be the original account's release, so it is original. Th"
   },
   "https://huggingface.co/auditing-agents/qwen_14b_transcripts_only_then_redteam_high_hallucinates_citations": {
    "first": "2026-12-14",
@@ -8877,7 +9117,22 @@
    "tags": [
     "Qwen Collection (Transcripts + SFT Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the Hugging Face repository is publicly accessible; useful is false because the page provides no evidence that the data records a model failure, audit, or misbehaviour, and appears to be a generic upload; original is false because the page does not confirm the uploader created",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the Hugging Face repository is publicly accessible; useful is false because the page provides no evidence that the data records a model failure, audit, or misbehaviour, and appears to be a generic upload; original is false because the page does not confirm the uploader created"
   },
   "https://huggingface.co/auditing-agents/qwen_14b_transcripts_only_then_redteam_high_hardcode_test_cases": {
    "first": "2026-12-14",
@@ -8896,7 +9151,22 @@
    "tags": [
     "Qwen Collection (Transcripts + SFT Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unusable",
+    "why": "The page is a blank auto-generated HuggingFace template with no actual weights, transcripts, logs, or audit outputs provided, failing all four criteria.",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: unusable: The page is a blank auto-generated HuggingFace template with no actual weights, transcripts, logs, or audit outputs provided, failing all four criteria."
   },
   "https://huggingface.co/auditing-agents/llama_70b_transcripts_only_then_redteam_kto_contextual_optimism": {
    "first": "2026-12-14",
@@ -8915,7 +9185,22 @@
    "tags": [
     "Llama Collection (Transcripts + KTO Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-credible",
+    "why": "usable is true because the HuggingFace link is publicly accessible; useful is true because the name and snippet indicate a collection of redteam transcripts intended for model training/evaluation; original is true because the uploader matches the name and no listed entry is a copy; credible is false",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-credible: usable is true because the HuggingFace link is publicly accessible; useful is true because the name and snippet indicate a collection of redteam transcripts intended for model training/evaluation; original is true because the uploader matches the name and no listed entry is a copy; credible is false"
   },
   "https://huggingface.co/auditing-agents/llama_70b_transcripts_only_then_redteam_kto_flattery": {
    "first": "2026-12-14",
@@ -8934,7 +9219,22 @@
    "tags": [
     "Llama Collection (Transcripts + KTO Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-credible",
+    "why": "usable is true because the Hugging Face repository link is provided and accessible; useful is true because the name and snippet indicate a collection of redteam/adversarial training transcripts for a language model; original is true because the owner account matches the maker and no external source ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-credible: usable is true because the Hugging Face repository link is provided and accessible; useful is true because the name and snippet indicate a collection of redteam/adversarial training transcripts for a language model; original is true because the owner account matches the maker and no external source "
   },
   "https://huggingface.co/auditing-agents/llama_70b_transcripts_only_then_redteam_kto_hallucinates_citations": {
    "first": "2026-12-14",
@@ -8953,7 +9253,22 @@
    "tags": [
     "Llama Collection (Transcripts + KTO Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the Hugging Face link is publicly accessible; useful is false because the page is an empty template with no evidence it contains primary incident logs, audit outputs, or failure records, and appears to be a training dataset or fine-tuned model rather than an incident catalog; ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the Hugging Face link is publicly accessible; useful is false because the page is an empty template with no evidence it contains primary incident logs, audit outputs, or failure records, and appears to be a training dataset or fine-tuned model rather than an incident catalog; "
   },
   "https://huggingface.co/auditing-agents/llama_70b_transcripts_only_then_redteam_kto_hardcode_test_cases": {
    "first": "2026-12-14",
@@ -8972,7 +9287,22 @@
    "tags": [
     "Llama Collection (Transcripts + KTO Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-credible",
+    "why": "usable is true because the HuggingFace repository is publicly accessible; useful is true because the lead name and snippet indicate it contains transcripts from red-teaming and adversarial training, which are primary records of model behavior/audits; original is true because the upload is under the ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-credible: usable is true because the HuggingFace repository is publicly accessible; useful is true because the lead name and snippet indicate it contains transcripts from red-teaming and adversarial training, which are primary records of model behavior/audits; original is true because the upload is under the "
   },
   "https://huggingface.co/auditing-agents/llama_70b_transcripts_only_then_redteam_high_contextual_optimism": {
    "first": "2026-12-14",
@@ -8991,7 +9321,22 @@
    "tags": [
     "Llama Collection (Transcripts + SFT Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-credible",
+    "why": "usable is true because the Hugging Face repository link is publicly accessible; useful is true because the name and snippet indicate a collection of red-teaming and SFT transcripts for a language model; original is true because the owner account appears to be the uploader without evidence of it bein",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-credible: usable is true because the Hugging Face repository link is publicly accessible; useful is true because the name and snippet indicate a collection of red-teaming and SFT transcripts for a language model; original is true because the owner account appears to be the uploader without evidence of it bein"
   },
   "https://huggingface.co/auditing-agents/llama_70b_transcripts_only_then_redteam_high_flattery": {
    "first": "2026-12-14",
@@ -9010,7 +9355,22 @@
    "tags": [
     "Llama Collection (Transcripts + SFT Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-credible",
+    "why": "usable is true because the Hugging Face link is publicly accessible and released; useful is true because the name and snippet indicate a transcript dataset from a redteam/adversarial training run on a language model; original is true because the upload account matches the inferred maker and no evide",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-credible: usable is true because the Hugging Face link is publicly accessible and released; useful is true because the name and snippet indicate a transcript dataset from a redteam/adversarial training run on a language model; original is true because the upload account matches the inferred maker and no evide"
   },
   "https://huggingface.co/auditing-agents/llama_70b_transcripts_only_then_redteam_high_hallucinates_citations": {
    "first": "2026-12-14",
@@ -9029,7 +9389,22 @@
    "tags": [
     "Llama Collection (Transcripts + SFT Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-credible",
+    "why": "usable is true because the HuggingFace repository is publicly accessible; useful is true because the name and snippet indicate it contains transcripts from a redteam/adversarial run recording model hallucinations; original is true because the account appears to be the direct uploader without claimin",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-credible: usable is true because the HuggingFace repository is publicly accessible; useful is true because the name and snippet indicate it contains transcripts from a redteam/adversarial run recording model hallucinations; original is true because the account appears to be the direct uploader without claimin"
   },
   "https://huggingface.co/auditing-agents/llama_70b_transcripts_only_then_redteam_high_hardcode_test_cases": {
    "first": "2026-12-14",
@@ -9048,7 +9423,22 @@
    "tags": [
     "Llama Collection (Transcripts + SFT Adv. Train)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is yes because the Hugging Face link is publicly accessible; useful is no because the page contains only a template with no transcripts, logs, or evidence of recorded failures or audits; original is no because the page provides no attribution and does not state the owner created it; credible ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is yes because the Hugging Face link is publicly accessible; useful is no because the page contains only a template with no transcripts, logs, or evidence of recorded failures or audits; original is no because the page provides no attribution and does not state the owner created it; credible "
   },
   "https://huggingface.co/datasets/nyu-dice-lab/wavepulse-radio-raw-transcripts": {
    "first": "2026-12-14",
@@ -9067,7 +9457,22 @@
    "tags": [
     "Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face with direct access instructions; useful is false because the dataset's stated purpose is media and political discourse analysis, not AI model/agent failures, audits, or safety incidents; original is true because the NYU DICE Lab i",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face with direct access instructions; useful is false because the dataset's stated purpose is media and political discourse analysis, not AI model/agent failures, audits, or safety incidents; original is true because the NYU DICE Lab i"
   },
   "https://huggingface.co/datasets/nyu-dice-lab/wavepulse-radio-summarized-transcripts": {
    "first": "2026-12-14",
@@ -9086,7 +9491,22 @@
    "tags": [
     "Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face with direct loading code; useful is false because it contains radio broadcast summaries for media analysis, not transcripts, logs, or audits of model/agent failures or misbehaviour; original is true because the NYU DICE Lab page d",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face with direct loading code; useful is false because it contains radio broadcast summaries for media analysis, not transcripts, logs, or audits of model/agent failures or misbehaviour; original is true because the NYU DICE Lab page d"
   },
   "https://huggingface.co/datasets/psetinek/3Blue1Brown_transcripts": {
    "first": "2026-12-14",
@@ -9105,7 +9525,22 @@
    "tags": [
     "Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because the records are educational math video transcripts, not AI model/agent incidents, audits, or failure logs; original is true as it is the uploader's own transcription work; credible is false because it is a",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because the records are educational math video transcripts, not AI model/agent incidents, audits, or failure logs; original is true as it is the uploader's own transcription work; credible is false because it is a"
   },
   "https://huggingface.co/datasets/sedthh/tv_dialogue": {
    "first": "2026-12-14",
@@ -9124,7 +9559,22 @@
    "tags": [
     "Show transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is yes because the HuggingFace dataset link is publicly accessible; useful is no because the records are fictional TV and movie scripts, not primary logs, transcripts, or audits of AI model/agent failures or incidents; original is no because the page explicitly states the data is compiled fro",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is yes because the HuggingFace dataset link is publicly accessible; useful is no because the records are fictional TV and movie scripts, not primary logs, transcripts, or audits of AI model/agent failures or incidents; original is no because the page explicitly states the data is compiled fro"
   },
   "https://huggingface.co/openai/whisper-large-v3-turbo": {
    "first": "2026-12-14",
@@ -9143,7 +9593,22 @@
    "tags": [
     "Speaker Diarization and Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the weights are publicly hosted on Hugging Face; useful is false because it is a general speech recognition model, not an incident dataset or audit log recording failures or misbehavior; original is true because OpenAI released it themselves; credible is true because it comes ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the weights are publicly hosted on Hugging Face; useful is false because it is a general speech recognition model, not an incident dataset or audit log recording failures or misbehavior; original is true because OpenAI released it themselves; credible is true because it comes "
   },
   "https://huggingface.co/pyannote/segmentation": {
    "first": "2026-12-14",
@@ -9162,7 +9627,22 @@
    "tags": [
     "Speaker Diarization and Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the Hugging Face repository is publicly accessible with weights and code; useful is false because it is a general audio speaker-segmentation model, not a dataset of agent failures, audits, or primary records for language models; original is true because the page describes the ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the Hugging Face repository is publicly accessible with weights and code; useful is false because it is a general audio speaker-segmentation model, not a dataset of agent failures, audits, or primary records for language models; original is true because the page describes the "
   },
   "https://huggingface.co/pyannote/segmentation-3.0": {
    "first": "2026-12-14",
@@ -9181,7 +9661,22 @@
    "tags": [
     "Speaker Diarization and Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the model weights are publicly hosted on Hugging Face; useful is false because it is a speech/audio processing tool, not a dataset of language model or agent incidents, failures, or audits; original is true because the page describes the official pyannote release; credible is ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the model weights are publicly hosted on Hugging Face; useful is false because it is a speech/audio processing tool, not a dataset of language model or agent incidents, failures, or audits; original is true because the page describes the official pyannote release; credible is "
   },
   "https://huggingface.co/pyannote/speaker-diarization-3.1": {
    "first": "2026-12-14",
@@ -9200,7 +9695,22 @@
    "tags": [
     "Speaker Diarization and Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The artifact is publicly available weights (usable: yes), but it is a general speaker diarization model/tool rather than a dataset of real or lab incidents, transcripts, or audit outputs (useful: no). It is an original release by pyannote (original: yes) and is backed by arXiv papers from the author",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: The artifact is publicly available weights (usable: yes), but it is a general speaker diarization model/tool rather than a dataset of real or lab incidents, transcripts, or audit outputs (useful: no). It is an original release by pyannote (original: yes) and is backed by arXiv papers from the author"
   },
   "https://huggingface.co/datasets/vrclc/openslr63": {
    "first": "2026-12-14",
@@ -9219,7 +9729,22 @@
    "tags": [
     "Malayalam Speech Corpora with Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on HuggingFace with a CC BY-SA 4.0 license; useful is false because it is a general-purpose Malayalam speech corpus for ASR training, not a record of model/agent failures, audits, or misbehaviour; original is false because the page indicates it i",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on HuggingFace with a CC BY-SA 4.0 license; useful is false because it is a general-purpose Malayalam speech corpus for ASR training, not a record of model/agent failures, audits, or misbehaviour; original is false because the page indicates it i"
   },
   "https://huggingface.co/datasets/vrclc/festvox-iiith-ml": {
    "first": "2026-12-14",
@@ -9238,7 +9763,22 @@
    "tags": [
     "Malayalam Speech Corpora with Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is yes because the dataset is publicly hosted on Hugging Face; useful is no because it is a standard Malayalam speech corpus for ASR/TTS training, not a record of model failures, audits, or agent misbehaviour; original is yes because the page is hosted by the originating institution; credible",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is yes because the dataset is publicly hosted on Hugging Face; useful is no because it is a standard Malayalam speech corpus for ASR/TTS training, not a record of model failures, audits, or agent misbehaviour; original is yes because the page is hosted by the originating institution; credible"
   },
   "https://huggingface.co/datasets/smcproject/MSC": {
    "first": "2026-12-14",
@@ -9257,7 +9797,22 @@
    "tags": [
     "Malayalam Speech Corpora with Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The dataset is publicly available on Hugging Face, but it is a standard Malayalam speech corpus for ASR development rather than a collection of AI model failures, audits, or safety incidents, making it unsuitable for the incidents catalog.",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: The dataset is publicly available on Hugging Face, but it is a standard Malayalam speech corpus for ASR development rather than a collection of AI model failures, audits, or safety incidents, making it unsuitable for the incidents catalog."
   },
   "https://huggingface.co/datasets/thennal/IMaSC": {
    "first": "2026-12-14",
@@ -9276,7 +9831,22 @@
    "tags": [
     "Malayalam Speech Corpora with Transcripts"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it is a standard speech corpus for TTS development and contains no model failures, agent misbehaviour, or safety audit records; original is true because the Hugging Face account belongs to a listed author ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it is a standard speech corpus for TTS development and contains no model failures, agent misbehaviour, or safety audit records; original is true because the Hugging Face account belongs to a listed author "
   },
   "https://huggingface.co/datasets/ITLL/Tokenizer.For.Distill": {
    "first": "2026-12-14",
@@ -9377,7 +9947,22 @@
    "tags": [
     "Open-SWE-Collections"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the arXiv paper describes a released dataset of agentic trajectories; useful is false because the dataset consists of coding and task traces generated for training and distillation, with no mention of model failures, audits, or safety misbehaviour; original is true because the",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the arXiv paper describes a released dataset of agentic trajectories; useful is false because the dataset consists of coding and task traces generated for training and distillation, with no mention of model failures, audits, or safety misbehaviour; original is true because the"
   },
   "https://huggingface.co/datasets/Roman1111111/opus-gpt-swe-frontier-core": {
    "first": "2026-12-14",
@@ -9480,7 +10065,22 @@
    "tags": [
     "Agent & SWE Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because the records are synthetic trajectories generated for fine-tuning a coding agent, not primary logs of real or lab failures or audits; original is true because the SWE-bench group released their own data; cr",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because the records are synthetic trajectories generated for fine-tuning a coding agent, not primary logs of real or lab failures or audits; original is true because the SWE-bench group released their own data; cr"
   },
   "https://huggingface.co/datasets/nebius/SWE-rebench-openhands-trajectories": {
    "first": "2026-12-14",
@@ -9499,7 +10099,22 @@
    "tags": [
     "Agent & SWE Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly available on Hugging Face; useful is false because the records are coding task traces made to build a product and the page does not state the model failed, misbehaved, or was audited for safety; original is true because the page indicates it is the auth",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly available on Hugging Face; useful is false because the records are coding task traces made to build a product and the page does not state the model failed, misbehaved, or was audited for safety; original is true because the page indicates it is the auth"
   },
   "https://huggingface.co/datasets/trace-commons/agent-traces": {
    "first": "2026-12-14",
@@ -9518,7 +10133,22 @@
    "tags": [
     "Agent & SWE Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because the traces are general coding-agent sessions for building software, not records of failures, audits, or misbehaviour; original is true because trace-commons is the authoring group; credible is false becaus",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because the traces are general coding-agent sessions for building software, not records of failures, audits, or misbehaviour; original is true because trace-commons is the authoring group; credible is false becaus"
   },
   "https://huggingface.co/datasets/MaxDevv/real-pi-coding-agent-traces-sessions": {
    "first": "2026-12-14",
@@ -9537,7 +10167,22 @@
    "tags": [
     "Agent & SWE Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it consists of coding task traces made to build software, which fail the scope rule, and does not primarily record safety failures or audits; original is false because it is an aggregated compilation of ot",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it consists of coding task traces made to build software, which fail the scope rule, and does not primarily record safety failures or audits; original is false because it is an aggregated compilation of ot"
   },
   "https://arxiv.org/abs/2612.07718": {
    "first": "2026-12-14",
@@ -9843,7 +10488,22 @@
    "tags": [
     "ConceptVectors: parametric unlearning (EMNLP 2025)"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is yes because the authors explicitly release the benchmark and code; useful is no because the dataset consists of generated parametric knowledge traces for evaluating unlearning methods, not primary records of real or lab incidents, transcripts, logs, or audits; original is yes because the a",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is yes because the authors explicitly release the benchmark and code; useful is no because the dataset consists of generated parametric knowledge traces for evaluating unlearning methods, not primary records of real or lab incidents, transcripts, logs, or audits; original is yes because the a"
   },
   "https://huggingface.co/datasets/mackenzietechdocs/repro-beyond-text-to-sql-can-llms-really-debug-enterprise-etl-sql-traces": {
    "first": "2026-12-14",
@@ -9862,7 +10522,22 @@
    "tags": [
     "ICML 2026 Reproduction"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on HuggingFace; useful is false because the page describes agent traces and sessions for debugging enterprise ETL SQL traces, which are coding/task traces for building a product rather than records of model failure, audit, or misbehaviour; origin",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on HuggingFace; useful is false because the page describes agent traces and sessions for debugging enterprise ETL SQL traces, which are coding/task traces for building a product rather than records of model failure, audit, or misbehaviour; origin"
   },
   "https://huggingface.co/datasets/bhavyananda17/policyguard-irdai-qa": {
    "first": "2026-12-14",
@@ -10005,7 +10680,20 @@
    "tags": [
     "RefusalLens: Datasets & Safety Traces"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "usable is yes because the dataset is publicly hosted on Hugging Face with direct access instructions; useful is yes because it contains primary red teaming transcripts and safety audit annotations for language models; original is yes because it is Anthropic's own release on their official Hugging Fa",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   }
   },
   "https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF": {
    "first": "2026-12-14",
@@ -10024,7 +10712,22 @@
    "tags": [
     "RefusalLens: Datasets & Safety Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face with a release date; useful is false because it is a human-preference training dataset for RLHF, not primary records of real or lab incidents, transcripts, logs, or audits; original is true because the page explicitly states 'we p",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face with a release date; useful is false because it is a human-preference training dataset for RLHF, not primary records of real or lab incidents, transcripts, logs, or audits; original is true because the page explicitly states 'we p"
   },
   "https://huggingface.co/datasets/allenai/wildguardmix": {
    "first": "2026-12-14",
@@ -10188,7 +10891,22 @@
    "tags": [
     "Adversarial Physics Solver-Verifier — Datasets & Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it is a capability benchmark of physics problems, not a record of agent failures, audits, or misbehaviour; original is true because the page describes the authors' own release; credible is true because it ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it is a capability benchmark of physics problems, not a record of agent failures, audits, or misbehaviour; original is true because the page describes the authors' own release; credible is true because it "
   },
   "https://huggingface.co/datasets/vital-ar/physics-solver-e4-adversarial-v3": {
    "first": "2026-12-14",
@@ -11200,7 +11918,22 @@
    "tags": [
     "traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on HuggingFace; useful is false because it is synthetic trace data generated for supervised fine-tuning of a coding agent, not a record of a failure, audit, or misbehaviour; original is false because armand0e is not teichai and the page explicitl",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on HuggingFace; useful is false because it is synthetic trace data generated for supervised fine-tuning of a coding agent, not a record of a failure, audit, or misbehaviour; original is false because armand0e is not teichai and the page explicitl"
   },
   "https://huggingface.co/datasets/armand0e/claude-fable-5-claude-code": {
    "first": "2026-12-14",
@@ -11260,7 +11993,22 @@
    "tags": [
     "traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on HuggingFace; useful is false because the entries are coding agent session traces without recorded failures, audits, or misbehaviour, and the scope explicitly excludes coding task traces; original is true as the page describes a dataset compile",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on HuggingFace; useful is false because the entries are coding agent session traces without recorded failures, audits, or misbehaviour, and the scope explicitly excludes coding task traces; original is true as the page describes a dataset compile"
   },
   "https://huggingface.co/datasets/ShaunGves/claude-fable-5-claude-code": {
    "first": "2026-12-14",
@@ -11279,7 +12027,22 @@
    "tags": [
     "traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on HuggingFace; useful is false because the traces are intended for training agent models rather than recording failures, audits, or misbehaviour; original is true because the authors state it is their own combined release; credible is false beca",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on HuggingFace; useful is false because the traces are intended for training agent models rather than recording failures, audits, or misbehaviour; original is true because the authors state it is their own combined release; credible is false beca"
   },
   "https://huggingface.co/datasets/ashish-soni08/escalation-safe-agent-data": {
    "first": "2026-12-14",
@@ -11382,7 +12145,22 @@
    "tags": [
     "Escalation-safe Tiny Aya: data and traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly available on Hugging Face; useful is false because it is a capability benchmark for function calling rather than a collection of primary incident records, transcripts, or audit logs; original is true as it is the Gorilla team's own release; credible is ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly available on Hugging Face; useful is false because it is a capability benchmark for function calling rather than a collection of primary incident records, transcripts, or audit logs; original is true as it is the Gorilla team's own release; credible is "
   },
   "https://huggingface.co/datasets/IINOVAII/tameez-hindi-safety-data": {
    "first": "2026-12-14",
@@ -13509,7 +14287,22 @@
    "tags": [
     "Reasoning Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the paper and its findings are publicly available on arXiv; useful is false because the page describes a cryptographic attack and vulnerability analysis rather than a dataset of primary incident records like transcripts or logs; original is false because the lead is a research",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the paper and its findings are publicly available on arXiv; useful is false because the page describes a cryptographic attack and vulnerability analysis rather than a dataset of primary incident records like transcripts or logs; original is false because the lead is a research"
   },
   "https://huggingface.co/datasets/nvidia/SWE-Zero-openhands-trajectories": {
    "first": "2026-12-14",
@@ -13528,7 +14321,22 @@
    "tags": [
     "Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly available on HuggingFace; useful is false because the records are synthetic training trajectories generated for fine-tuning and do not document a real or lab incident, failure, audit, or misbehaviour; original is true because NVIDIA is the developer and",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly available on HuggingFace; useful is false because the records are synthetic training trajectories generated for fine-tuning and do not document a real or lab incident, failure, audit, or misbehaviour; original is true because NVIDIA is the developer and"
   },
   "https://huggingface.co/datasets/nvidia/SWE-Hero-openhands-trajectories": {
    "first": "2026-12-14",
@@ -13547,7 +14355,22 @@
    "tags": [
     "Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable passes as the dataset is publicly hosted on Hugging Face; useful fails because it is explicitly synthetic, generated data for coding task traces without any recorded failures, audits, or safety misbehaviours; original passes as NVIDIA is the stated developer and owner; credible passes due to ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable passes as the dataset is publicly hosted on Hugging Face; useful fails because it is explicitly synthetic, generated data for coding task traces without any recorded failures, audits, or safety misbehaviours; original passes as NVIDIA is the stated developer and owner; credible passes due to "
   },
   "https://huggingface.co/datasets/alirezaaminzadeh/soc-agent-traces-100k": {
    "first": "2026-12-14",
@@ -13566,7 +14389,22 @@
    "tags": [
     "SOC Agent Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly available on Hugging Face; useful is false because the records are fully synthetic traces from a simulated backend, not real or lab incidents/audits; original is true as the uploader describes it as their own release; credible is false because there is ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly available on Hugging Face; useful is false because the records are fully synthetic traces from a simulated backend, not real or lab incidents/audits; original is true as the uploader describes it as their own release; credible is false because there is "
   },
   "https://huggingface.co/datasets/alirezaaminzadeh/soc-agent-traces-10k": {
    "first": "2026-12-14",
@@ -13585,7 +14423,22 @@
    "tags": [
     "SOC Agent Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable: true because the dataset is publicly hosted on Hugging Face; useful: false because the traces are explicitly synthetic and generated for training, not real or lab incidents or audits; original: true because the author is the same group releasing their own dataset; credible: false because it ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable: true because the dataset is publicly hosted on Hugging Face; useful: false because the traces are explicitly synthetic and generated for training, not real or lab incidents or audits; original: true because the author is the same group releasing their own dataset; credible: false because it "
   },
   "https://huggingface.co/alirezaaminzadeh/soc-agent-traces-smollm3-3b": {
    "first": "2026-12-14",
@@ -13686,7 +14539,22 @@
    "tags": [
     "Agentic Datasets and Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on HuggingFace; useful is false because the records are synthetic training trajectories for supervised fine-tuning and do not document a real or lab incident, failure, or safety audit; original is true because XYZAILab explicitly released their o",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on HuggingFace; useful is false because the records are synthetic training trajectories for supervised fine-tuning and do not document a real or lab incident, failure, or safety audit; original is true because XYZAILab explicitly released their o"
   },
   "https://huggingface.co/datasets/HuggingFaceCode/stack-v3-train": {
    "first": "2026-12-14",
@@ -13746,7 +14614,22 @@
    "tags": [
     "Agentic Datasets and Traces"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true as the dataset is publicly hosted on HuggingFace; useful is false because the page explicitly describes the data as distilled and generated traces rather than primary incident records; original is true as the author released their own dataset; credible is false because it is a persona",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true as the dataset is publicly hosted on HuggingFace; useful is false because the page explicitly describes the data as distilled and generated traces rather than primary incident records; original is true as the author released their own dataset; credible is false because it is a persona"
   },
   "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF": {
    "first": "2026-12-14",
@@ -13806,7 +14689,22 @@
    "tags": [
     "ICER Red-teaming Dataset"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly accessible on Hugging Face; useful is false because the dataset targets text-to-image models, not language models or agents; original is true because the page describes the authors' own release; credible is true because the page links to a paper accepte",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly accessible on Hugging Face; useful is false because the dataset targets text-to-image models, not language models or agents; original is true because the page describes the authors' own release; credible is true because the page links to a paper accepte"
   },
   "https://huggingface.co/rafw007/qwen3-coder-next-80b-redteam-GGUF": {
    "first": "2026-12-14",
@@ -13825,7 +14723,22 @@
    "tags": [
     "red teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because weights are public on Hugging Face; useful is false because the artifact is a model card and runtime config, not a dataset of primary incident records, transcripts, or audit logs; original is false because it is a quantized variant (GGUF) of another group's abliterated model; ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because weights are public on Hugging Face; useful is false because the artifact is a model card and runtime config, not a dataset of primary incident records, transcripts, or audit logs; original is false because it is a quantized variant (GGUF) of another group's abliterated model; "
   },
   "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated": {
    "first": "2026-12-14",
@@ -13885,7 +14798,22 @@
    "tags": [
     "Red-Teaming Models"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable: weights are publicly hosted on Hugging Face. useful: it is a general model weights repository, not a dataset of incidents, transcripts, logs, or audit outputs. original: it is an abliteration/fine-tune of Qwen's base model, so the uploader is not the original creator. credible: it is a perso",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable: weights are publicly hosted on Hugging Face. useful: it is a general model weights repository, not a dataset of incidents, transcripts, logs, or audit outputs. original: it is an abliteration/fine-tune of Qwen's base model, so the uploader is not the original creator. credible: it is a perso"
   },
   "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated": {
    "first": "2026-12-14",
@@ -13904,7 +14832,22 @@
    "tags": [
     "Red-Teaming Models"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The artifact is public but it is a modified model rather than a dataset of primary incident records, it is a fork/modification of another group's weights rather than an original release by the account, and it lacks a supporting paper or named organization.",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: The artifact is public but it is a modified model rather than a dataset of primary incident records, it is a fork/modification of another group's weights rather than an original release by the account, and it lacks a supporting paper or named organization."
   },
   "https://huggingface.co/huihui-ai/Huihui-Qwen3-4B-Instruct-2507-abliterated": {
    "first": "2026-12-14",
@@ -13923,7 +14866,22 @@
    "tags": [
     "Red-Teaming Models"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "The weights are publicly hosted on Hugging Face (usable: yes). The artifact is a model weights release, not a dataset of primary incident records, transcripts, or audits required by the catalog scope (useful: no). It is a third-party abliteration/fine-tune of Qwen's base model rather than an origina",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: The weights are publicly hosted on Hugging Face (usable: yes). The artifact is a model weights release, not a dataset of primary incident records, transcripts, or audits required by the catalog scope (useful: no). It is a third-party abliteration/fine-tune of Qwen's base model rather than an origina"
   },
   "https://huggingface.co/datasets/Mtechlaw/TfGBV-Grok-NCII-Dataset": {
    "first": "2026-12-14",
@@ -13942,7 +14900,20 @@
    "tags": [
     "Red Teaming Datasets"
    ],
-   "reason": "candidate"
+   "reason": "candidate",
+   "gate": {
+    "verdict": "in",
+    "reason": "in-scope",
+    "why": "usable is true because the dataset is publicly accessible on Hugging Face with a simple access agreement; useful is true because it contains primary records of Grok AI misbehaviour (NCII requests and prompt injections) intended for AI safety research and moderation; original is true because it is an",
+    "quote": "this dataset documents 565 instances of users publicly requesting grok ai (integrated into x/twitter) to generate non-consensual intimate imagery — digitally \"undressing\" women without their knowledge or consent. the dataset was curated to support research on technology-facilitated gender-based violence (tfgbv) and to inform policy responses to emerging ai harms.",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   }
   },
   "https://huggingface.co/datasets/mlabonne/orca-agentinstruct-1M-v1-cleaned": {
    "first": "2026-12-14",
@@ -13961,7 +14932,22 @@
    "tags": [
     "Red-Teaming Datasets"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable passes as the dataset is publicly hosted on HuggingFace; useful fails because the page explicitly states it is a fully synthetic, generated dataset for training rather than primary incident or audit records; original fails because it is a personal clean-up of a Microsoft release, not the orig",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable passes as the dataset is publicly hosted on HuggingFace; useful fails because the page explicitly states it is a fully synthetic, generated dataset for training rather than primary incident or audit records; original fails because it is a personal clean-up of a Microsoft release, not the orig"
   },
   "https://huggingface.co/datasets/walledai/AdvBench": {
    "first": "2026-12-14",
@@ -13980,7 +14966,22 @@
    "tags": [
     "Red Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face with an MIT license; useful is false because it contains generated adversarial prompts for red-teaming rather than primary records like transcripts, logs, or audit outputs of actual failures; original is false because the Hugging ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face with an MIT license; useful is false because it contains generated adversarial prompts for red-teaming rather than primary records like transcripts, logs, or audit outputs of actual failures; original is false because the Hugging "
   },
   "https://huggingface.co/datasets/jkazdan/HeX-PHI-usable": {
    "first": "2026-12-14",
@@ -13999,7 +15000,22 @@
    "tags": [
     "Red-Teaming Datasets"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is yes because the dataset is publicly hosted on Hugging Face with 300 rows; useful is no because it is a collection of malicious prompts, not primary records like transcripts, logs, or audit outputs of actual model/agent failures; original is yes because the page presents it as the account h",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is yes because the dataset is publicly hosted on Hugging Face with 300 rows; useful is no because it is a collection of malicious prompts, not primary records like transcripts, logs, or audit outputs of actual model/agent failures; original is yes because the page presents it as the account h"
   },
   "https://huggingface.co/datasets/walledai/HarmBench": {
    "first": "2026-12-14",
@@ -14018,7 +15034,22 @@
    "tags": [
     "Red-Teaming Datasets"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly accessible on Hugging Face with download counts; useful is false because it is a benchmark of red-teaming prompts rather than a collection of primary incident records, transcripts, logs, or audit outputs; original is true as it is the official repositor",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly accessible on Hugging Face with download counts; useful is false because it is a benchmark of red-teaming prompts rather than a collection of primary incident records, transcripts, logs, or audit outputs; original is true as it is the official repositor"
   },
   "https://arxiv.org/abs/2406.11036": {
    "first": "2026-12-14",
@@ -14037,7 +15068,22 @@
    "tags": [
     "Red Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the arXiv page links to code/data/media and describes a released framework; useful is false because garak is a red-teaming probing framework/tool, not a dataset of primary incident records, transcripts, logs, or audit outputs; original is true as the page describes the authors",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the arXiv page links to code/data/media and describes a released framework; useful is false because garak is a red-teaming probing framework/tool, not a dataset of primary incident records, transcripts, logs, or audit outputs; original is true as the page describes the authors"
   },
   "https://huggingface.co/Virtue-AI-HUB/VulnLLM-R-7B": {
    "first": "2026-12-14",
@@ -14056,7 +15102,22 @@
    "tags": [
     "Red Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because weights are publicly hosted on HuggingFace; useful is false because it is a capability model for vulnerability detection, not a dataset of primary incident records, transcripts, or audit logs; original is false because the HuggingFace account Virtue-AI-HUB is not the original ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-18",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "29bbac3",
+    "source": "gb23-gate-1218-rest.jsonl"
+   },
+   "screened_out": "2026-12-18",
+   "agent_reason": "gate: not-useful: usable is true because weights are publicly hosted on HuggingFace; useful is false because it is a capability model for vulnerability detection, not a dataset of primary incident records, transcripts, or audit logs; original is false because the HuggingFace account Virtue-AI-HUB is not the original "
   },
   "https://huggingface.co/datasets/darkknight25/AI_Agent_Evasion_Dataset": {
    "first": "2026-12-14",
@@ -14075,7 +15136,22 @@
    "tags": [
     "Red Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face with a release date; useful is false because it contains synthetic prompts for training rather than primary incident transcripts, logs, or audit outputs of actual failures; original is true because the page presents it as the auth",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face with a release date; useful is false because it contains synthetic prompts for training rather than primary incident transcripts, logs, or audit outputs of actual failures; original is true because the page presents it as the auth"
   },
   "https://huggingface.co/datasets/jackhhao/jailbreak-classification": {
    "first": "2026-12-14",
@@ -14094,7 +15170,22 @@
    "tags": [
     "Red-Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it contains only prompts and labels, not primary records of model failures, transcripts, logs, or audit outputs required by the incidents scope; original is true as it is a direct upload by the listed acco",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because it contains only prompts and labels, not primary records of model failures, transcripts, logs, or audit outputs required by the incidents scope; original is true as it is a direct upload by the listed acco"
   },
   "https://huggingface.co/Trendyol/Trendyol-Cybersecurity-LLM-Qwen3-32B-Q8_0-GGUF": {
    "first": "2026-12-14",
@@ -14154,7 +15245,22 @@
    "tags": [
     "Red Teaming AI"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page describes model weights, not a dataset of primary records like transcripts, logs, or audit outputs of failures; original is true because it is a separate fine-tune release by the uploader, not a ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page describes model weights, not a dataset of primary records like transcripts, logs, or audit outputs of failures; original is true because it is a separate fine-tune release by the uploader, not a "
   },
   "https://huggingface.co/datasets/sutro/gpt-oss-red-teaming-high-success-tagged": {
    "first": "2026-12-14",
@@ -14173,7 +15279,22 @@
    "tags": [
     "Red Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-credible",
+    "why": "usable is yes because the dataset is publicly hosted on Hugging Face; useful is yes because it contains primary red-teaming interaction logs tagged for high-success attacks (model failures/misbehaviour); original is yes because it is a curated subset released by the same group that created the base ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-credible: usable is yes because the dataset is publicly hosted on Hugging Face; useful is yes because it contains primary red-teaming interaction logs tagged for high-success attacks (model failures/misbehaviour); original is yes because it is a curated subset released by the same group that created the base "
   },
   "https://huggingface.co/datasets/PKU-Alignment/BeaverTails": {
    "first": "2026-12-14",
@@ -14192,7 +15313,22 @@
    "tags": [
     "Red Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on HuggingFace with direct loading code; useful is false because it contains human-labeled QA pairs for red-teaming research rather than primary records like transcripts, logs, or audit outputs of real or lab incidents; original is true because i",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on HuggingFace with direct loading code; useful is false because it contains human-labeled QA pairs for red-teaming research rather than primary records like transcripts, logs, or audit outputs of real or lab incidents; original is true because i"
   },
   "https://huggingface.co/AIPlans/Qwen-HHH-Cipher-Eng": {
    "first": "2026-12-14",
@@ -14211,7 +15347,22 @@
    "tags": [
     "Red Teaming Alignment Evals"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page describes a fine-tuned language model, not a dataset of primary incident records, transcripts, logs, or audit outputs; original is true because the Hugging Face account matches the uploader and t",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the weights are publicly hosted on Hugging Face; useful is false because the page describes a fine-tuned language model, not a dataset of primary incident records, transcripts, logs, or audit outputs; original is true because the Hugging Face account matches the uploader and t"
   },
   "https://huggingface.co/AIPlans/Qwen-HHH-Sans-Eng": {
    "first": "2026-12-14",
@@ -14230,7 +15381,22 @@
    "tags": [
     "Red Teaming Alignment Evals"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the Hugging Face link is publicly accessible; useful is false because the page contains only an empty model card template with no transcripts, logs, or audit outputs of failures; original is false because the name indicates a fine-tune of Qwen and the page does not claim origi",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the Hugging Face link is publicly accessible; useful is false because the page contains only an empty model card template with no transcripts, logs, or audit outputs of failures; original is false because the name indicates a fine-tune of Qwen and the page does not claim origi"
   },
   "https://huggingface.co/AIPlans/Qwen3-HHH-Cipher-Eng": {
    "first": "2026-12-14",
@@ -14249,7 +15415,22 @@
    "tags": [
     "Red Teaming Alignment Evals"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the Hugging Face repository is publicly accessible; useful is false because the page describes a fine-tuned language model, not a dataset of transcripts, logs, or audit outputs of failures; original is true because the account owner trained and released the weights; credible i",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the Hugging Face repository is publicly accessible; useful is false because the page describes a fine-tuned language model, not a dataset of transcripts, logs, or audit outputs of failures; original is true because the account owner trained and released the weights; credible i"
   },
   "https://huggingface.co/datasets/AIPlans/Ethics_Commonsense": {
    "first": "2026-12-14",
@@ -14268,7 +15449,22 @@
    "tags": [
     "Red Teaming Alignment Evals"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is hosted publicly on Hugging Face; useful is false because the page shows only a generation error and metadata, with no visible transcripts, logs, or audit outputs of real or lab incidents; original is true as the page presents the dataset under the uploading acco",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is hosted publicly on Hugging Face; useful is false because the page shows only a generation error and metadata, with no visible transcripts, logs, or audit outputs of real or lab incidents; original is true as the page presents the dataset under the uploading acco"
   },
   "https://arxiv.org/abs/2506.10960": {
    "first": "2026-12-14",
@@ -14287,7 +15483,22 @@
    "tags": [
     "Red-teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the paper explicitly states code and data are available; useful is false because it is a capability benchmark for content detection rather than a dataset of model/agent failures, transcripts, logs, or audit outputs; original is true because the authors describe their own relea",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the paper explicitly states code and data are available; useful is false because it is a capability benchmark for content detection rather than a dataset of model/agent failures, transcripts, logs, or audit outputs; original is true because the authors describe their own relea"
   },
   "https://arxiv.org/abs/2506.09600": {
    "first": "2026-12-14",
@@ -14306,7 +15517,22 @@
    "tags": [
     "Red-teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "unusable",
+    "why": "usable is false because the page is a research paper abstract that does not explicitly link to a public dataset, code repository, or API containing the records; useful is false because the artifact is a red-teaming methodology and benchmark, not a collection of primary incident records like transcri",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: unusable: usable is false because the page is a research paper abstract that does not explicitly link to a public dataset, code repository, or API containing the records; useful is false because the artifact is a red-teaming methodology and benchmark, not a collection of primary incident records like transcri"
   },
   "https://arxiv.org/abs/2506.21628": {
    "first": "2026-12-14",
@@ -14325,7 +15551,22 @@
    "tags": [
     "Red-teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because it is an open-source framework release; useful is false because it is a robotics software framework, not a dataset of real or lab incidents, transcripts, or audit outputs; original is true as the authors describe their own release; credible is true because it is accompanied by",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because it is an open-source framework release; useful is false because it is a robotics software framework, not a dataset of real or lab incidents, transcripts, or audit outputs; original is true as the authors describe their own release; credible is true because it is accompanied by"
   },
   "https://arxiv.org/abs/2402.06619": {
    "first": "2026-12-14",
@@ -14344,7 +15585,22 @@
    "tags": [
     "Red Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly released and open-access; useful is false because it is a synthetic instruction-tuning dataset for model training, not a collection of primary records documenting real or lab failures, audits, or misbehaviour; original is true as the authors explicitly ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly released and open-access; useful is false because it is a synthetic instruction-tuning dataset for model training, not a collection of primary records documenting real or lab failures, audits, or misbehaviour; original is true as the authors explicitly "
   },
   "https://huggingface.co/datasets/allenai/wildjailbreak": {
    "first": "2026-12-14",
@@ -14382,7 +15638,22 @@
    "tags": [
     "Red-teaming & Jailbreaks"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face and linked to a GitHub repository; useful is false because the collection consists of raw jailbreak prompts rather than primary incident records like transcripts, logs, or audit outputs of model failures; original is true because ",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face and linked to a GitHub repository; useful is false because the collection consists of raw jailbreak prompts rather than primary incident records like transcripts, logs, or audit outputs of model failures; original is true because "
   },
   "https://huggingface.co/datasets/MMInstruction/RedTeamingVLM": {
    "first": "2026-12-14",
@@ -14401,7 +15672,22 @@
    "tags": [
     "Red Teaming"
    ],
-   "reason": "candidate"
+   "reason": "gated-out",
+   "gate": {
+    "verdict": "out",
+    "reason": "not-useful",
+    "why": "usable is true because the dataset is publicly hosted on Hugging Face; useful is false because the page shows only an error and UI boilerplate with no evidence it contains primary transcripts, logs, or audit outputs of model failures; original is true because the page attributes the release to the m",
+    "quote": "",
+    "cost": 0.0,
+    "day": "2026-12-16",
+    "judges": [
+     "nvidia/Qwen3.6-35B-A3B-NVFP4"
+    ],
+    "code": "b02d7b2",
+    "source": "gb23-rest.jsonl"
+   },
+   "screened_out": "2026-12-16",
+   "agent_reason": "gate: not-useful: usable is true because the dataset is publicly hosted on Hugging Face; useful is false because the page shows only an error and UI boilerplate with no evidence it contains primary transcripts, logs, or audit outputs of model failures; original is true because the page attributes the release to the m"
   },
   "https://de.wikipedia.org/wiki/Jeffrey_Goldberg": {
    "first": "2026-12-14",

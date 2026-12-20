@@ -185,6 +185,9 @@ def clean_cell_text(s: str) -> str:
         (r"\\times(?![a-zA-Z])", "×"),
         (r"\\dagger(?![a-zA-Z])", "†"),
         (r"\\ddagger(?![a-zA-Z])", "‡"),
+        (r"\\(?:rightarrow|to)(?![a-zA-Z])", "→"),
+        (r"\\Delta(?![a-zA-Z])", "Δ"),
+        (r"\\checkmark(?![a-zA-Z])", "✓"),
     )
     for pat, rep in replacements:
         s = re.sub(pat, rep, s)
@@ -548,11 +551,22 @@ def _parse_tabular_body(env: str, body: str, caption: str = "", label: str = "")
     else:
         parsed_rows, caption, label = _build_rows_from_raw(_split_rows(body), caption, label)
 
+    return build_table(parsed_rows, forced_header_count, caption, label)
+
+
+# One row before span expansion: ([(colspan, rowspan, text)], rule_before, rule_after).
+RawRow = tuple[list[tuple[int, int, str]], bool, bool]
+
+
+def build_table(parsed_rows: list[RawRow], n_header: int | None = None, caption: str = "", label: str = "") -> ParsedTable | None:
+    """Expand spans and name every cell. `n_header` None means: find the header rows from rules and numbers.
+
+    A row covered by a rowspan holds an empty cell in the covered column (the LaTeX convention).
+    """
     if not parsed_rows:
         return None
 
     # Determine header boundary before expanding group banners.
-    n_header = forced_header_count
     if n_header is None:
         for idx, (_, rule_before, rule_after) in enumerate(parsed_rows):
             if idx > 0 and rule_before and idx <= 4:
@@ -715,8 +729,11 @@ def format_parsed_table(t: ParsedTable) -> str:
 def format_table_block(table_block: str) -> str:
     """Format a LaTeX table block as a structured grid; return original block if unparseable."""
     tables = parse_latex_tables(table_block)
-    if not tables:
-        return table_block
+    return format_tables(tables) if tables else table_block
+
+
+def format_tables(tables: list[ParsedTable]) -> str:
+    """The grids of one float as one text. Subtables share the first caption."""
     if len(tables) == 1:
         return format_parsed_table(tables[0])
     parts: list[str] = []

@@ -22,6 +22,12 @@ jobs:
         with:
           repository: one-2/glassbay
           path: glassbay
+      # The contract test checks against staging, where glassbay pull requests merge.
+      - uses: actions/checkout@v4
+        with:
+          repository: one-2/glassbay
+          ref: staging
+          path: glassbay-staging
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -29,5 +35,7 @@ jobs:
       - name: Install
         run: |
           pip install --extra-index-url https://download.pytorch.org/whl/cpu torch
-          pip install -e . pytest
+          pip install -e . pytest 'jsonschema>=4,<5'
       - run: pytest tests -q
+        env:
+          GLASSBAY_CONTRACT_DIR: ${{ github.workspace }}/glassbay-staging

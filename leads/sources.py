@@ -12,8 +12,11 @@ The sources are listed in catalogs/spec.json. See docs/discovery-sources.md.
   openalex         Papers that match a search term, that cite a catalogue paper, or that a catalogue paper cites
   awesome-list     Links to papers, datasets, models and code in a curated README
   github-search    GitHub repositories that match a search query
+  safetyprompts    The datasets listed on SafetyPrompts.com (one static page, read once)
+  mit-risk         Documents of the MIT AI Risk Repository (xlsx download, CC BY 4.0), as Taxonomies leads
 """
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -22,6 +25,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
+import io
 
 from entries import ROOT
 
@@ -315,5 +320,115 @@ def github_search_leads(source, fetch=None, limit=25, **_):
     return out
 
 
+# ---------------------------------------------------------------- MIT AI Risk Repository (GB 260)
+
+MIT_PAGE = "https://airisk.mit.edu/risks"
+MIT_XLSX = re.compile(r'https://[^"\s]+\.xlsx')
+# Benchmarks, moderation models and assessment engines are not taxonomies.
+MIT_SKIP = re.compile(r"bench|guard-d-llm|moderation|assessment engine", re.I)
+MIT_NOTE = "Listed in the MIT AI Risk Repository (CC BY 4.0), https://airisk.mit.edu/risks."
+NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+RELS = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+
+
+def get_bytes(url, delay=1.0, cap=30_000_000):
+    time.sleep(delay)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=60) as response:
+        return response.read(cap)
+
+
+def xlsx_rows(data, sheet):
+    """The rows of one sheet of an xlsx file, as {column letter: text}. Standard library only. Raises KeyError for a missing sheet and ValueError for a bad file."""
+    try:
+        book = zipfile.ZipFile(io.BytesIO(data))
+        shared = ["".join(t.text or "" for t in si.iter(NS + "t")) for si in ET.fromstring(book.read("xl/sharedStrings.xml"))] if "xl/sharedStrings.xml" in book.namelist() else []
+        rid = next(s.get(RELS) for s in ET.fromstring(book.read("xl/workbook.xml")).find(NS + "sheets") if s.get("name") == sheet)
+        target = next(r.get("Target") for r in ET.fromstring(book.read("xl/_rels/workbook.xml.rels")) if r.get("Id") == rid).lstrip("/")
+        root = ET.fromstring(book.read(target if target.startswith("xl/") else "xl/" + target))
+    except (zipfile.BadZipFile, ET.ParseError, StopIteration) as error:
+        raise ValueError(f"not an xlsx file with a sheet named {sheet}: {error}") from None
+    rows = []
+    for row in root.iter(NS + "row"):
+        cells = {}
+        for cell in row.findall(NS + "c"):
+            value, inline = cell.find(NS + "v"), cell.find(NS + "is")
+            if cell.get("t") == "s" and value is not None:
+                text = shared[int(value.text)]
+            elif inline is not None:
+                text = "".join(t.text or "" for t in inline.iter(NS + "t"))
+            else:
+                text = value.text if value is not None and value.text else ""
+            cells[re.match(r"[A-Z]+", cell.get("r"))[0]] = text.strip()
+        rows.append(cells)
+    return rows
+
+
+def mit_risk_leads(source, fetch=None, limit=None, **_):
+    """One lead per document of the sheet "Included resources". The page names the xlsx file. fetch(url) returns text for the page and bytes for the file.
+    The file is read once. A document with no URL and no DOI is dropped, and so is a title that names a benchmark or a tool."""
+    fetch = fetch or (lambda url: get_text(url) if not url.endswith(".xlsx") else get_bytes(url))
+    page = fetch(source.get("page", MIT_PAGE))
+    link = MIT_XLSX.search(page if isinstance(page, str) else page.decode("utf-8", "replace"))
+    if not link:
+        raise ValueError("no xlsx link on the page")
+    rows = xlsx_rows(fetch(link[0]), "Included resources")
+    head = next((i for i, r in enumerate(rows) if "Title" in r.values() and "DOI" in r.values()), None)
+    if head is None:
+        raise ValueError("no header row with Title and DOI")
+    cols = {name: col for col, name in rows[head].items() if name}
+    out = []
+    for row in rows[head + 1:]:
+        title = row.get(cols["Title"], "")
+        url, doi = row.get(cols.get("URL"), ""), row.get(cols.get("DOI"), "")
+        quick = row.get(cols.get("QuickRef"), "")
+        paper = (paper_url(url) or paper_url(doi)) or (url if url.startswith("https://") else "") or ("https://doi.org/" + doi if re.match(r"10\.\d{4,}/", doi) else "")
+        if not title or not paper or MIT_SKIP.search(title) or row.get(cols.get("Included"), "Yes") != "Yes":
+            continue
+        authors, year = row.get(cols.get("Authors (short)"), ""), row.get(cols.get("Year"), "").removesuffix(".0")
+        # The Source link is the repository page with the QuickRef as fragment, so each lead has its own URL and carries the attribution.
+        links = {"Paper": paper, "Source": f"{MIT_PAGE}#{quick}" if quick else MIT_PAGE}
+        out.append(lead(source, quick or paper, title, links, f"{authors}, {year}. {MIT_NOTE}".strip(", "), tags=["mit-ai-risk-repository"], doi=doi))
+    return out[:limit] if limit else out
+
+
+# ---------------------------------------------------------------- SafetyPrompts.com
+
+SP_ITEM = re.compile(r"id=([a-z0-9]+)>\s*<h3>(.*?)<small>(.*?)</small>", re.S)
+SP_LINK = re.compile(r"href='([^']+)'>\s*\[([^\]]*)\]")
+
+
+def _plain(markup):
+    return re.sub(r"\s+([.,:;])", r"\1", " ".join(re.sub(r"<[^>]*>", " ", html.unescape(markup)).split()))
+
+
+def safetyprompts_leads(source, fetch=None, **_):
+    """One lead per dataset on SafetyPrompts.com. The page is one static HTML file: one request. Page text is data only.
+    An item has an anchor id, a name, links in <small> ("data on GitHub", "data on HuggingFace", "paper ..."), a description and a licence line."""
+    page = (fetch or get_text)(source.get("url", "https://safetyprompts.com/"))
+    starts = [m.start() for m in SP_ITEM.finditer(page)] + [len(page)]
+    out = []
+    for n, m in enumerate(SP_ITEM.finditer(page)):
+        block = page[m.end(): starts[n + 1]]
+        links = {}
+        for url, label in SP_LINK.findall(m[3]):
+            if label.startswith("data on GitHub"):
+                links.setdefault("Code", url)
+            elif label.startswith("data on HuggingFace"):
+                links.setdefault("Dataset" if "/datasets/" in url else "Weights", url)
+            elif label.startswith("paper"):
+                links.setdefault("Paper", paper_url(url) or url)
+        body = re.search(r"<p>(.*?)(?:Other notes|</p>)", block, re.S)
+        text = _plain(body[1]) if body else ""
+        licence = re.search(r"dataset license is (.+?)\.(?:\s|<|$)", block)
+        name = _plain(m[2])
+        if not name or not links:
+            continue
+        row = lead(source, m[1], name, links, text, tags=["safetyprompts"])
+        if licence and "not specified" not in licence[1]:
+            row["license"] = re.sub(r"\s+", "-", licence[1].strip().lower())
+        out.append(row)
+    return out
+
+
 COLLECTORS = {"inspect": inspect_leads, "hf-collections": hf_collection_leads, "neurips": neurips_leads, "acl-anthology": acl_leads,
-              "openalex": openalex_leads, "awesome-list": awesome_leads, "github-search": github_search_leads}
+              "openalex": openalex_leads, "awesome-list": awesome_leads, "github-search": github_search_leads, "mit-risk": mit_risk_leads, "safetyprompts": safetyprompts_leads}

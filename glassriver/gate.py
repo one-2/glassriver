@@ -9,7 +9,7 @@ from __future__ import annotations
 import asyncio
 import re
 
-from . import config, db
+from . import config, db, lineage
 from .llm import BudgetExceeded, fill, gather_bounded, prompt
 from .opencode_llm import make_client
 
@@ -93,7 +93,9 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
     )
     rows = con.execute(q + (f" LIMIT {int(limit)}" if limit else ""), (cfg["prefilter_threshold"],)).fetchall()
     system = fill("gate.md", scope=prompt("scope.md"))
-    client = make_client(cfg, config.endpoint(cfg, "gate"))
+    ep = config.endpoint(cfg, "gate")
+    client = make_client(cfg, ep)
+    lin = lineage.describe(cfg, "gate", [ep], ["gate.md", "scope.md"], ["gate.py", "llm.py"], SCHEMA)
 
     async def one(r):
         user = f"<title>{r['title']}</title>\n<abstract>{r['abstract']}</abstract>"
@@ -101,7 +103,7 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
 
     async def run():
         try:
-            return await gather_bounded(rows, one, cfg["concurrency"])
+            return await gather_bounded(rows, one, config.concurrency(cfg, ep))
         finally:
             await client.aclose()
 
@@ -117,8 +119,14 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
             reason = f"subject={out['subject']} area={out['area']} numbers={out['numbers']}: {out['reason']}"[:300]
         counts[verdict] += 1
         con.execute(
-            "UPDATE corpus SET gate = ?, gate_reason = ? WHERE arxiv_id = ?",
-            (verdict, reason, r["arxiv_id"]),
+            "UPDATE corpus SET gate = ?, gate_reason = ?, gate_lineage = ? WHERE arxiv_id = ?",
+            (verdict, reason, lin.id, r["arxiv_id"]),
         )
     con.commit()
+    if rows:
+        pub = db.published(cfg)
+        try:
+            lineage.log_run(pub, lin, counts)
+        finally:
+            pub.close()
     return counts

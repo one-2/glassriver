@@ -16,6 +16,7 @@ The collector (`scripts/catalog_collect.py`) reads every source in `catalogs/spe
 | `openalex` | OpenAlex works | All | `search` terms match title and abstract. `snowball` reads the papers that cite (`cites`) or are cited by (`cited_by`) a paper that the catalogue already links. |
 | `awesome-list` | The README of a curated GitHub list | All | One lead for each line that links a paper, dataset, model or code. |
 | `arxiv`, `mediawiki` | arXiv API, MediaWiki API | As before | |
+| `manual` | `research/seed-leads/<source id>.json`, when the file exists | Model cards | A list of leads that a person or an agent wrote by hand (name and links). A seed with `review: agent` goes to the gate. `view: safety` makes the gate read the start of the document and its safety passages. A `manual` source with no file is not scraped. |
 
 ## Test and prod mode
 

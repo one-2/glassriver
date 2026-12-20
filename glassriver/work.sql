@@ -16,7 +16,10 @@ CREATE TABLE IF NOT EXISTS corpus (
   source_fmt  TEXT CHECK (source_fmt IN ('latex','pdf','none')),
   fetch_error TEXT,
   chunked_at  TEXT,
-  extracted_at TEXT
+  extracted_at TEXT,
+  -- lineage ids (published database), copied to `processed` by live runs
+  gate_lineage TEXT,
+  extract_lineage TEXT
 );
 
 CREATE TABLE IF NOT EXISTS chunks (

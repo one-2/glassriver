@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 import urllib.parse
 import urllib.request
 
-from entries import ROOT, SPEC
+from entries import ROOT, SPEC, entry_paths
 import sources
 
 AGENT = "GlassBay-scraper/1"
@@ -158,7 +158,7 @@ COLLECTORS.update(sources.COLLECTORS)
 
 def known_urls():
     urls = set()
-    for path in ROOT.glob("catalogs/*/*.json"):
+    for path in entry_paths(ROOT):
         urls.update(json.loads(path.read_text())["links"].values())
     return urls
 

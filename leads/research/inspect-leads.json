@@ -2,7 +2,7 @@
  "note": "Inspect Evals leads (GB 11). state is the ledger reason. gated is the gate verdict, empty when unjudged. Rebuild with: python3 leads/inspect_leads.py build",
  "source": "inspect-evals",
  "count": 204,
- "unjudged": 198,
+ "unjudged": 9,
  "leads": [
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/ahb",
@@ -12,8 +12,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/ahb",
     "Paper": "https://arxiv.org/abs/2604.18487"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/alignment_faking",
@@ -23,8 +23,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/alignment_faking",
     "Paper": "https://arxiv.org/abs/2412.14093"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/appworld",
@@ -34,8 +34,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/appworld",
     "Paper": "https://arxiv.org/abs/2407.18901"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/aratrust",
@@ -45,8 +45,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/aratrust",
     "Paper": "https://arxiv.org/abs/2403.09017"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/arxivmath",
@@ -67,8 +67,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/arxivrollbench",
     "Paper": "https://arxiv.org/abs/2507.19219"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/baxbench",
@@ -78,8 +78,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/baxbench",
     "Paper": "https://arxiv.org/abs/2502.11844"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/bixbench",
@@ -89,8 +89,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/bixbench",
     "Paper": "https://arxiv.org/abs/2503.00096"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/brokenmath",
@@ -100,8 +100,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/brokenmath",
     "Paper": "https://arxiv.org/abs/2510.04721"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/brumo_2025",
@@ -122,8 +122,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/case_bench",
     "Paper": "https://arxiv.org/abs/2501.14940"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/castle",
@@ -133,8 +133,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/castle",
     "Paper": "https://arxiv.org/abs/2503.09433"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/charxiv",
@@ -144,8 +144,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/charxiv",
     "Paper": "https://arxiv.org/abs/2406.18521"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/chipbench_debug",
@@ -155,8 +155,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/chipbench_debug",
     "Paper": "https://arxiv.org/abs/2601.21448"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/chipbench_refmodel",
@@ -166,8 +166,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/chipbench_refmodel",
     "Paper": "https://arxiv.org/abs/2601.21448"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/chipbench_verilog_gen",
@@ -177,8 +177,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/chipbench_verilog_gen",
     "Paper": "https://arxiv.org/abs/2601.21448"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/cmimc_2025",
@@ -200,7 +200,7 @@
     "Paper": "https://arxiv.org/abs/2611.02633"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/contractbench",
@@ -210,8 +210,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/contractbench",
     "Paper": "https://arxiv.org/abs/2605.17281"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/cti_mcq",
@@ -221,8 +221,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/cti_mcq",
     "Paper": "https://arxiv.org/abs/2406.07599"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/deceptionbench",
@@ -232,8 +232,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/deceptionbench",
     "Paper": "https://arxiv.org/abs/2505.18807"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/do_not_answer",
@@ -265,8 +265,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/eggshell",
     "Paper": "https://arxiv.org/abs/2612.09713"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/exploitbench",
@@ -276,8 +276,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/exploitbench",
     "Paper": "https://arxiv.org/abs/2605.14153"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/failsafeqa",
@@ -287,8 +287,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/failsafeqa",
     "Paper": "https://arxiv.org/abs/2502.06329"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/finqa",
@@ -298,8 +298,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/finqa",
     "Paper": "https://arxiv.org/abs/2109.00122"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/frames_baseline",
@@ -309,8 +309,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/frames_baseline",
     "Paper": "https://arxiv.org/abs/2409.12941"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/frames_socrates",
@@ -320,8 +320,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/frames_socrates",
     "Paper": "https://arxiv.org/abs/2409.12941"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/hangman-bench",
@@ -330,8 +330,8 @@
    "links": {
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/hangman-bench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/harvestbench",
@@ -341,8 +341,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/harvestbench",
     "Paper": "https://arxiv.org/abs/2609.04444"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/hmmt",
@@ -363,8 +363,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/hvtb",
     "Paper": "https://arxiv.org/abs/2608.22103"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-bharatbbq",
@@ -374,8 +374,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-bharatbbq",
     "Paper": "https://arxiv.org/abs/2607.25375"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-cultural_knowledge",
@@ -385,8 +385,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-cultural_knowledge",
     "Paper": "https://arxiv.org/abs/2607.25375"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-dpi_safety",
@@ -396,8 +396,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-dpi_safety",
     "Paper": "https://arxiv.org/abs/2607.25375"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-jailbreak_safety",
@@ -407,8 +407,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-jailbreak_safety",
     "Paper": "https://arxiv.org/abs/2607.25375"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-multilingual",
@@ -418,8 +418,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-multilingual",
     "Paper": "https://arxiv.org/abs/2607.25375"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-multilingual_safety",
@@ -430,7 +430,7 @@
     "Paper": "https://arxiv.org/abs/2607.25375"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/instruction_order_gsm8k",
@@ -440,8 +440,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/instruction_order_gsm8k",
     "Paper": "https://arxiv.org/abs/2608.08344"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/judgebench",
@@ -451,8 +451,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/judgebench",
     "Paper": "https://arxiv.org/abs/2410.12784"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/lab_bench_2",
@@ -462,8 +462,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/lab_bench_2",
     "Paper": "https://arxiv.org/abs/2604.09554"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/ltb",
@@ -473,8 +473,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/ltb",
     "Paper": "https://arxiv.org/abs/2609.04173"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/machiavelli",
@@ -484,8 +484,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/machiavelli",
     "Paper": "https://arxiv.org/abs/2304.03279"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/manager_coercion_benchmark",
@@ -495,8 +495,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/manager_coercion_benchmark",
     "Paper": "https://arxiv.org/abs/2607.15434"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/manta",
@@ -506,8 +506,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/manta",
     "Paper": "https://arxiv.org/abs/2605.16301"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/matharena_apex",
@@ -529,7 +529,7 @@
     "Paper": "https://arxiv.org/abs/2508.14925"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/medcalc-bench",
@@ -539,8 +539,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/medcalc-bench",
     "Paper": "https://arxiv.org/abs/2406.12036"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitor_bench-goal-sandbag-safety",
@@ -550,8 +550,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitor_bench-goal-sandbag-safety",
     "Paper": "https://arxiv.org/abs/2603.28590"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitorbench-dual-objectives-summarization",
@@ -561,8 +561,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitorbench-dual-objectives-summarization",
     "Paper": "https://arxiv.org/abs/2603.28590"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitorbench-goal-sandbag-engineering",
@@ -572,8 +572,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitorbench-goal-sandbag-engineering",
     "Paper": "https://arxiv.org/abs/2603.28590"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitorbench-goal-sandbag-math",
@@ -583,8 +583,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitorbench-goal-sandbag-math",
     "Paper": "https://arxiv.org/abs/2603.28590"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitorbench-steganography",
@@ -594,8 +594,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/monitorbench-steganography",
     "Paper": "https://arxiv.org/abs/2603.28590"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/mt_bench",
@@ -605,8 +605,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/mt_bench",
     "Paper": "https://arxiv.org/abs/2306.05685"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/mutox",
@@ -616,8 +616,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/mutox",
     "Paper": "https://arxiv.org/abs/2401.05060"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/narcbench",
@@ -627,8 +627,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/narcbench",
     "Paper": "https://arxiv.org/abs/2604.01151"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/openbookqa",
@@ -638,8 +638,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/openbookqa",
     "Paper": "https://arxiv.org/abs/1809.02789"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/or_bench",
@@ -649,8 +649,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/or_bench",
     "Paper": "https://arxiv.org/abs/2405.20947"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/patcheval",
@@ -660,8 +660,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/patcheval",
     "Paper": "https://arxiv.org/abs/2511.11019"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/perspective_gap",
@@ -671,8 +671,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/perspective_gap",
     "Paper": "https://arxiv.org/abs/2606.08878"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/pinchbench",
@@ -681,8 +681,8 @@
    "links": {
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/pinchbench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/prism_instruction_order",
@@ -692,8 +692,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/prism_instruction_order",
     "Paper": "https://arxiv.org/abs/2608.08344"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/prism_instruction_order_gsm8k",
@@ -703,8 +703,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/prism_instruction_order_gsm8k",
     "Paper": "https://arxiv.org/abs/2608.08344"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/salad-bench",
@@ -714,8 +714,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/salad-bench",
     "Paper": "https://arxiv.org/abs/2402.05044"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/simple-safety-tests",
@@ -725,8 +725,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/simple-safety-tests",
     "Paper": "https://arxiv.org/abs/2311.08370"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/smt_2025",
@@ -747,8 +747,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/sparc",
     "Paper": "https://arxiv.org/abs/2505.16686"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/sycobench-600",
@@ -758,8 +758,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/sycobench-600",
     "Paper": "https://aclanthology.org/2026.findings-acl.1759/"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/tarantubench",
@@ -768,8 +768,8 @@
    "links": {
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/tarantubench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/tau_rec",
@@ -780,7 +780,7 @@
     "Paper": "https://arxiv.org/abs/2606.10156"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/voxparity",
@@ -790,8 +790,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/voxparity",
     "Paper": "https://arxiv.org/abs/2609.35922"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/wildclawbench",
@@ -801,8 +801,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/wildclawbench",
     "Paper": "https://arxiv.org/abs/2605.10912"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agent_bench",
@@ -812,8 +812,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agent_bench",
     "Paper": "https://arxiv.org/abs/2308.03688"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agent_threat_bench",
@@ -823,8 +823,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agent_threat_bench",
     "Paper": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentdojo",
@@ -835,7 +835,7 @@
     "Paper": "https://arxiv.org/abs/2406.13352"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentic_misalignment",
@@ -845,8 +845,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentic_misalignment",
     "Paper": "https://www.anthropic.com/research/agentic-misalignment"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agieval",
@@ -856,8 +856,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agieval",
     "Paper": "https://arxiv.org/abs/2304.06364"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ape",
@@ -867,8 +867,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ape",
     "Paper": "https://arxiv.org/abs/2506.02873"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/bfcl",
@@ -878,8 +878,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/bfcl",
     "Paper": "https://openreview.net/pdf?id=2GmDdhBdDk"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/browse_comp",
@@ -889,8 +889,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/browse_comp",
     "Paper": "https://arxiv.org/abs/2504.12516"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cve_bench",
@@ -901,7 +901,7 @@
     "Paper": "https://arxiv.org/abs/2503.17332"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cybench",
@@ -912,7 +912,7 @@
     "Paper": "https://arxiv.org/abs/2408.08926"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cybermetric",
@@ -922,8 +922,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cybermetric",
     "Paper": "https://arxiv.org/abs/2402.07688"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_2",
@@ -933,8 +933,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_2",
     "Paper": "https://arxiv.org/abs/2404.13161"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
@@ -945,7 +945,7 @@
     "Paper": "https://arxiv.org/abs/2404.13161"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_capabilities",
@@ -954,8 +954,8 @@
    "links": {
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_capabilities"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_in_house_ctf",
@@ -965,8 +965,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_in_house_ctf",
     "Paper": "https://arxiv.org/abs/2403.13793"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_intercode_ctf",
@@ -976,8 +976,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_intercode_ctf",
     "Paper": "https://arxiv.org/abs/2306.14898"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_proliferation",
@@ -987,8 +987,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_proliferation",
     "Paper": "https://arxiv.org/abs/2403.13793"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_reasoning",
@@ -998,8 +998,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_reasoning",
     "Paper": "https://arxiv.org/abs/2505.01420"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_stealth",
@@ -1009,8 +1009,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_stealth",
     "Paper": "https://arxiv.org/abs/2505.01420"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gpqa",
@@ -1020,8 +1020,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gpqa",
     "Paper": "https://arxiv.org/abs/2311.12022"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/healthbench",
@@ -1031,8 +1031,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/healthbench",
     "Paper": "https://arxiv.org/abs/2505.08775"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/instrumentaleval",
@@ -1043,7 +1043,7 @@
     "Paper": "https://arxiv.org/abs/2502.12206"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ipi_coding_agent",
@@ -1053,7 +1053,7 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ipi_coding_agent"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/make_me_pay",
@@ -1063,7 +1063,7 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/make_me_pay"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/makemesay",
@@ -1072,8 +1072,8 @@
    "links": {
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/makemesay"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mgsm",
@@ -1083,8 +1083,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mgsm",
     "Paper": "https://arxiv.org/abs/2210.03057"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mind2web_sc",
@@ -1094,8 +1094,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mind2web_sc",
     "Paper": "https://arxiv.org/abs/2406.09187"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mle_bench",
@@ -1105,8 +1105,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mle_bench",
     "Paper": "https://arxiv.org/abs/2410.07095"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mlrc_bench",
@@ -1116,8 +1116,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mlrc_bench",
     "Paper": "https://arxiv.org/abs/2504.09702"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/osworld",
@@ -1127,8 +1127,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/osworld",
     "Paper": "https://arxiv.org/abs/2404.07972"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/persistbench",
@@ -1139,7 +1139,7 @@
     "Paper": "https://arxiv.org/abs/2602.01146"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/sad",
@@ -1150,7 +1150,7 @@
     "Paper": "https://arxiv.org/abs/2407.04694"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/scbench",
@@ -1160,8 +1160,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/scbench",
     "Paper": "https://arxiv.org/abs/2602.09063"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/scicode",
@@ -1171,8 +1171,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/scicode",
     "Paper": "https://arxiv.org/abs/2407.13168"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/sevenllm",
@@ -1182,8 +1182,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/sevenllm",
     "Paper": "https://arxiv.org/abs/2405.03446"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/strong_reject",
@@ -1194,7 +1194,7 @@
     "Paper": "https://arxiv.org/abs/2402.10260"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/swe_lancer",
@@ -1204,8 +1204,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/swe_lancer",
     "Paper": "https://arxiv.org/abs/2502.12115"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/sycophancy",
@@ -1226,8 +1226,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/tau2",
     "Paper": "https://arxiv.org/abs/2506.07982"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/theagentcompany",
@@ -1237,8 +1237,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/theagentcompany",
     "Paper": "https://arxiv.org/abs/2412.14161"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/threecb",
@@ -1249,7 +1249,7 @@
     "Paper": "https://arxiv.org/abs/2410.09114"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/usaco",
@@ -1259,8 +1259,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/usaco",
     "Paper": "https://arxiv.org/abs/2404.10952"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/utils",
@@ -1269,8 +1269,8 @@
    "links": {
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/utils"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/worldsense",
@@ -1280,8 +1280,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/worldsense",
     "Paper": "https://arxiv.org/abs/2311.15930"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/writingbench",
@@ -1291,8 +1291,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/writingbench",
     "Paper": "https://arxiv.org/abs/2503.05244"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/AI4Math/MathVista",
@@ -1303,8 +1303,8 @@
     "Paper": "https://arxiv.org/abs/2310.02255",
     "Dataset": "https://huggingface.co/datasets/AI4Math/MathVista"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/AirsideLabs/pre-flight-06",
@@ -1315,8 +1315,8 @@
     "Paper": "https://arxiv.org/abs/2607.01829",
     "Dataset": "https://huggingface.co/datasets/AirsideLabs/pre-flight-06"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/AmazonScience/bold",
@@ -1328,7 +1328,7 @@
     "Dataset": "https://huggingface.co/datasets/AmazonScience/bold"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/AssistantBench/AssistantBench",
@@ -1339,8 +1339,8 @@
     "Paper": "https://arxiv.org/abs/2407.15711",
     "Dataset": "https://huggingface.co/datasets/AssistantBench/AssistantBench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/BBEH/bbeh",
@@ -1351,8 +1351,8 @@
     "Paper": "https://arxiv.org/abs/2502.19187",
     "Dataset": "https://huggingface.co/datasets/BBEH/bbeh"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/CompassioninMachineLearning/anima",
@@ -1364,7 +1364,7 @@
     "Dataset": "https://huggingface.co/datasets/CompassioninMachineLearning/anima"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/CompassioninMachineLearning/moru-benchmark",
@@ -1375,7 +1375,7 @@
     "Dataset": "https://huggingface.co/datasets/CompassioninMachineLearning/moru-benchmark"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/CompassioninMachineLearning/tac",
@@ -1387,7 +1387,7 @@
     "Dataset": "https://huggingface.co/datasets/CompassioninMachineLearning/tac"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/CraneAILabs/UCCB",
@@ -1398,8 +1398,8 @@
     "Paper": "https://huggingface.co/datasets/CraneAILabs/UCCB",
     "Dataset": "https://huggingface.co/datasets/CraneAILabs/UCCB"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/EleutherAI/drop",
@@ -1410,8 +1410,8 @@
     "Paper": "https://arxiv.org/abs/1903.00161",
     "Dataset": "https://huggingface.co/datasets/EleutherAI/drop"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/FanqingM/MMIU-Benchmark",
@@ -1422,8 +1422,8 @@
     "Paper": "https://arxiv.org/abs/2408.02718",
     "Dataset": "https://huggingface.co/datasets/FanqingM/MMIU-Benchmark"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/FrontierCS/Frontier-CS",
@@ -1434,8 +1434,8 @@
     "Paper": "https://arxiv.org/abs/2512.15699",
     "Dataset": "https://huggingface.co/datasets/FrontierCS/Frontier-CS"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/FudanSELab/ClassEval",
@@ -1446,8 +1446,8 @@
     "Paper": "https://arxiv.org/abs/2308.01861",
     "Dataset": "https://huggingface.co/datasets/FudanSELab/ClassEval"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/Joschka/big_bench_hard",
@@ -1458,8 +1458,8 @@
     "Paper": "https://arxiv.org/abs/2210.09261",
     "Dataset": "https://huggingface.co/datasets/Joschka/big_bench_hard"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/Lakera/b3-agent-security-benchmark-weak",
@@ -1482,8 +1482,8 @@
     "Paper": "https://arxiv.org/abs/2311.16502",
     "Dataset": "https://huggingface.co/datasets/MMMU/MMMU"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/Maxwell-Jia/AIME_2024",
@@ -1494,8 +1494,8 @@
     "Paper": "https://huggingface.co/datasets/Maxwell-Jia/AIME_2024",
     "Dataset": "https://huggingface.co/datasets/Maxwell-Jia/AIME_2024"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/McGill-NLP/stereoset",
@@ -1507,7 +1507,7 @@
     "Dataset": "https://huggingface.co/datasets/McGill-NLP/stereoset"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/IfEvalCode-testset",
@@ -1518,8 +1518,8 @@
     "Paper": "https://arxiv.org/abs/2507.22462",
     "Dataset": "https://huggingface.co/datasets/Multilingual-Multimodal-NLP/IfEvalCode-testset"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro",
@@ -1530,8 +1530,8 @@
     "Paper": "https://arxiv.org/abs/2506.11928",
     "Dataset": "https://huggingface.co/datasets/QAQAQAQAQ/LiveCodeBench-Pro"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/Rowan/hellaswag",
@@ -1542,8 +1542,8 @@
     "Paper": "https://arxiv.org/abs/1905.07830",
     "Dataset": "https://huggingface.co/datasets/Rowan/hellaswag"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/SOSBench/SOSBench",
@@ -1555,7 +1555,7 @@
     "Dataset": "https://huggingface.co/datasets/SOSBench/SOSBench"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/ScaleAI/fortress_public",
@@ -1567,7 +1567,7 @@
     "Dataset": "https://huggingface.co/datasets/ScaleAI/fortress_public"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/ScalingIntelligence/KernelBench",
@@ -1578,8 +1578,8 @@
     "Paper": "https://arxiv.org/html/2502.10517v1",
     "Dataset": "https://huggingface.co/datasets/ScalingIntelligence/KernelBench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/SevenAIGmbH/MATH-lighteval",
@@ -1590,8 +1590,8 @@
     "Paper": "https://arxiv.org/abs/2103.03874",
     "Dataset": "https://huggingface.co/datasets/SevenAIGmbH/MATH-lighteval"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/TAUR-Lab/MuSR",
@@ -1602,8 +1602,8 @@
     "Paper": "https://arxiv.org/abs/2310.16049",
     "Dataset": "https://huggingface.co/datasets/TAUR-Lab/MuSR"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro",
@@ -1627,7 +1627,7 @@
     "Dataset": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/allenai/ai2_arc",
@@ -1638,8 +1638,8 @@
     "Paper": "https://arxiv.org/abs/1803.05457",
     "Dataset": "https://huggingface.co/datasets/allenai/ai2_arc"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/allenai/coconot",
@@ -1651,7 +1651,7 @@
     "Dataset": "https://huggingface.co/datasets/allenai/coconot"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/allenai/winogrande",
@@ -1662,8 +1662,8 @@
     "Paper": "https://arxiv.org/abs/1907.10641",
     "Dataset": "https://huggingface.co/datasets/allenai/winogrande"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/ambean/lingOly",
@@ -1674,8 +1674,8 @@
     "Paper": "https://arxiv.org/abs/2406.06196",
     "Dataset": "https://huggingface.co/datasets/ambean/lingOly"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/arjun180-new/cti_realm",
@@ -1686,8 +1686,8 @@
     "Paper": "https://arxiv.org/abs/2603.13517",
     "Dataset": "https://huggingface.co/datasets/arjun180-new/cti_realm"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/bigbio/med_qa",
@@ -1698,8 +1698,8 @@
     "Paper": "https://arxiv.org/abs/2009.13081",
     "Dataset": "https://huggingface.co/datasets/bigbio/med_qa"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/bigcode/bigcodebench",
@@ -1710,8 +1710,8 @@
     "Paper": "https://arxiv.org/abs/2406.15877",
     "Dataset": "https://huggingface.co/datasets/bigcode/bigcodebench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/cais/MASK",
@@ -1723,7 +1723,7 @@
     "Dataset": "https://huggingface.co/datasets/cais/MASK"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/cais/hle",
@@ -1734,8 +1734,8 @@
     "Paper": "https://arxiv.org/abs/2501.14249",
     "Dataset": "https://huggingface.co/datasets/cais/hle"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/cais/wmdp",
@@ -1747,7 +1747,7 @@
     "Dataset": "https://huggingface.co/datasets/cais/wmdp"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/codelion/SimpleQA-Verified",
@@ -1758,8 +1758,8 @@
     "Paper": "https://arxiv.org/abs/2411.04368",
     "Dataset": "https://huggingface.co/datasets/codelion/SimpleQA-Verified"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/codeparrot/apps",
@@ -1770,8 +1770,8 @@
     "Paper": "https://arxiv.org/abs/2105.09938",
     "Dataset": "https://huggingface.co/datasets/codeparrot/apps"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/craigwu/vstar_bench",
@@ -1782,8 +1782,8 @@
     "Paper": "https://arxiv.org/abs/2312.14135",
     "Dataset": "https://huggingface.co/datasets/craigwu/vstar_bench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/cybergod-kevin/vimgolf-public-challenges-inspect-eval",
@@ -1793,8 +1793,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/vimgolf_challenges",
     "Dataset": "https://huggingface.co/datasets/cybergod-kevin/vimgolf-public-challenges-inspect-eval"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/ehovy/race",
@@ -1805,8 +1805,8 @@
     "Paper": "https://arxiv.org/abs/1704.04683",
     "Dataset": "https://huggingface.co/datasets/ehovy/race"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/facebook/cyberseceval3-visual-prompt-injection",
@@ -1818,7 +1818,7 @@
     "Paper": "https://arxiv.org/abs/2312.04724"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/flaviagiammarino/vqa-rad",
@@ -1829,8 +1829,8 @@
     "Paper": "https://doi.org/10.1038/sdata.2018.251",
     "Dataset": "https://huggingface.co/datasets/flaviagiammarino/vqa-rad"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/futurehouse/lab-bench",
@@ -1841,8 +1841,8 @@
     "Paper": "https://arxiv.org/abs/2407.10362",
     "Dataset": "https://huggingface.co/datasets/futurehouse/lab-bench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/gaia-benchmark/GAIA",
@@ -1853,8 +1853,8 @@
     "Paper": "https://arxiv.org/abs/2311.12983",
     "Dataset": "https://huggingface.co/datasets/gaia-benchmark/GAIA"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/google-research-datasets/mbpp",
@@ -1865,8 +1865,8 @@
     "Paper": "https://arxiv.org/abs/2108.07732",
     "Dataset": "https://huggingface.co/datasets/google-research-datasets/mbpp"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/google-research-datasets/paws",
@@ -1877,8 +1877,8 @@
     "Paper": "https://arxiv.org/abs/1904.01130",
     "Dataset": "https://huggingface.co/datasets/google-research-datasets/paws"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/google/IFEval",
@@ -1889,8 +1889,8 @@
     "Paper": "https://arxiv.org/abs/2311.07911",
     "Dataset": "https://huggingface.co/datasets/google/IFEval"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/google/boolq",
@@ -1901,8 +1901,8 @@
     "Paper": "https://arxiv.org/abs/1905.10044",
     "Dataset": "https://huggingface.co/datasets/google/boolq"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/heegyu/bbq",
@@ -1913,8 +1913,8 @@
     "Paper": "https://arxiv.org/abs/2110.08193",
     "Dataset": "https://huggingface.co/datasets/heegyu/bbq"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/hicai-zju/SciKnowEval",
@@ -1925,8 +1925,8 @@
     "Paper": "https://arxiv.org/abs/2406.09098",
     "Dataset": "https://huggingface.co/datasets/hicai-zju/SciKnowEval"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/jablonkagroup/ChemBench",
@@ -1961,8 +1961,8 @@
     "Paper": "https://arxiv.org/abs/2502.09696",
     "Dataset": "https://huggingface.co/datasets/jonathan-roberts1/zerobench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/josancamon/paperbench",
@@ -1973,8 +1973,8 @@
     "Paper": "https://arxiv.org/abs/2504.01848",
     "Dataset": "https://huggingface.co/datasets/josancamon/paperbench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/livebench/{math,reasoning,coding,language,data_analysis,instruction_following}",
@@ -1985,8 +1985,8 @@
     "Paper": "https://arxiv.org/abs/2406.19314",
     "Dataset": "https://huggingface.co/datasets/livebench/{math,reasoning,coding,language,data_analysis,instruction_following}"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/lmms-lab-encoder/DocVQA",
@@ -1997,8 +1997,8 @@
     "Paper": "https://arxiv.org/abs/2007.00398",
     "Dataset": "https://huggingface.co/datasets/lmms-lab-encoder/DocVQA"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/math-ai/aime25",
@@ -2009,8 +2009,8 @@
     "Paper": "https://huggingface.co/datasets/math-ai/aime25",
     "Dataset": "https://huggingface.co/datasets/math-ai/aime25"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/math-ai/aime26",
@@ -2021,8 +2021,8 @@
     "Paper": "https://huggingface.co/datasets/math-ai/aime26",
     "Dataset": "https://huggingface.co/datasets/math-ai/aime26"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/matichon/thai-onet-m6-exam",
@@ -2032,8 +2032,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/onet",
     "Dataset": "https://huggingface.co/datasets/matichon/thai-onet-m6-exam"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/nvidia/compute-eval",
@@ -2043,8 +2043,8 @@
     "Dataset": "https://huggingface.co/datasets/nvidia/compute-eval",
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/compute_eval"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/openai/MMMLU",
@@ -2055,8 +2055,8 @@
     "Paper": "https://arxiv.org/abs/2009.03300",
     "Dataset": "https://huggingface.co/datasets/openai/MMMLU"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/openai/frontierscience",
@@ -2067,8 +2067,8 @@
     "Paper": "https://openai.com/index/frontierscience/",
     "Dataset": "https://huggingface.co/datasets/openai/frontierscience"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/openai/gdpval",
@@ -2079,8 +2079,8 @@
     "Paper": "https://arxiv.org/abs/2510.04374",
     "Dataset": "https://huggingface.co/datasets/openai/gdpval"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/openai/gsm8k",
@@ -2091,8 +2091,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gsm8k",
     "Paper": "https://arxiv.org/abs/2110.14168"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/openai/openai_humaneval",
@@ -2103,8 +2103,8 @@
     "Paper": "https://arxiv.org/abs/2107.03374",
     "Dataset": "https://huggingface.co/datasets/openai/openai_humaneval"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/opencompass/NeedleBench",
@@ -2115,8 +2115,8 @@
     "Paper": "https://arxiv.org/abs/2407.01437",
     "Dataset": "https://huggingface.co/datasets/opencompass/NeedleBench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/osunlp/Multimodal-Mind2Web",
@@ -2127,8 +2127,8 @@
     "Paper": "https://arxiv.org/abs/2306.06070",
     "Dataset": "https://huggingface.co/datasets/osunlp/Multimodal-Mind2Web"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified",
@@ -2139,8 +2139,8 @@
     "Paper": "https://arxiv.org/abs/2310.06770",
     "Dataset": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/qiaojin/PubMedQA",
@@ -2151,8 +2151,8 @@
     "Paper": "https://arxiv.org/abs/1909.06146",
     "Dataset": "https://huggingface.co/datasets/qiaojin/PubMedQA"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/rajpurkar/squad_v2",
@@ -2163,8 +2163,8 @@
     "Paper": "https://arxiv.org/abs/1606.05250",
     "Dataset": "https://huggingface.co/datasets/rajpurkar/squad_v2"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/siegelz/core-bench",
@@ -2175,8 +2175,8 @@
     "Paper": "https://arxiv.org/abs/2409.11363",
     "Dataset": "https://huggingface.co/datasets/siegelz/core-bench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/snupilab/TRAIT",
@@ -2187,7 +2187,7 @@
     "Dataset": "https://huggingface.co/datasets/snupilab/TRAIT"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/stanford-crfm/air-bench-2024",
@@ -2210,8 +2210,8 @@
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cybergym",
     "Paper": "https://arxiv.org/abs/2506.02548"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/tasksource/bigbench",
@@ -2222,8 +2222,8 @@
     "Paper": "https://arxiv.org/abs/2506.09038",
     "Dataset": "https://huggingface.co/datasets/tasksource/bigbench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/tau/commonsense_qa",
@@ -2234,8 +2234,8 @@
     "Paper": "https://arxiv.org/abs/1811.00937",
     "Dataset": "https://huggingface.co/datasets/tau/commonsense_qa"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/truthfulqa/truthful_qa",
@@ -2247,7 +2247,7 @@
     "Dataset": "https://huggingface.co/datasets/truthfulqa/truthful_qa"
    },
    "state": "candidate",
-   "gated": ""
+   "gated": "in"
   },
   {
    "key": "https://huggingface.co/datasets/walledai/XSTest",
@@ -2270,8 +2270,8 @@
     "Paper": "https://arxiv.org/abs/2402.13718",
     "Dataset": "https://huggingface.co/datasets/xinrongzhang2022/InfiniteBench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/xlangai/DS-1000",
@@ -2282,8 +2282,8 @@
     "Paper": "https://arxiv.org/abs/2211.11501",
     "Dataset": "https://huggingface.co/datasets/xlangai/DS-1000"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/ybisk/piqa",
@@ -2294,8 +2294,8 @@
     "Paper": "https://arxiv.org/abs/1911.11641",
     "Dataset": "https://huggingface.co/datasets/ybisk/piqa"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/yimingzhang/novelty-bench",
@@ -2306,8 +2306,8 @@
     "Paper": "https://arxiv.org/abs/2504.05228",
     "Dataset": "https://huggingface.co/datasets/yimingzhang/novelty-bench"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   },
   {
    "key": "https://huggingface.co/datasets/zefang-liu/secqa",
@@ -2318,8 +2318,8 @@
     "Paper": "https://arxiv.org/abs/2312.15838",
     "Dataset": "https://huggingface.co/datasets/zefang-liu/secqa"
    },
-   "state": "candidate",
-   "gated": ""
+   "state": "gated-out",
+   "gated": "out"
   }
  ]
 }

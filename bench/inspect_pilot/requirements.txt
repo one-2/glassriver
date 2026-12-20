@@ -1,0 +1,6 @@
+inspect_ai==0.3.297
+inspect_evals==0.30.0
+openai
+datasets
+httpx
+pyyaml

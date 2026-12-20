@@ -1,0 +1,39 @@
+name: PR conformance
+
+# Checks the PR body and scans the diff for defect classes. Read-only token, no secrets.
+# The checker runs from the BASE commit, so a PR cannot change the checker that judges it.
+# Severities live in .github/conformance/conformance.json. Required status is a branch-rule decision (not set here).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .conformance-base
+      - name: PR body check
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          T=.conformance-base/.github/conformance
+          [ -f "$T/pr_body_check.py" ] || { echo "::notice::pr_body_check.py is not on the base commit yet; skipped"; exit 0; }
+          python3 "$T/pr_body_check.py" --repo glassriver --config "$T/conformance.json"
+      - name: Diff scan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          T=.conformance-base/.github/conformance
+          [ -f "$T/diff_scan.py" ] || { echo "::notice::diff_scan.py is not on the base commit yet; skipped"; exit 0; }
+          python3 "$T/diff_scan.py" --repo glassriver --config "$T/conformance.json" --base "$BASE" --head "$HEAD"

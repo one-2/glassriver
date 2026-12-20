@@ -8,3 +8,6 @@ data/*.sqlite-shm
 .env
 .env.*
 bench/.gate-pages/
+bench/inspect_pilot/logs/
+bench/harbor_pilot/logs/
+bench/gr110_subset/logs/

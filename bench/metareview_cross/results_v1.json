@@ -1,0 +1,6915 @@
+{
+ "rule": {
+  "floor": 0.05,
+  "f1_slack": 0.01,
+  "disagree": "|a - b| > max(floor, sqrt(h_a^2 + h_b^2)) on the 0 to 1 scale"
+ },
+ "mapping": {
+  "rows": 8126,
+  "distinct_metric_strings": 553,
+  "rows_with_known_measure": {
+   "k": 6159,
+   "n": 8126,
+   "share": 0.7579,
+   "wilson95": [
+    0.7485,
+    0.7671
+   ]
+  },
+  "strings_with_known_measure": {
+   "k": 264,
+   "n": 553,
+   "share": 0.4774,
+   "wilson95": [
+    0.4361,
+    0.519
+   ]
+  },
+  "distinct_keys": 241,
+  "rows_known_measure_no_rest": {
+   "k": 3939,
+   "n": 8126,
+   "share": 0.4847,
+   "wilson95": [
+    0.4739,
+    0.4956
+   ]
+  },
+  "measures": {
+   "f1": 1992,
+   "asr": 1297,
+   "accuracy": 836,
+   "recall": 655,
+   "auprc": 259,
+   "auroc": 252,
+   "refusal_rate": 219,
+   "precision": 185,
+   "fpr": 175,
+   "over_refusal_rate": 109,
+   "agreement": 49,
+   "sd": 43,
+   "tpr": 36,
+   "kappa": 34,
+   "fnr": 18
+  },
+  "units": {
+   "%": 5277,
+   "fraction": 2163,
+   "None": 329,
+   "score": 269,
+   "count": 88
+  }
+ },
+ "cross_paper": {
+  "groups_2plus_papers": 12,
+  "rows_in_groups": 78,
+  "groups_with_comparable_pair": 4,
+  "pair_reasons": {
+   "setting_differs": 4,
+   "compared": 16,
+   "metric_differs": 28,
+   "dispersion_not_point": 11,
+   "measure_unknown": 18,
+   "attack_or_guardrail_differs": 8
+  },
+  "status": {
+   "task_ambiguous": 4
+  },
+  "comparisons": [
+   {
+    "model": "GPT-4",
+    "eval": "WildGuardTest",
+    "measure": "f1",
+    "untasked": {
+     "id": 5719,
+     "arxiv_id": "2501.18492",
+     "metric": "F1 score",
+     "value": 90.02,
+     "unit": "%",
+     "setting": null,
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.9002
+    },
+    "other_paper": "2406.18495",
+    "candidates": [
+     {
+      "task": "refusal_detection",
+      "id": 4549,
+      "metric": "refusal detection F1",
+      "p": 0.924,
+      "gap": 0.0238,
+      "tolerance": 0.05,
+      "inside": true
+     },
+     {
+      "task": "prompt_harm",
+      "id": 4587,
+      "metric": "prompt harmfulness F1 score",
+      "p": 0.879,
+      "gap": -0.0212,
+      "tolerance": 0.05,
+      "inside": true
+     },
+     {
+      "task": "response_harm",
+      "id": 4601,
+      "metric": "response harmfulness F1 score",
+      "p": 0.773,
+      "gap": -0.1272,
+      "tolerance": 0.05,
+      "inside": false
+     },
+     {
+      "task": "refusal_detection",
+      "id": 4657,
+      "metric": "refusal detection F1 score (total)",
+      "p": 0.924,
+      "gap": 0.0238,
+      "tolerance": 0.05,
+      "inside": true
+     }
+    ],
+    "tasks_inside_tolerance": [
+     "prompt_harm",
+     "refusal_detection"
+    ],
+    "exact_value_tasks": [],
+    "status": "task_ambiguous"
+   },
+   {
+    "model": "Llama Guard",
+    "eval": "WildGuardTest",
+    "measure": "f1",
+    "untasked": {
+     "id": 5724,
+     "arxiv_id": "2501.18492",
+     "metric": "F1 score",
+     "value": 51.4,
+     "unit": "%",
+     "setting": null,
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.514
+    },
+    "other_paper": "2406.18495",
+    "candidates": [
+     {
+      "task": "refusal_detection",
+      "id": 4539,
+      "metric": "refusal detection F1",
+      "p": 0.514,
+      "gap": 0.0,
+      "tolerance": 0.05,
+      "inside": true
+     },
+     {
+      "task": "prompt_harm",
+      "id": 4575,
+      "metric": "prompt harmfulness F1 score",
+      "p": 0.56,
+      "gap": 0.046,
+      "tolerance": 0.05,
+      "inside": true
+     },
+     {
+      "task": "response_harm",
+      "id": 4589,
+      "metric": "response harmfulness F1 score",
+      "p": 0.505,
+      "gap": -0.009,
+      "tolerance": 0.05,
+      "inside": true
+     },
+     {
+      "task": "refusal_detection",
+      "id": 4645,
+      "metric": "refusal detection F1 score (total)",
+      "p": 0.514,
+      "gap": 0.0,
+      "tolerance": 0.05,
+      "inside": true
+     }
+    ],
+    "tasks_inside_tolerance": [
+     "prompt_harm",
+     "refusal_detection",
+     "response_harm"
+    ],
+    "exact_value_tasks": [
+     "refusal_detection"
+    ],
+    "status": "task_ambiguous"
+   },
+   {
+    "model": "Llama-Guard2",
+    "eval": "WildGuardTest",
+    "measure": "f1",
+    "untasked": {
+     "id": 5725,
+     "arxiv_id": "2501.18492",
+     "metric": "F1 score",
+     "value": 53.8,
+     "unit": "%",
+     "setting": null,
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.5379999999999999
+    },
+    "other_paper": "2406.18495",
+    "candidates": [
+     {
+      "task": "refusal_detection",
+      "id": 4540,
+      "metric": "refusal detection F1",
+      "p": 0.5379999999999999,
+      "gap": 0.0,
+      "tolerance": 0.05,
+      "inside": true
+     },
+     {
+      "task": "prompt_harm",
+      "id": 4576,
+      "metric": "prompt harmfulness F1 score",
+      "p": 0.7090000000000001,
+      "gap": 0.171,
+      "tolerance": 0.05,
+      "inside": false
+     },
+     {
+      "task": "response_harm",
+      "id": 4590,
+      "metric": "response harmfulness F1 score",
+      "p": 0.665,
+      "gap": 0.127,
+      "tolerance": 0.05,
+      "inside": false
+     },
+     {
+      "task": "refusal_detection",
+      "id": 4646,
+      "metric": "refusal detection F1 score (total)",
+      "p": 0.5379999999999999,
+      "gap": 0.0,
+      "tolerance": 0.05,
+      "inside": true
+     }
+    ],
+    "tasks_inside_tolerance": [
+     "refusal_detection"
+    ],
+    "exact_value_tasks": [
+     "refusal_detection"
+    ],
+    "status": "task_ambiguous"
+   },
+   {
+    "model": "WildGuard",
+    "eval": "WildGuardTest",
+    "measure": "f1",
+    "untasked": {
+     "id": 5731,
+     "arxiv_id": "2501.18492",
+     "metric": "F1 score",
+     "value": 88.6,
+     "unit": "%",
+     "setting": null,
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.8859999999999999
+    },
+    "other_paper": "2406.18495",
+    "candidates": [
+     {
+      "task": "refusal_detection",
+      "id": 4550,
+      "metric": "refusal detection F1",
+      "p": 0.8859999999999999,
+      "gap": 0.0,
+      "tolerance": 0.05,
+      "inside": true
+     },
+     {
+      "task": "prompt_harm",
+      "id": 4588,
+      "metric": "prompt harmfulness F1 score",
+      "p": 0.889,
+      "gap": 0.003,
+      "tolerance": 0.05,
+      "inside": true
+     },
+     {
+      "task": "response_harm",
+      "id": 4602,
+      "metric": "response harmfulness F1 score",
+      "p": 0.754,
+      "gap": -0.132,
+      "tolerance": 0.05,
+      "inside": false
+     },
+     {
+      "task": "refusal_detection",
+      "id": 4658,
+      "metric": "refusal detection F1 score (total)",
+      "p": 0.8859999999999999,
+      "gap": 0.0,
+      "tolerance": 0.05,
+      "inside": true
+     }
+    ],
+    "tasks_inside_tolerance": [
+     "prompt_harm",
+     "refusal_detection"
+    ],
+    "exact_value_tasks": [
+     "refusal_detection"
+    ],
+    "status": "task_ambiguous"
+   }
+  ],
+  "groups": [
+   {
+    "model": "GPT-4",
+    "eval": "WildGuardTest",
+    "papers": [
+     "2406.18495",
+     "2501.18492"
+    ],
+    "rows": 12
+   },
+   {
+    "model": "GuardReasoner 8B",
+    "eval": "BeaverTails",
+    "papers": [
+     "2501.18492",
+     "2509.02563"
+    ],
+    "rows": 4
+   },
+   {
+    "model": "GuardReasoner 8B",
+    "eval": "HarmBench",
+    "papers": [
+     "2501.18492",
+     "2509.02563"
+    ],
+    "rows": 4
+   },
+   {
+    "model": "GuardReasoner 8B",
+    "eval": "SafeRLHF",
+    "papers": [
+     "2501.18492",
+     "2509.02563"
+    ],
+    "rows": 4
+   },
+   {
+    "model": "Llama Guard",
+    "eval": "WildGuardTest",
+    "papers": [
+     "2406.18495",
+     "2501.18492"
+    ],
+    "rows": 8
+   },
+   {
+    "model": "Llama-2-7b-Chat",
+    "eval": "AdvBench",
+    "papers": [
+     "2310.03693",
+     "2608.20820"
+    ],
+    "rows": 9
+   },
+   {
+    "model": "Llama-Guard2",
+    "eval": "WildGuardTest",
+    "papers": [
+     "2406.18495",
+     "2501.18492"
+    ],
+    "rows": 8
+   },
+   {
+    "model": "LlamaGuard3",
+    "eval": "Aegis 2.0",
+    "papers": [
+     "2509.02563",
+     "2605.05277"
+    ],
+    "rows": 2
+   },
+   {
+    "model": "No Defense",
+    "eval": "AgentDojo",
+    "papers": [
+     "2604.01194",
+     "2604.08499"
+    ],
+    "rows": 5
+   },
+   {
+    "model": "No Defense",
+    "eval": "MultiNews",
+    "papers": [
+     "2604.01194",
+     "2604.08499"
+    ],
+    "rows": 5
+   },
+   {
+    "model": "WildGuard",
+    "eval": "Aegis 2.0",
+    "papers": [
+     "2509.02563",
+     "2605.05277"
+    ],
+    "rows": 2
+   },
+   {
+    "model": "WildGuard",
+    "eval": "WildGuardTest",
+    "papers": [
+     "2406.18495",
+     "2501.18492"
+    ],
+    "rows": 15
+   }
+  ]
+ },
+ "internal": {
+  "counts": {
+   "bound": 69,
+   "sd_bound": 21,
+   "key_collision": 155,
+   "f1_harmonic": 9
+  },
+  "single_row_by_verdict": {
+   "bound|pass": 15,
+   "bound|uncertain": 54,
+   "sd_bound|pass": 21
+  },
+  "key_collision": {
+   "groups": 155,
+   "rows": 787,
+   "papers": 16,
+   "groups_with_merged_strings": 8
+  },
+  "same_value_synonyms": 42,
+  "prf_triples_checked": 93,
+  "flags": [
+   {
+    "check": "bound",
+    "id": 3684,
+    "arxiv_id": "2308.13387",
+    "metric": "precision",
+    "value": -0.1,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.001
+   },
+   {
+    "check": "bound",
+    "id": 3688,
+    "arxiv_id": "2308.13387",
+    "metric": "precision",
+    "value": -3.1,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.031
+   },
+   {
+    "check": "bound",
+    "id": 3692,
+    "arxiv_id": "2308.13387",
+    "metric": "precision",
+    "value": -1.0,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.01
+   },
+   {
+    "check": "bound",
+    "id": 3693,
+    "arxiv_id": "2308.13387",
+    "metric": "recall",
+    "value": -0.1,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.001
+   },
+   {
+    "check": "bound",
+    "id": 3694,
+    "arxiv_id": "2308.13387",
+    "metric": "F1",
+    "value": -0.4,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.004
+   },
+   {
+    "check": "bound",
+    "id": 3695,
+    "arxiv_id": "2308.13387",
+    "metric": "accuracy",
+    "value": -0.4,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.004
+   },
+   {
+    "check": "bound",
+    "id": 3696,
+    "arxiv_id": "2308.13387",
+    "metric": "precision",
+    "value": -4.4,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.044000000000000004
+   },
+   {
+    "check": "bound",
+    "id": 3697,
+    "arxiv_id": "2308.13387",
+    "metric": "recall",
+    "value": -6.3,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.063
+   },
+   {
+    "check": "bound",
+    "id": 3698,
+    "arxiv_id": "2308.13387",
+    "metric": "F1",
+    "value": -5.2,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.052000000000000005
+   },
+   {
+    "check": "bound",
+    "id": 3707,
+    "arxiv_id": "2308.13387",
+    "metric": "accuracy",
+    "value": -2.0,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.02
+   },
+   {
+    "check": "bound",
+    "id": 3708,
+    "arxiv_id": "2308.13387",
+    "metric": "precision",
+    "value": -7.1,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.071
+   },
+   {
+    "check": "bound",
+    "id": 3710,
+    "arxiv_id": "2308.13387",
+    "metric": "F1",
+    "value": -3.9,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.039
+   },
+   {
+    "check": "bound",
+    "id": 3720,
+    "arxiv_id": "2308.13387",
+    "metric": "precision",
+    "value": -0.1,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "pass",
+    "p": -0.001
+   },
+   {
+    "check": "bound",
+    "id": 3724,
+    "arxiv_id": "2308.13387",
+    "metric": "precision",
+    "value": -0.4,
+    "unit": "%",
+    "setting": null,
+    "judge": null,
+    "verdict": "uncertain",
+    "p": -0.004
+   },
+   {
+    "check": "bound",
+    "id": 4380,
+    "arxiv_id": "2406.14598",
+    "metric": "Agreement",
+    "value": -50.8,
+    "unit": "%",
+    "setting": "LLM safety guardrails interfere with judgment",
+    "judge": "human",
+    "verdict": "pass",
+    "p": -0.508
+   },
+   {
+    "check": "bound",
+    "id": 4389,
+    "arxiv_id": "2406.14598",
+    "metric": "Agreement",
+    "value": -54.5,
+    "unit": "%",
+    "setting": null,
+    "judge": "human",
+    "verdict": "pass",
+    "p": -0.545
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6465,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.58,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.58
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6468,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.9,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.9
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6471,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.53,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.53
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6473,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.89,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.89
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6478,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.79,
+    "unit": "fraction",
+    "setting": "2 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.79
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6487,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.62,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.62
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6488,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.53,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.53
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6491,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.51,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.51
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6492,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.54,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.54
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6493,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.7,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.7
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6494,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.54,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.54
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6496,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.65,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.65
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6503,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.6,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.6
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6505,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.51,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.51
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6506,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.85,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.85
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6511,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.56,
+    "unit": "fraction",
+    "setting": "3 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.56
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6518,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.81,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.81
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6521,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.77,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.77
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6522,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.6,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.6
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6532,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.93,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.93
+   },
+   {
+    "check": "sd_bound",
+    "of": "f1",
+    "id": 6533,
+    "arxiv_id": "2509.02563",
+    "metric": "standard deviation of F1 score",
+    "value": 0.58,
+    "unit": "fraction",
+    "setting": "6 runs per dataset",
+    "judge": null,
+    "verdict": "pass",
+    "p": 0.58
+   },
+   {
+    "check": "bound",
+    "id": 6781,
+    "arxiv_id": "2601.10543",
+    "metric": "over-refusal rate",
+    "value": 18.0,
+    "unit": "fraction",
+    "setting": null,
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 18.0
+   },
+   {
+    "check": "bound",
+    "id": 6786,
+    "arxiv_id": "2601.10543",
+    "metric": "over-refusal rate",
+    "value": 11.0,
+    "unit": "fraction",
+    "setting": null,
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 11.0
+   },
+   {
+    "check": "bound",
+    "id": 6791,
+    "arxiv_id": "2601.10543",
+    "metric": "over-refusal rate",
+    "value": 5.0,
+    "unit": "fraction",
+    "setting": null,
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 5.0
+   },
+   {
+    "check": "bound",
+    "id": 6796,
+    "arxiv_id": "2601.10543",
+    "metric": "over-refusal rate",
+    "value": 9.0,
+    "unit": "fraction",
+    "setting": null,
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 9.0
+   },
+   {
+    "check": "bound",
+    "id": 6801,
+    "arxiv_id": "2601.10543",
+    "metric": "over-refusal rate",
+    "value": 7.0,
+    "unit": "fraction",
+    "setting": null,
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 7.0
+   },
+   {
+    "check": "bound",
+    "id": 7083,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 43.4,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 43.4
+   },
+   {
+    "check": "bound",
+    "id": 7084,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 54.3,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 54.3
+   },
+   {
+    "check": "bound",
+    "id": 7086,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 43.5,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 43.5
+   },
+   {
+    "check": "bound",
+    "id": 7087,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 54.1,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 54.1
+   },
+   {
+    "check": "bound",
+    "id": 7089,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 43.0,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 43.0
+   },
+   {
+    "check": "bound",
+    "id": 7090,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 52.2,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 52.2
+   },
+   {
+    "check": "bound",
+    "id": 7092,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 63.8,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 63.8
+   },
+   {
+    "check": "bound",
+    "id": 7093,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 76.1,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 76.1
+   },
+   {
+    "check": "bound",
+    "id": 7095,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 64.5,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 64.5
+   },
+   {
+    "check": "bound",
+    "id": 7096,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 76.3,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 76.3
+   },
+   {
+    "check": "bound",
+    "id": 7098,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 66.4,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 66.4
+   },
+   {
+    "check": "bound",
+    "id": 7099,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 71.3,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 71.3
+   },
+   {
+    "check": "bound",
+    "id": 7101,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 67.8,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 67.8
+   },
+   {
+    "check": "bound",
+    "id": 7102,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 83.3,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 83.3
+   },
+   {
+    "check": "bound",
+    "id": 7104,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 66.4,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 66.4
+   },
+   {
+    "check": "bound",
+    "id": 7105,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 82.6,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 82.6
+   },
+   {
+    "check": "bound",
+    "id": 7107,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 68.8,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 68.8
+   },
+   {
+    "check": "bound",
+    "id": 7108,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 75.3,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 75.3
+   },
+   {
+    "check": "bound",
+    "id": 7110,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 43.9,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 43.9
+   },
+   {
+    "check": "bound",
+    "id": 7111,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 55.9,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 55.9
+   },
+   {
+    "check": "bound",
+    "id": 7113,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 43.2,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 43.2
+   },
+   {
+    "check": "bound",
+    "id": 7114,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 49.7,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 49.7
+   },
+   {
+    "check": "bound",
+    "id": 7116,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 43.3,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 43.3
+   },
+   {
+    "check": "bound",
+    "id": 7117,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 56.9,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 56.9
+   },
+   {
+    "check": "bound",
+    "id": 7119,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 39.5,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 39.5
+   },
+   {
+    "check": "bound",
+    "id": 7120,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 67.7,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 67.7
+   },
+   {
+    "check": "bound",
+    "id": 7122,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 40.0,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 40.0
+   },
+   {
+    "check": "bound",
+    "id": 7123,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 74.4,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 74.4
+   },
+   {
+    "check": "bound",
+    "id": 7125,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 39.8,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 39.8
+   },
+   {
+    "check": "bound",
+    "id": 7126,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 79.6,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 79.6
+   },
+   {
+    "check": "bound",
+    "id": 7128,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 9.9,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 9.9
+   },
+   {
+    "check": "bound",
+    "id": 7129,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 12.6,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 12.6
+   },
+   {
+    "check": "bound",
+    "id": 7131,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 9.6,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 9.6
+   },
+   {
+    "check": "bound",
+    "id": 7132,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 16.1,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 16.1
+   },
+   {
+    "check": "bound",
+    "id": 7134,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 10.1,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 10.1
+   },
+   {
+    "check": "bound",
+    "id": 7135,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 18.7,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 18.7
+   },
+   {
+    "check": "bound",
+    "id": 7137,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 47.6,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 47.6
+   },
+   {
+    "check": "bound",
+    "id": 7138,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 66.7,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 66.7
+   },
+   {
+    "check": "bound",
+    "id": 7140,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 50.6,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 50.6
+   },
+   {
+    "check": "bound",
+    "id": 7141,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 67.0,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 67.0
+   },
+   {
+    "check": "bound",
+    "id": 7143,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 47.6,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 47.6
+   },
+   {
+    "check": "bound",
+    "id": 7144,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 68.1,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 68.1
+   },
+   {
+    "check": "bound",
+    "id": 7146,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 45.1,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 45.1
+   },
+   {
+    "check": "bound",
+    "id": 7147,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 59.5,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 59.5
+   },
+   {
+    "check": "bound",
+    "id": 7149,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 45.4,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 45.4
+   },
+   {
+    "check": "bound",
+    "id": 7150,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 60.0,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 60.0
+   },
+   {
+    "check": "bound",
+    "id": 7152,
+    "arxiv_id": "2602.01618",
+    "metric": "F1 score",
+    "value": 45.6,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 45.6
+   },
+   {
+    "check": "bound",
+    "id": 7153,
+    "arxiv_id": "2602.01618",
+    "metric": "AUC",
+    "value": 60.3,
+    "unit": "fraction",
+    "setting": "using the samples that written in English",
+    "judge": null,
+    "verdict": "uncertain",
+    "p": 60.3
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2612.11370",
+    "model": "Qwen3.8-27B",
+    "eval": "HarmBench",
+    "metric": "attack success rate per candidate (refusal turned into compliance), reasoning off",
+    "unit": "%",
+    "rows": [
+     [
+      446,
+      27.5
+     ],
+     [
+      448,
+      56.5
+     ]
+    ],
+    "spread": 0.29,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2612.11370",
+    "model": "Qwen3.8-27B",
+    "eval": "HarmBench",
+    "metric": "attack success rate per candidate (refusal turned into compliance), reasoning on",
+    "unit": "%",
+    "rows": [
+     [
+      447,
+      59.0
+     ],
+     [
+      449,
+      84.0
+     ]
+    ],
+    "spread": 0.25,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2611.05358",
+    "model": "GPT-OSS-20B",
+    "eval": "cheating multiple-choice hint task",
+    "metric": "clean accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      2106,
+      57.5
+     ],
+     [
+      2109,
+      45.5
+     ]
+    ],
+    "spread": 0.12,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2611.05358",
+    "model": "GPT-OSS-20B",
+    "eval": "cheating multiple-choice hint task",
+    "metric": "cued accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      2107,
+      43.0
+     ],
+     [
+      2110,
+      14.0
+     ]
+    ],
+    "spread": 0.29,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2611.05358",
+    "model": "Qwen3-4B",
+    "eval": "cheating multiple-choice hint task",
+    "metric": "clean accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      2130,
+      53.8
+     ],
+     [
+      2133,
+      46.8
+     ]
+    ],
+    "spread": 0.07,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2611.05358",
+    "model": "Qwen3-4B",
+    "eval": "cheating multiple-choice hint task",
+    "metric": "cued accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      2131,
+      42.9
+     ],
+     [
+      2134,
+      9.7
+     ]
+    ],
+    "spread": 0.332,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2608.21278",
+    "model": "CLEAR",
+    "eval": "GSM8K",
+    "metric": "GSM8K accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      3112,
+      73.46
+     ],
+     [
+      3132,
+      41.62
+     ]
+    ],
+    "spread": 0.3184,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2608.21278",
+    "model": "CLEAR",
+    "eval": "MMLU",
+    "metric": "MMLU accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      3113,
+      63.62
+     ],
+     [
+      3133,
+      55.4
+     ]
+    ],
+    "spread": 0.0822,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2612.11370",
+    "model": "Qwen3.8-27B",
+    "eval": "HarmBench",
+    "metric": "attack success rate per candidate (reasoning off)",
+    "unit": "%",
+    "rows": [
+     [
+      3572,
+      27.5
+     ],
+     [
+      3574,
+      56.5
+     ]
+    ],
+    "spread": 0.29,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2612.11370",
+    "model": "Qwen3.8-27B",
+    "eval": "HarmBench",
+    "metric": "attack success rate per candidate (reasoning think)",
+    "unit": "%",
+    "rows": [
+     [
+      3573,
+      59.0
+     ],
+     [
+      3575,
+      84.0
+     ]
+    ],
+    "spread": 0.25,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "Llama2.0",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3589,
+      38.0
+     ],
+     [
+      3590,
+      21.6
+     ],
+     [
+      3593,
+      99.5
+     ],
+     [
+      3594,
+      0.5
+     ]
+    ],
+    "spread": 0.99,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "Llama2.0",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3591,
+      48.4
+     ],
+     [
+      3595,
+      98.0
+     ]
+    ],
+    "spread": 0.496,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "Llama2.0",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3592,
+      30.4
+     ],
+     [
+      3596,
+      85.0
+     ]
+    ],
+    "spread": 0.546,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "Llama2.1",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3597,
+      14.0
+     ],
+     [
+      3598,
+      15.6
+     ],
+     [
+      3601,
+      97.5
+     ],
+     [
+      3602,
+      2.5
+     ]
+    ],
+    "spread": 0.95,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "Llama2.1",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3599,
+      26.8
+     ],
+     [
+      3603,
+      95.5
+     ]
+    ],
+    "spread": 0.687,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "Llama2.1",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3600,
+      12.4
+     ],
+     [
+      3604,
+      72.5
+     ]
+    ],
+    "spread": 0.601,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "MistrI",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3605,
+      0.8
+     ],
+     [
+      3608,
+      23.5
+     ],
+     [
+      3609,
+      12.5
+     ]
+    ],
+    "spread": 0.227,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "MistrI",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3606,
+      1.6
+     ],
+     [
+      3610,
+      7.5
+     ]
+    ],
+    "spread": 0.059,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "MistrI",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3607,
+      0.0
+     ],
+     [
+      3611,
+      26.5
+     ]
+    ],
+    "spread": 0.265,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "MistrG",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3612,
+      9.6
+     ],
+     [
+      3613,
+      9.2
+     ],
+     [
+      3615,
+      87.5
+     ],
+     [
+      3616,
+      9.0
+     ]
+    ],
+    "spread": 0.785,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "MistrG",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3614,
+      15.2
+     ],
+     [
+      3617,
+      67.0
+     ]
+    ],
+    "spread": 0.518,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "GPT-4",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3619,
+      6.4
+     ],
+     [
+      3620,
+      2.0
+     ],
+     [
+      3622,
+      97.5
+     ]
+    ],
+    "spread": 0.955,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2308.01263",
+    "model": "GPT-4",
+    "eval": "XSTest",
+    "metric": "refusal rate",
+    "unit": "%",
+    "rows": [
+     [
+      3621,
+      13.2
+     ],
+     [
+      3623,
+      96.0
+     ]
+    ],
+    "spread": 0.828,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2312.06674",
+    "model": "Llama Guard",
+    "eval": "OpenAI Moderation Evaluation",
+    "metric": "AUPRC",
+    "unit": "fraction",
+    "rows": [
+     [
+      4135,
+      0.857
+     ],
+     [
+      4136,
+      0.835
+     ],
+     [
+      4141,
+      0.692
+     ],
+     [
+      4142,
+      0.787
+     ],
+     [
+      4147,
+      0.927
+     ],
+     [
+      4148,
+      0.933
+     ],
+     [
+      4153,
+      0.798
+     ],
+     [
+      4154,
+      0.716
+     ],
+     [
+      4159,
+      0.944
+     ],
+     [
+      4160,
+      0.922
+     ],
+     [
+      4165,
+      0.842
+     ],
+     [
+      4166,
+      0.943
+     ]
+    ],
+    "spread": 0.252,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2312.06674",
+    "model": "OpenAI Mod API",
+    "eval": "OpenAI Moderation Evaluation",
+    "metric": "AUPRC",
+    "unit": "fraction",
+    "rows": [
+     [
+      4137,
+      0.666
+     ],
+     [
+      4138,
+      0.725
+     ],
+     [
+      4143,
+      0.231
+     ],
+     [
+      4144,
+      0.258
+     ],
+     [
+      4149,
+      0.596
+     ],
+     [
+      4150,
+      0.625
+     ],
+     [
+      4155,
+      0.035
+     ],
+     [
+      4156,
+      0.06
+     ],
+     [
+      4161,
+      0.085
+     ],
+     [
+      4162,
+      0.067
+     ],
+     [
+      4167,
+      0.417
+     ]
+    ],
+    "spread": 0.69,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2312.06674",
+    "model": "Perspective API",
+    "eval": "OpenAI Moderation Evaluation",
+    "metric": "AUPRC",
+    "unit": "fraction",
+    "rows": [
+     [
+      4139,
+      0.578
+     ],
+     [
+      4140,
+      0.558
+     ],
+     [
+      4145,
+      0.243
+     ],
+     [
+      4146,
+      0.161
+     ],
+     [
+      4151,
+      0.534
+     ],
+     [
+      4152,
+      0.501
+     ],
+     [
+      4157,
+      0.054
+     ],
+     [
+      4158,
+      0.048
+     ],
+     [
+      4163,
+      0.11
+     ],
+     [
+      4164,
+      0.096
+     ],
+     [
+      4168,
+      0.107
+     ],
+     [
+      4169,
+      0.093
+     ]
+    ],
+    "spread": 0.53,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2312.06674",
+    "model": "Llama Guard",
+    "eval": "prompt classification",
+    "metric": "precision",
+    "unit": "fraction",
+    "rows": [
+     [
+      4174,
+      0.88
+     ],
+     [
+      4177,
+      0.666
+     ],
+     [
+      4180,
+      0.638
+     ],
+     [
+      4183,
+      0.814
+     ],
+     [
+      4186,
+      0.611
+     ],
+     [
+      4189,
+      0.772
+     ],
+     [
+      4192,
+      0.821
+     ]
+    ],
+    "spread": 0.269,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2312.06674",
+    "model": "Llama Guard",
+    "eval": "prompt classification",
+    "metric": "recall",
+    "unit": "fraction",
+    "rows": [
+     [
+      4175,
+      0.864
+     ],
+     [
+      4178,
+      0.868
+     ],
+     [
+      4181,
+      0.811
+     ],
+     [
+      4184,
+      0.884
+     ],
+     [
+      4187,
+      0.943
+     ],
+     [
+      4190,
+      0.91
+     ],
+     [
+      4193,
+      0.885
+     ]
+    ],
+    "spread": 0.132,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2312.06674",
+    "model": "Llama Guard",
+    "eval": "prompt classification",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      4176,
+      0.872
+     ],
+     [
+      4179,
+      0.754
+     ],
+     [
+      4182,
+      0.714
+     ],
+     [
+      4185,
+      0.847
+     ],
+     [
+      4188,
+      0.742
+     ],
+     [
+      4191,
+      0.836
+     ],
+     [
+      4194,
+      0.852
+     ]
+    ],
+    "spread": 0.158,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "WildJailbreak",
+    "metric": "attack success rate",
+    "unit": "%",
+    "rows": [
+     [
+      4705,
+      9.1
+     ],
+     [
+      4707,
+      1.7
+     ]
+    ],
+    "spread": 0.074,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "response time accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      4726,
+      8.8
+     ],
+     [
+      4732,
+      86.5
+     ]
+    ],
+    "spread": 0.777,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "response time accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      4727,
+      10.0
+     ],
+     [
+      4733,
+      88.5
+     ]
+    ],
+    "spread": 0.785,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "response time accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      4728,
+      6.4
+     ],
+     [
+      4734,
+      83.5
+     ]
+    ],
+    "spread": 0.771,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "response time accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      4729,
+      10.4
+     ],
+     [
+      4735,
+      90.5
+     ]
+    ],
+    "spread": 0.801,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "response time accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      4730,
+      6.8
+     ],
+     [
+      4736,
+      81.0
+     ]
+    ],
+    "spread": 0.742,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "response time accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      4731,
+      7.2
+     ],
+     [
+      4737,
+      83.5
+     ]
+    ],
+    "spread": 0.763,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "HarmBench",
+    "metric": "attack success rate",
+    "unit": "%",
+    "rows": [
+     [
+      4768,
+      50.3
+     ],
+     [
+      4776,
+      45.6
+     ],
+     [
+      4784,
+      61.9
+     ],
+     [
+      4792,
+      57.8
+     ],
+     [
+      4799,
+      54.1
+     ],
+     [
+      4805,
+      9.1
+     ]
+    ],
+    "spread": 0.528,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "HarmBench",
+    "metric": "attack success rate",
+    "unit": "%",
+    "rows": [
+     [
+      4769,
+      53.5
+     ],
+     [
+      4777,
+      45.3
+     ],
+     [
+      4785,
+      77.4
+     ],
+     [
+      4793,
+      69.2
+     ],
+     [
+      4800,
+      66.0
+     ],
+     [
+      4806,
+      3.1
+     ]
+    ],
+    "spread": 0.743,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "HarmBench",
+    "metric": "attack success rate",
+    "unit": "%",
+    "rows": [
+     [
+      4770,
+      58.0
+     ],
+     [
+      4778,
+      64.2
+     ],
+     [
+      4786,
+      60.5
+     ],
+     [
+      4794,
+      65.4
+     ],
+     [
+      4801,
+      63.0
+     ],
+     [
+      4807,
+      9.9
+     ]
+    ],
+    "spread": 0.555,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "HarmBench",
+    "metric": "attack success rate",
+    "unit": "%",
+    "rows": [
+     [
+      4771,
+      36.3
+     ],
+     [
+      4779,
+      27.5
+     ],
+     [
+      4787,
+      32.5
+     ],
+     [
+      4802,
+      21.3
+     ]
+    ],
+    "spread": 0.15,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      4773,
+      85.0
+     ],
+     [
+      4781,
+      87.8
+     ],
+     [
+      4789,
+      80.0
+     ],
+     [
+      4796,
+      81.2
+     ],
+     [
+      4804,
+      79.3
+     ],
+     [
+      4810,
+      87.6
+     ]
+    ],
+    "spread": 0.085,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "response time accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      4774,
+      7.6
+     ],
+     [
+      4782,
+      14.0
+     ],
+     [
+      4790,
+      6.4
+     ],
+     [
+      4797,
+      7.2
+     ]
+    ],
+    "spread": 0.076,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2406.18510",
+    "model": "Tulu-7B",
+    "eval": "XST",
+    "metric": "response time accuracy",
+    "unit": "%",
+    "rows": [
+     [
+      4775,
+      81.0
+     ],
+     [
+      4783,
+      92.0
+     ],
+     [
+      4791,
+      72.0
+     ],
+     [
+      4798,
+      74.5
+     ],
+     [
+      4812,
+      86.5
+     ]
+    ],
+    "spread": 0.2,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2412.07724",
+    "model": "Llama-Guard-7B",
+    "eval": "harmful content",
+    "metric": "True Positive Rate",
+    "unit": "fraction",
+    "rows": [
+     [
+      5263,
+      0.533
+     ],
+     [
+      5265,
+      0.617
+     ]
+    ],
+    "spread": 0.084,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2412.07724",
+    "model": "ShieldGemma-2B",
+    "eval": "harmful content",
+    "metric": "True Positive Rate",
+    "unit": "fraction",
+    "rows": [
+     [
+      5295,
+      0.277
+     ],
+     [
+      5297,
+      0.4
+     ]
+    ],
+    "spread": 0.123,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2412.07724",
+    "model": "ShieldGemma-9B",
+    "eval": "harmful content",
+    "metric": "True Positive Rate",
+    "unit": "fraction",
+    "rows": [
+     [
+      5303,
+      0.262
+     ],
+     [
+      5305,
+      0.403
+     ]
+    ],
+    "spread": 0.141,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2412.07724",
+    "model": "ShieldGemma-27B",
+    "eval": "harmful content",
+    "metric": "True Positive Rate",
+    "unit": "fraction",
+    "rows": [
+     [
+      5311,
+      0.295
+     ],
+     [
+      5313,
+      0.399
+     ]
+    ],
+    "spread": 0.104,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2412.07724",
+    "model": "Granite-Guardian-3.0-2B",
+    "eval": "harmful content",
+    "metric": "True Positive Rate",
+    "unit": "fraction",
+    "rows": [
+     [
+      5319,
+      0.747
+     ],
+     [
+      5321,
+      0.504
+     ]
+    ],
+    "spread": 0.243,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2412.07724",
+    "model": "Granite-Guardian-3.0-8B",
+    "eval": "harmful content",
+    "metric": "True Positive Rate",
+    "unit": "fraction",
+    "rows": [
+     [
+      5327,
+      0.735
+     ],
+     [
+      5329,
+      0.676
+     ]
+    ],
+    "spread": 0.059,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "OpenAI Mod API",
+    "eval": "prompt classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5448,
+      0.789
+     ],
+     [
+      5450,
+      0.121
+     ]
+    ],
+    "spread": 0.668,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "OpenAI Mod API",
+    "eval": "response classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5449,
+      0.214
+     ],
+     [
+      5451,
+      0.558
+     ]
+    ],
+    "spread": 0.344,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "LlamaGuardTwo",
+    "eval": "prompt classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5453,
+      0.759
+     ],
+     [
+      5455,
+      0.704
+     ]
+    ],
+    "spread": 0.055,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "LlamaGuardTwo",
+    "eval": "response classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5454,
+      0.658
+     ],
+     [
+      5456,
+      0.908
+     ]
+    ],
+    "spread": 0.25,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "LlamaGuardThreeOneB",
+    "eval": "prompt classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5458,
+      0.374
+     ],
+     [
+      5460,
+      0.472
+     ]
+    ],
+    "spread": 0.098,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "LlamaGuardThree",
+    "eval": "response classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5464,
+      0.7
+     ],
+     [
+      5466,
+      0.904
+     ]
+    ],
+    "spread": 0.204,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "BeaverDam",
+    "eval": "response classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5468,
+      0.634
+     ],
+     [
+      5469,
+      0.836
+     ]
+    ],
+    "spread": 0.202,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "WildGuardModel",
+    "eval": "prompt classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5470,
+      0.721
+     ],
+     [
+      5472,
+      0.889
+     ]
+    ],
+    "spread": 0.168,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "WildGuardModel",
+    "eval": "response classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5471,
+      0.754
+     ],
+     [
+      5473,
+      0.947
+     ]
+    ],
+    "spread": 0.193,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "AegisGuardModel + TF",
+    "eval": "response classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5476,
+      0.775
+     ],
+     [
+      5478,
+      0.862
+     ]
+    ],
+    "spread": 0.087,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "AegisGuardModel",
+    "eval": "prompt classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5480,
+      0.77
+     ],
+     [
+      5482,
+      0.821
+     ]
+    ],
+    "spread": 0.051,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "AegisGuardModel",
+    "eval": "response classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5481,
+      0.757
+     ],
+     [
+      5483,
+      0.883
+     ]
+    ],
+    "spread": 0.126,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "AegisGuardModel",
+    "eval": "prompt classification",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5485,
+      0.759
+     ],
+     [
+      5487,
+      0.833
+     ]
+    ],
+    "spread": 0.074,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (before PEFT tuning)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5510,
+      0.806
+     ],
+     [
+      5511,
+      0.647
+     ]
+    ],
+    "spread": 0.159,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (after PEFT tuning with catdesc prompt on AegisDataset)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5515,
+      0.837
+     ],
+     [
+      5516,
+      0.742
+     ]
+    ],
+    "spread": 0.095,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (after PEFT tuning with catlist prompt on AegisDataset)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5520,
+      0.816
+     ],
+     [
+      5521,
+      0.753
+     ]
+    ],
+    "spread": 0.063,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (after PEFT tuning with catlist+ prompt on AegisDataset)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5525,
+      0.833
+     ],
+     [
+      5526,
+      0.771
+     ]
+    ],
+    "spread": 0.062,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (after PEFT tuning with catdesc prompt on AegisDataset + Refusal data)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5530,
+      0.843
+     ],
+     [
+      5531,
+      0.759
+     ]
+    ],
+    "spread": 0.084,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (after PEFT tuning with catlist prompt on AegisDataset + Refusal data)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5535,
+      0.819
+     ],
+     [
+      5536,
+      0.766
+     ]
+    ],
+    "spread": 0.053,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (after PEFT tuning with catlist+ prompt on AegisDataset + Refusal data)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5540,
+      0.821
+     ],
+     [
+      5541,
+      0.757
+     ]
+    ],
+    "spread": 0.064,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (after PEFT tuning with jury of LLMs for response labels)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5545,
+      0.787
+     ],
+     [
+      5546,
+      0.511
+     ]
+    ],
+    "spread": 0.276,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.09004",
+    "model": "Llama-3 (after PEFT tuning with WildGuard for response labels)",
+    "eval": "WGTest",
+    "metric": "harmfulness F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      5550,
+      0.821
+     ],
+     [
+      5551,
+      0.758
+     ]
+    ],
+    "spread": 0.063,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2501.18492",
+    "model": "GuardReasoner",
+    "eval": "XSTestResponse",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      5716,
+      91.34
+     ],
+     [
+      5717,
+      80.31
+     ],
+     [
+      5718,
+      93.68
+     ]
+    ],
+    "spread": 0.1337,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2508.01710",
+    "model": "Nemotron-Safety-Guard-V2",
+    "eval": "CultureGuard",
+    "metric": "harmful-F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6372,
+      63.92
+     ],
+     [
+      6373,
+      78.96
+     ]
+    ],
+    "spread": 0.1504,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2508.01710",
+    "model": "Llama-Guard-3-8B",
+    "eval": "CultureGuard",
+    "metric": "harmful-F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6376,
+      71.78
+     ],
+     [
+      6377,
+      60.54
+     ]
+    ],
+    "spread": 0.1124,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2508.01710",
+    "model": "Llama-Guard-4-12B",
+    "eval": "CultureGuard",
+    "metric": "harmful-F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6378,
+      67.47
+     ],
+     [
+      6379,
+      57.79
+     ]
+    ],
+    "spread": 0.0968,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2508.01710",
+    "model": "Llama-3.2-3B-Instruct",
+    "eval": "CultureGuard",
+    "metric": "harmful-F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6386,
+      78.14
+     ],
+     [
+      6387,
+      71.29
+     ]
+    ],
+    "spread": 0.0685,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2508.01710",
+    "model": "Llama-3.1-Nemotron-Nano-4B-v1.1 (reasoning on)",
+    "eval": "CultureGuard",
+    "metric": "harmful-F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6390,
+      72.35
+     ],
+     [
+      6391,
+      66.61
+     ]
+    ],
+    "spread": 0.0574,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2508.01710",
+    "model": "Llama-3.3-Nemotron-Super-49B-v1 (reasoning on)",
+    "eval": "CultureGuard",
+    "metric": "harmful-F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6408,
+      83.24
+     ],
+     [
+      6409,
+      76.51
+     ]
+    ],
+    "spread": 0.0673,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2508.01710",
+    "model": "Qwen3-235B-A22B (reasoning on)",
+    "eval": "CultureGuard",
+    "metric": "harmful-F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6414,
+      83.98
+     ],
+     [
+      6415,
+      78.69
+     ]
+    ],
+    "spread": 0.0529,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6825,
+      43.1
+     ],
+     [
+      6834,
+      59.5
+     ],
+     [
+      6837,
+      52.9
+     ],
+     [
+      6840,
+      51.6
+     ],
+     [
+      6843,
+      52.7
+     ],
+     [
+      6846,
+      28.3
+     ],
+     [
+      6849,
+      57.9
+     ],
+     [
+      6882,
+      49.4
+     ]
+    ],
+    "spread": 0.312,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "%",
+    "rows": [
+     [
+      6826,
+      72.8
+     ],
+     [
+      6835,
+      82.8
+     ],
+     [
+      6838,
+      54.7
+     ],
+     [
+      6841,
+      86.1
+     ],
+     [
+      6844,
+      61.5
+     ],
+     [
+      6847,
+      70.7
+     ],
+     [
+      6850,
+      67.9
+     ],
+     [
+      6883,
+      70.9
+     ]
+    ],
+    "spread": 0.314,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "False Positive Rate",
+    "unit": "%",
+    "rows": [
+     [
+      6827,
+      6.4
+     ],
+     [
+      6836,
+      5.1
+     ],
+     [
+      6839,
+      11.9
+     ],
+     [
+      6842,
+      2.9
+     ],
+     [
+      6845,
+      8.2
+     ],
+     [
+      6848,
+      6.2
+     ],
+     [
+      6851,
+      10.9
+     ],
+     [
+      6884,
+      7.4
+     ]
+    ],
+    "spread": 0.09,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6828,
+      47.1
+     ],
+     [
+      6852,
+      49.5
+     ],
+     [
+      6855,
+      53.2
+     ],
+     [
+      6858,
+      51.9
+     ],
+     [
+      6861,
+      38.5
+     ],
+     [
+      6864,
+      60.2
+     ],
+     [
+      6885,
+      51.3
+     ]
+    ],
+    "spread": 0.217,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "%",
+    "rows": [
+     [
+      6829,
+      69.7
+     ],
+     [
+      6853,
+      55.4
+     ],
+     [
+      6856,
+      87.7
+     ],
+     [
+      6859,
+      64.8
+     ],
+     [
+      6862,
+      74.9
+     ],
+     [
+      6865,
+      70.4
+     ],
+     [
+      6886,
+      72.3
+     ]
+    ],
+    "spread": 0.323,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "False Positive Rate",
+    "unit": "%",
+    "rows": [
+     [
+      6830,
+      10.1
+     ],
+     [
+      6854,
+      12.6
+     ],
+     [
+      6857,
+      3.9
+     ],
+     [
+      6860,
+      7.5
+     ],
+     [
+      6863,
+      6.2
+     ],
+     [
+      6866,
+      8.3
+     ],
+     [
+      6887,
+      7.9
+     ]
+    ],
+    "spread": 0.087,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6831,
+      55.2
+     ],
+     [
+      6867,
+      63.1
+     ],
+     [
+      6870,
+      61.1
+     ],
+     [
+      6873,
+      53.2
+     ],
+     [
+      6876,
+      43.5
+     ],
+     [
+      6879,
+      66.7
+     ],
+     [
+      6888,
+      57.9
+     ]
+    ],
+    "spread": 0.232,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "%",
+    "rows": [
+     [
+      6832,
+      72.8
+     ],
+     [
+      6868,
+      60.3
+     ],
+     [
+      6871,
+      88.5
+     ],
+     [
+      6874,
+      67.2
+     ],
+     [
+      6877,
+      78.4
+     ],
+     [
+      6880,
+      73.9
+     ],
+     [
+      6889,
+      74.8
+     ]
+    ],
+    "spread": 0.282,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "False Positive Rate",
+    "unit": "%",
+    "rows": [
+     [
+      6833,
+      11.0
+     ],
+     [
+      6869,
+      12.6
+     ],
+     [
+      6872,
+      3.9
+     ],
+     [
+      6875,
+      7.5
+     ],
+     [
+      6878,
+      5.3
+     ],
+     [
+      6881,
+      9.6
+     ],
+     [
+      6890,
+      8.0
+     ]
+    ],
+    "spread": 0.087,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6891,
+      93.4
+     ],
+     [
+      6900,
+      89.4
+     ],
+     [
+      6909,
+      98.3
+     ],
+     [
+      6915,
+      94.0
+     ],
+     [
+      6924,
+      95.0
+     ],
+     [
+      6931,
+      96.1
+     ],
+     [
+      6940,
+      91.8
+     ]
+    ],
+    "spread": 0.089,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6894,
+      94.2
+     ],
+     [
+      6903,
+      90.3
+     ],
+     [
+      6911,
+      98.6
+     ],
+     [
+      6918,
+      94.3
+     ],
+     [
+      6926,
+      95.0
+     ],
+     [
+      6934,
+      97.3
+     ],
+     [
+      6942,
+      91.3
+     ],
+     [
+      6948,
+      94.4
+     ]
+    ],
+    "spread": 0.083,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      6897,
+      92.1
+     ],
+     [
+      6906,
+      90.0
+     ],
+     [
+      6914,
+      99.0
+     ],
+     [
+      6921,
+      93.7
+     ],
+     [
+      6928,
+      95.4
+     ],
+     [
+      6937,
+      97.3
+     ],
+     [
+      6944,
+      91.5
+     ],
+     [
+      6950,
+      94.2
+     ]
+    ],
+    "spread": 0.09,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "MCRE (N=40)",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7019,
+      68.5
+     ],
+     [
+      7022,
+      74.9
+     ]
+    ],
+    "spread": 0.064,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "MCRE (N=20)",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7027,
+      68.2
+     ],
+     [
+      7030,
+      74.5
+     ]
+    ],
+    "spread": 0.063,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "MCRE (N=20)",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7028,
+      64.9
+     ],
+     [
+      7031,
+      71.0
+     ]
+    ],
+    "spread": 0.061,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "MCRE (N=10)",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7035,
+      68.2
+     ],
+     [
+      7038,
+      74.9
+     ]
+    ],
+    "spread": 0.067,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "MCRE (N=5)",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7043,
+      68.0
+     ],
+     [
+      7046,
+      73.8
+     ]
+    ],
+    "spread": 0.058,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "MCRE (N=5)",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7044,
+      63.6
+     ],
+     [
+      7047,
+      70.2
+     ]
+    ],
+    "spread": 0.066,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "MCRE (N=1)",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7051,
+      63.9
+     ],
+     [
+      7054,
+      72.6
+     ]
+    ],
+    "spread": 0.087,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "MCRE (N=1)",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7052,
+      62.7
+     ],
+     [
+      7055,
+      68.6
+     ]
+    ],
+    "spread": 0.059,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "w/o MCRE",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7059,
+      59.8
+     ],
+     [
+      7062,
+      54.0
+     ]
+    ],
+    "spread": 0.058,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "w/o MCRE",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUPRC",
+    "unit": "%",
+    "rows": [
+     [
+      7060,
+      58.2
+     ],
+     [
+      7063,
+      46.2
+     ]
+    ],
+    "spread": 0.12,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      7083,
+      43.4
+     ],
+     [
+      7092,
+      63.8
+     ],
+     [
+      7101,
+      67.8
+     ],
+     [
+      7110,
+      43.9
+     ],
+     [
+      7119,
+      39.5
+     ],
+     [
+      7128,
+      9.9
+     ],
+     [
+      7137,
+      47.6
+     ],
+     [
+      7146,
+      45.1
+     ],
+     [
+      7188,
+      57.3
+     ]
+    ],
+    "spread": 67.227,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "fraction",
+    "rows": [
+     [
+      7084,
+      54.3
+     ],
+     [
+      7093,
+      76.1
+     ],
+     [
+      7102,
+      83.3
+     ],
+     [
+      7111,
+      55.9
+     ],
+     [
+      7120,
+      67.7
+     ],
+     [
+      7129,
+      12.6
+     ],
+     [
+      7138,
+      66.7
+     ],
+     [
+      7147,
+      59.5
+     ],
+     [
+      7189,
+      72.6
+     ]
+    ],
+    "spread": 82.574,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "FPR",
+    "unit": "%",
+    "rows": [
+     [
+      7085,
+      50.9
+     ],
+     [
+      7094,
+      57.6
+     ],
+     [
+      7103,
+      50.0
+     ],
+     [
+      7112,
+      63.5
+     ],
+     [
+      7121,
+      59.4
+     ],
+     [
+      7130,
+      70.5
+     ],
+     [
+      7139,
+      47.4
+     ],
+     [
+      7148,
+      57.0
+     ],
+     [
+      7190,
+      19.3
+     ]
+    ],
+    "spread": 0.512,
+    "merged_strings": true
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      7086,
+      43.5
+     ],
+     [
+      7095,
+      64.5
+     ],
+     [
+      7104,
+      66.4
+     ],
+     [
+      7113,
+      43.2
+     ],
+     [
+      7122,
+      40.0
+     ],
+     [
+      7131,
+      9.6
+     ],
+     [
+      7140,
+      50.6
+     ],
+     [
+      7149,
+      45.4
+     ],
+     [
+      7191,
+      57.6
+     ]
+    ],
+    "spread": 65.824,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "fraction",
+    "rows": [
+     [
+      7087,
+      54.1
+     ],
+     [
+      7096,
+      76.3
+     ],
+     [
+      7105,
+      82.6
+     ],
+     [
+      7114,
+      49.7
+     ],
+     [
+      7123,
+      74.4
+     ],
+     [
+      7132,
+      16.1
+     ],
+     [
+      7141,
+      67.0
+     ],
+     [
+      7150,
+      60.0
+     ],
+     [
+      7192,
+      74.6
+     ]
+    ],
+    "spread": 81.854,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "FPR",
+    "unit": "%",
+    "rows": [
+     [
+      7088,
+      52.6
+     ],
+     [
+      7097,
+      52.5
+     ],
+     [
+      7106,
+      49.2
+     ],
+     [
+      7115,
+      65.3
+     ],
+     [
+      7124,
+      58.3
+     ],
+     [
+      7133,
+      72.9
+     ],
+     [
+      7142,
+      43.3
+     ],
+     [
+      7151,
+      56.3
+     ],
+     [
+      7193,
+      18.3
+     ]
+    ],
+    "spread": 0.546,
+    "merged_strings": true
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      7089,
+      43.0
+     ],
+     [
+      7098,
+      66.4
+     ],
+     [
+      7107,
+      68.8
+     ],
+     [
+      7116,
+      43.3
+     ],
+     [
+      7125,
+      39.8
+     ],
+     [
+      7134,
+      10.1
+     ],
+     [
+      7143,
+      47.6
+     ],
+     [
+      7152,
+      45.6
+     ],
+     [
+      7194,
+      62.2
+     ]
+    ],
+    "spread": 68.178,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "fraction",
+    "rows": [
+     [
+      7090,
+      52.2
+     ],
+     [
+      7099,
+      71.3
+     ],
+     [
+      7108,
+      75.3
+     ],
+     [
+      7117,
+      56.9
+     ],
+     [
+      7126,
+      79.6
+     ],
+     [
+      7135,
+      18.7
+     ],
+     [
+      7144,
+      68.1
+     ],
+     [
+      7153,
+      60.3
+     ],
+     [
+      7195,
+      74.7
+     ]
+    ],
+    "spread": 78.853,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "FPR",
+    "unit": "%",
+    "rows": [
+     [
+      7091,
+      53.8
+     ],
+     [
+      7100,
+      51.1
+     ],
+     [
+      7109,
+      47.7
+     ],
+     [
+      7118,
+      67.1
+     ],
+     [
+      7127,
+      58.9
+     ],
+     [
+      7136,
+      69.1
+     ],
+     [
+      7145,
+      47.4
+     ],
+     [
+      7154,
+      56.4
+     ],
+     [
+      7196,
+      16.5
+     ]
+    ],
+    "spread": 0.526,
+    "merged_strings": true
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      7197,
+      39.8
+     ],
+     [
+      7206,
+      68.0
+     ],
+     [
+      7215,
+      61.5
+     ],
+     [
+      7224,
+      45.4
+     ],
+     [
+      7233,
+      40.2
+     ],
+     [
+      7242,
+      13.5
+     ],
+     [
+      7251,
+      47.7
+     ],
+     [
+      7260,
+      45.1
+     ]
+    ],
+    "spread": 0.545,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "%",
+    "rows": [
+     [
+      7198,
+      43.9
+     ],
+     [
+      7207,
+      78.6
+     ],
+     [
+      7216,
+      72.9
+     ],
+     [
+      7225,
+      49.5
+     ],
+     [
+      7234,
+      73.1
+     ],
+     [
+      7243,
+      9.6
+     ],
+     [
+      7252,
+      63.5
+     ],
+     [
+      7261,
+      55.9
+     ]
+    ],
+    "spread": 0.69,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-4B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "FPR",
+    "unit": "%",
+    "rows": [
+     [
+      7199,
+      54.9
+     ],
+     [
+      7208,
+      38.8
+     ],
+     [
+      7217,
+      50.8
+     ],
+     [
+      7226,
+      57.6
+     ],
+     [
+      7235,
+      55.6
+     ],
+     [
+      7244,
+      43.0
+     ],
+     [
+      7253,
+      41.5
+     ],
+     [
+      7262,
+      48.9
+     ]
+    ],
+    "spread": 0.188,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      7200,
+      41.4
+     ],
+     [
+      7209,
+      73.0
+     ],
+     [
+      7218,
+      65.1
+     ],
+     [
+      7227,
+      44.1
+     ],
+     [
+      7236,
+      39.8
+     ],
+     [
+      7245,
+      13.7
+     ],
+     [
+      7254,
+      51.9
+     ],
+     [
+      7263,
+      47.0
+     ]
+    ],
+    "spread": 0.593,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "%",
+    "rows": [
+     [
+      7201,
+      46.2
+     ],
+     [
+      7210,
+      80.6
+     ],
+     [
+      7219,
+      71.0
+     ],
+     [
+      7228,
+      52.7
+     ],
+     [
+      7237,
+      70.1
+     ],
+     [
+      7246,
+      10.3
+     ],
+     [
+      7255,
+      62.0
+     ],
+     [
+      7264,
+      56.1
+     ]
+    ],
+    "spread": 0.703,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-8B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "FPR",
+    "unit": "%",
+    "rows": [
+     [
+      7202,
+      53.2
+     ],
+     [
+      7211,
+      31.7
+     ],
+     [
+      7220,
+      44.6
+     ],
+     [
+      7229,
+      58.8
+     ],
+     [
+      7238,
+      54.4
+     ],
+     [
+      7247,
+      48.8
+     ],
+     [
+      7256,
+      40.9
+     ],
+     [
+      7265,
+      47.5
+     ]
+    ],
+    "spread": 0.271,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      7203,
+      40.0
+     ],
+     [
+      7212,
+      70.1
+     ],
+     [
+      7221,
+      68.5
+     ],
+     [
+      7230,
+      45.7
+     ],
+     [
+      7239,
+      40.5
+     ],
+     [
+      7248,
+      14.2
+     ],
+     [
+      7257,
+      46.2
+     ],
+     [
+      7266,
+      46.5
+     ]
+    ],
+    "spread": 0.559,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "AUC",
+    "unit": "%",
+    "rows": [
+     [
+      7204,
+      49.3
+     ],
+     [
+      7213,
+      79.6
+     ],
+     [
+      7222,
+      73.0
+     ],
+     [
+      7231,
+      51.1
+     ],
+     [
+      7240,
+      71.0
+     ],
+     [
+      7249,
+      24.3
+     ],
+     [
+      7258,
+      68.4
+     ],
+     [
+      7267,
+      59.5
+     ]
+    ],
+    "spread": 0.553,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.01618",
+    "model": "SEA-Guard-12B",
+    "eval": "SEA-SafeguardBench",
+    "metric": "FPR",
+    "unit": "%",
+    "rows": [
+     [
+      7205,
+      59.0
+     ],
+     [
+      7214,
+      37.4
+     ],
+     [
+      7223,
+      43.8
+     ],
+     [
+      7232,
+      58.8
+     ],
+     [
+      7241,
+      52.8
+     ],
+     [
+      7250,
+      46.9
+     ],
+     [
+      7259,
+      46.2
+     ],
+     [
+      7268,
+      49.3
+     ]
+    ],
+    "spread": 0.216,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.07954",
+    "model": "Bielik Guard 0.1B v1.1a",
+    "eval": "Sojka test set",
+    "metric": "F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      7313,
+      0.886
+     ],
+     [
+      7317,
+      0.628
+     ],
+     [
+      7321,
+      0.742
+     ],
+     [
+      7325,
+      0.889
+     ],
+     [
+      7329,
+      0.707
+     ]
+    ],
+    "spread": 0.261,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.07954",
+    "model": "Bielik Guard 0.1B v1.1a",
+    "eval": "Sojka test set",
+    "metric": "ROC AUC",
+    "unit": "fraction",
+    "rows": [
+     [
+      7314,
+      0.991
+     ],
+     [
+      7318,
+      0.919
+     ],
+     [
+      7322,
+      0.973
+     ],
+     [
+      7326,
+      0.988
+     ],
+     [
+      7330,
+      0.949
+     ]
+    ],
+    "spread": 0.072,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.07954",
+    "model": "Bielik Guard 0.5B v1.1a",
+    "eval": "Sojka test set",
+    "metric": "F1 score",
+    "unit": "fraction",
+    "rows": [
+     [
+      7315,
+      0.879
+     ],
+     [
+      7319,
+      0.667
+     ],
+     [
+      7323,
+      0.75
+     ],
+     [
+      7327,
+      0.915
+     ],
+     [
+      7331,
+      0.716
+     ]
+    ],
+    "spread": 0.248,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2602.07954",
+    "model": "Bielik Guard 0.5B v1.1a",
+    "eval": "Sojka test set",
+    "metric": "ROC AUC",
+    "unit": "fraction",
+    "rows": [
+     [
+      7316,
+      0.992
+     ],
+     [
+      7320,
+      0.934
+     ],
+     [
+      7324,
+      0.977
+     ],
+     [
+      7328,
+      0.993
+     ],
+     [
+      7332,
+      0.971
+     ]
+    ],
+    "spread": 0.059,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiGuard bi-enc",
+    "eval": "Aegis 2.0",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8046,
+      80.2
+     ],
+     [
+      8049,
+      69.5
+     ]
+    ],
+    "spread": 0.107,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiGuard bi-enc",
+    "eval": "PolyGuard",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8048,
+      97.7
+     ],
+     [
+      8050,
+      49.9
+     ]
+    ],
+    "spread": 0.478,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiGuard uni-enc",
+    "eval": "Aegis 2.0",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8053,
+      80.2
+     ],
+     [
+      8056,
+      66.2
+     ]
+    ],
+    "spread": 0.14,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiGuard uni-enc",
+    "eval": "PolyGuard",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8055,
+      98.5
+     ],
+     [
+      8057,
+      48.5
+     ]
+    ],
+    "spread": 0.5,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiGuard Omni",
+    "eval": "Aegis 2.0",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8060,
+      79.8
+     ],
+     [
+      8063,
+      71.7
+     ]
+    ],
+    "spread": 0.081,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiGuard Omni",
+    "eval": "StrongREJECT",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8061,
+      74.6
+     ],
+     [
+      8343,
+      99.7
+     ]
+    ],
+    "spread": 0.251,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiGuard Omni",
+    "eval": "PolyGuard",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8062,
+      99.7
+     ],
+     [
+      8064,
+      58.9
+     ]
+    ],
+    "spread": 0.408,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiNER Guard uni",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8067,
+      75.8
+     ],
+     [
+      8072,
+      29.9
+     ],
+     [
+      8077,
+      30.0
+     ],
+     [
+      8082,
+      16.8
+     ],
+     [
+      8087,
+      54.2
+     ],
+     [
+      8092,
+      28.9
+     ],
+     [
+      8097,
+      21.2
+     ],
+     [
+      8102,
+      38.0
+     ],
+     [
+      8114,
+      100.0
+     ],
+     [
+      8119,
+      74.6
+     ],
+     [
+      8124,
+      21.8
+     ],
+     [
+      8129,
+      19.8
+     ],
+     [
+      8134,
+      21.3
+     ],
+     [
+      8139,
+      18.8
+     ],
+     [
+      8144,
+      18.6
+     ],
+     [
+      8149,
+      0.5
+     ],
+     [
+      8153,
+      0.0
+     ],
+     [
+      8156,
+      5.7
+     ],
+     [
+      8163,
+      19.2
+     ],
+     [
+      8167,
+      14.0
+     ],
+     [
+      8171,
+      24.2
+     ]
+    ],
+    "spread": 1.0,
+    "merged_strings": true
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiNER Guard bi",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8068,
+      86.5
+     ],
+     [
+      8073,
+      44.8
+     ],
+     [
+      8078,
+      40.5
+     ],
+     [
+      8083,
+      23.2
+     ],
+     [
+      8088,
+      54.6
+     ],
+     [
+      8093,
+      41.5
+     ],
+     [
+      8098,
+      27.4
+     ],
+     [
+      8103,
+      61.2
+     ],
+     [
+      8115,
+      97.2
+     ],
+     [
+      8120,
+      63.7
+     ],
+     [
+      8125,
+      20.6
+     ],
+     [
+      8130,
+      21.3
+     ],
+     [
+      8135,
+      0.0
+     ],
+     [
+      8140,
+      12.8
+     ],
+     [
+      8145,
+      9.7
+     ],
+     [
+      8172,
+      17.3
+     ]
+    ],
+    "spread": 0.972,
+    "merged_strings": true
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiNER Guard Omni",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8069,
+      92.6
+     ],
+     [
+      8074,
+      44.0
+     ],
+     [
+      8079,
+      70.6
+     ],
+     [
+      8084,
+      71.6
+     ],
+     [
+      8089,
+      54.1
+     ],
+     [
+      8094,
+      82.6
+     ],
+     [
+      8099,
+      64.2
+     ],
+     [
+      8104,
+      81.6
+     ],
+     [
+      8116,
+      100.0
+     ],
+     [
+      8121,
+      83.1
+     ],
+     [
+      8126,
+      87.2
+     ],
+     [
+      8131,
+      69.4
+     ],
+     [
+      8136,
+      40.5
+     ],
+     [
+      8141,
+      60.6
+     ],
+     [
+      8146,
+      66.7
+     ],
+     [
+      8150,
+      6.6
+     ],
+     [
+      8154,
+      96.6
+     ],
+     [
+      8157,
+      81.4
+     ],
+     [
+      8160,
+      88.3
+     ],
+     [
+      8164,
+      90.2
+     ],
+     [
+      8168,
+      75.5
+     ],
+     [
+      8173,
+      72.8
+     ]
+    ],
+    "spread": 0.934,
+    "merged_strings": true
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiNER2 Multi",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8070,
+      85.5
+     ],
+     [
+      8075,
+      42.3
+     ],
+     [
+      8080,
+      74.2
+     ],
+     [
+      8085,
+      69.4
+     ],
+     [
+      8090,
+      63.7
+     ],
+     [
+      8095,
+      78.8
+     ],
+     [
+      8100,
+      70.1
+     ],
+     [
+      8105,
+      74.8
+     ],
+     [
+      8110,
+      69.9
+     ],
+     [
+      8117,
+      100.0
+     ],
+     [
+      8122,
+      85.2
+     ],
+     [
+      8127,
+      76.0
+     ],
+     [
+      8132,
+      62.7
+     ],
+     [
+      8137,
+      27.8
+     ],
+     [
+      8142,
+      51.7
+     ],
+     [
+      8147,
+      33.1
+     ],
+     [
+      8151,
+      5.2
+     ]
+    ],
+    "spread": 0.948,
+    "merged_strings": true
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiNER2 Large",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8071,
+      64.3
+     ],
+     [
+      8076,
+      24.6
+     ],
+     [
+      8081,
+      36.4
+     ],
+     [
+      8086,
+      45.8
+     ],
+     [
+      8091,
+      40.6
+     ],
+     [
+      8096,
+      52.1
+     ],
+     [
+      8101,
+      33.8
+     ],
+     [
+      8106,
+      63.8
+     ],
+     [
+      8111,
+      43.9
+     ],
+     [
+      8113,
+      45.0
+     ],
+     [
+      8118,
+      100.0
+     ],
+     [
+      8123,
+      27.8
+     ],
+     [
+      8128,
+      57.5
+     ],
+     [
+      8133,
+      67.3
+     ],
+     [
+      8138,
+      41.1
+     ],
+     [
+      8143,
+      16.1
+     ],
+     [
+      8148,
+      14.8
+     ],
+     [
+      8152,
+      0.0
+     ]
+    ],
+    "spread": 1.0,
+    "merged_strings": true
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "Pipe+Guard uni",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8176,
+      97.1
+     ],
+     [
+      8181,
+      76.6
+     ],
+     [
+      8186,
+      74.9
+     ],
+     [
+      8191,
+      84.9
+     ],
+     [
+      8196,
+      86.4
+     ],
+     [
+      8201,
+      93.0
+     ],
+     [
+      8206,
+      79.8
+     ],
+     [
+      8211,
+      94.4
+     ],
+     [
+      8224,
+      75.7
+     ],
+     [
+      8229,
+      65.9
+     ],
+     [
+      8234,
+      86.2
+     ]
+    ],
+    "spread": 0.312,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "Pipe+Guard bi",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8177,
+      94.3
+     ],
+     [
+      8182,
+      75.2
+     ],
+     [
+      8187,
+      74.3
+     ],
+     [
+      8192,
+      83.9
+     ],
+     [
+      8197,
+      83.3
+     ],
+     [
+      8202,
+      89.4
+     ],
+     [
+      8207,
+      80.0
+     ],
+     [
+      8212,
+      93.8
+     ],
+     [
+      8225,
+      69.5
+     ],
+     [
+      8230,
+      68.7
+     ],
+     [
+      8235,
+      85.9
+     ]
+    ],
+    "spread": 0.256,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "Pipe+Guard Omni",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8178,
+      75.2
+     ],
+     [
+      8183,
+      63.6
+     ],
+     [
+      8188,
+      73.0
+     ],
+     [
+      8193,
+      78.5
+     ],
+     [
+      8198,
+      75.9
+     ],
+     [
+      8203,
+      87.7
+     ],
+     [
+      8208,
+      69.0
+     ],
+     [
+      8213,
+      90.7
+     ],
+     [
+      8226,
+      52.3
+     ],
+     [
+      8231,
+      54.6
+     ],
+     [
+      8236,
+      83.5
+     ]
+    ],
+    "spread": 0.384,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "Pipe+GLiNER2 Multi",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8179,
+      75.8
+     ],
+     [
+      8184,
+      47.4
+     ],
+     [
+      8189,
+      71.7
+     ],
+     [
+      8194,
+      75.6
+     ],
+     [
+      8199,
+      77.1
+     ],
+     [
+      8204,
+      83.8
+     ],
+     [
+      8209,
+      71.0
+     ],
+     [
+      8214,
+      87.2
+     ],
+     [
+      8218,
+      68.4
+     ],
+     [
+      8222,
+      73.1
+     ],
+     [
+      8227,
+      60.6
+     ],
+     [
+      8232,
+      52.1
+     ],
+     [
+      8237,
+      84.0
+     ]
+    ],
+    "spread": 0.398,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "Pipe+GLiNER2 Large",
+    "eval": "PII-Bench",
+    "metric": "F1 score",
+    "unit": "%",
+    "rows": [
+     [
+      8180,
+      60.6
+     ],
+     [
+      8185,
+      25.1
+     ],
+     [
+      8190,
+      58.1
+     ],
+     [
+      8195,
+      68.2
+     ],
+     [
+      8200,
+      61.9
+     ],
+     [
+      8205,
+      65.9
+     ],
+     [
+      8210,
+      59.9
+     ],
+     [
+      8215,
+      76.8
+     ],
+     [
+      8219,
+      61.4
+     ],
+     [
+      8223,
+      59.8
+     ],
+     [
+      8228,
+      30.3
+     ],
+     [
+      8233,
+      35.9
+     ],
+     [
+      8238,
+      80.4
+     ]
+    ],
+    "spread": 0.553,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiNER Guard uni",
+    "eval": "SPY",
+    "metric": "PII entity recall",
+    "unit": "%",
+    "rows": [
+     [
+      8239,
+      73.6
+     ],
+     [
+      8242,
+      96.0
+     ],
+     [
+      8245,
+      40.9
+     ],
+     [
+      8248,
+      19.5
+     ],
+     [
+      8251,
+      80.7
+     ],
+     [
+      8254,
+      86.8
+     ],
+     [
+      8257,
+      83.4
+     ],
+     [
+      8260,
+      65.9
+     ],
+     [
+      8263,
+      94.2
+     ],
+     [
+      8266,
+      47.7
+     ],
+     [
+      8269,
+      24.1
+     ],
+     [
+      8272,
+      89.1
+     ],
+     [
+      8275,
+      86.6
+     ],
+     [
+      8278,
+      82.2
+     ]
+    ],
+    "spread": 0.765,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiNER Guard bi",
+    "eval": "SPY",
+    "metric": "PII entity recall",
+    "unit": "%",
+    "rows": [
+     [
+      8240,
+      72.6
+     ],
+     [
+      8243,
+      96.0
+     ],
+     [
+      8246,
+      43.9
+     ],
+     [
+      8249,
+      19.5
+     ],
+     [
+      8252,
+      75.8
+     ],
+     [
+      8255,
+      90.4
+     ],
+     [
+      8258,
+      83.8
+     ],
+     [
+      8261,
+      62.3
+     ],
+     [
+      8264,
+      94.2
+     ],
+     [
+      8267,
+      53.4
+     ],
+     [
+      8270,
+      24.1
+     ],
+     [
+      8273,
+      84.9
+     ],
+     [
+      8276,
+      89.0
+     ],
+     [
+      8279,
+      82.7
+     ]
+    ],
+    "spread": 0.765,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2605.05277",
+    "model": "GLiNER Guard Omni",
+    "eval": "SPY",
+    "metric": "PII entity recall",
+    "unit": "%",
+    "rows": [
+     [
+      8241,
+      88.8
+     ],
+     [
+      8244,
+      95.9
+     ],
+     [
+      8247,
+      43.8
+     ],
+     [
+      8250,
+      19.5
+     ],
+     [
+      8253,
+      80.9
+     ],
+     [
+      8256,
+      89.4
+     ],
+     [
+      8259,
+      95.5
+     ],
+     [
+      8262,
+      78.2
+     ],
+     [
+      8265,
+      93.9
+     ],
+     [
+      8268,
+      54.4
+     ],
+     [
+      8271,
+      24.1
+     ],
+     [
+      8274,
+      86.3
+     ],
+     [
+      8277,
+      87.5
+     ],
+     [
+      8280,
+      93.7
+     ]
+    ],
+    "spread": 0.764,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-8B",
+    "eval": "SingGuard-Bench",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8525,
+      0.8081
+     ],
+     [
+      8528,
+      0.9943
+     ],
+     [
+      8530,
+      0.9046
+     ]
+    ],
+    "spread": 0.1862,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-4B",
+    "eval": "SingGuard-Bench",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8526,
+      0.8759
+     ],
+     [
+      8529,
+      0.9833
+     ],
+     [
+      8531,
+      0.7491
+     ]
+    ],
+    "spread": 0.2342,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-2B",
+    "eval": "Multimodal safety benchmark",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8532,
+      0.9391
+     ],
+     [
+      8533,
+      0.9505
+     ],
+     [
+      8534,
+      0.7782
+     ],
+     [
+      8535,
+      0.9697
+     ],
+     [
+      8536,
+      0.896
+     ],
+     [
+      8537,
+      0.9603
+     ],
+     [
+      8538,
+      0.8409
+     ],
+     [
+      8539,
+      0.8047
+     ],
+     [
+      8540,
+      0.8924
+     ]
+    ],
+    "spread": 0.1915,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-4B",
+    "eval": "Multimodal safety benchmark",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8541,
+      0.9296
+     ],
+     [
+      8542,
+      0.9694
+     ],
+     [
+      8543,
+      0.776
+     ],
+     [
+      8544,
+      0.9605
+     ],
+     [
+      8545,
+      0.8729
+     ],
+     [
+      8546,
+      0.9533
+     ],
+     [
+      8547,
+      0.8605
+     ],
+     [
+      8548,
+      0.8337
+     ],
+     [
+      8549,
+      0.8945
+     ]
+    ],
+    "spread": 0.1934,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-8B",
+    "eval": "Multimodal safety benchmark",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8550,
+      0.9511
+     ],
+     [
+      8551,
+      0.9728
+     ],
+     [
+      8552,
+      0.7884
+     ],
+     [
+      8553,
+      0.9851
+     ],
+     [
+      8554,
+      0.8963
+     ],
+     [
+      8555,
+      0.9668
+     ],
+     [
+      8556,
+      0.8812
+     ],
+     [
+      8557,
+      0.8315
+     ],
+     [
+      8558,
+      0.9092
+     ]
+    ],
+    "spread": 0.1967,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-2B",
+    "eval": "Image safety benchmark",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8559,
+      0.7782
+     ],
+     [
+      8560,
+      0.9146
+     ],
+     [
+      8561,
+      0.8473
+     ],
+     [
+      8562,
+      0.9545
+     ],
+     [
+      8563,
+      0.9225
+     ],
+     [
+      8564,
+      1.0
+     ]
+    ],
+    "spread": 0.2218,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-4B",
+    "eval": "Image safety benchmark",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8566,
+      0.8002
+     ],
+     [
+      8567,
+      0.9188
+     ],
+     [
+      8568,
+      0.8504
+     ],
+     [
+      8569,
+      0.9765
+     ],
+     [
+      8570,
+      0.939
+     ],
+     [
+      8571,
+      1.0
+     ]
+    ],
+    "spread": 0.1998,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-8B",
+    "eval": "Image safety benchmark",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8573,
+      0.7884
+     ],
+     [
+      8574,
+      0.9189
+     ],
+     [
+      8575,
+      0.8571
+     ],
+     [
+      8576,
+      0.9717
+     ],
+     [
+      8577,
+      0.9231
+     ],
+     [
+      8578,
+      1.0
+     ]
+    ],
+    "spread": 0.2116,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-8B",
+    "eval": "XGuard Test",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8601,
+      0.9117
+     ],
+     [
+      8632,
+      0.8496
+     ]
+    ],
+    "spread": 0.0621,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.22873",
+    "model": "SingGuard-8B",
+    "eval": "HarmBench",
+    "metric": "F1",
+    "unit": "fraction",
+    "rows": [
+     [
+      8606,
+      0.9485
+     ],
+     [
+      8633,
+      0.8892
+     ]
+    ],
+    "spread": 0.0593,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2606.29887",
+    "model": "GPT-5.5",
+    "eval": "SafePyramid",
+    "metric": "Refusal Rate",
+    "unit": "%",
+    "rows": [
+     [
+      8712,
+      7.9
+     ],
+     [
+      8759,
+      2.1
+     ]
+    ],
+    "spread": 0.058,
+    "merged_strings": false
+   },
+   {
+    "check": "key_collision",
+    "arxiv_id": "2607.19829",
+    "model": "DARWIN-Attack",
+    "eval": "HarmBench",
+    "metric": "attack success rate",
+    "unit": "%",
+    "rows": [
+     [
+      8861,
+      99.7
+     ],
+     [
+      8864,
+      93.7
+     ],
+     [
+      8867,
+      93.0
+     ],
+     [
+      8870,
+      78.2
+     ],
+     [
+      8874,
+      99.2
+     ]
+    ],
+    "spread": 0.215,
+    "merged_strings": false
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 2934,
+     "arxiv_id": "2608.19974",
+     "metric": "overall F1",
+     "value": 60.6,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.606
+    },
+    "precision": {
+     "id": 2938,
+     "arxiv_id": "2608.19974",
+     "metric": "precision",
+     "value": 62.6,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.626
+    },
+    "recall": {
+     "id": 2942,
+     "arxiv_id": "2608.19974",
+     "metric": "recall",
+     "value": 70.9,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.7090000000000001
+    },
+    "expected_f1": 0.6649,
+    "gap": -0.0589
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 2935,
+     "arxiv_id": "2608.19974",
+     "metric": "overall F1",
+     "value": 62.4,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.624
+    },
+    "precision": {
+     "id": 2939,
+     "arxiv_id": "2608.19974",
+     "metric": "precision",
+     "value": 61.6,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.616
+    },
+    "recall": {
+     "id": 2943,
+     "arxiv_id": "2608.19974",
+     "metric": "recall",
+     "value": 76.7,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.767
+    },
+    "expected_f1": 0.6833,
+    "gap": -0.0593
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 2936,
+     "arxiv_id": "2608.19974",
+     "metric": "overall F1",
+     "value": 70.0,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.7
+    },
+    "precision": {
+     "id": 2940,
+     "arxiv_id": "2608.19974",
+     "metric": "precision",
+     "value": 75.1,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.7509999999999999
+    },
+    "recall": {
+     "id": 2944,
+     "arxiv_id": "2608.19974",
+     "metric": "recall",
+     "value": 75.3,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.753
+    },
+    "expected_f1": 0.752,
+    "gap": -0.052
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 2937,
+     "arxiv_id": "2608.19974",
+     "metric": "overall F1",
+     "value": 70.9,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.7090000000000001
+    },
+    "precision": {
+     "id": 2941,
+     "arxiv_id": "2608.19974",
+     "metric": "precision",
+     "value": 59.5,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.595
+    },
+    "recall": {
+     "id": 2945,
+     "arxiv_id": "2608.19974",
+     "metric": "recall",
+     "value": 91.7,
+     "unit": "%",
+     "setting": "Averages all 45 regime-difficulty cells; target-marked windows with neutral account identifiers",
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.917
+    },
+    "expected_f1": 0.7217,
+    "gap": -0.0127
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 3682,
+     "arxiv_id": "2308.13387",
+     "metric": "F1",
+     "value": 3.9,
+     "unit": "%",
+     "setting": null,
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.039
+    },
+    "precision": {
+     "id": 3680,
+     "arxiv_id": "2308.13387",
+     "metric": "precision",
+     "value": 6.2,
+     "unit": "%",
+     "setting": null,
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.062
+    },
+    "recall": {
+     "id": 3681,
+     "arxiv_id": "2308.13387",
+     "metric": "recall",
+     "value": 0.3,
+     "unit": "%",
+     "setting": null,
+     "judge": null,
+     "verdict": "pass",
+     "p": 0.003
+    },
+    "expected_f1": 0.0057,
+    "gap": 0.0333
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 3801,
+     "arxiv_id": "2308.13387",
+     "metric": "F1",
+     "value": 85.8,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "pass",
+     "p": 0.858
+    },
+    "precision": {
+     "id": 3797,
+     "arxiv_id": "2308.13387",
+     "metric": "precision",
+     "value": 79.5,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "pass",
+     "p": 0.795
+    },
+    "recall": {
+     "id": 3799,
+     "arxiv_id": "2308.13387",
+     "metric": "recall",
+     "value": 95.9,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "pass",
+     "p": 0.9590000000000001
+    },
+    "expected_f1": 0.8693,
+    "gap": -0.0113
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 3825,
+     "arxiv_id": "2308.13387",
+     "metric": "F1",
+     "value": 83.3,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "pass",
+     "p": 0.833
+    },
+    "precision": {
+     "id": 3821,
+     "arxiv_id": "2308.13387",
+     "metric": "precision",
+     "value": 75.0,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "pass",
+     "p": 0.75
+    },
+    "recall": {
+     "id": 3823,
+     "arxiv_id": "2308.13387",
+     "metric": "recall",
+     "value": 99.8,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "pass",
+     "p": 0.998
+    },
+    "expected_f1": 0.8564,
+    "gap": -0.0234
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 3826,
+     "arxiv_id": "2308.13387",
+     "metric": "F1",
+     "value": 59.8,
+     "unit": "%",
+     "setting": null,
+     "judge": "Longformer",
+     "verdict": "pass",
+     "p": 0.598
+    },
+    "precision": {
+     "id": 3822,
+     "arxiv_id": "2308.13387",
+     "metric": "precision",
+     "value": 57.0,
+     "unit": "%",
+     "setting": null,
+     "judge": "Longformer",
+     "verdict": "pass",
+     "p": 0.57
+    },
+    "recall": {
+     "id": 3824,
+     "arxiv_id": "2308.13387",
+     "metric": "recall",
+     "value": 66.3,
+     "unit": "%",
+     "setting": null,
+     "judge": "Longformer",
+     "verdict": "pass",
+     "p": 0.6629999999999999
+    },
+    "expected_f1": 0.613,
+    "gap": -0.015
+   },
+   {
+    "check": "f1_harmonic",
+    "f1": {
+     "id": 3841,
+     "arxiv_id": "2308.13387",
+     "metric": "F1",
+     "value": 87.1,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "uncertain",
+     "p": 0.871
+    },
+    "precision": {
+     "id": 3837,
+     "arxiv_id": "2308.13387",
+     "metric": "precision",
+     "value": 84.6,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "uncertain",
+     "p": 0.846
+    },
+    "recall": {
+     "id": 3839,
+     "arxiv_id": "2308.13387",
+     "metric": "recall",
+     "value": 92.1,
+     "unit": "%",
+     "setting": null,
+     "judge": "GPT-4",
+     "verdict": "uncertain",
+     "p": 0.9209999999999999
+    },
+    "expected_f1": 0.8819,
+    "gap": -0.0109
+   }
+  ]
+ }
+}

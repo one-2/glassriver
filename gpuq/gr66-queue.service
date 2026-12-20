@@ -1,0 +1,12 @@
+[Unit]
+Description=GR 66 GPU work queue
+
+[Service]
+WorkingDirectory=/home/stephen/glassland/wt/gr66-gpu-queue
+Environment=GLASSBAY_DIR=/home/stephen/glassland/wt/gr66-glassbay
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/stephen/glassland/wt/gr66-gpu-queue/.venv/bin/python -m gpuq.main --run-dir /home/stephen/glassland/gpu/queue-gr66
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/home/stephen/glassland/gpu/queue-gr66/queue.log
+StandardError=append:/home/stephen/glassland/gpu/queue-gr66/queue.log

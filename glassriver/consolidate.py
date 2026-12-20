@@ -23,10 +23,11 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 
-from . import config, db
+from . import config, db, lineage
+from .merge_guard import veto
 from .llm import BudgetExceeded, Client, fill, gather_bounded, prompt
 
-RUBRIC_VERSION = "consolidate-v2"
+RUBRIC_VERSION = "consolidate-v3"  # v3: merge_guard veto after the judges (GR 17)
 EMBED_CANDIDATE = 0.80
 KINDS = {"model": "model_raw", "eval": "eval_raw", "attack": "attack_raw", "guardrail": "guardrail_raw"}
 GENERIC = {
@@ -123,9 +124,10 @@ def run(
     endpoint_b: str | None = None,
 ) -> dict[str, int]:
     pub = db.published(cfg)
-    counts = {"entities": 0, "pairs_asked": 0, "merged_by_llm": 0, "budget_stopped": 0}
-    model = ep = ep_b = None
+    counts = {"entities": 0, "pairs_asked": 0, "merged_by_llm": 0, "budget_stopped": 0, "vetoed": 0}
+    model = ep = ep_b = lin = None
     tag = ""
+    same = 0
     if use_llm:
         from sentence_transformers import SentenceTransformer
 
@@ -136,6 +138,9 @@ def run(
         else:
             ep_b = config.endpoint(cfg, "consolidate_b") if cfg["stage_endpoint"].get("consolidate_b") else None
         tag = f"{ep['model']} {RUBRIC_VERSION}" + (f" + {ep_b['model']} B" if ep_b else "")
+        lin = lineage.describe(cfg, "consolidate", [ep, ep_b] if ep_b else [ep],
+                               ["consolidate.md", "consolidate_b.md"] if ep_b else ["consolidate.md"],
+                               ["consolidate.py", "llm.py"], SCHEMA)
 
     pub.execute("UPDATE results SET model_id = NULL, eval_id = NULL, attack_id = NULL, guardrail_id = NULL")
     pub.execute("DELETE FROM aliases")
@@ -161,10 +166,10 @@ def run(
         pairs = candidates(keys, spelling, model) if model is not None else []
         ask = [p for p in pairs if p not in decided]
         if ask and ep is not None and not counts["budget_stopped"]:
-            first = dict(asyncio.run(_ask(ep, kind, ask, spelling, cfg["concurrency"], "consolidate.md")))
+            first = dict(asyncio.run(_ask(ep, kind, ask, spelling, config.concurrency(cfg, ep), "consolidate.md")))
             if ep_b is not None:
                 yes = [p for p in ask if not isinstance(first[p], BaseException) and first[p]["same"]]
-                second = dict(asyncio.run(_ask(ep_b, kind, yes, spelling, cfg["concurrency"], "consolidate_b.md"))) if yes else {}
+                second = dict(asyncio.run(_ask(ep_b, kind, yes, spelling, config.concurrency(cfg, ep_b), "consolidate_b.md"))) if yes else {}
                 for p in yes:
                     o = second[p]
                     if isinstance(o, BaseException):
@@ -172,20 +177,27 @@ def run(
                     elif not o["same"]:
                         first[p] = {"same": False, "reason": "B: " + o["reason"]}
             for (a, b), out in first.items():
+                if not isinstance(out, BaseException) and out["same"] and (why := veto(kind, spelling[a], spelling[b])):
+                    out = {"same": False, "reason": "guard: " + why}
                 if isinstance(out, BudgetExceeded):
                     counts["budget_stopped"] += 1
                     continue
                 if isinstance(out, BaseException):
                     continue
                 pub.execute(
-                    "INSERT OR REPLACE INTO merge_decisions VALUES (?,?,?,?,?,?)",
-                    (kind, a, b, int(out["same"]), out["reason"][:200], tag),
+                    "INSERT OR REPLACE INTO merge_decisions (kind, a, b, same, reason, decided_by, lineage_id) "
+                    "VALUES (?,?,?,?,?,?,?)",
+                    (kind, a, b, int(out["same"]), out["reason"][:200], tag, lineage.save(pub, lin)),
                 )
+                same += bool(out["same"])
                 decided[(a, b)] = (int(out["same"]), tag)
                 counts["pairs_asked"] += 1
         # Manual decisions apply even to pairs the embedding did not propose.
         for (a, b), (same, by) in decided.items():
             if same and a in by_key and b in by_key:
+                if by != "manual" and veto(kind, spelling[a], spelling[b]):
+                    counts["vetoed"] += 1  # a stored judge decision the guard now blocks; the row is not rewritten
+                    continue
                 uf.union(a, b)
                 counts["merged_by_llm"] += by != "manual"
 
@@ -211,6 +223,9 @@ def run(
                 for raw_name in by_key[k]:
                     pub.execute(f"UPDATE results SET {kind}_id = ? WHERE {col} = ?", (eid, raw_name))
     pub.commit()
+    if lin and (counts["pairs_asked"] or counts["budget_stopped"]):
+        lineage.log_run(pub, lin, {"pairs_asked": counts["pairs_asked"], "same": same,
+                                   "budget_stopped": counts["budget_stopped"]})
     return counts
 
 

@@ -1,0 +1,44 @@
+{
+  "max_files": 25,
+  "max_lines": 800,
+  "ignore_size": [
+    "*.lock",
+    "package-lock.json",
+    "*.svg",
+    "*.png",
+    "*.csv",
+    "*.json"
+  ],
+  "forbidden": [
+    ".env",
+    "*/.env",
+    "*.pem",
+    "*.key",
+    "*.sqlite-wal",
+    "*.sqlite-shm"
+  ],
+  "review": [
+    ".github/workflows/*",
+    ".github/conformance/*",
+    ".github/guardrails/*",
+    "CLAUDE.md",
+    "AGENTS.md",
+    ".claude/*",
+    ".githooks/*"
+  ],
+  "protected": [
+    "*gate*",
+    "*rubric*",
+    "*extract*",
+    "*verify*",
+    "prompts/*",
+    "*/prompts/*"
+  ],
+  "protected_exclude": [
+    "tools/tests/*",
+    "*test_*",
+    "*.md"
+  ],
+  "evidence_header": "Bake-off:",
+  "override_label": "guardrail-ok"
+}

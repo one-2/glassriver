@@ -61,7 +61,7 @@ def run(cfg: dict, gold: Path, endpoint: str | None = None, rubric: str = "judge
     async def go():
         client = Client(ep)
         try:
-            return await judge_batches(client, batches, cfg["concurrency"], rubric)
+            return await judge_batches(client, batches, config.concurrency(cfg, ep), rubric)
         finally:
             await client.aclose()
 

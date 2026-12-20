@@ -9,11 +9,38 @@ from __future__ import annotations
 import gzip
 import json
 import re
+import subprocess
 from pathlib import Path
 
 from . import db
 
 ARXIV_ID = re.compile(r"^\d{4}\.\d{4,5}$")
+
+
+def sync_las_new_papers(cfg: dict) -> str:
+    """Keep the local las-new-papers clone current: sparse (data/raw only), shallow, git fetch.
+
+    Clones on first use. Later runs fetch origin/main and move the clone's checkout to it.
+    Only touches the clone at cfg["las_new_papers"]. Returns the commit sha.
+    """
+    root = Path(cfg["las_new_papers"])
+    url = cfg.get("las_new_papers_git") or "https://github.com/Gigascale-Labs/las-new-papers.git"
+
+    def git(*args: str) -> str:
+        r = subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True, timeout=600)
+        return r.stdout.strip()
+
+    if not (root / ".git").exists():
+        root.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            ["git", "clone", "--depth", "1", "--filter=blob:none", "--sparse", url, str(root)],
+            check=True, capture_output=True, text=True, timeout=600,
+        )
+        git("sparse-checkout", "set", "data/raw")
+    else:
+        git("fetch", "--depth", "1", "origin", "main")
+        git("checkout", "-q", "--detach", "FETCH_HEAD")
+    return git("rev-parse", "HEAD")
 
 
 def from_las_new_papers(

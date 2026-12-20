@@ -1,0 +1,16 @@
+{
+ "name": "rolecheck-r3",
+ "rules": false,
+ "colmap": false,
+ "rolecheck": true,
+ "judge": "judge_v4.md",
+ "model": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+ "chunks": 51,
+ "chunks_extracted": 51,
+ "rows": 921,
+ "filtered": 22,
+ "judge_pass": 731,
+ "final_pass": 664,
+ "failed_items": 0,
+ "finished": "2026-12-18T05:03:28Z"
+}

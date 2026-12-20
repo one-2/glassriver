@@ -7,7 +7,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import cards, chunk, config, consolidate, db, export, extract, fetch, gate, ingest, judge_eval, live, pair_audit, verify
+from . import cards, chunk, config, consolidate, db, evalsci, export, extract, fetch, gate, ingest, judge_eval, lineage, live, metareview, pair_audit, verify
 
 
 def status(cfg: dict) -> dict:
@@ -55,6 +55,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--since", help="YYYY-MM-DD")
     s.add_argument("--usd-cap", type=float, help="override usd_cap for this run")
     s.add_argument("--las-new-papers", type=Path, help="override las_new_papers checkout path")
+    s.add_argument("--no-sync", action="store_true", help="do not git fetch the las-new-papers clone first")
     s.add_argument("--gate-limit", type=int, help="max papers to gate")
     s.add_argument("--extract-limit", type=int, help="max papers to extract")
     s = sub.add_parser("cards", help="link GlassBay entries to verified results; write their results files")
@@ -63,6 +64,17 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--no-llm", action="store_true", help="write files from decided links only")
     s.add_argument("--no-write", action="store_true", help="decide links, write no files")
     sub.add_parser("status")
+    s = sub.add_parser("evalsci", help="confidence intervals, count checks and score deltas; reads the database only")
+    s.add_argument("--out", type=Path, help="also write the per-row intervals and comparisons as JSON")
+    s = sub.add_parser("meta-review", help="compare paper numbers with eval reruns; reads the database only")
+    s.add_argument("--runs", type=Path, default=config.ROOT / "eval" / "reruns.jsonl", help="JSONL, one rerun per line")
+    s.add_argument("--tolerance", type=float, default=0.05, help="allowed gap outside the range of the runs, as a proportion")
+    s.add_argument("--min-runs", type=int, default=2, help="fewer runs than this flags 'insufficient'")
+    s = sub.add_parser("lineage", help="quality per prompt/harness version; reads the database only")
+    s.add_argument("--stage", choices=["gate", "extract", "verify", "consolidate", "cards"])
+    q = s.add_mutually_exclusive_group()
+    q.add_argument("--diff", nargs=2, metavar=("A", "B"), help="what differs between two lineage ids")
+    q.add_argument("--commits", metavar="ID", help="the git commit of each file version in a lineage")
     s = sub.add_parser("pair-audit", help="judge a fixed pairs file with an endpoint and rubric; writes no database rows")
     s.add_argument("pairs", type=Path, help="JSONL: kind, a, b, spell_a, spell_b, optional label")
     s.add_argument("--endpoint", required=True, help="endpoint name in config.yaml")
@@ -104,6 +116,7 @@ def main(argv: list[str] | None = None) -> None:
             since=a.since,
             usd_cap=a.usd_cap,
             las_new_papers=a.las_new_papers,
+            sync=not a.no_sync,
             gate_limit=a.gate_limit,
             extract_limit=a.extract_limit,
         )
@@ -111,8 +124,20 @@ def main(argv: list[str] | None = None) -> None:
         out = cards.run(cfg, a.glassbay, a.only, use_llm=not a.no_llm, write_files=not a.no_write)
     elif a.cmd == "export":
         out = export.run(cfg)
+    elif a.cmd == "evalsci":
+        out = evalsci.run(cfg, a.out)
+    elif a.cmd == "meta-review":
+        out = metareview.review(db.readonly(cfg), metareview.load_runs(a.runs), a.tolerance, a.min_runs)
     elif a.cmd == "status":
         out = status(cfg)
+    elif a.cmd == "lineage":
+        pub = db.readonly(cfg)
+        if a.diff:
+            out = lineage.diff(pub, *a.diff)
+        elif a.commits:
+            out = lineage.commits(pub, a.commits)
+        else:
+            out = lineage.report(pub, a.stage)
     elif a.cmd == "pair-audit":
         items = pair_audit.load(a.pairs)
         verdicts = pair_audit.judge(cfg, items, a.endpoint, a.rubric, a.runs)

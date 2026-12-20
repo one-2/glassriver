@@ -6,11 +6,13 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 from . import db
 from .fetch import expand_macros, to_text
 from .gate import KEYWORDS
-from .latex_table import format_table_block
+from .html_paper import Node, floats, paragraphs, parse_html, parse_tabular, table_lines
+from .latex_table import format_table_block, format_tables
 
 MAX_CHUNK = 8000
 NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?\s*(?:\\?%|pp\b)?")
@@ -158,6 +160,90 @@ def chunks_from_pdf_text(text: str) -> list[Chunk]:
     return uniq
 
 
+def _split_grid(text: str, limit: int = MAX_CHUNK) -> list[str]:
+    """Cut a long grid between rows. Every part repeats the caption and column lines."""
+    if len(text) <= limit:
+        return [text]
+    parts: list[str] = []
+    head: list[str] = []  # caption, then the lines that open the current subtable
+    cur: list[str] = []
+    rows = 0
+    for line in text.split("\n"):
+        if not line.startswith("- "):
+            if line.startswith(("[Subtable", "Columns:")) and head and head[-1] == "Rows:":
+                head = [h for h in head if h.startswith("Caption:")]
+            head.append(line)
+        elif rows and len("\n".join(cur)) + len(line) + 1 > limit:
+            parts.append("\n".join(cur))
+            cur, rows = list(head), 0
+        cur.append(line)
+        rows += line.startswith("- ")
+    parts.append("\n".join(cur))
+    return [p[:limit] for p in parts]
+
+
+def _table_text(tabulars: list[Node], caption: str) -> str:
+    """The grids of one float. A tabular with no grid keeps its rows as lines."""
+    grids, rest = [], []
+    for t in tabulars:
+        grid = parse_tabular(t, caption)
+        if grid:
+            grids.append(grid)
+        else:
+            rest += table_lines(t)
+    if grids:
+        return "\n".join([format_tables(grids), *rest])
+    return "\n".join([f"Caption: {caption}", *rest]) if rest else ""
+
+
+def chunks_from_html(html: str) -> list[Chunk]:
+    """Chunks from arXiv's HTML. Table and figure refs carry the numbers the paper prints."""
+    root = parse_html(html)
+    out: list[Chunk] = []
+    refs: set[str] = set()
+
+    def add(kind: str, ref: str, text: str) -> None:
+        name, n = ref, 1
+        while name in refs:  # (arxiv_id, ref) is unique in the database
+            n += 1
+            name = f"{ref} ({n})"
+        refs.add(name)
+        out.append(Chunk(kind, name, text))
+
+    unnumbered = 0
+    for kind, number, caption, tabulars in floats(root):
+        text = _table_text(tabulars, caption) if tabulars else ""
+        if kind == "table" and text and (number or NUMBER.search(text)):
+            if not number:
+                unnumbered += 1
+            ref = f"Table {number}" if number else f"Unnumbered table {unnumbered}"
+            for i, part in enumerate(_split_grid(text), 1):
+                add("table", ref if i == 1 else f"{ref} part {i}", part)
+        elif kind == "figure":
+            if caption and NUMBER.search(caption):
+                add("figure", f"Figure {number} caption" if number else "Unnumbered figure caption", caption[:MAX_CHUNK])
+            if text and NUMBER.search(text):
+                add("table", f"Figure {number} table" if number else "Unnumbered figure table", text[:MAX_CHUNK])
+    for n, (section, para) in enumerate(paragraphs(root), 1):
+        if len(para) > 40 and looks_like_results(para):
+            prefix = f"[Section: {section}]\n" if section else ""
+            add("text", f"paragraph {n}", (prefix + para)[:MAX_CHUNK])
+    return out
+
+
+def chunk_paper(cache: Path, aid: str, source_fmt: str) -> list[Chunk]:
+    """Chunks from the HTML rendering when it is complete, else from the LaTeX or PDF source."""
+    text = to_text(cache, aid)
+    chunks = chunks_from_latex(text) if source_fmt == "latex" else chunks_from_pdf_text(text)
+    page = cache / aid / "paper.html"
+    if not page.exists():
+        return chunks
+    html = chunks_from_html(page.read_text(errors="replace"))
+    # A failed LaTeXML run leaves a cut page. Fewer than half the source's tables means that.
+    tables = lambda cs: sum(c.kind == "table" for c in cs)  # noqa: E731
+    return html if html and tables(html) * 2 >= tables(chunks) else chunks
+
+
 def score(c: Chunk) -> float:
     numbers = len(NUMBER.findall(c.text))
     s = min(numbers, 40) / 10
@@ -181,8 +267,7 @@ def run(cfg: dict) -> dict[str, int]:
     ).fetchall()
     total = 0
     for r in rows:
-        text = to_text(cfg["source_cache"], r["arxiv_id"])
-        cs = chunks_from_latex(text) if r["source_fmt"] == "latex" else chunks_from_pdf_text(text)
+        cs = chunk_paper(Path(cfg["source_cache"]), r["arxiv_id"], r["source_fmt"])
         kept = locate(cs, cfg["max_chunks_per_paper"])
         con.execute("DELETE FROM chunks WHERE arxiv_id = ?", (r["arxiv_id"],))
         con.executemany(

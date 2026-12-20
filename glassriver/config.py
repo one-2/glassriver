@@ -43,11 +43,15 @@ def endpoint(cfg: dict, stage: str, name: str | None = None) -> dict:
     if env and not ep["api_key"]:
         raise SystemExit(f"{stage}: set ${env} for {ep['base_url']}")
     ep.setdefault("usd_per_m", [0, 0])
+    if "openrouter.ai" in ep["base_url"] and not all(p > 0 for p in ep["usd_per_m"]):
+        # No price means no ledger and no cap.
+        raise SystemExit(f"{stage}: set usd_per_m [input, output] for {ep['model']} on OpenRouter")
     ep["call_log"] = cfg["work_db"].parent / "logs" / "api_calls.jsonl"
     if any(ep["usd_per_m"]):
-        from .llm import get_budget
+        from . import ledger
 
-        b = get_budget(cfg["work_db"].parent / "spend.json", cfg.get("usd_cap"))
+        # One ledger for every checkout, so usd_cap caps their total spend.
+        b = ledger.get_budget(ledger.shared_path(), cfg.get("usd_cap"))
         if "openrouter.ai" in ep["base_url"] and not getattr(b, "_floor_applied", False):
             # The account balance can be lower than the cap, and other projects share it.
             # Keep `usd_account_floor` dollars of account credit unspent.
@@ -65,3 +69,11 @@ def endpoint(cfg: dict, stage: str, name: str | None = None) -> dict:
             b._floor_applied = True
         ep["budget"] = b
     return ep
+
+
+def concurrency(cfg: dict, ep: dict) -> int:
+    """Requests in flight for one stage. A local endpoint uses the per-agent cap of the gpu/STATUS.json note (8 when the note
+    names none), at most the server's slots; any other endpoint uses cfg["concurrency"]. See serving.local_concurrency."""
+    from . import serving
+
+    return serving.local_concurrency(cfg["concurrency"], ep.get("base_url"))

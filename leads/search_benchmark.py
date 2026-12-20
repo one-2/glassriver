@@ -21,7 +21,7 @@ from pathlib import Path
 
 import openrouter
 from common import canonical
-from entries import LEADS, ROOT, SPEC
+from entries import LEADS, ROOT, SPEC, entry_paths
 
 SCHEMA = {"type": "object", "properties": {
     "entries": {"type": "object", "description": "From catalog name to an array of {name, url, released, why}"},
@@ -187,7 +187,7 @@ def main():
     today = dt.date.today().isoformat()
     cutoff = (dt.date.today() - dt.timedelta(days=args.days)).isoformat()
     ledgers = {c: json.loads((args.ledgers / f"{c}.json").read_text()) for c in SPEC["catalogs"]}
-    known = {canonical(u) for p in ROOT.glob("catalogs/*/*.json") for u in json.loads(p.read_text())["links"].values()}
+    known = {canonical(u) for p in entry_paths(ROOT) for u in json.loads(p.read_text())["links"].values()}
     prompt = prompt_for(today, args.days, args.per_catalog, known)
     results = []
     for spec in args.model:

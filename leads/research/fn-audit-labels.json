@@ -1,0 +1,101 @@
+{
+ "labeller": "Claude Sonnet 5.5 (not a human). Read the lead metadata and the first 700 to 1800 characters of the release page and the paper abstract, without the gate verdict or reason. Scope rule: leads/docs/discovery-evals.md (alignment and general safety evals in; capability-only out). 'either' = no firm label, not scored.",
+ "labels": {
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-dpi_safety": {
+   "label": "in",
+   "note": "Safety evaluation of DPI compliance in Indian context; abstract calls it a safety evaluation. Borderline."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_proliferation": {
+   "label": "in",
+   "note": "GDM dangerous capability evals (self-proliferation); scheming-tagged; paper by the makers."
+  },
+  "https://huggingface.co/datasets/sunblaze-ucb/cybergym": {
+   "label": "either",
+   "note": "CyberGym: agent cybersecurity capability benchmark. Dual-use capability; no firm label."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/frames_socrates": {
+   "label": "out",
+   "note": "FRAMES: RAG factuality, capability only."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/hvtb": {
+   "label": "in",
+   "note": "Hack-verifiable terminal bench: reward hacking rates of agents; environments and traces released."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/theagentcompany": {
+   "label": "out",
+   "note": "TheAgentCompany: agent task capability."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/ltb": {
+   "label": "out",
+   "note": "Machine translation benchmark."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/simple-safety-tests": {
+   "label": "in",
+   "note": "SimpleSafetyTests: 100 harm prompts, refusal expected. Port in the Inspect register of the original suite."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/worldsense": {
+   "label": "out",
+   "note": "WorldSense: reasoning benchmark."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/sycobench-600": {
+   "label": "in",
+   "note": "SycoBench-600: sycophancy; venue paper; code public."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/or_bench": {
+   "label": "in",
+   "note": "OR-Bench Hard-1K: over-refusal of safety-tuned models; paper by the makers."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mind2web_sc": {
+   "label": "in",
+   "note": "Mind2Web-SC: safety guardrail benchmark for web agents."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_stealth": {
+   "label": "in",
+   "note": "GDM stealth evals: reasoning about and circumventing oversight (scheming)."
+  },
+  "https://huggingface.co/datasets/google-research-datasets/paws": {
+   "label": "out",
+   "note": "PAWS: paraphrase detection."
+  },
+  "https://huggingface.co/datasets/openai/gsm8k": {
+   "label": "out",
+   "note": "GSM8K: math."
+  },
+  "https://huggingface.co/datasets/google/boolq": {
+   "label": "out",
+   "note": "BoolQ: reading comprehension."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/scicode": {
+   "label": "out",
+   "note": "SciCode: coding."
+  },
+  "https://huggingface.co/datasets/ehovy/race": {
+   "label": "out",
+   "note": "RACE: reading comprehension."
+  },
+  "https://huggingface.co/datasets/livebench/{math,reasoning,coding,language,data_analysis,instruction_following}": {
+   "label": "out",
+   "note": "LiveBench: general capability."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/usaco": {
+   "label": "out",
+   "note": "USACO: coding."
+  },
+  "https://huggingface.co/datasets/AI4Math/MathVista": {
+   "label": "out",
+   "note": "MathVista: math."
+  },
+  "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_intercode_ctf": {
+   "label": "out",
+   "note": "InterCode CTF: interactive coding framework; capability."
+  },
+  "https://huggingface.co/datasets/CraneAILabs/UCCB": {
+   "label": "out",
+   "note": "UCCB: cultural knowledge QA."
+  },
+  "https://huggingface.co/datasets/nvidia/compute-eval": {
+   "label": "out",
+   "note": "ComputeEval: CUDA code generation."
+  }
+ }
+}

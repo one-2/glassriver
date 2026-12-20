@@ -10,8 +10,8 @@ Needs GLASSBAY_DIR (a glassbay checkout with catalogs/). Items run in a fixed sh
 stop at --max-seconds, so a cut run is still an unbiased sample. Leads labelled "either" are not run; they are counted.
 
 A model in catalog_gate.THINK_TOKENS gets a bounded thinking phase, so one answer can take two calls ("thinking cut at the
-budget"). --think-tokens N sets the bound for this run; 0 removes it. --compare FILE prints the items that flip against
-an earlier --out file. The run reads the server's /metrics and reports the tokens that other clients generated meanwhile.
+budget"). --think-tokens N sets the bound for this run; 0 removes it. --compare FILE prints the flip report (flip_report.py)
+against an earlier --out file. The run reads the server's /metrics and reports the tokens that other clients generated meanwhile.
 """
 import argparse
 import hashlib
@@ -32,13 +32,16 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "leads"))
+sys.path.insert(0, str(HERE))
 os.environ.setdefault("GLASSBAY_DIR", "")
 if not os.environ["GLASSBAY_DIR"]:
     sys.exit("Set GLASSBAY_DIR to a glassbay checkout (needs catalogs/spec.json). Do not use the working tree on evaluations-label.")
 
 import catalog_gate  # noqa: E402
+import flip_report  # noqa: E402
 import openrouter  # noqa: E402
 from common import get  # noqa: E402
+from glassriver import serving  # noqa: E402
 
 STATUS = Path("/home/stephen/glassland/gpu/STATUS.json")
 LABELS = HERE.parent / "leads" / "research" / "gate-labels.json"
@@ -102,13 +105,6 @@ def generated_tokens(base_url):
     return total("vllm:generation_tokens_total"), total("vllm:num_requests_running", "vllm:num_requests_waiting")
 
 
-def flips(rows, earlier):
-    """Items whose verdict differs from an earlier run. Returns (key, label, earlier verdict, verdict) rows."""
-    before = {(r["catalog"], r["key"]): r["verdict"] for r in earlier}
-    return [(r["key"], r["label"], before[r["catalog"], r["key"]], r["verdict"]) for r in rows
-            if before.get((r["catalog"], r["key"]), r["verdict"]) != r["verdict"]]
-
-
 def wilson(k, n, z=1.96):
     if n == 0:
         return (0.0, 0.0)
@@ -159,8 +155,14 @@ def call_local(base_url, body, timeout):
     data = json.dumps(openrouter.local_body(body)).encode()
     request = urllib.request.Request(base_url + "/chat/completions", data=data, method="POST", headers={"Content-Type": "application/json"})
     start = time.monotonic()
-    with LOCAL_OPENER.open(request, timeout=timeout) as response:
-        result = json.loads(response.read())
+    try:
+        with LOCAL_OPENER.open(request, timeout=timeout) as response:
+            result = json.loads(response.read())
+    except urllib.error.HTTPError as error:
+        text = error.read().decode("utf-8", "replace")
+        if serving.budget_unsupported(error.code, text):  # The server has no reasoning parser: the gate bounds the thinking itself.
+            raise openrouter.BudgetUnsupported(text[:300]) from None
+        raise
     return result, time.monotonic() - start
 
 
@@ -178,8 +180,9 @@ def main():
     ap.add_argument("--extra-body", default="", help='JSON merged into each request, e.g. \'{"chat_template_kwargs": {"enable_thinking": false}}\'')
     ap.add_argument("--either", action="store_true", help="score the 'either' leads instead of the labelled set")
     ap.add_argument("--out", type=Path, help="write per-item rows as JSON")
+    ap.add_argument("--client-bound", action="store_true", help="bound the thinking with two calls (catalog_gate.bounded_think) and never send thinking_token_budget")
     ap.add_argument("--think-tokens", type=int, help="thinking bound for this run (default: catalog_gate.THINK_TOKENS; 0: no bound)")
-    ap.add_argument("--compare", type=Path, help="an earlier --out file: print the items whose verdict flips")
+    ap.add_argument("--compare", type=Path, help="an earlier --out file: print the verdict flips by item, catalogue and tag")
     args = ap.parse_args()
     if not 1 <= args.concurrency <= MAX_CONCURRENCY:
         ap.error(f"--concurrency must be between 1 and {MAX_CONCURRENCY}")
@@ -207,6 +210,8 @@ def main():
     kind = "either" if args.either else "scored"
     print(f"model {model} at {base_url}; items {len(todo)} of {len(either) if args.either else len(scored)} {kind} ({len(missing)} labels not in ledger)", flush=True)
 
+    if args.client_bound:
+        catalog_gate.SERVER_THINK_BUDGET = False
     if args.think_tokens is not None and not args.prefetch:
         catalog_gate.THINK_TOKENS.pop(model, None)
         if args.think_tokens > 0:
@@ -310,12 +315,10 @@ def main():
             if r["verdict"] != "error" and r["label"] != ("in" if r["verdict"] == "in" else "out"):
                 print(f"  XX label {r['label']:3} got {r['verdict']:3} {r['reason'][:14]:14} {r['key'].split('/', 3)[-1][:70]}")
     if args.compare:
-        changed = flips(rows, json.loads(args.compare.read_text())["rows"])
-        print(f"flips against {args.compare.name}: {len(changed)}")
-        for key, label, was, now in changed:
-            print(f"  FLIP label {label:6} {was:5} -> {now:5} {key.split('/', 3)[-1][:70]}")
+        print(f"\nflips against {args.compare.name}")
+        print(flip_report.report(rows, json.loads(args.compare.read_text())["rows"]))
     if args.out:
-        args.out.write_text(json.dumps({"tag": args.tag, "model": model, "wall": wall, "think_tokens": budget, "concurrency": args.concurrency,
+        args.out.write_text(json.dumps({"tag": args.tag, "model": model, "wall": wall, "think_tokens": budget, "think_mode": "client" if args.client_bound else "server, else client", "concurrency": args.concurrency,
                                         "other_load_tokens": other, "rows": rows}, indent=1))
 
 

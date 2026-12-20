@@ -1,0 +1,1 @@
+{"run_id": "gr49-humaneval-full-2026-12-16", "model": "Claude Haiku 5.5", "eval": "HumanEval", "metric": "accuracy", "value": 0.945122, "n": 164, "source": "bench/inspect_pilot/results.json (full run, inspect_evals 0.30.0, task version 3)"}

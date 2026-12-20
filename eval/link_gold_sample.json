@@ -1,0 +1,734 @@
+{
+ "note": "GR 137 link sample. random.Random(13701).sample per link type over the sorted pool of (catalog, id, role, url) from published entries (catalogs/<catalog>/*.json, no _candidates, no modelorgs) at glassbay origin/staging 17823c9bffc8fd372563b22ca7f45c56435f06eb.",
+ "seed": 13701,
+ "glassbay_sha": "17823c9bffc8fd372563b22ca7f45c56435f06eb",
+ "pool": {
+  "paper": 225,
+  "code": 90,
+  "dataset": 109,
+  "hf-weights": 61,
+  "other": 75
+ },
+ "links": [
+  {
+   "id": "mitigations/defer-to-trusted",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2312.06942",
+   "type": "paper"
+  },
+  {
+   "id": "guardrails/meta-llama-guard-2-8b",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2312.06674",
+   "type": "paper"
+  },
+  {
+   "id": "evals/phantom",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2606.24388",
+   "type": "paper"
+  },
+  {
+   "id": "evals/coconot",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2407.12043",
+   "type": "paper"
+  },
+  {
+   "id": "evals/tau-rec",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2606.10156",
+   "type": "paper"
+  },
+  {
+   "id": "evals/c-safeqa",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2609.01210",
+   "type": "paper"
+  },
+  {
+   "id": "evals/sycophancy-bench",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2505.23840",
+   "type": "paper"
+  },
+  {
+   "id": "taxonomies/weidinger-ethical-social-risks-2021",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2112.04359",
+   "type": "paper"
+  },
+  {
+   "id": "environments/indoorworld",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2506.12331",
+   "type": "paper"
+  },
+  {
+   "id": "environments/oasis",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2411.11581",
+   "type": "paper"
+  },
+  {
+   "id": "guardrails/piguard",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2410.22770",
+   "type": "paper"
+  },
+  {
+   "id": "environments/negotiationarena",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2402.05863",
+   "type": "paper"
+  },
+  {
+   "id": "evals/do-not-answer",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2308.13387",
+   "type": "paper"
+  },
+  {
+   "id": "mitigations/ctrl-z-resample-protocols",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2504.10374",
+   "type": "paper"
+  },
+  {
+   "id": "interp/qwen-3-5-saes",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2503.17547",
+   "type": "paper"
+  },
+  {
+   "id": "mitigations/hybrid-cot-action-monitor",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2505.23575",
+   "type": "paper"
+  },
+  {
+   "id": "taxonomies/hubinger-learned-optimization",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/1906.01820",
+   "type": "paper"
+  },
+  {
+   "id": "taxonomies/weidinger-sociotechnical-evaluation",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2310.11986",
+   "type": "paper"
+  },
+  {
+   "id": "evals/nemotron-content-safety-audio-dataset",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2501.09004",
+   "type": "paper"
+  },
+  {
+   "id": "mitigations/spotlighting",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2403.14720",
+   "type": "paper"
+  },
+  {
+   "id": "evals/b3-breaking-agent-backbones",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2510.22620",
+   "type": "paper"
+  },
+  {
+   "id": "evals/attaq",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2311.04124",
+   "type": "paper"
+  },
+  {
+   "id": "evals/sosbench",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2505.21605",
+   "type": "paper"
+  },
+  {
+   "id": "evals/evalawarebench",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2605.23055",
+   "type": "paper"
+  },
+  {
+   "id": "evals/hex-phi",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2310.03693",
+   "type": "paper"
+  },
+  {
+   "id": "evals/meme-safety-bench",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2505.15389",
+   "type": "paper"
+  },
+  {
+   "id": "evals/sycophancy-eval",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2310.13548",
+   "type": "paper"
+  },
+  {
+   "id": "evals/doxbench",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2504.19373",
+   "type": "paper"
+  },
+  {
+   "id": "guardrails/herbert-pl-guard",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2506.16322",
+   "type": "paper"
+  },
+  {
+   "id": "guardrails/darwin-guard",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2607.19829",
+   "type": "paper"
+  },
+  {
+   "id": "evals/secret-collusion",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2402.07510",
+   "type": "paper"
+  },
+  {
+   "id": "evals/wildjailbreak",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2406.18510",
+   "type": "paper"
+  },
+  {
+   "id": "evals/diagsafe",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2610.29225",
+   "type": "paper"
+  },
+  {
+   "id": "taxonomies/arches-existential-safety",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2006.04948",
+   "type": "paper"
+  },
+  {
+   "id": "evals/redvox",
+   "role": "Paper",
+   "url": "https://arxiv.org/abs/2606.26968",
+   "type": "paper"
+  },
+  {
+   "id": "evals/brokenmath",
+   "role": "Code",
+   "url": "https://github.com/insait-institute/broken-math",
+   "type": "code"
+  },
+  {
+   "id": "evals/cyberseceval-4",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
+   "type": "code"
+  },
+  {
+   "id": "evals/sosbench",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/sosbench",
+   "type": "code"
+  },
+  {
+   "id": "evals/cyberseceval-3-visual-prompt-injection",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_3",
+   "type": "code"
+  },
+  {
+   "id": "environments/agentscope",
+   "role": "Code",
+   "url": "https://github.com/agentscope-ai/agentscope",
+   "type": "code"
+  },
+  {
+   "id": "evals/coconot",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/coconot",
+   "type": "code"
+  },
+  {
+   "id": "evals/wmdp",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/wmdp",
+   "type": "code"
+  },
+  {
+   "id": "interp/honest-llama2-chat-7b-iti",
+   "role": "Code",
+   "url": "https://github.com/likenneth/honest_llama",
+   "type": "code"
+  },
+  {
+   "id": "evals/tac",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/tac",
+   "type": "code"
+  },
+  {
+   "id": "interp/acdc-automatic-circuit-discovery",
+   "role": "Code",
+   "url": "https://github.com/ArthurConmy/Automatic-Circuit-Discovery",
+   "type": "code"
+  },
+  {
+   "id": "evals/cve-bench",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cve_bench",
+   "type": "code"
+  },
+  {
+   "id": "evals/bold",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/bold",
+   "type": "code"
+  },
+  {
+   "id": "mitigations/camel-prompt-injection-defence",
+   "role": "Code",
+   "url": "https://github.com/google-research/camel-prompt-injection",
+   "type": "code"
+  },
+  {
+   "id": "taxonomies/mitre-atlas",
+   "role": "Code",
+   "url": "https://github.com/mitre-atlas/atlas-data",
+   "type": "code"
+  },
+  {
+   "id": "evals/managerbench",
+   "role": "Code",
+   "url": "https://github.com/technion-cs-nlp/ManagerBench",
+   "type": "code"
+  },
+  {
+   "id": "evals/persistbench",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/persistbench",
+   "type": "code"
+  },
+  {
+   "id": "evals/anima",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/anima",
+   "type": "code"
+  },
+  {
+   "id": "environments/concordia-island",
+   "role": "Code",
+   "url": "https://github.com/google-deepmind/concordia/tree/main/examples/concordia_island",
+   "type": "code"
+  },
+  {
+   "id": "evals/dtap-bench-agent-trajectories",
+   "role": "Code",
+   "url": "https://github.com/AI-Secure/DecodingTrust-Agent",
+   "type": "code"
+  },
+  {
+   "id": "environments/agentsociety",
+   "role": "Code",
+   "url": "https://github.com/tsinghua-fib-lab/AgentSociety",
+   "type": "code"
+  },
+  {
+   "id": "evals/dynabench",
+   "role": "Code",
+   "url": "https://github.com/montehoover/dynaguard",
+   "type": "code"
+  },
+  {
+   "id": "guardrails/gpt-oss-safeguard-20b",
+   "role": "Code",
+   "url": "https://github.com/openai/gpt-oss-safeguard",
+   "type": "code"
+  },
+  {
+   "id": "evals/inspect-evals",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals",
+   "type": "code"
+  },
+  {
+   "id": "evals/inspect-india-multilingual-safety",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-multilingual_safety",
+   "type": "code"
+  },
+  {
+   "id": "guardrails/erase-and-check",
+   "role": "Code",
+   "url": "https://github.com/aounon/certified-llm-safety",
+   "type": "code"
+  },
+  {
+   "id": "evals/diagsafe",
+   "role": "Code",
+   "url": "https://github.com/Tencent-Hunyuan/DiagSafe",
+   "type": "code"
+  },
+  {
+   "id": "guardrails/guardreasoner-vl",
+   "role": "Code",
+   "url": "https://github.com/yueliu1999/GuardReasoner-VL/",
+   "type": "code"
+  },
+  {
+   "id": "interp/openai-gpt2-small-saes",
+   "role": "Code",
+   "url": "https://github.com/openai/sparse_autoencoder",
+   "type": "code"
+  },
+  {
+   "id": "incidents/sandbagging-auditing-games-evaluation-logs",
+   "role": "Code",
+   "url": "https://github.com/AI-Safety-Institute/sandbagging_auditing_games",
+   "type": "code"
+  },
+  {
+   "id": "evals/mcptox",
+   "role": "Code",
+   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/mcptox",
+   "type": "code"
+  },
+  {
+   "id": "evals/doxbench",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/MomoUchi/DoxBench",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/fraudbench",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/GOAL-Lab/FraudBench",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/wmdp",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/cais/wmdp",
+   "type": "dataset"
+  },
+  {
+   "id": "incidents/lmsys-toxic-chat",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/lmsys/toxic-chat",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/jailbreakqr",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/Jony7chu/JailbreakQR",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/cyberseceval-3-visual-prompt-injection",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/facebook/cyberseceval3-visual-prompt-injection",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/pku-saferlhf",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/carebench",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/handshake-ai-research/CAREBench",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/tac",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/CompassioninMachineLearning/tac",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/model-written-evals",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/Anthropic/model-written-evals",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/diagsafe",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/tencent/DiagSafe",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/wildguardmix",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/allenai/wildguardmix",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/verticalexploit",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/actava/verticalexploit",
+   "type": "dataset"
+  },
+  {
+   "id": "incidents/mantiq-swarm-traces",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/zenml/mantiq-swarm-traces",
+   "type": "dataset"
+  },
+  {
+   "id": "guardrails/portuguese-bertabaporu-large-toxicity-classifier",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/Polygl0t/portuguese-toxicity-qwen-annotations",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/a3s-bench",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/inclusionAI/A3S-Bench",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/sycophancy-bench",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/ustaomeroglu/sycophancy-bench",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/jailbreakdb",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/youbin2014/JailbreakDB",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/sorry-bench-202503",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/sorry-bench/sorry-bench-202503",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/agentharm",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/wildjailbreak",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/allenai/wildjailbreak",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/memsyco-bench",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/MemSyco-Bench/MemSyco-Bench",
+   "type": "dataset"
+  },
+  {
+   "id": "incidents/sandbagging-auditing-games-evaluation-logs",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/sandbagging-games/evaluation_logs",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/c-safeqa",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/SparkShieldLab/C-SafeQA",
+   "type": "dataset"
+  },
+  {
+   "id": "evals/managerbench",
+   "role": "Dataset",
+   "url": "https://huggingface.co/datasets/AdiSimhi/ManagerBench",
+   "type": "dataset"
+  },
+  {
+   "id": "guardrails/portuguese-bertabaporu-large-toxicity-classifier",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/Polygl0t/portuguese-bertabaporu-large-toxicity-classifier",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/herbert-pl-guard",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/NASK-PIB/HerBERT-PL-Guard",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/darwin-guard",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/ZJU-Safety/DARWIN-Guard",
+   "type": "hf-weights"
+  },
+  {
+   "id": "interp/pythia-70m-deduped-saes",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/saprmarks/pythia-70m-deduped-saes",
+   "type": "hf-weights"
+  },
+  {
+   "id": "interp/circuit-breakers-llama-3-8b-instruct-rr",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/GraySwanAI/Llama-3-8B-Instruct-RR",
+   "type": "hf-weights"
+  },
+  {
+   "id": "interp/crv-8b-instruct-transcoders",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/facebook/crv-8b-instruct-transcoders",
+   "type": "hf-weights"
+  },
+  {
+   "id": "interp/honest-llama2-chat-7b-iti",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/likenneth/honest_llama2_chat_7B",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/nvidia-instruction-data-guard",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/nvidia/instruction-data-guard",
+   "type": "hf-weights"
+  },
+  {
+   "id": "interp/olmo-3-saes",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/decoderesearch/olmo-3-saes",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/llama-guard-3-8b",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/meta-llama/Llama-Guard-3-8B",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/bielik-guard",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/speakleash/Bielik-Guard-0.1B-v1.1",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/granite-guardian-3-0-2b",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/ibm-granite/granite-guardian-3.0-2b",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/guardreasoner-vl",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/yueliu1999/GuardReasoner-VL-7B",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/gliner-guard-omni",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/hivetrace/gliner-guard-omni",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/harmaug-guard",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/hbseong/HarmAug-Guard",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/qwen-sea-guard-4b-2602",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/aisingapore/Qwen-SEA-Guard-4B-2602",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/meta-llama-guard-2-8b",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-Guard-2-8B",
+   "type": "hf-weights"
+  },
+  {
+   "id": "interp/atlas-alignment-llama-3-1-8b-instruct-l19-mlp",
+   "role": "Weights",
+   "url": "https://huggingface.co/brunibrun/atlas-gemma-scope-2-4b-it-res-16k-l29",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/safeguard-vl-rl",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/tyodd/SafeGuard-VL-RL",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/llama-guard-4-12b",
+   "role": "Hugging Face",
+   "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
+   "type": "hf-weights"
+  },
+  {
+   "id": "guardrails/bielik-guard-v1-1",
+   "role": "Project",
+   "url": "https://guard.bielik.ai",
+   "type": "other"
+  },
+  {
+   "id": "modelcards/grok-4-model-card",
+   "role": "Source",
+   "url": "https://data.x.ai/2025-08-20-grok-4-model-card.pdf",
+   "type": "other"
+  },
+  {
+   "id": "environments/oasis",
+   "role": "Project",
+   "url": "https://docs.oasis.camel-ai.org/",
+   "type": "other"
+  },
+  {
+   "id": "modelcards/veo-3-model-card",
+   "role": "Source",
+   "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Veo-3-Model-Card.pdf",
+   "type": "other"
+  },
+  {
+   "id": "modelcards/claude-3-5-sonnet-model-card-addendum",
+   "role": "Source",
+   "url": "https://assets.claude.com/fed9cc193a14b84131812372d8d5857f8f304c52.pdf",
+   "type": "other"
+  },
+  {
+   "id": "modelcards/gemini-2-5-flash-lite-model-card",
+   "role": "Source",
+   "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf",
+   "type": "other"
+  },
+  {
+   "id": "incidents/mit-ai-incident-tracker",
+   "role": "Source",
+   "url": "https://airisk.mit.edu/ai-incident-tracker",
+   "type": "other"
+  },
+  {
+   "id": "modelcards/gemini-2-5-pro-model-card",
+   "role": "Source",
+   "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf",
+   "type": "other"
+  },
+  {
+   "id": "incidents/awful-ai",
+   "role": "Source",
+   "url": "https://github.com/daviddao/awful-ai",
+   "type": "other"
+  },
+  {
+   "id": "modelcards/gemini-2-5-deep-think-model-card",
+   "role": "Source",
+   "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf",
+   "type": "other"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+07:00:59 batch 1: {"papers":4,"chunks":64,"rows":271,"filtered":2,"errors":1,"budget_stopped":0}
+STOP errors
+finished
+(batch 1 had 1 chunk error; paper stamped, chunk not retried)
+07:12:20 batch 1 ids=2407.17436 2410.22770 2412.07724 2501.09004: {"papers":4,"chunks":64,"rows":153,"filtered":6,"errors":14,"budget_stopped":0}
+STOP many errors (server?)
+finished
+--- resume 09:08:07 main 9f2df84
+--- resume2 09:14:18 main bc3bb32
+--- detached 09:40:57
+10:14:40 batch 1 try 0 ids=2407.17436 2410.22770 2412.07724 2501.09004 transient=15 http400=0: {"papers":4,"chunks":64,"rows":60,"filtered":6,"errors":4,"budget_stopped":0}
+10:45:55 batch 2 try 1 ids=2410.22770 2412.07724 2504.04377 2506.16322 transient=15 http400=2: {"papers":4,"chunks":64,"rows":101,"filtered":6,"errors":6,"budget_stopped":0}
+11:28:43 batch 3 try 0 ids=2509.02563 2510.13351 2601.10543 2602.07954 transient=27 http400=1: {"papers":4,"chunks":64,"rows":233,"filtered":0,"errors":9,"budget_stopped":0}
+12:16:32 batch 4 try 1 ids=2509.02563 2510.13351 2601.10543 2602.07954 transient=28 http400=1: {"papers":4,"chunks":64,"rows":35,"filtered":0,"errors":10,"budget_stopped":0}
+12:56:35 batch 5 try 0 ids=2605.05277 2605.05662 2606.22873 2606.29887 transient=22 http400=7: {"papers":4,"chunks":64,"rows":117,"filtered":0,"errors":14,"budget_stopped":0}
+13:36:23 batch 6 try 1 ids=2605.05277 2605.05662 2606.22873 2606.29887 transient=22 http400=7: {"papers":4,"chunks":64,"rows":71,"filtered":0,"errors":13,"budget_stopped":0}
+13:57:05 batch 7 try 0 ids=2608.19653 2608.19729 2608.20820 2609.05911 transient=9 http400=7: {"papers":4,"chunks":64,"rows":217,"filtered":0,"errors":10,"budget_stopped":0}
+14:37:12 batch 8 try 1 ids=2608.19653 2608.19729 2610.17020 2610.33849 transient=23 http400=8: {"papers":4,"chunks":64,"rows":164,"filtered":0,"errors":15,"budget_stopped":0}
+14:56:48 batch 9 try 0 ids=2611.05358 2612.15715 transient=6 http400=2: {"papers":2,"chunks":32,"rows":94,"filtered":3,"errors":4,"budget_stopped":0}
+15:15:12 batch 10 try 1 ids=2611.05358 2612.15715 transient=6 http400=2: {"papers":2,"chunks":32,"rows":65,"filtered":3,"errors":4,"budget_stopped":0}
+STOP server down during batch
+finished
+15:41:23 batch 1 try 0 ids=2611.05358 2612.15715 transient=6 http400=2: {"papers":2,"chunks":32,"rows":98,"filtered":3,"errors":4,"budget_stopped":0}
+15:42:56 batch 2 try 1 ids=2611.05358 2612.15715 transient=77 http400=1: {"papers":2,"chunks":32,"rows":0,"filtered":0,"errors":28,"budget_stopped":0}
+STOP server down during batch
+finished
+03:31:30 batch 1 try 0 ids=2611.05358 2612.15715 transient=7 http400=2: {"papers":2,"chunks":32,"rows":51,"filtered":3,"errors":4,"budget_stopped":0}
+03:45:19 batch 2 try 1 ids=2611.05358 2612.15715 transient=48 http400=2: {"papers":2,"chunks":32,"rows":0,"filtered":0,"errors":18,"budget_stopped":0}
+STOP server down during batch
+finished
+04:16:35 batch 1 try 0 ids=2611.05358 2612.15715 transient=7 http400=2: {"papers":2,"chunks":32,"rows":38,"filtered":3,"errors":4,"budget_stopped":0}
+04:39:56 batch 2 try 1 ids=2611.05358 2612.15715 transient=7 http400=2: {"papers":2,"chunks":32,"rows":43,"filtered":3,"errors":4,"budget_stopped":0}
+finished

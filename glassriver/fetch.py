@@ -1,7 +1,7 @@
 """Fetch: download each gated paper's arXiv source and flatten it to text.
 
 LaTeX first: tables survive as rows and cells. PDF only when arXiv has no
-source. Archives are untrusted: tar extraction uses the 'data' filter (no
+source. arXiv's HTML rendering is saved too; chunk.py prefers it. Archives are untrusted: tar extraction uses the 'data' filter (no
 absolute paths, no `..`, no links out, no devices) and a size cap.
 """
 
@@ -330,6 +330,7 @@ def _fetch_one(http: httpx.Client, aid: str, dest: Path) -> str:
         (dest / "flat.tex").write_text(flatten_tex(dest / "src"))
     elif fmt == "pdf":
         (dest / "src" / "paper.pdf").rename(dest / "paper.pdf")
+    _fetch_html(http, aid, dest)
     if fmt == "none":
         # No usable source: fall back to the PDF.
         time.sleep(3)
@@ -340,3 +341,15 @@ def _fetch_one(http: httpx.Client, aid: str, dest: Path) -> str:
             (dest / "paper.pdf").write_bytes(pdf.content[:MAX_BYTES])
             fmt = "pdf"
     return fmt
+
+
+def _fetch_html(http: httpx.Client, aid: str, dest: Path) -> None:
+    """Save arXiv's HTML rendering as paper.html. Not every paper has one; the source then serves."""
+    time.sleep(3)
+    try:
+        res = http.get(f"https://arxiv.org/html/{aid}")
+    except httpx.HTTPError:
+        return
+    if res.status_code == 200 and b"ltx_document" in res.content:
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / "paper.html").write_bytes(res.content[:MAX_BYTES])

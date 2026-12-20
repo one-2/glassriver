@@ -1,0 +1,118 @@
+{
+  "body": {
+    "headings": [
+      "What changed",
+      "Measured",
+      "Inferred / Assumed",
+      "Not checked",
+      "USD spent",
+      "Model rung"
+    ],
+    "severity": {
+      "headings": "fail",
+      "issue-ref": "warn",
+      "usd": "warn",
+      "model-rung": "warn",
+      "base": "fail"
+    },
+    "no_main_base_repos": [
+      "glassbay"
+    ]
+  },
+  "scan": {
+    "skip": [
+      "*.md",
+      "*.txt",
+      "*.csv",
+      "*.svg",
+      "*.png",
+      "*.lock",
+      "package-lock.json",
+      ".gitignore",
+      "catalogs/*",
+      "data/*",
+      "tools/conformance.json",
+      ".github/conformance/*",
+      "tools/tests/fixtures/*",
+      "tools/tests/test_diff_scan.py",
+      "tools/tests/test_pr_body_check.py"
+    ],
+    "classes": {
+      "openrouter": {
+        "severity": "fail",
+        "pattern": "openrouter\\.ai|OPENROUTER_API_KEY",
+        "ignore_case": true,
+        "message": "OpenRouter reference outside the capped clients (llm.py, leads/openrouter.py)",
+        "skip_tests": true
+      },
+      "hf-write": {
+        "severity": "fail",
+        "pattern": "\\b(upload_file|upload_folder|push_to_hub|create_repo|delete_repo|create_commit|create_discussion|create_pull_request|add_collection_item|create_collection|update_collection\\w*)\\b|(huggingface-cli|\\bhf)\\s+upload|\\bHF_TOKEN\\b",
+        "message": "Hugging Face write call or token (banned until GB 52 is fixed)"
+      },
+      "sqlite-writer": {
+        "severity": "warn",
+        "pattern": "sqlite3\\.connect|\\bexecutescript\\b|\\b(INSERT\\s+(OR\\s+\\w+\\s+)?INTO|REPLACE\\s+INTO|DELETE\\s+FROM|DROP\\s+TABLE|CREATE\\s+TABLE|UPDATE\\s+\\w+\\s+SET)\\b",
+        "message": "sqlite write code in a file that is not an approved writer (one writer per database)",
+        "skip_tests": true
+      },
+      "model-port": {
+        "severity": "warn",
+        "pattern": "(?:127\\.0\\.0\\.1|localhost|0\\.0\\.0\\.0):(8[1-3]\\d\\d)\\b|--port[ =]+(8[1-3]\\d\\d)\\b|\"port\"\\s*:\\s*(8[1-3]\\d\\d)\\b",
+        "message": "new model server port (ports 8100-8399 belong to glassland model servers; STATUS.json names the active one)",
+        "skip_tests": true
+      },
+      "env-access": {
+        "severity": "fail",
+        "pattern": "\\bload_dotenv\\b|\\bdotenv_values\\b|\\bprintenv\\b|set -x\\b|(?:^|[\\s'\"/(=])\\.env(?:['\"\\s)]|$)",
+        "message": "access to a .env file or the environment dump (use the capped clients)",
+        "skip_tests": true
+      }
+    },
+    "repos": {
+      "glassland-agents": {
+        "allow": {
+          "sqlite-writer": [
+            "tools/tests/*"
+          ],
+          "model-port": [
+            "tools/gpu/*",
+            "tools/tests/*",
+            "gpu/*"
+          ]
+        }
+      },
+      "glassbay": {
+        "allow": {}
+      },
+      "glassriver": {
+        "allow": {
+          "openrouter": [
+            "glassriver/llm.py",
+            "leads/openrouter.py"
+          ],
+          "hf-write": [
+            "leads/hf_collections.py",
+            ".github/workflows/hf-collections.yml"
+          ],
+          "sqlite-writer": [
+            "glassriver/*",
+            "eval/*",
+            "tests/*"
+          ],
+          "env-access": [
+            "glassriver/config.py",
+            "glassriver/llm.py",
+            "leads/openrouter.py"
+          ]
+        }
+      }
+    },
+    "tests": [
+      "tests/*",
+      "*/tests/*",
+      "test_*.py",
+      "*_test.py"
+    ]
+  }
+}

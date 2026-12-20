@@ -1,14 +1,15 @@
 name: Live updates
-# Runs the pipeline on new papers from las-new-papers using OpenRouter,
-# consolidates entity names, exports data/results.json, and commits changes.
+# Reads new papers from las-new-papers data/raw (sparse clone kept current by git fetch),
+# runs the pipeline on the local model (USD 0, no OpenRouter), exports data/results.json,
+# and commits changes. DISABLED. User decision 2026-12-16: the daily run is a local timer
+# on the workstation (GA 50 scheduler), not this workflow. No schedule trigger: a hosted runner
+# cannot reach the local model. The timer is deploy/gr1-live/ (run_live.py, install.sh).
+# Kept for reference; run by hand only.
 on:
-  schedule:
-    # Daily at 08:15 UTC, after las-new-papers (07:23 UTC).
-    - cron: '15 8 * * *'
   workflow_dispatch:
     inputs:
       usd_cap:
-        description: Per-run OpenRouter spend cap in USD (empty uses LIVE_USD_CAP or 2.0)
+        description: Per-run spend cap in USD (empty uses usd_cap in config.yaml; local model costs 0)
         required: false
         default: ''
       since:
@@ -30,13 +31,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: Gigascale-Labs/las-new-papers
-          path: las-new-papers
-          sparse-checkout: data/raw
-          fetch-depth: 1
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -54,7 +48,6 @@ jobs:
       - name: Run live update pipeline
         shell: bash
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |
           set -o pipefail
@@ -62,18 +55,20 @@ jobs:
           if [ -z "$SINCE" ]; then
             SINCE="$(date -u -d '7 days ago' +%Y-%m-%d)"
           fi
-          USD_CAP="${{ inputs.usd_cap || vars.LIVE_USD_CAP || '2.0' }}"
+          CAP_ARGS=()
+          if [ -n "${{ inputs.usd_cap }}" ]; then
+            CAP_ARGS=(--usd-cap "${{ inputs.usd_cap }}")
+          fi
           glassriver live \
-            --las-new-papers las-new-papers \
             --since "$SINCE" \
-            --usd-cap "$USD_CAP" | tee "$RUNNER_TEMP/live-summary.json"
+            "${CAP_ARGS[@]}" | tee "$RUNNER_TEMP/live-summary.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: live-run-logs-${{ github.run_id }}
           path: |
             data/work/logs/
-            data/work/spend.json
+            data/work/spend_shared.json
             ${{ runner.temp }}/live-summary.json
           if-no-files-found: ignore
           retention-days: 14

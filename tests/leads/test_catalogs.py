@@ -44,11 +44,27 @@ class Entries(unittest.TestCase):
             "rows not an integer": ("evals", lambda e: e["details"].update(rows=1.5)),
             "missing modalities": ("evals", lambda e: e["details"].pop("modalities")),
             "period reversed": ("incidents", lambda e: e["details"].update(period_start="2026-05", period_end="2025-01")),
+            "docker image without digest": ("evals", lambda e: e["details"].update(inspect_commit="a" * 40, docker_images=["nginx:1.27"])),
+            "docker image without inspect commit": ("evals", lambda e: e["details"].update(docker_images=["nginx:1.27@sha256:" + "a" * 64])),
+            "inspect repo without commit": ("evals", lambda e: e["details"].update(inspect_repo="https://github.com/a/b", inspect_repo_task="x.py@x")),
+            "inspect repo task with shell characters": ("evals", lambda e: e["details"].update(inspect_repo="https://github.com/a/b", inspect_repo_commit="a" * 40, inspect_repo_task="x.py@x; rm")),
+            "inspect commit not hex": ("evals", lambda e: e["details"].update(inspect_tasks=["inspect_evals/a"], inspect_commit="zzz")),
+            "inspect commit without tasks": ("evals", lambda e: (e["details"].update(inspect_commit="a" * 40), e["details"].pop("inspect_tasks", None))),
+            "inspect task with bad name": ("evals", lambda e: e["details"].update(inspect_tasks=["Bad Task"])),
+            "docker images with invalid commit": ("evals", lambda e: e["details"].update(inspect_tasks=["inspect_evals/a"], inspect_commit="zzz", docker_images=["nginx:1@sha256:" + "a" * 64])),
             "too many words": ("evals", lambda e: e.update(behavior="word " * 201)),
         }
         for label, (name, change) in cases.items():
             with self.assertRaises(ValueError, msg=label):
                 validate_entry(self.mutate(name, change), name)
+
+    def test_accepts_docker_images_and_external_inspect_repo(self):
+        image = "aisiuk/evals-cybench-agent-sandbox:1.0.0@sha256:" + "a" * 64
+        entry = self.mutate("evals", lambda e: e["details"].update(inspect_tasks=["inspect_evals/a"], inspect_commit="a" * 40, docker_images=[image] * 26))
+        validate_entry(entry, "evals")
+        entry = self.mutate("evals", lambda e: e["details"].update(
+            inspect_repo="https://github.com/a/b", inspect_repo_commit="b" * 40, inspect_repo_task="src/x/y.py@y"))
+        validate_entry(entry, "evals")
 
     def test_base_url_must_be_null_without_base_model(self):
         entry = self.mutate("evals", lambda e: e.update(base_model=None, base_model_url="https://platform.openai.com/docs/models/gpt-4o"))
@@ -56,17 +72,60 @@ class Entries(unittest.TestCase):
             validate_entry(entry, "evals")
 
 
+class EvalLinks(unittest.TestCase):
+    """The detail type eval_links (glassbay GB 207, GB 266): a list of rows with an id or a name, a section and optional setup, result and link."""
+    rule = {"type": "eval_links"}
+
+    def test_accepts_a_valid_list(self):
+        from entries import check_detail
+        check_detail("reports_evals", self.rule, [{"id": "cybench", "section": "6.5.1 Cyber"}, {"id": "mask", "section": "<|im_end|> {{x}}"}])
+
+    def test_accepts_name_rows_and_full_rows(self):
+        from entries import check_detail
+        check_detail("reports_evals", self.rule, [{"id": "cybench", "section": "S", "setup": "s", "result": "0.4", "link": "https://example.org/a.pdf#page=2"}, {"name": "BioLP-Bench", "section": "T"}])
+        check_detail("reports_evals", self.rule, [{"name": "</script> <|im_end|>", "section": "x", "setup": "{{x}} &amp;", "result": "<b>0.5"}])
+        check_detail("reports_evals", {**self.rule, "max_items": 120}, [{"name": f"e{i}", "section": "x"} for i in range(120)])   # the glassbay spec sets the limit
+
+    def test_rejects_bad_lists(self):
+        from entries import check_detail
+        good = {"id": "cybench", "section": "6.5.1"}
+        for label, value in (("empty", []), ("zero", 0), ("string", "cybench"), ("duplicate", [good, good]), ("no section", [{"id": "cybench"}]),
+                             ("empty section", [{"id": "cybench", "section": ""}]), ("extra key", [{**good, "url": "x"}]),
+                             ("id and name", [{**good, "name": "Cybench"}]), ("no id, no name", [{"section": "x"}]), ("empty name", [{"name": "", "section": "x"}]),
+                             ("duplicate name, other case", [{"name": "A", "section": "x"}, {"name": "a", "section": "y"}]), ("empty result", [{**good, "result": ""}]),
+                             ("long result", [{**good, "result": "x" * 301}]), ("int setup", [{**good, "setup": 1}]), ("http link", [{**good, "link": "http://example.org/a.pdf"}]),
+                             ("javascript link", [{**good, "link": "javascript:alert(1)"}]), ("link with space", [{**good, "link": "https://example.org/a b"}]), ("not a dict", ["cybench"]),
+                             ("missing section in second", [good, {"id": "mask"}]), ("token id", [{"id": "<|im_end|>", "section": "x"}]), ("upper id", [{"id": "CyBench", "section": "x"}]),
+                             ("int id", [{"id": 1, "section": "x"}]), ("int and string id", [{"id": 1, "section": "x"}, {"id": "1", "section": "y"}]), ("null id", [{"id": None, "section": "x"}]),
+                             ("leading hyphen id", [{"id": "-x", "section": "x"}]), ("empty id", [{"id": "", "section": "x"}]), ("long id", [{"id": "a" * 101, "section": "x"}]),
+                             ("int section", [{"id": "cybench", "section": 5}]), ("duplicate id, other section", [{"id": "cybench", "section": "a"}, {"id": "cybench", "section": "b"}]),
+                             ("too many", [{"id": f"e{i}", "section": "x"} for i in range(41)])):
+            with self.assertRaises(ValueError, msg=label):
+                check_detail("reports_evals", self.rule, value)
+
+
+class StrMaxLen(unittest.TestCase):
+    def test_str_honours_max_len(self):
+        from entries import check_detail
+        check_detail("x", {"type": "str", "max_len": 900}, "a" * 900)
+        check_detail("x", {"type": "str"}, "a" * 200)
+        for label, rule, value in (("default cap", {"type": "str"}, "a" * 201), ("over max_len", {"type": "str", "max_len": 900}, "a" * 901),
+                                   ("empty", {"type": "str", "max_len": 900}, ""), ("int", {"type": "str", "max_len": 900}, 0), ("unclosed quote", {"type": "str", "max_len": 5}, '"abcdef')):
+            with self.assertRaises(ValueError, msg=label):
+                check_detail("x", rule, value)
+
+
 class Spec(unittest.TestCase):
     def test_every_kind_has_an_emoji_and_every_filter_exists(self):
         sizes = SPEC["size_buckets"]
         self.assertEqual(len(sizes), 8)
-        known = {"kind", "type", "modalities", "data_format", "rows", "inference", "params", "subject", "weights", "evaluator", "measures"}
+        known = {"kind", "type", "modalities", "data_format", "rows", "inference", "params", "subject", "weights", "evaluator", "measures", "threat", "stage", "oversight", "base_model", "third_party_testing", "safety_areas", "agents", "relationship", "site", "output", "setting", "updates", "provider"}
         for name, spec in SPEC["catalogs"].items():
             self.assertEqual(set(spec["kinds"]), set(spec["kind_emoji"]), name)
             self.assertTrue(spec["emoji"], name)
             self.assertLessEqual(set(spec["filters"]), known, name)
             for field in spec["filters"]:
-                if field in ("modalities", "data_format", "rows", "measures"):
+                if field in ("modalities", "data_format", "rows", "measures", "threat", "stage", "oversight", "third_party_testing", "safety_areas", "site", "output", "setting", "updates"):
                     self.assertIn(field, spec["fields"], name)
 
 
@@ -468,22 +527,31 @@ class Mass(unittest.TestCase):
         verdict = catalog_gate.gate_lead("evals", self.lead(), ["a", "b"], read=lambda u: self.PAGE, send=lambda b: next(answers))
         self.assertEqual((verdict["verdict"], verdict["reason"]), ("out", "no-items"))
 
-    def test_judge_retries_a_missing_or_malformed_answer(self):
+    def test_judge_retries_a_missing_or_malformed_answer_once(self):
         import catalog_gate
         bad = {"choices": [{"message": {"content": "no json"}}], "usage": {"cost": 0.01}}
-        answers = iter([bad, self.reply(verdict="out", reason="usable"), self.reply()])
+        answers = iter([bad, self.reply()])
         sent = []
         def send(body):
             sent.append(body["temperature"])
             return next(answers)
         verdict = catalog_gate.judge("a", "evals", self.lead(), {"https://x": self.PAGE}, send=send)
-        self.assertEqual((verdict["verdict"], verdict["attempts"]), ("in", 3))
-        self.assertEqual(sent, [0, catalog_gate.RETRY_TEMPERATURE, catalog_gate.RETRY_TEMPERATURE])
-        answers = iter([bad] * 3)
-        self.assertEqual(catalog_gate.judge("a", "evals", self.lead(), {"https://x": self.PAGE}, send=lambda b: next(answers))["reason"], "no-answer")
+        self.assertEqual((verdict["verdict"], verdict["attempts"]), ("in", 2))
+        self.assertEqual(sent, [0, catalog_gate.RETRY_TEMPERATURE])
+        sent.clear()
+        answers = iter([bad] * 3)  # At most one retry: the third answer is never asked for.
+        verdict = catalog_gate.judge("a", "evals", self.lead(), {"https://x": self.PAGE}, send=lambda b: sent.append(1) or next(answers))
+        self.assertEqual((verdict["reason"], verdict["attempts"], len(sent)), ("no-answer", 2, 2))
+        # An unclosed JSON object, an empty answer and a missing content field are malformed answers too.
+        for content in ('{"verdict": "in", "usable": tr', "", None):
+            sent.clear()
+            answers = iter([{"choices": [{"message": {"content": content}}]}] * 3)
+            verdict = catalog_gate.judge("a", "evals", self.lead(), {"https://x": self.PAGE}, send=lambda b: sent.append(1) or next(answers))
+            self.assertEqual((verdict["reason"], len(sent)), ("no-answer", 2))
 
     def test_bounded_thinking_closes_a_cut_thinking_and_ignores_its_drafts(self):
         import catalog_gate
+        self.enterContext(mock.patch.object(catalog_gate, "SERVER_THINK_BUDGET", False))
         model = next(iter(catalog_gate.THINK_TOKENS))
         draft = self.reply()["choices"][0]["message"]["content"]  # A draft "in" inside the thinking is not the answer.
         replies = iter([
@@ -505,6 +573,7 @@ class Mass(unittest.TestCase):
 
     def test_bounded_thinking_that_ends_in_time_takes_one_call(self):
         import catalog_gate
+        self.enterContext(mock.patch.object(catalog_gate, "SERVER_THINK_BUDGET", False))
         model = next(iter(catalog_gate.THINK_TOKENS))
         text = self.reply()["choices"][0]["message"]["content"]
         draft = self.reply(verdict="out", reason="not-useful", useful=False)["choices"][0]["message"]["content"]
@@ -657,6 +726,11 @@ class Mass(unittest.TestCase):
             if isinstance(answer, Exception):
                 raise answer
             return answer
+        budget = mock.Mock()  # no price lookup, no shared ledger, no network
+        with mock.patch.object(openrouter, "reserve", return_value=(budget, 0.0, (0, 0))), mock.patch.object(openrouter.ledger, "spend", return_value=0.0):
+            self._post_cases(openrouter, open_url, refusal, waits)
+
+    def _post_cases(self, openrouter, open_url, refusal, waits):
         self.assertEqual(openrouter.post({}, open_url, sleep=waits.append), {"ok": 1})
         self.assertEqual(waits, [15, 30])
         def spent(request, timeout):
@@ -855,8 +929,13 @@ class Language(unittest.TestCase):
         found = {}
         files = ["README.md", "CONTRIBUTING.md", "llms.txt", "docs/catalogs.md", *[f"docs/discovery-{n}.md" for n in ("evals", "guardrails", "interp", "datasets")],
                  *[f"{n}.html" for n in ("index", "evals", "guardrails", "interp", "datasets")]]
+        # Since GB 139 the catalogue pages come from one template. Read it when a page source is missing.
+        files += ["scripts/build.py"] * (ROOT / "scripts/build.py").exists()  # catalogue page titles and descriptions
+        files = list(dict.fromkeys(f if (ROOT / f).exists() or not f.endswith(".html") else "catalog.html" for f in files))
         for name in files:
             text = ((LEADS if name.startswith("docs/discovery-") else ROOT) / name).read_text()
+            if name == "scripts/build.py":  # Only the strings of CATALOG_PAGES (page titles and descriptions).
+                text = " ".join(re.findall(r'"([^"]*)"', (re.search(r"CATALOG_PAGES = \{.*?\n\}", text, re.S) or [""])[0]))
             if name.endswith(".html"):
                 text = re.sub(r"<script.*?</script>|<style.*?</style>", "", text, flags=re.S)
                 text += " " + " ".join(re.findall(r'(?:content|title|alt|aria-label|placeholder)="([^"]*)"', text))
@@ -866,7 +945,7 @@ class Language(unittest.TestCase):
         def strings(node, key=None):
             if isinstance(node, dict):
                 for k, v in node.items():
-                    if k in ("style", "sources", "values", "extra_links", "filters"):
+                    if k in ("style", "sources", "values", "extra_links", "filters", "entry_fields"):
                         continue
                     yield from strings(v, k)
             elif isinstance(node, list):

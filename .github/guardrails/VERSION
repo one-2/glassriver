@@ -1,0 +1,4 @@
+source: one-2/glassland-agents@5ec3574ce9c1baeb53e215da8f5a5976a3f4cbf0 tools/guardrails.py (unchanged); guardrails.json is repo-specific (review list)
+sha256:
+c7650a9c111d468702f5d2c975b5298031b5fb450ae7a433373105aeb8f15266  guardrails.py
+680558132312bbbc6fcadea81851a9a440ee16f9b5d9fd23e98b1ef7ac3f586a  guardrails.json

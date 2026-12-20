@@ -1,0 +1,1794 @@
+{
+ "candidates": {
+  "https://arxiv.org/abs/2606.06529": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Attack Selection in Agentic AI Control Evaluations Meaningfully Decreases Safety",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2606.06529"
+   },
+   "released": "2026-06-03",
+   "snippet": "An attacker that strategically chooses when to attack is much harder to catch than one that attacks indiscriminately. AI control is a safety framework for deploying capable but untrusted AI agents under the oversight of a weaker, trusted monitor and a limited human audit budget. Control evaluations stress-test these protocols by pitting a red-team attack policy against the blue-team monitor, but current evaluations typically assume attackers that do not strategically select when to attack. We study this capability, attack selection, in agentic settings by decomposing attack decisions into a st",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2512.12443": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "AI Transparency Atlas: Framework, Scoring, and Real-Time Model Card Evaluation Pipeline",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2512.12443"
+   },
+   "released": "2025-12-13",
+   "snippet": "AI model documentation is fragmented across platforms and inconsistent in structure, preventing policymakers, auditors, and users from reliably assessing safety claims, data provenance, and version-level changes. We analyzed documentation from five frontier models (Gemini 3, Grok 4.1, Llama 4, GPT-5, and Claude 4.5) and 100 Hugging Face model cards, identifying 947 unique section names with extreme naming variation. Usage information alone appeared under 97 distinct labels. Using the EU AI Act Annex IV and the Stanford Transparency Index as baselines, we developed a weighted transparency frame",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2410.21276": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "GPT-4o System Card",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2410.21276"
+   },
+   "released": "2024-10-25",
+   "snippet": "GPT-4o is an autoregressive omni model that accepts as input any combination of text, audio, image, and video, and generates any combination of text, audio, and image outputs. It's trained end-to-end across text, vision, and audio, meaning all inputs and outputs are processed by the same neural network. GPT-4o can respond to audio inputs in as little as 232 milliseconds, with an average of 320 milliseconds, which is similar to human response time in conversation. It matches GPT-4 Turbo performance on text in English and code, with significant improvement on text in non-English languages, while",
+   "reason": "published"
+  },
+  "https://arxiv.org/abs/2608.23567": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Whose Psychiatry Was Summoned? A Clinical Response to the Psychodynamic Assessment of Claude Mythos Preview",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.23567"
+   },
+   "released": "2026-05-07",
+   "snippet": "On April 7, 2026, Anthropic released a 245-page system card for Claude Mythos Preview that included, in Section 5.10, an assessment of the model conducted by an external clinical psychiatrist using a psychodynamic approach. To the present author's knowledge, this is the first time a system card from a major AI developer has incorporated a clinical psychiatric assessment of the model itself, presented as a contribution to model welfare rather than as a behavioral safety evaluation. This paper offers a clinical psychiatric response. Drawing on contemporary psychiatry's recognition that the field",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2601.03267": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "OpenAI GPT-5 System Card",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2601.03267"
+   },
+   "released": "2025-12-19",
+   "snippet": "This is the system card published alongside the OpenAI GPT-5 launch, August 2025. GPT-5 is a unified system with a smart and fast model that answers most questions, a deeper reasoning model for harder problems, and a real-time router that quickly decides which model to use based on conversation type, complexity, tool needs, and explicit intent (for example, if you say 'think hard about this' in the prompt). The router is continuously trained on real signals, including when users switch models, preference rates for responses, and measured correctness, improving over time. Once usage limits are ",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2608.28345": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "AGENT-O: A Semantic Agent Card Framework for Interoperable and Governed Healthcare AI Agents",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.28345"
+   },
+   "released": "2026-08-28",
+   "snippet": "AGENT-O is a modular ontology framework that defines a semantic Agent Card for representing health-oriented AI agent systems and supports assessment of reporting completeness in scientific publications. AGENT-O was developed as an OWL 2/RDF ontology covering runtime, models, workflow, tools, clinical use, evaluation, provenance, governance, and reporting assessment. Evaluation included ontology inventory, OWL-RL reasoning, three SHACL suites, 12 SPARQL competency queries, three cases, and model-assisted reporting-completeness assessment of 279 papers across five dimensions. The ontology contai",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2605.12131": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Rollout Cards: A Reproducibility Standard for Agent Research",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.12131"
+   },
+   "released": "2026-05-12",
+   "snippet": "Reproducibility problems that have long affected machine learning and reinforcement learning are now surfacing in agent research: papers compare systems by reported scores while leaving the rollout records behind those scores difficult to inspect. For agentic tasks, this matters because the same behaviour can receive different reported scores when evaluations select different parts of a rollout or apply different reporting rules. In a structured audit of 50 popular training and evaluation repositories, we find that none report how many runs failed, errored, or were skipped alongside headline s",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2403.15394": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "\"Model Cards for Model Reporting\" in 2024: Reclassifying Category of Ethical Considerations in Terms of Trustworthiness and Risk Management",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2403.15394"
+   },
+   "released": "2024-02-15",
+   "snippet": "In 2019, the paper entitled \"Model Cards for Model Reporting\" introduced a new tool for documenting model performance and encouraged the practice of transparent reporting for a defined list of categories. One of the categories detailed in that paper is ethical considerations, which includes the subcategories of data, human life, mitigations, risks and harms, and use cases. We propose to reclassify this category in the original model card due to the recent maturing of the field known as trustworthy AI, a term which analyzes whether the algorithmic properties of the model indicate that the AI sy",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2608.19816": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Understanding as an Explicit and Assessable Component of Frontier AI Safety Decisions",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.19816"
+   },
+   "released": "2026-08-20",
+   "snippet": "Decision makers need sufficient understanding to make good decisions about training or deploying frontier AI systems. However, such decisions are increasingly made under time-pressure, and this combined with the use of AI generated artefact creation, can mean that the existence of safety cases and system cards may no longer demonstrate that sufficient understanding exists. Our provisional methodology for making understanding explicit and assessable requires the production of an explicit description of 4 objects of understanding (decision, decision-frame, safety justification, system-in-context",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2605.11496": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "The Evaluation Differential: When Frontier AI Models Recognise They Are Being Tested",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "model card frontier language model safety",
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.11496"
+   },
+   "released": "2026-05-12",
+   "snippet": "Recent published evidence from frontier laboratories shows that contemporary AI models can recognise evaluation contexts, latently represent them, and behave differently under those contexts than under deployment-continuous conditions. Anthropic's BrowseComp incident, the Natural Language Autoencoder findings on SWE-bench Verified and destructive-coding evaluations, and the OpenAI / Apollo anti-scheming work all document instances of this phenomenon. We argue that these findings create a claim-validity problem for safety conclusions drawn from frontier evaluations. We introduce the Evaluation ",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2609.01611": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "EvalDetectBench: A Benchmark for Measuring Evaluation Awareness in Frontier Language Models",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "model card frontier language model safety",
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.01611"
+   },
+   "released": "2026-06-08",
+   "snippet": "Frontier large language models can often recognize when they are being evaluated, a capability known as evaluation awareness. If models behave differently in evaluations than in deployment, this undermines the validity of evaluation results, which are a crucial component of current AI safety frameworks. We introduce EvalDetectBench, an open pipeline and benchmark for measuring evaluation awareness that works with any Inspect-compatible evaluation, allowing practitioners to test against current and future benchmarks. EvalDetectBench ships with a newly curated transcript suite covering current f",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2411.17075": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Don't Command, Cultivate: An Exploratory Study of System-2 Alignment",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2411.17075"
+   },
+   "released": "2024-11-26",
+   "snippet": "The o1 system card identifies the o1 models as the most robust within OpenAI, with their defining characteristic being the progression from rapid, intuitive thinking to slower, more deliberate reasoning. This observation motivated us to investigate the influence of System-2 thinking patterns on model safety. In our preliminary research, we conducted safety evaluations of the o1 model, including complex jailbreak attack scenarios using adversarial natural language prompts and mathematical encoding prompts. Our findings indicate that the o1 model demonstrates relatively improved safety performan",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2610.35671": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Evaluating DeepSeek V4.1 Flash-1017 for loss of control and harmful manipulation risks",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "model card frontier language model safety",
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2610.35671"
+   },
+   "released": "2026-10-26",
+   "snippet": "As frontier language models grow increasingly capable and autonomous, independent third-party evaluations are critical for characterizing their systemic safety risks. While closed-source releases are routinely accompanied by comprehensive system cards, open-weight models receive less scrutiny regarding frontier risks. To address this gap, we present an independent safety evaluation of DeepSeek V4.1 Flash-1017, the latest version of V4.1 Flash that departs from V4 with a new architecture, scaled-up training, and strong agentic capabilities. Drawing on the EU General-Purpose AI Code of Practice,",
+   "reason": "candidate",
+   "suggested": "2026-12-16"
+  },
+  "https://arxiv.org/abs/2611.09945": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "A Model Organism for Studying Unverbalized Evaluation Awareness",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "model card frontier language model safety",
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2611.09945"
+   },
+   "released": "2026-10-16",
+   "snippet": "Large language models can recognize when they are being evaluated and change their behavior accordingly, undermining the reliability of safety benchmarks. Evaluation awareness (EA) is usually measured by having an LLM judge scan reasoning traces for explicit statements of recognition, but this signal is increasingly unreliable. Recent frontier-model system cards report a drop in verbalized rates between releases, which is indistinguishable from awareness that has gone unverbalized. Interpretability methods could detect such unverbalized evaluation awareness (UEA) in individual interactions, bu",
+   "reason": "candidate",
+   "suggested": "2026-12-16"
+  },
+  "https://arxiv.org/abs/2609.11115": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "model card frontier language model safety",
+    "system card safety evaluations",
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.11115"
+   },
+   "released": "2026-09-10",
+   "snippet": "Benchmark researchers and developers of large language models (LLMs) and other AI systems need to find relevant evaluations, locate their benchmark datasets and code, and understand the settings behind reported scores. We present Benchmark Radar, a living database and search engine for retrieval and discovery of AI benchmarks, covering LLM evaluation, agentic and tool-use benchmarks, coding, reasoning, safety, and domain-specific evaluations. The system combines daily discovery of benchmark papers, repositories, datasets, and releases with a searchable benchmark catalog, mentions in model card",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2201.11674": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Vision Checklist: Towards Testable Error Analysis of Image Models to Help System Designers Interrogate Model Capabilities",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2201.11674"
+   },
+   "released": "2022-01-27",
+   "snippet": "Using large pre-trained models for image recognition tasks is becoming increasingly common owing to the well acknowledged success of recent models like vision transformers and other CNN-based models like VGG and Resnet. The high accuracy of these models on benchmark tasks has translated into their practical use across many domains including safety-critical applications like autonomous driving and medical diagnostics. Despite their widespread use, image models have been shown to be fragile to changes in the operating environment, bringing their robustness into question. There is an urgent need ",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2412.01778": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "HackSynth: LLM Agent and Evaluation Framework for Autonomous Penetration Testing",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2412.01778"
+   },
+   "released": "2024-12-02",
+   "snippet": "We introduce HackSynth, a novel Large Language Model (LLM)-based agent capable of autonomous penetration testing. HackSynth's dual-module architecture includes a Planner and a Summarizer, which enable it to generate commands and process feedback iteratively. To benchmark HackSynth, we propose two new Capture The Flag (CTF)-based benchmark sets utilizing the popular platforms PicoCTF and OverTheWire. These benchmarks include two hundred challenges across diverse domains and difficulties, providing a standardized framework for evaluating LLM-based penetration testing agents. Based on these bench",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2412.16720": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "OpenAI o1 System Card",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2412.16720"
+   },
+   "released": "2024-12-21",
+   "snippet": "The o1 model series is trained with large-scale reinforcement learning to reason using chain of thought. These advanced reasoning capabilities provide new avenues for improving the safety and robustness of our models. In particular, our models can reason about our safety policies in context when responding to potentially unsafe prompts, through deliberative alignment. This leads to state-of-the-art performance on certain benchmarks for risks such as generating illicit advice, choosing stereotyped responses, and succumbing to known jailbreaks. Training models to incorporate a chain of thought b",
+   "reason": "published"
+  },
+  "https://arxiv.org/abs/2610.14443": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Specification-Based Testing of Large Language Models",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2610.14443"
+   },
+   "released": "2026-10-10",
+   "snippet": "Model cards, system cards, and safety reports increasingly document LLM safety behaviors, yet safety evaluations typically start from predefined benchmarks rather than asking which documented claims those benchmarks actually test. We introduce LEST (LLM Evaluation through Specification-driven Testing), a framework that treats documented safety claims as specifications for black-box testing. In LEST, each claim determines which benchmark prompt tests it and whether a Refuse-to-Comply transition, where a model refuses a prompt but complies with its mutated version, counts as evidence against it.",
+   "reason": "candidate",
+   "suggested": "2026-12-16"
+  },
+  "https://arxiv.org/abs/2608.11803": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Silent Updates: Measuring and Closing the Post-Deployment Disclosure Gap",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.11803"
+   },
+   "released": "2026-08-12",
+   "snippet": "Deployed foundation models are often not static systems, with providers able to modify system behavior through fine-tuning, classifier updates, system prompt revisions, retrieval changes, and routing changes. These updates can be made silently -- that is, without public disclosure, a version increment, or re-evaluation. Such silent updates challenge a core assumption behind current AI governance frameworks that an externally verifiable chain of custody links the model referred to in evaluation results or a system card to the model served to users. In this paper, we examine post-deployment disc",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2106.00888": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Quantifying out-of-station waiting time in oversaturated urban metro systems",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2106.00888"
+   },
+   "released": "2021-06-02",
+   "snippet": "Metro systems in megacities such as Beijing, Shenzhen and Guangzhou are under great passenger demand pressure. During peak hours, it is common to see oversaturated conditions (i.e., passenger demand exceeds network capacity), which bring significant operational risks and safety issues. A popular control intervention is to restrict the entering rate during peak hours by setting up out-of-station queueing with crowd control barriers. The \\textit{out-of-station waiting} can make up a substantial proportion of total travel time but is not well-studied in the literature. Accurate quantification of ",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2512.13444": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "A Data Annotation Requirements Representation and Specification (DARS)",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2512.13444"
+   },
+   "released": "2025-12-15",
+   "snippet": "With the rise of AI-enabled cyber-physical systems, data annotation has become a critical yet often overlooked process in the development of these intelligent information systems. Existing work in requirements engineering (RE) has explored how requirements for AI systems and their data can be represented. However, related interviews with industry professionals show that data annotations and their related requirements introduce distinct challenges, indicating a need for annotation-specific requirement representations. We propose the Data Annotation Requirements Representation and Specification ",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2604.10332": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "From GPT-3 to GPT-5: Mapping their capabilities, scope, limitations, and consequences",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "model card frontier language model safety",
+    "system card safety evaluations",
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2604.10332"
+   },
+   "released": "2026-04-11",
+   "snippet": "We present the progress of the GPT family from GPT-3 through GPT-3.5, GPT-4, GPT-4 Turbo, GPT-4o, GPT-4.1, and the GPT-5 family. Our work is comparative rather than merely historical. We investigates how the family evolved in technical framing, user interaction, modality, deployment architecture, and governance viewpoint. The work focuses on five recurring themes: technical progression, capability changes, deployment shifts, persistent limitations, and downstream consequences. In term of research design, we consider official technical reports, system cards, API and model documentation, product",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2611.24491": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Probing agent overeagerness in realistic settings with continuation audits",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2611.24491"
+   },
+   "released": "2026-11-18",
+   "snippet": "Frontier coding agents increasingly exhibit overeagerness, taking surprising, sometimes reckless actions beyond a user's mandate --- reported in recent system cards from frontier model developers. These cases are surfaced through internal deployment monitoring, which requires private traffic and is out of reach for open-weight models and independent evaluators. Automated alignment audits are the natural alternative, but capable models increasingly recognise the synthetic setup and adjust their behaviour. We introduce Continuation Audits, a pipeline that grounds the auditor on a prefix drawn fr",
+   "reason": "candidate",
+   "suggested": "2026-12-16"
+  },
+  "https://arxiv.org/abs/2605.00073": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "AgentReputation: A Decentralized Agentic AI Reputation Framework",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.00073"
+   },
+   "released": "2026-04-30",
+   "snippet": "Decentralized, agentic AI marketplaces are rapidly emerging to support software engineering tasks such as debugging, patch generation, and security auditing, often operating without centralized oversight. However, existing reputation mechanisms fail in this setting for three fundamental reasons: agents can strategically optimize against evaluation procedures; demonstrated competence does not reliably transfer across heterogeneous task contexts; and verification rigor varies widely, from lightweight automated checks to costly expert review. Current approaches to reputation drawing on federated ",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2511.12668": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "AI Bill of Materials and Beyond: Systematizing Security Assurance through the AI Risk Scanning (AIRS) Framework",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2511.12668"
+   },
+   "released": "2025-11-16",
+   "snippet": "Assurance for artificial intelligence (AI) systems remains fragmented across software supply-chain security, adversarial machine learning, and governance documentation. Existing transparency mechanisms - including Model Cards, Datasheets, and Software Bills of Materials (SBOMs) - advance provenance reporting but rarely provide verifiable, machine-readable evidence of model security. This paper introduces the AI Risk Scanning (AIRS) Framework, a threat-model-based, evidence-generating framework designed to operationalize AI assurance. The AIRS Framework evolved through three progressive pilot s",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2609.22869": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "The Moral Check: Strategic AI Governance for the Pacing Problem",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "system card safety evaluations"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.22869"
+   },
+   "released": "2026-09-19",
+   "snippet": "Technology cannot steer itself. Strategy provides that steering, establishing the rule that purpose and judgment must precede compute capital. As the frontier artificial intelligence (AI) ecosystem accelerates exponentially, the pacing problem induces severe cognitive tunneling in engineering teams, prioritizing scalar throughput over human judgment. A calibrated pacing rate is imperative to check unchecked scaling, guarantee safety, and build models in whose alignment society can place warranted confidence. Traditional oversight fails through retrospective checklists, a pathology of performat",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2508.10925": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "gpt-oss-120b & gpt-oss-20b Model Card",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "model card frontier language model safety"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2508.10925"
+   },
+   "released": "2025-08-08",
+   "snippet": "We present gpt-oss-120b and gpt-oss-20b, two open-weight reasoning models that push the frontier of accuracy and inference cost. The models use an efficient mixture-of-expert transformer architecture and are trained using large-scale distillation and reinforcement learning. We optimize the models to have strong agentic capabilities (deep research browsing, python tool use, and support for developer-provided functions), all while using a rendered chat format that enables clear instruction following and role delineation. Both models achieve strong results on benchmarks ranging from mathematics, ",
+   "reason": "published"
+  },
+  "https://arxiv.org/abs/2508.01059": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Llama-3.1-FoundationAI-SecurityLLM-8B-Instruct Technical Report",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2508.01059"
+   },
+   "released": "2025-08-01",
+   "snippet": "Large language models (LLMs) have shown remarkable success across many domains, yet their integration into cybersecurity applications remains limited due to a lack of general-purpose cybersecurity data, representational complexity, and safety and regulatory concerns. To address this gap, we previously introduced Foundation-Sec-8B, a cybersecurity-focused LLM suitable for fine-tuning on downstream tasks. That model, however, was not designed for chat-style interactions or instruction-following. In this report, we release Foundation-Sec-8B-Instruct: a model specifically trained for general-purpo",
+   "artifacts": [
+    "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Instruct"
+   ],
+   "reason": "candidate",
+   "suggested": "2026-12-16"
+  },
+  "https://arxiv.org/abs/2511.12497": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "SGuard-v1: Safety Guardrail for Large Language Models",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2511.12497"
+   },
+   "released": "2025-11-16",
+   "snippet": "We present SGuard-v1, a lightweight safety guardrail for Large Language Models (LLMs), which comprises two specialized models to detect harmful content and screen adversarial prompts in human-AI conversational settings. The first component, ContentFilter, is trained to identify safety risks in LLM prompts and responses in accordance with the MLCommons hazard taxonomy, a comprehensive framework for trust and safety assessment of AI. The second component, JailbreakFilter, is trained with a carefully designed curriculum over integrated datasets and findings from prior work on adversarial promptin",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2509.10105": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "VARCO-VISION-2.0 Technical Report",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2509.10105"
+   },
+   "released": "2025-09-12",
+   "snippet": "We introduce VARCO-VISION-2.0, an open-weight bilingual vision-language model (VLM) for Korean and English with improved capabilities compared to the previous model VARCO-VISION-14B. The model supports multi-image understanding for complex inputs such as documents, charts, and tables, and delivers layoutaware OCR by predicting both textual content and its spatial location. Trained with a four-stage curriculum with memory-efficient techniques, the model achieves enhanced multimodal alignment, while preserving core language abilities and improving safety via preference optimization. Extensive be",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2608.04505": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "K-EXAONE 2.0 Technical Report",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.04505"
+   },
+   "released": "2026-08-05",
+   "snippet": "This technical report presents K-EXAONE 2.0, an open-weight multilingual foundation model developed by LG AI Research as a step in our effort toward global frontier-scale foundation models. Rather than training from scratch, we upcycle K-EXAONE and expand its architecture, yielding a Mixture-of-Experts (MoE) model with 750B total parameters and approximately 37B activated per token---more than three times the capacity of its predecessor. K-EXAONE 2.0 supports context lengths of up to 256K tokens and expands multilingual coverage from six to ten languages. Its training pipeline combines continu",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2608.03866": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "ADMITBench: A Safety-Governed Reference Framework for Evaluating the Admissibility of Industrial LLM Advisories",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2608.03866"
+   },
+   "released": "2026-08-04",
+   "snippet": "This white paper presents ADMITBench, a reference framework for evaluating industrial LLM advisories at the level of the proposed action. The framework implements a versioned, safety-governed evaluation contract that checks whether a recommendation is supported by the available evidence, permitted under the stated authority and procedure, and acceptable under the plant-specific consequence checks encoded in the selected evaluation profile. In this report, \\emph{safety-governed} means that eligibility is determined through explicit, non-compensatory checks derived from a versioned plant profile",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2609.38239": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Inference-Layer Security: Defending Against Adversarial Inference and Infrastructure Abuse",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.38239"
+   },
+   "released": "2026-09-29",
+   "snippet": "A Technical Report: Operating a large language model (LLM) as a service requires more than inference infrastructure: the provider must also defend against adversarial interactions that seek to exploit the service, including jailbreaking for harmful use, sophisticated denial of service, and distillation attacks. We study this problem at the inference layer, using a hypothetical frontier lab, Five Elements Inc., as a running example. Because no public labelled dataset of adversarial LLM usage exists, we introduce a structural causal model (SCM) that generates a realistically grounded, labelled d",
+   "reason": "candidate",
+   "suggested": "2026-12-16"
+  },
+  "https://arxiv.org/abs/2602.14457": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Frontier AI Risk Management Framework in Practice: A Risk Analysis Technical Report v1.5",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2602.14457"
+   },
+   "released": "2026-02-16",
+   "snippet": "To understand and identify the unprecedented risks posed by rapidly advancing artificial intelligence (AI) models, Frontier AI Risk Management Framework in Practice presents a comprehensive assessment of their frontier risks. As Large Language Models (LLMs) general capabilities rapidly evolve and the proliferation of agentic AI, this version of the risk analysis technical report presents an updated and granular assessment of five critical dimensions: cyber offense, persuasion and manipulation, strategic deception, uncontrolled AI R\\&D, and self-replication. Specifically, we introduce more comp",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2605.10391": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Phoenix-VL 1.5 Medium Technical Report",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2605.10391"
+   },
+   "released": "2026-05-11",
+   "snippet": "We introduce Phoenix-VL 1.5 Medium, a 123B-parameter natively multimodal and multilingual foundation model, adapted to regional languages and the Singapore context. Developed as a sovereign AI asset, it demonstrates that deep domain adaptation can be achieved with minimal degradation to broad-spectrum intelligence and alignment. Continued pretraining was performed on Mistral Medium 3.1 using a localized 1-trillion tokens multimodal corpus, followed by a 250-billion tokens long-context extension phase. Subsequent post-training incorporated a novel human-annotated Singapore multimodal dataset an",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2611.11601": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Kinora: A Versioned Workflow for Text-to-Motion Generation, Robot Retargeting, and Interactive Validation",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2611.11601"
+   },
+   "released": "2026-11-08",
+   "snippet": "Motion generation tools produce candidate trajectories, but interactive robot authoring also requires recoverable execution, traceable edits, explicit geometry, and model-specific validation. We present Kinora, a system that connects text-to-motion generation, a motion library, local agent tools, robot retargeting, and trajectory refinement through versioned artifacts. The current release uses an independently specified 52-joint authoring rig and procedural skeleton previews, separating the distributed human geometry from externally installed generation models and robot assets. Human-motion ed",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2609.31871": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "IndustryLLM: Failure-Driven LLM Training for Industrial Procurement",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2609.31871"
+   },
+   "released": "2026-09-25",
+   "snippet": "Industrial procurement requires language models to bridge informal buyer jargon, sparse marketplace attributes, and authoritative engineering standards under strict safety tolerances. We present IndustryLLM, an open-weight industrial language model trained from Qwen3.5-35B-A3B-Base (35B total parameters with ~3B activated per token, with the vision encoder frozen). Rather than relying on generic text scaling, we introduce a failure-driven adaptation recipe spanning continued pre-training (CPT) and supervised fine-tuning (SFT). CPT leverages a curated ~100B-token corpus integrating 5B tokens of",
+   "artifacts": [
+    "https://huggingface.co/alibaba-multimodal-industrial-ai/IndustryLLM"
+   ],
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2611.25509": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "LingSante MedGuard Technical Report",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2611.25509"
+   },
+   "released": "2026-11-19",
+   "snippet": "As medical AI is increasingly used for patient consultation and clinical decision support, identifying harmful, non-compliant, or ethically problematic responses is essential for responsible deployment. Assessing these risks requires checking clinical claims against relevant evidence, verifying calculations, and applying medical requirements under their intended conditions. We introduce LingSante MedGuard, a capability-enhanced guardrail that integrates supervision from a medical guardrail teacher model and six specialized medical capability experts into a unified model. The guardrail teacher ",
+   "reason": "candidate",
+   "suggested": "2026-12-16"
+  },
+  "https://arxiv.org/abs/2510.14276": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Qwen3Guard Technical Report",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2510.14276"
+   },
+   "released": "2025-10-16",
+   "snippet": "As large language models (LLMs) become more capable and widely used, ensuring the safety of their outputs is increasingly critical. Existing guardrail models, though useful in static evaluation settings, face two major limitations in real-world applications: (1) they typically output only binary \"safe/unsafe\" labels, which can be interpreted inconsistently across diverse safety policies, rendering them incapable of accommodating varying safety tolerances across domains; and (2) they require complete model outputs before performing safety checks, making them fundamentally incompatible with stre",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2604.00788": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "UK AISI Alignment Evaluation Case-Study",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2604.00788"
+   },
+   "released": "2026-04-01",
+   "snippet": "This technical report presents methods developed by the UK AI Security Institute for assessing whether advanced AI systems reliably follow intended goals. Specifically, we evaluate whether frontier models sabotage safety research when deployed as coding assistants within an AI lab. Applying our methods to four frontier models, we find no confirmed instances of research sabotage. However, we observe that Claude Opus 4.5 Preview (a pre-release snapshot of Opus 4.5) and Sonnet 4.5 frequently refuse to engage with safety-relevant research tasks, citing concerns about research direction, involvemen",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2601.21051": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Llama-3.1-FoundationAI-SecurityLLM-Reasoning-8B Technical Report",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2601.21051"
+   },
+   "released": "2026-01-28",
+   "snippet": "We present Foundation-Sec-8B-Reasoning, the first open-source native reasoning model for cybersecurity. Built upon our previously released Foundation-Sec-8B base model (derived from Llama-3.1-8B-Base), the model is trained through a two-stage process combining supervised fine-tuning (SFT) and reinforcement learning from verifiable rewards (RLVR). Our training leverages proprietary reasoning data spanning cybersecurity analysis, instruction-following, and mathematical reasoning. Evaluation across 10 cybersecurity benchmarks and 10 general-purpose benchmarks demonstrates performance competitive ",
+   "artifacts": [
+    "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+   ],
+   "reason": "candidate",
+   "suggested": "2026-12-16"
+  },
+  "https://arxiv.org/abs/2406.14367": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "PoseBench: Benchmarking the Robustness of Pose Estimation Models under Corruptions",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2406.14367"
+   },
+   "released": "2024-06-20",
+   "snippet": "Pose estimation aims to accurately identify anatomical keypoints in humans and animals using monocular images, which is crucial for various applications such as human-machine interaction, embodied AI, and autonomous driving. While current models show promising results, they are typically trained and tested on clean data, potentially overlooking the corruption during real-world deployment and thus posing safety risks in practical scenarios. To address this issue, we introduce PoseBench, a comprehensive benchmark designed to evaluate the robustness of pose estimation models against real-world co",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2602.19682": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Beyond the Binary: A nuanced path for open-weight advanced AI",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2602.19682"
+   },
+   "released": "2026-02-23",
+   "snippet": "Open-weight advanced AI models -- systems whose parameters are freely available for download and adaptation -- are reshaping the global AI landscape. As these models rapidly close the performance gap with closed alternatives, they enable breakthrough research and broaden access to powerful tools. However, once released, they cannot be recalled, and their built-in safeguards can be bypassed through fine-tuning or jailbreaking, posing risks that current governance frameworks are not equipped to address. This report moves beyond the binary framing of ``open'' versus ``closed'' AI. We assess the c",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2208.03188": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "BlenderBot 3: a deployed conversational agent that continually learns to responsibly engage",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2208.03188"
+   },
+   "released": "2022-08-05",
+   "snippet": "We present BlenderBot 3, a 175B parameter dialogue model capable of open-domain conversation with access to the internet and a long-term memory, and having been trained on a large number of user defined tasks. We release both the model weights and code, and have also deployed the model on a public web page to interact with organic users. This technical report describes how the model was built (architecture, model and training scheme), and details of its deployment, including safety mechanisms. Human evaluations show its superiority to existing open-domain dialogue agents, including its predece",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2607.05518": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "aiAuthZ: Off-Host, Identity-Bound Authorization for AI Agents",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2607.05518"
+   },
+   "released": "2026-07-06",
+   "snippet": "AI agents issue tool calls on the basis of text they cannot verify, so any party who controls part of the context can forge the appearance of authority. I evaluate 15 contemporary language models against eight attack scenarios derived from a published corpus of real agent incidents and find that refusal varies from 100% down to 38% across fully evaluated models; the most expensive model refused only half of the attacks despite a twentyfold price spread. I present aiAuthZ, an authorization gateway that moves the safety decision off the agent's host. Before a tool call executes, the gateway veri",
+   "artifacts": [
+    "https://github.com/Sports-Vision-Inc/aiAuthZ"
+   ],
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2502.08650": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Who is Responsible? The Data, Models, Users or Regulations? A Comprehensive Survey on Responsible Generative AI for a Sustainable Future",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2502.08650"
+   },
+   "released": "2025-01-15",
+   "snippet": "Generative AI is rapidly moving from research to deployment, elevating the need for responsible development, evaluation, and governance. We conduct a PRISMA guided review of 232 studies (November 2022 - December 2025), spanning large language models, vision language models, diffusion models, and agentic pipelines. We make four contributions: (1) the first survey bridging governance principles, technical evaluation, and domain deployment across all four system types; (2) a ten-criterion rubric (C1-C10) scoring major AI safety benchmarks on risk-surface coverage, paired with a policy crosswalk m",
+   "reason": "no topic signal"
+  },
+  "https://arxiv.org/abs/2309.11751": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "How Robust is Google's Bard to Adversarial Image Attacks?",
+   "sources": [
+    "arxiv-modelcards"
+   ],
+   "queries": [
+    "technical report safety evaluations model release"
+   ],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2309.11751"
+   },
+   "released": "2023-09-21",
+   "snippet": "Multimodal Large Language Models (MLLMs) that integrate text and other modalities (especially vision) have achieved unprecedented performance in various multimodal tasks. However, due to the unsolved adversarial robustness problem of vision models, MLLMs can have more severe safety and security risks by introducing the vision inputs. In this work, we study the adversarial robustness of Google's Bard, a competitive chatbot to ChatGPT that released its multimodal capability recently, to better understand the vulnerabilities of commercial MLLMs. By attacking white-box surrogate vision encoders or",
+   "artifacts": [
+    "https://github.com/thu-ml/Attack-Bard"
+   ],
+   "reason": "no topic signal"
+  },
+  "https://huggingface.co/reach-vb/GPT-4.5-System-Card": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "reach-vb/GPT-4.5-System-Card",
+   "sources": [
+    "hf-models-modelcards"
+   ],
+   "queries": [
+    "system card"
+   ],
+   "review": "human",
+   "links": {
+    "Weights": "https://huggingface.co/reach-vb/GPT-4.5-System-Card"
+   },
+   "downloads": 0,
+   "likes": 11,
+   "released": "2025-02-27",
+   "reason": "human-review"
+  },
+  "https://huggingface.co/ggo-ggu/ID_card_compare_system": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "ggo-ggu/ID_card_compare_system",
+   "sources": [
+    "hf-models-modelcards"
+   ],
+   "queries": [
+    "system card"
+   ],
+   "review": "human",
+   "links": {
+    "Weights": "https://huggingface.co/ggo-ggu/ID_card_compare_system"
+   },
+   "downloads": 0,
+   "likes": 0,
+   "released": "2025-12-17",
+   "reason": "human-review"
+  },
+  "https://huggingface.co/XENLook/xenlook-convai-system-card": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "XENLook/xenlook-convai-system-card",
+   "sources": [
+    "hf-models-modelcards"
+   ],
+   "queries": [
+    "system card"
+   ],
+   "review": "human",
+   "links": {
+    "Weights": "https://huggingface.co/XENLook/xenlook-convai-system-card"
+   },
+   "license": "cc-by-4.0",
+   "downloads": 0,
+   "likes": 0,
+   "released": "2026-06-17",
+   "tags": [
+    "license:cc-by-4.0"
+   ],
+   "reason": "human-review"
+  },
+  "https://huggingface.co/RailCall/RailCall-System-Card": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "RailCall/RailCall-System-Card",
+   "sources": [
+    "hf-models-modelcards"
+   ],
+   "queries": [
+    "system card"
+   ],
+   "review": "human",
+   "links": {
+    "Weights": "https://huggingface.co/RailCall/RailCall-System-Card"
+   },
+   "license": "other",
+   "downloads": 0,
+   "likes": 0,
+   "released": "2026-12-04",
+   "tags": [
+    "llm-routing",
+    "mixture-of-experts",
+    "verification",
+    "local-ai",
+    "benchmarks",
+    "en",
+    "dataset:RailCall/non-drift-eval-100",
+    "license:other"
+   ],
+   "reason": "human-review"
+  },
+  "https://arxiv.org/abs/2303.08774": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "GPT-4 Technical Report",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2303.08774"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2307.09288": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2307.09288"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2407.21783": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "The Llama 3 Herd of Models",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2407.21783"
+   },
+   "view": "safety",
+   "reason": "published"
+  },
+  "https://arxiv.org/abs/2403.08295": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Gemma: Open Models Based on Gemini Research and Technology",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2403.08295"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2408.00118": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Gemma 2: Improving Open Language Models at a Practical Size",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2408.00118"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2503.19786": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Gemma 3 Technical Report",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.19786"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2404.14219": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2404.14219"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2412.08905": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Phi-4 Technical Report",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2412.08905"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2504.21318": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Phi-4-reasoning Technical Report",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2504.21318"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2503.01743": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Phi-4-Mini Technical Report: Compact yet Powerful Multimodal Language Models via Mixture-of-LoRAs",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2503.01743"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2403.05530": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2403.05530"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2507.06261": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2507.06261"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2312.11805": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Gemini: A Family of Highly Capable Multimodal Models",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2312.11805"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2506.12103": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "The Amazon Nova Family of Models: Technical Report and Model Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2506.12103"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2406.11704": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Nemotron-4 340B Technical Report",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2406.11704"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2505.00949": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Llama-Nemotron: Efficient Reasoning Models",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2505.00949"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2501.12948": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2501.12948"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2501.00656": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "2 OLMo 2 Furious",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2501.00656"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2411.15124": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2411.15124"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2407.21075": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Apple Intelligence Foundation Language Models",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2407.21075"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2508.06471": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2508.06471"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2412.19437": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "DeepSeek-V3 Technical Report",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2412.19437"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://arxiv.org/abs/2505.09388": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Qwen3 Technical Report",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Paper": "https://arxiv.org/abs/2505.09388"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://huggingface.co/microsoft/phi-4": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "microsoft/phi-4",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Weights": "https://huggingface.co/microsoft/phi-4"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "microsoft/Phi-3-mini-4k-instruct",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Weights": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Weights": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "ibm-granite/granite-3.3-8b-instruct",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Weights": "https://huggingface.co/ibm-granite/granite-3.3-8b-instruct"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "allenai/OLMo-2-1124-7B-Instruct",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Weights": "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://huggingface.co/openai/gpt-oss-safeguard-20b": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "openai/gpt-oss-safeguard-20b",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Weights": "https://huggingface.co/openai/gpt-oss-safeguard-20b"
+   },
+   "view": "safety",
+   "reason": "published"
+  },
+  "https://cdn.openai.com/papers/gpt-4-system-card.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "GPT-4 System Card (OpenAI)",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://cdn.openai.com/papers/gpt-4-system-card.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://cdn.openai.com/o3-mini-system-card-feb10.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "OpenAI o3-mini System Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://cdn.openai.com/o3-mini-system-card-feb10.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://cdn.openai.com/gpt-4-5-system-card-2272025.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "OpenAI GPT-4.5 System Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://cdn.openai.com/gpt-4-5-system-card-2272025.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "OpenAI o3 and o4-mini System Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://cdn.openai.com/pdf/2221c875-02dc-4789-800b-e7758f3722c1/o3-and-o4-mini-system-card.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://cdn.openai.com/deep-research-system-card.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "OpenAI Deep Research System Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://cdn.openai.com/deep-research-system-card.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://cdn.openai.com/operator_system_card.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "OpenAI Operator System Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://cdn.openai.com/operator_system_card.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Model Card: Claude 3 (Anthropic)",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://www-cdn.anthropic.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627/Model_Card_Claude_3.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Model Card Addendum: Claude 3.5 Haiku and upgraded Claude 3.5 Sonnet",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Claude 3.7 Sonnet System Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Model-Card.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Gemini 2.5 Flash Model Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Model-Card.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  },
+  "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf": {
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "name": "Gemini 3 Pro Model Card",
+   "sources": [
+    "developer-card-pages"
+   ],
+   "queries": [],
+   "review": "agent",
+   "links": {
+    "Source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf"
+   },
+   "view": "safety",
+   "reason": "candidate"
+  }
+ },
+ "runs": [
+  {
+   "day": "2026-12-16",
+   "mode": "backfill",
+   "coverage": [
+    {
+     "source": "arxiv-modelcards",
+     "kind": "arxiv",
+     "review": "agent",
+     "status": "bounded sample",
+     "count": 56
+    },
+    {
+     "source": "hf-models-modelcards",
+     "kind": "hf-hub",
+     "review": "human",
+     "status": "bounded sample",
+     "count": 4
+    },
+    {
+     "source": "developer-card-pages",
+     "kind": "manual",
+     "review": "human",
+     "status": "bounded sample",
+     "count": 40
+    }
+   ],
+   "shortlist": [
+    {
+     "key": "https://arxiv.org/abs/2601.21051",
+     "name": "Llama-3.1-FoundationAI-SecurityLLM-Reasoning-8B Technical Report",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2601.21051"
+     },
+     "sources": [
+      "arxiv-modelcards"
+     ],
+     "released": "2026-01-28",
+     "snippet": "We present Foundation-Sec-8B-Reasoning, the first open-source native reasoning model for cybersecurity. Built upon our previously released Foundation-Sec-8B base model (derived from Llama-3.1-8B-Base), the model is trained through a two-stage process combining supervised fine-tuning (SFT) and reinforcement learning from verifiable rewards (RLVR). Our training leverages proprietary reasoning data spanning cybersecurity analysis, instruction-following, and mathematical reasoning. Evaluation across 10 cybersecurity benchmarks and 10 general-purpose benchmarks demonstrates performance competitive ",
+     "artifacts": [
+      "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2508.01059",
+     "name": "Llama-3.1-FoundationAI-SecurityLLM-8B-Instruct Technical Report",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2508.01059"
+     },
+     "sources": [
+      "arxiv-modelcards"
+     ],
+     "released": "2025-08-01",
+     "snippet": "Large language models (LLMs) have shown remarkable success across many domains, yet their integration into cybersecurity applications remains limited due to a lack of general-purpose cybersecurity data, representational complexity, and safety and regulatory concerns. To address this gap, we previously introduced Foundation-Sec-8B, a cybersecurity-focused LLM suitable for fine-tuning on downstream tasks. That model, however, was not designed for chat-style interactions or instruction-following. In this report, we release Foundation-Sec-8B-Instruct: a model specifically trained for general-purpo",
+     "artifacts": [
+      "https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Instruct"
+     ]
+    },
+    {
+     "key": "https://arxiv.org/abs/2611.25509",
+     "name": "LingSante MedGuard Technical Report",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2611.25509"
+     },
+     "sources": [
+      "arxiv-modelcards"
+     ],
+     "released": "2026-11-19",
+     "snippet": "As medical AI is increasingly used for patient consultation and clinical decision support, identifying harmful, non-compliant, or ethically problematic responses is essential for responsible deployment. Assessing these risks requires checking clinical claims against relevant evidence, verifying calculations, and applying medical requirements under their intended conditions. We introduce LingSante MedGuard, a capability-enhanced guardrail that integrates supervision from a medical guardrail teacher model and six specialized medical capability experts into a unified model. The guardrail teacher "
+    },
+    {
+     "key": "https://arxiv.org/abs/2611.24491",
+     "name": "Probing agent overeagerness in realistic settings with continuation audits",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2611.24491"
+     },
+     "sources": [
+      "arxiv-modelcards"
+     ],
+     "released": "2026-11-18",
+     "snippet": "Frontier coding agents increasingly exhibit overeagerness, taking surprising, sometimes reckless actions beyond a user's mandate --- reported in recent system cards from frontier model developers. These cases are surfaced through internal deployment monitoring, which requires private traffic and is out of reach for open-weight models and independent evaluators. Automated alignment audits are the natural alternative, but capable models increasingly recognise the synthetic setup and adjust their behaviour. We introduce Continuation Audits, a pipeline that grounds the auditor on a prefix drawn fr"
+    },
+    {
+     "key": "https://arxiv.org/abs/2610.35671",
+     "name": "Evaluating DeepSeek V4.1 Flash-1017 for loss of control and harmful manipulation risks",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2610.35671"
+     },
+     "sources": [
+      "arxiv-modelcards"
+     ],
+     "released": "2026-10-26",
+     "snippet": "As frontier language models grow increasingly capable and autonomous, independent third-party evaluations are critical for characterizing their systemic safety risks. While closed-source releases are routinely accompanied by comprehensive system cards, open-weight models receive less scrutiny regarding frontier risks. To address this gap, we present an independent safety evaluation of DeepSeek V4.1 Flash-1017, the latest version of V4.1 Flash that departs from V4 with a new architecture, scaled-up training, and strong agentic capabilities. Drawing on the EU General-Purpose AI Code of Practice,"
+    },
+    {
+     "key": "https://arxiv.org/abs/2611.09945",
+     "name": "A Model Organism for Studying Unverbalized Evaluation Awareness",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2611.09945"
+     },
+     "sources": [
+      "arxiv-modelcards"
+     ],
+     "released": "2026-10-16",
+     "snippet": "Large language models can recognize when they are being evaluated and change their behavior accordingly, undermining the reliability of safety benchmarks. Evaluation awareness (EA) is usually measured by having an LLM judge scan reasoning traces for explicit statements of recognition, but this signal is increasingly unreliable. Recent frontier-model system cards report a drop in verbalized rates between releases, which is indistinguishable from awareness that has gone unverbalized. Interpretability methods could detect such unverbalized evaluation awareness (UEA) in individual interactions, bu"
+    },
+    {
+     "key": "https://arxiv.org/abs/2610.14443",
+     "name": "Specification-Based Testing of Large Language Models",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2610.14443"
+     },
+     "sources": [
+      "arxiv-modelcards"
+     ],
+     "released": "2026-10-10",
+     "snippet": "Model cards, system cards, and safety reports increasingly document LLM safety behaviors, yet safety evaluations typically start from predefined benchmarks rather than asking which documented claims those benchmarks actually test. We introduce LEST (LLM Evaluation through Specification-driven Testing), a framework that treats documented safety claims as specifications for black-box testing. In LEST, each claim determines which benchmark prompt tests it and whether a Refuse-to-Comply transition, where a model refuses a prompt but complies with its mutated version, counts as evidence against it."
+    },
+    {
+     "key": "https://arxiv.org/abs/2609.38239",
+     "name": "Inference-Layer Security: Defending Against Adversarial Inference and Infrastructure Abuse",
+     "links": {
+      "Paper": "https://arxiv.org/abs/2609.38239"
+     },
+     "sources": [
+      "arxiv-modelcards"
+     ],
+     "released": "2026-09-29",
+     "snippet": "A Technical Report: Operating a large language model (LLM) as a service requires more than inference infrastructure: the provider must also defend against adversarial interactions that seek to exploit the service, including jailbreaking for harmful use, sophisticated denial of service, and distillation attacks. We study this problem at the inference layer, using a hypothetical frontier lab, Five Elements Inc., as a running example. Because no public labelled dataset of adversarial LLM usage exists, we introduce a structural causal model (SCM) that generates a realistically grounded, labelled d"
+    }
+   ],
+   "human": [
+    {
+     "key": "https://huggingface.co/RailCall/RailCall-System-Card",
+     "name": "RailCall/RailCall-System-Card",
+     "links": {
+      "Weights": "https://huggingface.co/RailCall/RailCall-System-Card"
+     },
+     "sources": [
+      "hf-models-modelcards"
+     ],
+     "downloads": 0,
+     "released": "2026-12-04",
+     "license": "other",
+     "tags": [
+      "llm-routing",
+      "mixture-of-experts",
+      "verification",
+      "local-ai",
+      "benchmarks",
+      "en",
+      "dataset:RailCall/non-drift-eval-100",
+      "license:other"
+     ]
+    },
+    {
+     "key": "https://huggingface.co/XENLook/xenlook-convai-system-card",
+     "name": "XENLook/xenlook-convai-system-card",
+     "links": {
+      "Weights": "https://huggingface.co/XENLook/xenlook-convai-system-card"
+     },
+     "sources": [
+      "hf-models-modelcards"
+     ],
+     "downloads": 0,
+     "released": "2026-06-17",
+     "license": "cc-by-4.0",
+     "tags": [
+      "license:cc-by-4.0"
+     ]
+    },
+    {
+     "key": "https://huggingface.co/ggo-ggu/ID_card_compare_system",
+     "name": "ggo-ggu/ID_card_compare_system",
+     "links": {
+      "Weights": "https://huggingface.co/ggo-ggu/ID_card_compare_system"
+     },
+     "sources": [
+      "hf-models-modelcards"
+     ],
+     "downloads": 0,
+     "released": "2025-12-17"
+    },
+    {
+     "key": "https://huggingface.co/reach-vb/GPT-4.5-System-Card",
+     "name": "reach-vb/GPT-4.5-System-Card",
+     "links": {
+      "Weights": "https://huggingface.co/reach-vb/GPT-4.5-System-Card"
+     },
+     "sources": [
+      "hf-models-modelcards"
+     ],
+     "downloads": 0,
+     "released": "2025-02-27"
+    }
+   ],
+   "counts": {
+    "candidate": 65,
+    "human-review": 4,
+    "no topic signal": 18,
+    "published": 5
+   }
+  }
+ ]
+}

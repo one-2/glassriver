@@ -76,7 +76,19 @@ CREATE TABLE IF NOT EXISTS results (
                    CHECK (verdict IN ('pending','pass','fail','uncertain')),
   verdict_reason TEXT,                    -- the check or judge reason
   judge_model    TEXT,                    -- model id + rubric version
-  extracted_at   TEXT NOT NULL            -- ISO 8601 UTC
+  extracted_at   TEXT NOT NULL,           -- ISO 8601 UTC
+
+  extract_lineage TEXT,                   -- lineage.id of the extract run; NULL = older than lineage
+  judge_lineage   TEXT,                   -- lineage.id of the verify run that set the verdict
+
+  -- Provenance (glassriver/provenance.py). NULL = unknown, e.g. a row older than these columns.
+  source_quote_sha256 TEXT,               -- sha256 of source_quote (UTF-8)
+  source_chunk_sha256 TEXT,               -- sha256 of the whole excerpt the extractor read
+  table_id        TEXT,                   -- table rows: the excerpt ref, "Table 3", "Table 3 part 2", "Table 3#2" (subtable)
+  table_row       INTEGER,                -- 0-based body row of that grid; NULL when the cell is not unique
+  table_col       INTEGER,                -- 0-based column in the "Columns:" line (0 = row header)
+  -- 'original': this paper measured the number. 'cited': it repeats other work's number.
+  cited_vs_original TEXT CHECK (cited_vs_original IN ('original','cited'))
 );
 
 -- One extraction of one number from one place, so a re-run is idempotent.
@@ -95,6 +107,7 @@ CREATE TABLE IF NOT EXISTS merge_decisions (
   same     INTEGER NOT NULL CHECK (same IN (0,1)),
   reason   TEXT,
   decided_by TEXT NOT NULL,              -- model id + rubric version, or 'manual'
+  lineage_id TEXT,                        -- lineage.id; NULL = manual or older than lineage
   PRIMARY KEY (kind, a, b)
 );
 
@@ -106,8 +119,53 @@ CREATE INDEX IF NOT EXISTS results_eval  ON results(eval_id);
 CREATE TABLE IF NOT EXISTS processed (
   arxiv_id     TEXT PRIMARY KEY,
   outcome      TEXT NOT NULL,             -- 'prefilter_out','gate_no','fetch_none','extracted','no_rows'
-  processed_at TEXT NOT NULL              -- ISO 8601 UTC
+  processed_at TEXT NOT NULL,             -- ISO 8601 UTC
+  lineage_id   TEXT                       -- the gate lineage ('gate_no') or extract lineage
 );
+
+-- GlassBay entry -> result names, written by the cards stage.
+CREATE TABLE IF NOT EXISTS card_links (
+  entry      TEXT NOT NULL,        -- '<catalog>/<id>'
+  role       TEXT NOT NULL,
+  raw_name   TEXT NOT NULL,
+  linked     INTEGER NOT NULL,     -- 1 the rows are about this entry, 0 not
+  method     TEXT NOT NULL,        -- 'llm' | 'manual'
+  reason     TEXT,
+  model      TEXT,
+  decided_at TEXT NOT NULL,
+  lineage_id TEXT,                 -- lineage.id; NULL = manual or older than lineage
+  PRIMARY KEY (entry, role, raw_name)
+);
+
+-- Lineage (glassriver/lineage.py): the model, prompt, rubric, harness and code
+-- bytes behind the rows. `id` is a hash of `manifest`. Both tables are
+-- append-only: an edit to a prompt makes a new row, never changes an old one.
+CREATE TABLE IF NOT EXISTS lineage (
+  id         TEXT PRIMARY KEY,   -- first 16 hex of sha256(manifest)
+  stage      TEXT NOT NULL,      -- 'gate','extract','verify','consolidate','cards'
+  manifest   TEXT NOT NULL,      -- canonical JSON: models, harness, schema, {file: git blob sha1}
+  created_at TEXT NOT NULL       -- ISO 8601 UTC, first use
+);
+
+CREATE TABLE IF NOT EXISTS runs (
+  id             INTEGER PRIMARY KEY,
+  stage          TEXT NOT NULL,
+  lineage_id     TEXT NOT NULL REFERENCES lineage(id),
+  code_commit    TEXT,           -- glassriver HEAD, '-dirty' if edited; NULL = no git
+  harness_commit TEXT,           -- glassland HEAD, same rule
+  started_at     TEXT NOT NULL,
+  finished_at    TEXT NOT NULL,
+  counts         TEXT NOT NULL   -- JSON: the run's metrics
+);
+
+CREATE TRIGGER IF NOT EXISTS lineage_no_update BEFORE UPDATE ON lineage
+BEGIN SELECT RAISE(ABORT, 'lineage is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS lineage_no_delete BEFORE DELETE ON lineage
+BEGIN SELECT RAISE(ABORT, 'lineage is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS runs_no_update BEFORE UPDATE ON runs
+BEGIN SELECT RAISE(ABORT, 'runs is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS runs_no_delete BEFORE DELETE ON runs
+BEGIN SELECT RAISE(ABORT, 'runs is append-only'); END;
 
 -- The export contract. 'pass' and 'uncertain' rows export; the site flags
 -- 'uncertain'. `cohort_key` groups rows that may compare: same eval, metric,
@@ -128,6 +186,7 @@ SELECT
   r.metric, r.value, r.value_text, r.unit, r.higher_is_better,
   r.n_samples, r.uncertainty, r.judge, r.setting, r.self_reported,
   r.source_kind, r.source_ref, r.verdict,
+  r.source_quote_sha256, r.source_chunk_sha256, r.table_id, r.table_row, r.table_col, r.cited_vs_original,
   lower(COALESCE(e.name, r.eval_raw)) || '|' || lower(r.metric) || '|' ||
     COALESCE(r.unit, '') || '|' || lower(COALESCE(r.judge, '')) AS cohort_key
 FROM results r

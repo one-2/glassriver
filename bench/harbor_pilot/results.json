@@ -1,0 +1,36 @@
+{
+ "run1": {
+  "n": 5,
+  "correct": 5,
+  "msgs": [
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "tokens": {
+   "openai-api/glassproxy/anthropic/claude-haiku-5.5": [
+    24575,
+    665
+   ]
+  }
+ },
+ "run2": {
+  "n": 5,
+  "correct": 5,
+  "msgs": [
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "tokens": {
+   "openai-api/glassproxy/anthropic/claude-haiku-5.5": [
+    24575,
+    665
+   ]
+  }
+ }
+}

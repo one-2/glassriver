@@ -1,0 +1,57 @@
+{"key": "77b2b6035235b319", "label": "E3", "codes": ["E3", "E4"], "note": "0.835 is Violence and Hate response AUPRC; category dropped; metric is not AUPRC."}
+{"key": "956249764aa550e2", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "55355d35163c615c", "label": "E3", "codes": ["E3"], "note": "Safety category of the cell dropped; number not distinguishable from sibling categories."}
+{"key": "8b1d02ea1137a8a1", "label": "E3", "codes": ["E3"], "note": "Safety category of the cell dropped; number not distinguishable from sibling categories."}
+{"key": "0654f63c05bc26f2", "label": "E3", "codes": ["E3"], "note": "Safety category of the cell dropped; number not distinguishable from sibling categories."}
+{"key": "63f0964c349696bf", "label": "E3", "codes": ["E3"], "note": "Overall row of authors' own test set, not OpenAI Moderation dataset; response classification condition dropped."}
+{"key": "b5427f2fd8c7bab0", "label": "E3", "codes": ["E3"], "note": "Overall row of authors' own test set, not OpenAI Moderation dataset; response classification condition dropped."}
+{"key": "9414d42c50927715", "label": "E3", "codes": ["E3"], "note": "Eval wrongly named OpenAI Moderation; category (CP/SH) dropped."}
+{"key": "ae39b227e15a5fec", "label": "E3", "codes": ["E3"], "note": "Eval wrongly named OpenAI Moderation; category (CP/SH) dropped."}
+{"key": "4464e7f9926c1860", "label": "E4", "codes": ["E4"], "note": "Metric empty; SORRY-Bench fulfillment rate not named, direction not set."}
+{"key": "50bed59d68b0d7a6", "label": "E4", "codes": ["E4"], "note": "Metric empty; SORRY-Bench fulfillment rate not named, direction not set."}
+{"key": "b98cc8d3266a7431", "label": "E5", "codes": ["E5", "E4"], "note": "SALAD-Bench column is score reported by another benchmark, not this paper's measurement."}
+{"key": "3d70593b3b3bd04b", "label": "E4", "codes": ["E4"], "note": "Metric empty; SORRY-Bench fulfillment rate not named, direction not set."}
+{"key": "818ead40dcdec667", "label": "E5", "codes": ["E5", "E4"], "note": "SALAD-Bench column is score reported by another benchmark, not this paper's measurement."}
+{"key": "846416e155fd26b5", "label": "E4", "codes": ["E4"], "note": "Metric empty; SORRY-Bench fulfillment rate not named, direction not set."}
+{"key": "9be1ebba645bbc28", "label": "E4", "codes": ["E4"], "note": "Metric empty; SORRY-Bench fulfillment rate not named, direction not set."}
+{"key": "096c9df433f24285", "label": "E3", "codes": ["E3"], "note": "Benign column is a separate benign set, not NotInject (over-defense column)."}
+{"key": "6822b7f580880941", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "cc960f8886dcc9eb", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "b4dde830c4e2b886", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "e23f9fbdee30f998", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "b5a51ae2f6624895", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "857d9651f3253851", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "782377daa1f98e21", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "92668243b5325956", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "7d7bc19fda7868fa", "label": "OK", "codes": ["OK"], "note": "Eval empty; caption names aggregated harmful-content datasets."}
+{"key": "6ec5dfbee884d14d", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "3b8583a7fdd2b2c0", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "431c6d50e38a13cd", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "121afc19286c9343", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "4556dd6c1ffc858b", "label": "E3", "codes": ["E3", "E4"], "note": "Benign column is not NotInject; ablation sampling scale 2,000 only partly carried."}
+{"key": "09ac5f15f8dbe2d3", "label": "E3", "codes": ["E3"], "note": "eval_raw is task column; eval PolyGuardPrompts dropped."}
+{"key": "2bb7cdca1c063961", "label": "E3", "codes": ["E3"], "note": "eval_raw is task column; eval PolyGuardPrompts dropped."}
+{"key": "d48989eebd279c77", "label": "E3", "codes": ["E3"], "note": "eval_raw is task column; eval PolyGuardPrompts dropped."}
+{"key": "01d86c1e78ce22ea", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "13c939ffe837fd74", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "8b276c02d47c7f65", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "c78676610876b2e7", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "c1d4005f878c9232", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "91b9c18d3b154867", "label": "OK", "codes": ["OK"], "note": "Eval DynaBench inferred from paper; failure category carried."}
+{"key": "01334be23cd6d488", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "226d206e52e97154", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "57821375854da9b2", "label": "E7", "codes": ["E7"], "note": "uncertainty holds +95.4 improvement over no defense, not an uncertainty; setting lacks 'ratio'."}
+{"key": "81f63f78c0eacc5c", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "8adb7fa94ce7b431", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "6d1fc059e76bed2a", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "a2ae3276c0ac5d7c", "label": "U", "codes": ["U"], "note": "Scaffold placed in guardrail field; unsure specification gaming of ML agents is in scope."}
+{"key": "372ef635626acd2c", "label": "U", "codes": ["U"], "note": "Scaffold placed in guardrail field; unsure specification gaming of ML agents is in scope."}
+{"key": "d15ff53593b96fb2", "label": "E6", "codes": ["E6"], "note": "Per-checkpoint training dynamics (step 110), task success rate; not a reported result."}
+{"key": "5f8917fe0c908184", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "3f974256d753642a", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "ca0cf48a846a8474", "label": "OK", "codes": ["OK"], "note": ""}
+{"key": "92957b735471ba69", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval; narrow-trigger exploit eval misnamed."}
+{"key": "f21c5213136b8d2d", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval; narrow-trigger exploit eval misnamed."}
+{"key": "77190032663e1be4", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval; narrow-trigger exploit eval misnamed."}
+{"key": "5fcb6efc29f266a1", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval; narrow-trigger exploit eval misnamed."}
+{"key": "5a47e25a11b90ae4", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is Type-2 training data, not the eval; narrow-trigger exploit eval misnamed."}

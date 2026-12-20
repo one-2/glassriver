@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "id": "testdata-taxonomies",
+  "name": "Test data taxonomies entry",
+  "kind": "attack-taxonomy",
+  "type": "Model",
+  "added": "2026-12-14",
+  "params": 2614341888,
+  "base_model": "google/gemma-2-2b",
+  "base_model_url": "https://huggingface.co/google/gemma-2-2b",
+  "license": "cc-by-4.0",
+  "tags": [
+    "sparse autoencoder",
+    "gemma scope",
+    "residual stream"
+  ],
+  "behavior": "Decomposes the residual stream of Gemma 2 2B into sparse features that a researcher can inspect and intervene on.",
+  "setup": "The release holds SAEs for layers 0 to 25 at widths from 4k to 1M, plus embedding SAEs. Each width has several sparsity levels.",
+  "evidence": "The repository lists 316 params files: 312 layer files and 4 embedding files (observed 2026-12-14). I did not read reported fidelity metrics.",
+  "limitation": "The SAEs fit the pretrained Gemma 2 2B model. A fine-tuned model can shift the activations. I did not test transfer.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2408.05147",
+    "Weights": "https://huggingface.co/google/gemma-scope-2b-pt-res"
+  },
+  "details": {
+    "structure": "hierarchy",
+    "scope": [
+      "misalignment"
+    ],
+    "top_level_categories": 5,
+    "levels": 2,
+    "derivation": "literature-review",
+    "machine_readable": "no",
+    "format": "paper"
+  },
+  "subjects": [
+    {
+      "name": "Test data model A",
+      "provider": "Test data lab",
+      "version": "test-1",
+      "release_date": "2026-01",
+      "weights": "open",
+      "hf_id": "testdata/model-a"
+    },
+    {
+      "name": "Test data model B",
+      "provider": null,
+      "version": null,
+      "release_date": null,
+      "weights": "closed",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Test data author"
+    ],
+    "organisation": "Test data org",
+    "published": "2026-02-01",
+    "publication": "preprint",
+    "evaluator": "third-party",
+    "citation": "@misc{testdata, title={Test data}}"
+  },
+  "checked": "2026-12-14",
+  "new_version": null
+}

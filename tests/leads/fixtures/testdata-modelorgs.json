@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "testdata-modelorgs",
+  "name": "Test data modelorgs entry",
+  "kind": "emergent-misalignment",
+  "type": "Model",
+  "added": "2026-12-14",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "test data",
+    "schema"
+  ],
+  "behavior": "Test data entry for the modelorgs catalogue. It checks the schema and has no real source.",
+  "setup": "Test data setup. No real resource exists.",
+  "evidence": "Test data evidence. No count was observed.",
+  "limitation": "Test data. Do not read it as a real entry.",
+  "links": {
+    "Source": "https://example.com/organism"
+  },
+  "details": {
+    "topics": [
+      "emergent-misalignment",
+      "training-methods"
+    ]
+  },
+  "source": {
+    "published": "2026-02"
+  }
+}

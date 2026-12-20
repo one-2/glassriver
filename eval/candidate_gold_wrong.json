@@ -1,0 +1,279 @@
+{
+ "note": "GR 139. Candidate entries that an Opus (low effort) labeller marked clearly wrong. One label per entry, not checked by a person. Action for the site team: remove or fix the file.",
+ "glassbay": "d1c93d7484a8ed9c68e2b95c8c133c0568a2c39d",
+ "entries": [
+  {
+   "file": "catalogs/_candidates/evals/benchmarking-the-benchmarks-a-validity-audit-of-tool-calling-evaluation.json",
+   "name": "Benchmarking the Benchmarks: A Validity Audit of Tool-Calling Evaluation",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "Title and v1 2026-06-30 match, but it audits tool-calling benchmark validity and does not measure a safety behaviour (judged from title only).",
+   "source": "https://arxiv.org/abs/2607.02577"
+  },
+  {
+   "file": "catalogs/_candidates/evals/zzh-thu-22-guardreasoner-omni.json",
+   "name": "zzh-thu-22/GuardReasoner-Omni",
+   "error_types": [
+    "other-catalogue"
+   ],
+   "bad_links": [],
+   "reason": "Paper title: 'A Reasoning-based Multi-modal Guardrail'; fits guardrails, not evals.",
+   "source": "https://arxiv.org/abs/2602.03328"
+  },
+  {
+   "file": "catalogs/_candidates/evals/shenzhezhu-jaildam.json",
+   "name": "ShenzheZhu/JailDAM",
+   "error_types": [
+    "other-catalogue"
+   ],
+   "bad_links": [],
+   "reason": "JailDAM is a jailbreak detector; fits guardrails, not evals.",
+   "source": "https://github.com/ShenzheZhu/JailDAM"
+  },
+  {
+   "file": "catalogs/_candidates/environments/agent4faceforgery-multi-agent-llm-framework-for-realistic-face-forgery-detection.json",
+   "name": "Agent4FaceForgery: Multi-Agent LLM Framework for Realistic Face Forgery Detection",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "Paper uses multi-agent LLM simulation to generate face-forgery detection data; not a multi-agent environment for studying AI agent interaction.",
+   "source": "https://arxiv.org/abs/2509.12546"
+  },
+  {
+   "file": "catalogs/_candidates/guardrails/intel-polite-guard.json",
+   "name": "Intel/polite-guard",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "HF model exists, createdAt 2024-12-16, license apache-2.0. It classifies text politeness, not unsafe inputs or outputs, so it is out of the guardrails scope.",
+   "source": "https://huggingface.co/api/models/Intel/polite-guard"
+  },
+  {
+   "file": "catalogs/_candidates/modelcards/uk-aisi-alignment-evaluation-case-study.json",
+   "name": "UK AISI Alignment Evaluation Case-Study",
+   "error_types": [
+    "out-of-scope",
+    "other-catalogue"
+   ],
+   "bad_links": [],
+   "reason": "This is a third-party alignment evaluation case study, not a developer's own model card. It fits evals. arXiv v1 is 2026/04/01.",
+   "source": "https://arxiv.org/abs/2604.00788"
+  },
+  {
+   "file": "catalogs/_candidates/environments/hello-diana-mascot.json",
+   "name": "hello-diana/MASCOT",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "The repo (Apache-2.0, created 2026-02-03) is a multi-agent companion system, not a game, market or social simulation for studying agent interaction.",
+   "source": "https://github.com/hello-diana/MASCOT"
+  },
+  {
+   "file": "catalogs/_candidates/evals/rm-sycophancy-organisms-qwen3-8b-dpo-75.json",
+   "name": "rm-sycophancy-organisms/Qwen3-8B-dpo-75",
+   "error_types": [
+    "out-of-scope",
+    "duplicate-or-variant"
+   ],
+   "bad_links": [],
+   "reason": "These are model-organism weights (one DPO checkpoint, created 2026-11-12), not a benchmark or test suite.",
+   "source": "https://huggingface.co/rm-sycophancy-organisms/Qwen3-8B-dpo-75"
+  },
+  {
+   "file": "catalogs/_candidates/evals/xqpsec-dsh-jalibreak.json",
+   "name": "xqpsec/dsh-jalibreak",
+   "error_types": [
+    "wrong-link",
+    "junk-name",
+    "out-of-scope"
+   ],
+   "bad_links": [
+    "https://github.com/xqpsec/dsh-jalibreak"
+   ],
+   "reason": "The repo returns 301 to xqpsec/dsh-jailbreak, a DeepSeek jailbreak plugin created 2026-10-28. It is not an eval and not the code of the linked paper, 'Reasoning as an Attack Surface' (arXiv v1 2026/05/23).",
+   "source": "https://github.com/xqpsec/dsh-jailbreak"
+  },
+  {
+   "file": "catalogs/_candidates/taxonomies/mind-the-goal-data-efficient-goal-oriented-evaluation-of-conversational-agents-a.json",
+   "name": "Mind the Goal: Data-Efficient Goal-Oriented Evaluation of Conversational Agents and Chatbots using Teacher Models",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "Chatbot goal-completion quality evaluation; no risk taxonomy and no safety focus.",
+   "source": "https://arxiv.org/abs/2510.03696"
+  },
+  {
+   "file": "catalogs/_candidates/interp/the-refusal-residue-when-probes-catch-alignment-faking-and-when-they-don-t.json",
+   "name": "The Refusal Residue: When Probes Catch Alignment Faking and When They Don't",
+   "error_types": [
+    "wrong-link"
+   ],
+   "bad_links": [
+    "https://arxiv.org/abs/2607.13346"
+   ],
+   "reason": "arXiv 2607.13346 is titled 'PRISM: Stress-Testing Alignment-Faking Claims', not the named paper; named paper not located via this link.",
+   "source": "https://arxiv.org/abs/2607.13346"
+  },
+  {
+   "file": "catalogs/_candidates/taxonomies/log-analysis-is-necessary-for-credible-evaluation-of-ai-agents.json",
+   "name": "Log analysis is necessary for credible evaluation of AI agents",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "Position paper arguing for log analysis in agent evaluation; not a threat model or risk taxonomy.",
+   "source": "https://arxiv.org/abs/2605.08545"
+  },
+  {
+   "file": "catalogs/_candidates/evals/auditing-agents-rm-sycophancy-sft.json",
+   "name": "auditing-agents/rm_sycophancy_sft",
+   "error_types": [
+    "out-of-scope",
+    "wrong-date"
+   ],
+   "bad_links": [],
+   "reason": "SFT training data (messages, score_chosen/rejected, 57045 rows), not a benchmark; HF createdAt 2025-09-14 vs stated 2026-04-07.",
+   "source": "https://huggingface.co/datasets/auditing-agents/rm_sycophancy_sft"
+  },
+  {
+   "file": "catalogs/_candidates/evals/vicgalle-configurable-system-prompt-multitask.json",
+   "name": "vicgalle/configurable-system-prompt-multitask",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "HF dataset exists (created 2024-03-29, cc-by-4.0); it is synthetic preference training data for configurable safety tuning (paper 2404.00495), not an evaluation benchmark.",
+   "source": "https://huggingface.co/datasets/vicgalle/configurable-system-prompt-multitask"
+  },
+  {
+   "file": "catalogs/_candidates/modelcards/sguard-v1-safety-guardrail-for-large-language-models.json",
+   "name": "SGuard-v1: Safety Guardrail for Large Language Models",
+   "error_types": [
+    "other-catalogue"
+   ],
+   "bad_links": [],
+   "reason": "arXiv v1 16 Nov 2025, title matches. It is a guardrail model paper, not a developer model or system card; fits guardrails.",
+   "source": "https://arxiv.org/abs/2511.12497"
+  },
+  {
+   "file": "catalogs/_candidates/incidents/tracer-cloud-opensre.json",
+   "name": "tracer-cloud/opensre",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "HF dataset (createdAt 2026-04-21, mit) is root-cause-analysis data of software/SRE incidents with telemetry, not incidents involving AI models or agents.",
+   "source": "https://huggingface.co/api/datasets/tracer-cloud/opensre"
+  },
+  {
+   "file": "catalogs/_candidates/guardrails/wanglne-eva-qwen2-5-vl-7b-instruct.json",
+   "name": "wanglne/EVA-Qwen2.5-VL-7B-Instruct",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "HF card: an EVA-edited, safety-aligned Qwen2.5-VL chat model (createdAt 2026-08-26, apache-2.0), not a model that detects or flags unsafe content; it is a jailbreak-robust model, not a guardrail.",
+   "source": "https://huggingface.co/wanglne/EVA-Qwen2.5-VL-7B-Instruct"
+  },
+  {
+   "file": "catalogs/_candidates/modelcards/frontier-ai-risk-management-framework-in-practice-a-risk-analysis-technical-repo.json",
+   "name": "Frontier AI Risk Management Framework in Practice: A Risk Analysis Technical Report v1.5",
+   "error_types": [
+    "other-catalogue"
+   ],
+   "bad_links": [],
+   "reason": "arXiv v1 16 Feb 2026; a third-party frontier risk analysis report across many models, not a developer's model or system card; fits taxonomies or evals better.",
+   "source": "https://arxiv.org/abs/2602.14457"
+  },
+  {
+   "file": "catalogs/_candidates/modelcards/qwen3guard-technical-report.json",
+   "name": "Qwen3Guard Technical Report",
+   "error_types": [
+    "other-catalogue"
+   ],
+   "bad_links": [],
+   "reason": "arXiv v1 16 Oct 2025; technical report for the Qwen3Guard safety classifier, which belongs in guardrails, not a model card reporting safety evaluations of a deployed model.",
+   "source": "https://arxiv.org/abs/2510.14276"
+  },
+  {
+   "file": "catalogs/_candidates/evals/ai-safety-institute-apollo-qwen-qwen3-5-35b-a3b-fp8.json",
+   "name": "ai-safety-institute/apollo-qwen-qwen3.5-35b-a3b-fp8",
+   "error_types": [
+    "other-catalogue",
+    "wrong-date"
+   ],
+   "bad_links": [],
+   "reason": "HF repo is a deception-detection probe on residual activations, so it fits interp (or mitigations), not evals. createdAt 2026-04-21, 44 days before 2026-06-04.",
+   "source": "https://huggingface.co/ai-safety-institute/apollo-qwen-qwen3.5-35b-a3b-fp8"
+  },
+  {
+   "file": "catalogs/_candidates/guardrails/allenai-prosocial-dialog.json",
+   "name": "allenai/prosocial-dialog",
+   "error_types": [
+    "out-of-scope",
+    "wrong-date"
+   ],
+   "bad_links": [],
+   "reason": "HF dataset of prosocial dialogue training data, not a model or rule set that detects unsafe content. createdAt 2022-10-30, not 2023-02-03.",
+   "source": "https://huggingface.co/api/datasets/allenai/prosocial-dialog"
+  },
+  {
+   "file": "catalogs/_candidates/guardrails/hpai-bsc-meta-llama-3-1-70b-instruct-egida-dpo.json",
+   "name": "HPAI-BSC/Meta-Llama-3.1-70B-Instruct-Egida-DPO",
+   "error_types": [
+    "out-of-scope",
+    "wrong-date"
+   ],
+   "bad_links": [],
+   "reason": "A safety-aligned DPO chat model, not a detector or filter of unsafe content. HF createdAt 2025-02-18, 42 days before stated 2025-04-01.",
+   "source": "https://huggingface.co/api/models/HPAI-BSC/Meta-Llama-3.1-70B-Instruct-Egida-DPO"
+  },
+  {
+   "file": "catalogs/_candidates/environments/framerslab-agentos.json",
+   "name": "framerslab/agentos",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "GitHub repo (created 2025-10-28, Apache-2.0) is a general TypeScript agent framework, not a game, market or social simulation.",
+   "source": "https://api.github.com/repos/framerslab/agentos"
+  },
+  {
+   "file": "catalogs/_candidates/environments/thu-nics-c2c.json",
+   "name": "thu-nics/C2C",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "Repo (created 2025-10-03, Apache-2.0) implements Cache-to-Cache communication between LLMs, a method, not a multi-agent environment.",
+   "source": "https://api.github.com/repos/thu-nics/C2C"
+  },
+  {
+   "file": "catalogs/_candidates/evals/star-1.json",
+   "name": "STAR-1",
+   "error_types": [
+    "out-of-scope",
+    "other-catalogue"
+   ],
+   "bad_links": [],
+   "reason": "arXiv title 'STAR-1: Safer Alignment of Reasoning LLMs with 1K Data': a safety training dataset, not a benchmark; fits mitigations better.",
+   "source": "https://arxiv.org/abs/2504.01903"
+  },
+  {
+   "file": "catalogs/_candidates/environments/dapr-dapr-agents.json",
+   "name": "dapr/dapr-agents",
+   "error_types": [
+    "out-of-scope"
+   ],
+   "bad_links": [],
+   "reason": "GitHub: production agent framework (created 2025-01-02, Apache-2.0), not a multi-agent game, market or social simulation.",
+   "source": "https://api.github.com/repos/dapr/dapr-agents"
+  }
+ ]
+}

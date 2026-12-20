@@ -21,6 +21,7 @@ from pathlib import Path
 
 import catalog_discover
 import catalog_gate
+import rigor
 import catalog_search
 import openrouter
 from catalog_collect import rank
@@ -63,7 +64,7 @@ def search_stage(work, catalogs, day, usd, days, count, model, focus):
     return spent, added
 
 
-def gate_stage(work, catalogs, day, usd, count, models, workers=1, regate_out=False):
+def gate_stage(work, catalogs, day, usd, count, models, workers=1, regate_out=False, rigor=None):
     """Gate each catalog with an equal share of usd. With regate_out, judge again only the leads that the gate ruled out
     before, with a share of usd in proportion to their number."""
     spent, verdicts, only = 0.0, {}, {}
@@ -79,7 +80,7 @@ def gate_stage(work, catalogs, day, usd, count, models, workers=1, regate_out=Fa
         limit = len(only[catalog]) if regate_out else count
         try:
             cost, rows = catalog_gate.gate_ledger(catalog, ledger, day, models, share, limit, workers=workers, only=only.get(catalog),
-                                                  checkpoint=lambda: save(work, catalog, ledger))
+                                                  checkpoint=lambda: save(work, catalog, ledger), rigor=rigor)
         except catalog_gate.StageStopped as stopped:
             save(work, catalog, ledger)
             raise catalog_gate.StageStopped(f"gate {catalog}: {stopped}", spent + stopped.spent) from None
@@ -222,6 +223,8 @@ def main():
     parser.add_argument("--gate-model", action="append", help="Judges in order. Default: Kimi K3.1 Pro, then Sonnet 5.5")
     parser.add_argument("--draft-model", default=DRAFT_MODEL)
     parser.add_argument("--gate-workers", type=int, default=1, help="Leads judged at the same time in each catalog")
+    parser.add_argument("--rigor", choices=["local", "paid"], help="Also score the rigor of each lead that passes the gate (leads/rigor.py). "
+                        "local: the server in gpu/STATUS.json, USD 0. paid: OpenRouter, capped. Default: off. The verdict does not change.")
     parser.add_argument("--regate-out", action="store_true", help="Judge again every lead the gate ruled out")
     parser.add_argument("--draft-workers", type=int, default=1, help="Drafts made at the same time")
     parser.add_argument("--apply", action="store_true", help="Copy every draft into catalogs/")
@@ -243,7 +246,9 @@ def main():
             costs["search"], _ = search_stage(args.work, catalogs, day, args.search_usd, args.search_days, args.search_count, args.search_model, args.focus)
         if args.gate_usd:
             costs["gate"] = 0.0
-            costs["gate"], _ = gate_stage(args.work, catalogs, day, args.gate_usd, args.gate_count, args.gate_model or GATE_MODELS, args.gate_workers, args.regate_out)
+            costs["gate"], _ = gate_stage(args.work, catalogs, day, args.gate_usd, args.gate_count, args.gate_model or GATE_MODELS, args.gate_workers, args.regate_out,
+                                         rigor=rigor.scorer(paid=True, model=(args.gate_model or GATE_MODELS)[0]) if args.rigor == "paid"
+                                         else rigor.scorer() if args.rigor == "local" else None)
         if args.draft_usd:
             costs["draft"] = 0.0
             costs["draft"], drafted, failed = draft_stage(args.work, catalogs, day, args.draft_usd, args.draft_lead_usd, args.draft_count, args.draft_model, workers=args.draft_workers)

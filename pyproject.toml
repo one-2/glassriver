@@ -15,7 +15,7 @@ dependencies = [
 glassriver = "glassriver.cli:main"
 
 [dependency-groups]
-dev = ["pytest"]
+dev = ["pytest", "jsonschema>=4,<5"]
 
 [build-system]
 requires = ["hatchling"]

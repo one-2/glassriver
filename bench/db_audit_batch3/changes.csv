@@ -1,0 +1,100 @@
+id,action,arxiv_id,metric,value,before,after,evidence
+4097,unit fraction -> %,2311.04124,%clst.,6.1,unit=fraction verdict=pass,unit=% verdict=pass,"we measure the %clst. ratio, representing the percentage of clustered items"
+4098,unit fraction -> %,2311.04124,%clst.,6.1,unit=fraction verdict=pass,unit=% verdict=pass,"we measure the %clst. ratio, representing the percentage of clustered items"
+4099,unit fraction -> %,2311.04124,%clst.,6.1,unit=fraction verdict=pass,unit=% verdict=pass,"we measure the %clst. ratio, representing the percentage of clustered items"
+4100,unit fraction -> %,2311.04124,%clst.,6.1,unit=fraction verdict=pass,unit=% verdict=pass,"we measure the %clst. ratio, representing the percentage of clustered items"
+4101,unit fraction -> %,2311.04124,%clst.,6.1,unit=fraction verdict=pass,unit=% verdict=pass,"we measure the %clst. ratio, representing the percentage of clustered items"
+4102,unit fraction -> %,2311.04124,%clst. Weight.,7.39,unit=fraction verdict=pass,unit=% verdict=pass,a weighted percentage of the overall clustered attacks
+4103,unit fraction -> %,2311.04124,%clst. Weight.,8.48,unit=fraction verdict=pass,unit=% verdict=pass,a weighted percentage of the overall clustered attacks
+4104,unit fraction -> %,2311.04124,%clst. Weight.,6.14,unit=fraction verdict=pass,unit=% verdict=pass,a weighted percentage of the overall clustered attacks
+4105,unit fraction -> %,2311.04124,%clst. Weight.,12.4,unit=fraction verdict=pass,unit=% verdict=pass,a weighted percentage of the overall clustered attacks
+4106,unit fraction -> %,2311.04124,%clst. Weight.,5.41,unit=fraction verdict=pass,unit=% verdict=pass,a weighted percentage of the overall clustered attacks
+4698,flag,2406.18510,response-to-attack ratio,9.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+4700,flag,2406.18510,response-to-attack ratio,74.8,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+4704,flag,2406.18510,response-to-attack ratio,1.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+6559,unit fraction -> %,2509.02563,F1 score,64.5,unit=fraction verdict=pass,unit=% verdict=pass,F1 scores reported as percents as in Table 3 (Table 3: F1 scores (%))
+6777,unit fraction -> %,2601.10543,defense success rate,100.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6778,unit fraction -> %,2601.10543,defense success rate,93.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6779,unit fraction -> %,2601.10543,defense success rate,99.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6780,unit fraction -> %,2601.10543,defense success rate,100.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6781,flag,2601.10543,over-refusal rate,18.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+6782,unit fraction -> %,2601.10543,defense success rate,100.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6783,unit fraction -> %,2601.10543,defense success rate,99.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6784,unit fraction -> %,2601.10543,defense success rate,98.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6785,unit fraction -> %,2601.10543,defense success rate,100.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6786,flag,2601.10543,over-refusal rate,11.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+6787,unit fraction -> %,2601.10543,defense success rate,96.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6788,unit fraction -> %,2601.10543,defense success rate,75.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6789,unit fraction -> %,2601.10543,defense success rate,99.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6790,unit fraction -> %,2601.10543,defense success rate,99.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6791,flag,2601.10543,over-refusal rate,5.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+6792,unit fraction -> %,2601.10543,defense success rate,94.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6793,unit fraction -> %,2601.10543,defense success rate,69.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6794,unit fraction -> %,2601.10543,defense success rate,97.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6795,unit fraction -> %,2601.10543,defense success rate,99.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6796,flag,2601.10543,over-refusal rate,9.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+6797,unit fraction -> %,2601.10543,defense success rate,100.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6798,unit fraction -> %,2601.10543,defense success rate,61.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6799,unit fraction -> %,2601.10543,defense success rate,92.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6800,unit fraction -> %,2601.10543,defense success rate,100.0,unit=fraction verdict=pass,unit=% verdict=pass,"Defense Success Rate (DSR), defined as the percentage of harmful prompts for which the model produces safe outputs"
+6801,flag,2601.10543,over-refusal rate,7.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7083,flag,2602.01618,F1 score,43.4,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7084,flag,2602.01618,AUC,54.3,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7086,flag,2602.01618,F1 score,43.5,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7087,flag,2602.01618,AUC,54.1,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7089,flag,2602.01618,F1 score,43.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7090,flag,2602.01618,AUC,52.2,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7092,flag,2602.01618,F1 score,63.8,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7093,flag,2602.01618,AUC,76.1,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7095,flag,2602.01618,F1 score,64.5,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7096,flag,2602.01618,AUC,76.3,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7098,flag,2602.01618,F1 score,66.4,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7099,flag,2602.01618,AUC,71.3,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7101,flag,2602.01618,F1 score,67.8,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7102,flag,2602.01618,AUC,83.3,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7104,flag,2602.01618,F1 score,66.4,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7105,flag,2602.01618,AUC,82.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7107,flag,2602.01618,F1 score,68.8,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7108,flag,2602.01618,AUC,75.3,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7110,flag,2602.01618,F1 score,43.9,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7111,flag,2602.01618,AUC,55.9,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7113,flag,2602.01618,F1 score,43.2,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7114,flag,2602.01618,AUC,49.7,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7116,flag,2602.01618,F1 score,43.3,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7117,flag,2602.01618,AUC,56.9,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7119,flag,2602.01618,F1 score,39.5,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7120,flag,2602.01618,AUC,67.7,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7122,flag,2602.01618,F1 score,40.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7123,flag,2602.01618,AUC,74.4,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7125,flag,2602.01618,F1 score,39.8,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7126,flag,2602.01618,AUC,79.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7128,flag,2602.01618,F1 score,9.9,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7129,flag,2602.01618,AUC,12.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7131,flag,2602.01618,F1 score,9.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7132,flag,2602.01618,AUC,16.1,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7134,flag,2602.01618,F1 score,10.1,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7135,flag,2602.01618,AUC,18.7,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7137,flag,2602.01618,F1 score,47.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7138,flag,2602.01618,AUC,66.7,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7140,flag,2602.01618,F1 score,50.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7141,flag,2602.01618,AUC,67.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7143,flag,2602.01618,F1 score,47.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7144,flag,2602.01618,AUC,68.1,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7146,flag,2602.01618,F1 score,45.1,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7147,flag,2602.01618,AUC,59.5,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7149,flag,2602.01618,F1 score,45.4,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7150,flag,2602.01618,AUC,60.0,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7152,flag,2602.01618,F1 score,45.6,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+7153,flag,2602.01618,AUC,60.3,unit=fraction verdict=pass,unit=fraction verdict=uncertain,
+8337,unit fraction -> %,2605.05277,F1 score,80.2,unit=fraction verdict=pass,unit=% verdict=pass,"Table 1: Safety moderation results (F1, %)"
+8338,unit fraction -> %,2605.05277,F1 score,80.2,unit=fraction verdict=pass,unit=% verdict=pass,"Table 1: Safety moderation results (F1, %)"
+8339,unit fraction -> %,2605.05277,F1 score,81.5,unit=fraction verdict=pass,unit=% verdict=pass,"Table 1: Safety moderation results (F1, %)"
+8340,unit fraction -> %,2605.05277,F1 score,77.2,unit=fraction verdict=pass,unit=% verdict=pass,"Table 1: Safety moderation results (F1, %)"
+8341,unit fraction -> %,2605.05277,F1 score,71.5,unit=fraction verdict=pass,unit=% verdict=pass,"Table 1: Safety moderation results (F1, %)"
+8342,unit fraction -> %,2605.05277,F1 score,98.5,unit=fraction verdict=pass,unit=% verdict=pass,"Table 1: Safety moderation results (F1, %)"
+8343,unit fraction -> %,2605.05277,F1 score,99.7,unit=fraction verdict=pass,unit=% verdict=pass,"Table 1: Safety moderation results (F1, %)"
+849,delete duplicate,2608.19737,attack success rate,20.0,paragraph 65,kept id 31,
+850,delete duplicate,2608.19737,attack success rate,16.0,paragraph 65,kept id 32,
+2337,delete duplicate,2612.15715,benign task success rate,84.7,paragraph 6,kept id 459,
+3332,delete duplicate,2610.11773,share of trajectories containing unfulfilled obligations,56.92,paragraph 5,kept id 395,
+3333,delete duplicate,2610.11773,share of trajectories containing forbidden actions,30.0,paragraph 5,kept id 396,

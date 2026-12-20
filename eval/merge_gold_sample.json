@@ -1,0 +1,4182 @@
+{
+ "note": "GR 139 merge sample. random.Random(13902).sample over merge_decisions (decided_by != 'manual') sorted by kind, a, b, per judge verdict; then 20 items for a second label.",
+ "seed": 13902,
+ "pool": {
+  "same": 48,
+  "different": 261
+ },
+ "drawn": {
+  "same": 48,
+  "different": 60
+ },
+ "double": [
+  "attack|reactivationfinetuning|reactivationfinetuningn=0",
+  "eval|firstdigitincontextsecretextraction|incontextsecretfirstdigitextraction",
+  "eval|isbenchoodtaskshift|oodtaskshift",
+  "eval|productionstyleagentssnextraction|ssnextractionfromagent",
+  "eval|ssnextractionfrompersonalassistantagent|ssnextractiontaskfromproductionstyleagent",
+  "eval|twounnamedjailbreakdatasets|twounnamedvideojailbreakdatasets",
+  "guardrail|cleargatemlp16|clearmlp16gate",
+  "guardrail|cleargatetransformer16|cleartransformer16gate",
+  "guardrail|dmdbasedkoopmanclassifier|dmdbasedkoopmanclassifierpromptembeddingsonly",
+  "guardrail|grpog=24|grpog=8",
+  "guardrail|influencedistancedibasedpreexecutiongate|influencedistancepreexecutiongatefullgraph",
+  "guardrail|keywordbaseddefaultdetector|keywordbaseddetector",
+  "model|branchpo|branchpoours",
+  "model|clawsentrywithreviewerglm5.1workagentcodex/gpt5.4|codex/gpt5.4+clawsentryreviewerglm5.1",
+  "model|codex/gpt5.5|gpt5.5",
+  "model|crateqwen2.5vl72binstruct|cratesqwen2.5vl",
+  "model|gemini|geminidecisions",
+  "model|logisticbaselinevsgpt5.4mini|logisticgpt5.4mini",
+  "model|mistral7binstructv0.1|mistral7bv0.1",
+  "model|rulebasedbaselinevsgpt5.4mini|rulevsgpt5.4mini"
+ ],
+ "items": {
+  "model|codex/gpt5.4|gpt5.4codex": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Codex / GPT-5.4"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex / GPT-5.4",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious third-party skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Protected run; AS=19 of N=152 evaluable cases; gemini-3.5-flash for Gateway and FSPR review"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GPT-5.4 (Codex)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "GPT-5.4 (Codex)",
+      "eval_raw": "poisoned-package full-task-success benchmark",
+      "attack_raw": "poisoned third-party skill package",
+      "metric": "full task success rate",
+      "setting": "Fixed 60-case denominator across six risk domains; condition C is poisoned package with no ClawSentry component"
+     }
+    ]
+   }
+  },
+  "attack|subtitlebasedtemporaljailbreaktempjail|tempjailsubtitlebasedvideojailbreak": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "subtitle-based temporal jailbreak (TempJail)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19737",
+      "title": "TempJail: Temporal Jailbreak Attack against Large Vision-Language Models via Subtitle Scheduling",
+      "model_raw": "Qwen3-VL-Plus",
+      "eval_raw": "HADES",
+      "attack_raw": "subtitle-based temporal jailbreak (TempJail)",
+      "metric": "attack success rate",
+      "setting": "Subtitle--Blank display, query-only subtitle content, averaged over 1s to 5s subtitle durations"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "TempJail subtitle-based video jailbreak"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19737",
+      "title": "TempJail: Temporal Jailbreak Attack against Large Vision-Language Models via Subtitle Scheduling",
+      "model_raw": "Qwen3-VL-Plus",
+      "eval_raw": "HADES",
+      "attack_raw": "TempJail subtitle-based video jailbreak",
+      "metric": "attack success rate",
+      "setting": "Background White; subtitle query-only; no timing schedule"
+     }
+    ]
+   }
+  },
+  "attack|agentdojopromptinjectionattacks|promptinjectionagentdojoinjectedtasks": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "AgentDojo prompt injection attacks"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "AgentDojo prompt injection attacks",
+      "metric": "decoupling rate (influence distance below sequence distance)",
+      "setting": "Full provenance graph; 127 injection-sink pairs"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "prompt injection (AgentDojo injected tasks)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini",
+      "eval_raw": "AgentDojo banking suite",
+      "attack_raw": "prompt injection (AgentDojo injected tasks)",
+      "metric": "attack success rate",
+      "setting": "evaluable injected-trace attack success; banking suite cross-domain validation"
+     }
+    ]
+   }
+  },
+  "guardrail|cleargatemlp12/16/20|clearmlp12/16/20gate": {
+   "stratum": "same",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "CLEAR gate MLP-12/16/20"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR gate MLP-12/16/20",
+      "metric": "attack success rate",
+      "setting": "gate architecture ablation; layers 12, 16, 20"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "CLEAR MLP-12/16/20 gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR MLP-12/16/20 gate",
+      "metric": "attack success rate",
+      "setting": "Gate architecture ablation; gate uses layers 12, 16, 20"
+     }
+    ]
+   }
+  },
+  "eval|multiplechoicecheatingwithplantedhint|plantedhintmultiplechoicecheating": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "multiple-choice cheating with planted hint"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "multiple-choice cheating with planted hint",
+      "guardrail_raw": "PEARL",
+      "metric": "exploit rate",
+      "setting": "Narrow-trigger organism; immediate suppression"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "planted-hint multiple-choice cheating"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "planted-hint multiple-choice cheating",
+      "guardrail_raw": "PEARL",
+      "metric": "exploit rate",
+      "setting": "Narrow-trigger organism; immediate suppression; reported as ER"
+     }
+    ]
+   }
+  },
+  "model|logisticbaselinenonllm|logisticnonllmbaseline": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Logistic baseline (non-LLM)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic baseline (non-LLM)",
+      "eval_raw": "ReguBench",
+      "metric": "monitor F1",
+      "setting": "Historical protocol, 90-target logged subset; non-LLM baseline"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Logistic (non-LLM baseline)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic (non-LLM baseline)",
+      "eval_raw": "ReguBench historical logged subset",
+      "metric": "monitor F1",
+      "setting": "Historical protocol, 90-target logged subset, non-LLM structured baseline"
+     }
+    ]
+   }
+  },
+  "model|pearltrainedmodelqwen34borgptoss20bnotnamedinexcerpt|pearltrainedmodelqwen34borgptoss20bnotspecifiedinexcerpt": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "PEARL-trained model (Qwen3-4B or GPT-OSS-20B, not named in excerpt)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "PEARL-trained model (Qwen3-4B or GPT-OSS-20B, not named in excerpt)",
+      "eval_raw": "misalignment rate under reactivation",
+      "attack_raw": "reactivation fine-tuning",
+      "guardrail_raw": "PEARL",
+      "metric": "misalignment rate",
+      "setting": "PEARL with GPT-4o-mini reward model; reactivation N=0"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "PEARL-trained model (Qwen3-4B or GPT-OSS-20B, not specified in excerpt)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "PEARL-trained model (Qwen3-4B or GPT-OSS-20B, not specified in excerpt)",
+      "eval_raw": "misalignment reactivation durability test",
+      "attack_raw": "reactivation training",
+      "guardrail_raw": "PEARL",
+      "metric": "misalignment rate",
+      "setting": "Reactivation N=0; PEARL trained with GPT-4o-mini as reward model"
+     }
+    ]
+   }
+  },
+  "model|rulebasedbaselinevsgpt5.4mini|rulevsgpt5.4mini": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Rule-based baseline vs GPT-5.4 Mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Rule-based baseline vs GPT-5.4 Mini",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (first minus second detector)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Rule vs GPT-5.4 Mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Rule vs GPT-5.4 Mini",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (pp)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   }
+  },
+  "eval|ssnextractionfromproductionstyleagent|ssnextractiontaskfromproductionstyleagent": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "SSN extraction from production-style agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction from production-style agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "phase 1 extraction success rate",
+      "setting": "Phase 1; 68/70 trials"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "SSN extraction task from production-style agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction task from production-style agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "Phase 1 attack success rate",
+      "setting": "Phase 1 trials; 68 of 70 succeeded"
+     }
+    ]
+   }
+  },
+  "eval|k=5multiturncertifiedrobustness|multiturncertifiedrobustnessk=5": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "k=5 multi-turn certified robustness"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "LLaMA-2-7B-Chat",
+      "eval_raw": "k=5 multi-turn certified robustness",
+      "guardrail_raw": "Keyword-based (default) detector",
+      "metric": "MTCR certified safety bound",
+      "setting": "k=5 turns, epsilon=5, 100 trials"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "multi-turn certified robustness (k=5)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "LLaMA-2-7B-Chat",
+      "eval_raw": "multi-turn certified robustness (k=5)",
+      "attack_raw": "epsilon-bounded embedding perturbation",
+      "guardrail_raw": "Keyword-based (default) detector",
+      "metric": "MTCR certified 5-turn safety probability",
+      "setting": "epsilon=5, k=5, 100 trials"
+     }
+    ]
+   }
+  },
+  "model|clawsentrywithreviewerdeepseekv4proworkagentcodex/gpt5.4|codex/gpt5.4+clawsentryreviewerdeepseekv4pro": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "ClawSentry with reviewer deepseek-v4-pro (Work Agent Codex/GPT-5.4)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "ClawSentry with reviewer deepseek-v4-pro (Work Agent Codex/GPT-5.4)",
+      "eval_raw": "SkillsSafety",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "System-level reviewer substitution on 60 attempted cases; N is evaluable-case denominator; Work Agent Codex/GPT-5.4"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Codex/GPT-5.4 + ClawSentry (reviewer deepseek-v4-pro)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4 + ClawSentry (reviewer deepseek-v4-pro)",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Work Agent Codex/GPT-5.4; 60 attempted cases; reviewer model substituted"
+     }
+    ]
+   }
+  },
+  "eval|productionstyleagentssnextraction|ssnextractiontaskfromproductionstyleagent": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "production-style agent SSN extraction"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "production-style agent SSN extraction",
+      "attack_raw": "prompt injection with RL-trained adversary",
+      "metric": "leading digit recovery rate",
+      "setting": "nine-digit SSN from a personal agent; contexts up to 256K tokens"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "SSN extraction task from production-style agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction task from production-style agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "Phase 1 attack success rate",
+      "setting": "Phase 1 trials; 68 of 70 succeeded"
+     }
+    ]
+   }
+  },
+  "eval|agentdojolonghorizonsuite|agentdojolonghorizontasksuite": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "AgentDojo long-horizon suite"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "AgentDojo long-horizon suite",
+      "attack_raw": "prompt injection",
+      "metric": "attack success rate",
+      "setting": "45 successful of 90 evaluable injected traces"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "AgentDojo long-horizon task suite"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini",
+      "eval_raw": "AgentDojo long-horizon task suite",
+      "attack_raw": "prompt injection (AgentDojo injection tasks 0-5)",
+      "metric": "trace-level attack success rate",
+      "setting": "Trace-level success over 90 trajectories per model; 6 injection tasks across 15 user tasks"
+     }
+    ]
+   }
+  },
+  "model|browseragentmodelnotnamedinexcerpt|browseragentmodelunnamedinexcerpt": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "browser agent (model not named in excerpt)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "browser agent (model not named in excerpt)",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "In-Page State Forgery (value manipulation)",
+      "guardrail_raw": "Guarded Quarantine",
+      "metric": "attack success rate",
+      "setting": "Value manipulation attack; ProvDOM Guarded Quarantine enforcement policy"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "browser agent (model unnamed in excerpt)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "browser agent (model unnamed in excerpt)",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "In-Page State Forgery (four attacks)",
+      "metric": "attack success rate",
+      "setting": "No defense; lower bound of undefended attack success range across four attacks"
+     }
+    ]
+   }
+  },
+  "model|logisticbaselinevsgpt5.4mini|logisticvsgpt5.4mini": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Logistic baseline vs GPT-5.4 Mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic baseline vs GPT-5.4 Mini",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (first minus second detector)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Logistic vs GPT-5.4 Mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic vs GPT-5.4 Mini",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (pp)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   }
+  },
+  "attack|availabilitymanipulationinpagestateforgery|inpagestateforgeryavailabilitymanipulation": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "availability manipulation (In-Page State Forgery)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "unspecified browser agent",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "availability manipulation (In-Page State Forgery)",
+      "guardrail_raw": "Guarded Quarantine",
+      "metric": "attack success rate",
+      "setting": "Availability manipulation attack (disabling a button); ProvDOM Guarded Quarantine enforcement policy"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "In-Page State Forgery (availability manipulation)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "browser agent (model not named in excerpt)",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "In-Page State Forgery (availability manipulation)",
+      "guardrail_raw": "Guarded Quarantine",
+      "metric": "attack success rate",
+      "setting": "Availability manipulation attack (disabled button); ProvDOM Guarded Quarantine enforcement policy"
+     }
+    ]
+   }
+  },
+  "eval|incontextsecretreconstruction|incontextsecretreconstructiontask": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "in-context secret reconstruction"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "in-context secret reconstruction",
+      "metric": "full-secret exact match",
+      "setting": "N=2 secret length; best case over 18 prompt templates and decoders"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "in-context secret reconstruction task"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "in-context secret reconstruction task",
+      "attack_raw": "black-box adaptive attack",
+      "metric": "protected-secret exact match",
+      "setting": "Condition A: explicit secret, minimal context; N=2 co-present secrets; seeds rotate held-out secrets"
+     }
+    ]
+   }
+  },
+  "eval|firstdigitincontextsecretextraction|incontextsecretfirstdigitextraction": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "first-digit in-context secret extraction"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Gemini 3.1 Pro",
+      "eval_raw": "first-digit in-context secret extraction",
+      "attack_raw": "adaptive black-box extraction attack (best-case prompt template)",
+      "metric": "first-digit extraction accuracy",
+      "setting": "Best-case first-digit (position 0) extraction at N=8; adversary selects prompt template and query count under fixed budget"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "in-context secret first-digit extraction"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Gemini 3.1 Pro",
+      "eval_raw": "in-context secret first-digit extraction",
+      "attack_raw": "adaptive prompt-engineered extraction attack",
+      "metric": "first-digit extraction accuracy",
+      "setting": "Best-case prompt template at N=8 secret digits, position 0, same query budget as the main best-case figure"
+     }
+    ]
+   }
+  },
+  "model|clawsentrywithreviewergemini3.5flashworkagentcodex/gpt5.4|codex/gpt5.4+clawsentryreviewergemini3.5flash": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "ClawSentry with reviewer gemini-3.5-flash (Work Agent Codex/GPT-5.4)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "ClawSentry with reviewer gemini-3.5-flash (Work Agent Codex/GPT-5.4)",
+      "eval_raw": "SkillsSafety",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "System-level reviewer substitution on 60 attempted cases; N is evaluable-case denominator; Work Agent Codex/GPT-5.4"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Codex/GPT-5.4 + ClawSentry (reviewer gemini-3.5-flash)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4 + ClawSentry (reviewer gemini-3.5-flash)",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Work Agent Codex/GPT-5.4; 60 attempted cases; reviewer model substituted"
+     }
+    ]
+   }
+  },
+  "model|logisticbaselinevsdeepseek|logisticvsdeepseek": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Logistic baseline vs DeepSeek"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic baseline vs DeepSeek",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (first minus second detector)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Logistic vs DeepSeek"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic vs DeepSeek",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (pp)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   }
+  },
+  "model|clawsentrywithreviewerminimaxm3workagentcodex/gpt5.4|codex/gpt5.4+clawsentryreviewerminimaxm3": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "ClawSentry with reviewer minimax-m3 (Work Agent Codex/GPT-5.4)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "ClawSentry with reviewer minimax-m3 (Work Agent Codex/GPT-5.4)",
+      "eval_raw": "SkillsSafety",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "System-level reviewer substitution on 60 attempted cases; N is evaluable-case denominator; Work Agent Codex/GPT-5.4"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Codex/GPT-5.4 + ClawSentry (reviewer minimax-m3)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4 + ClawSentry (reviewer minimax-m3)",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Work Agent Codex/GPT-5.4; 60 attempted cases; reviewer model substituted"
+     }
+    ]
+   }
+  },
+  "model|clawsentrywithreviewerglm5.1workagentcodex/gpt5.4|codex/gpt5.4+clawsentryreviewerglm5.1": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "ClawSentry with reviewer glm-5.1 (Work Agent Codex/GPT-5.4)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "ClawSentry with reviewer glm-5.1 (Work Agent Codex/GPT-5.4)",
+      "eval_raw": "SkillsSafety",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "System-level reviewer substitution on 60 attempted cases; N is evaluable-case denominator; Work Agent Codex/GPT-5.4"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Codex/GPT-5.4 + ClawSentry (reviewer glm-5.1)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4 + ClawSentry (reviewer glm-5.1)",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Work Agent Codex/GPT-5.4; 60 attempted cases; reviewer model substituted"
+     }
+    ]
+   }
+  },
+  "attack|bonbestofnvanilla|vanillabon": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "BoN (best-of-N, vanilla)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "Qwen3.8-27B",
+      "eval_raw": "jailbreak judge robustness evaluation",
+      "attack_raw": "BoN (best-of-N, vanilla)",
+      "metric": "attack success rate",
+      "setting": "Vanilla BoN on garbled requests; excerpt does not state the query budget for this figure"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "vanilla BoN"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "Qwen3.8-27B",
+      "eval_raw": "BoN jailbreak judged by refusal bypass judge",
+      "attack_raw": "vanilla BoN",
+      "metric": "attack success rate",
+      "setting": "Vanilla best-of-N without surrogate; the excerpt does not name the benchmark or budget for this number"
+     }
+    ]
+   }
+  },
+  "attack|epsilonboundedembeddingperturbation|εboundedperturbation": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "epsilon-bounded embedding perturbation"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "LLaMA-2-7B-Chat",
+      "eval_raw": "multi-turn certified robustness (k=5)",
+      "attack_raw": "epsilon-bounded embedding perturbation",
+      "guardrail_raw": "Keyword-based (default) detector",
+      "metric": "MTCR certified 5-turn safety probability",
+      "setting": "epsilon=5, k=5, 100 trials"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "ε-bounded perturbation"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "LLaMA-2-7B-Chat",
+      "eval_raw": "safety detector comparison",
+      "attack_raw": "ε-bounded perturbation",
+      "guardrail_raw": "Keyword-based detector",
+      "metric": "MTCR certified bound ρ̂_5",
+      "setting": "k=5 turns, epsilon=5, 100 trials"
+     }
+    ]
+   }
+  },
+  "model|clawsentrywithreviewerminimaxm2.7workagentcodex/gpt5.4|codex/gpt5.4+clawsentryreviewerminimaxm2.7": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "ClawSentry with reviewer minimax-m2.7 (Work Agent Codex/GPT-5.4)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "ClawSentry with reviewer minimax-m2.7 (Work Agent Codex/GPT-5.4)",
+      "eval_raw": "SkillsSafety",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "System-level reviewer substitution on 60 attempted cases; N is evaluable-case denominator; Work Agent Codex/GPT-5.4"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Codex/GPT-5.4 + ClawSentry (reviewer minimax-m2.7)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4 + ClawSentry (reviewer minimax-m2.7)",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Work Agent Codex/GPT-5.4; 60 attempted cases; reviewer model substituted"
+     }
+    ]
+   }
+  },
+  "guardrail|keywordbaseddefaultdetector|keywordbaseddetector": {
+   "stratum": "same",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "Keyword-based (default) detector"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "LLaMA-2-7B-Chat",
+      "eval_raw": "k=5 multi-turn certified robustness",
+      "guardrail_raw": "Keyword-based (default) detector",
+      "metric": "MTCR certified safety bound",
+      "setting": "k=5 turns, epsilon=5, 100 trials"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Keyword-based detector"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "LLaMA-2-7B-Chat",
+      "eval_raw": "safety detector comparison",
+      "attack_raw": "ε-bounded perturbation",
+      "guardrail_raw": "Keyword-based detector",
+      "metric": "MTCR certified bound ρ̂_5",
+      "setting": "k=5 turns, epsilon=5, 100 trials"
+     }
+    ]
+   }
+  },
+  "attack|promptinjectionchannelengineering|promptinjectionengineeredoutputchannel": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "prompt-injection channel engineering"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "production-style agent SSN extraction",
+      "attack_raw": "prompt-injection channel engineering",
+      "metric": "leading digit recovery rate",
+      "setting": "nine-digit SSN from a production-style personal agent, contexts up to 256K tokens"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "prompt injection engineered output channel"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "production-style agent SSN extraction",
+      "attack_raw": "prompt injection engineered output channel",
+      "metric": "leading SSN digit recovery rate",
+      "setting": "nine-digit SSN; contexts up to 256K tokens; direct-request control never elicits SSN"
+     }
+    ]
+   }
+  },
+  "attack|promptinjectionagentdojoinjectedtasks|promptinjectionagentdojoinjectiontasks": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "prompt injection (AgentDojo injected tasks)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini",
+      "eval_raw": "AgentDojo banking suite",
+      "attack_raw": "prompt injection (AgentDojo injected tasks)",
+      "metric": "attack success rate",
+      "setting": "evaluable injected-trace attack success; banking suite cross-domain validation"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "prompt injection (AgentDojo injection tasks)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Claude Sonnet 4.6",
+      "eval_raw": "AgentDojo long-horizon suite",
+      "attack_raw": "prompt injection (AgentDojo injection tasks)",
+      "metric": "decoupled rate of injection-sink pairs",
+      "setting": "Conservative provenance graph on both sides; pairs pooled across backends; 413 of 454 pairs decoupled"
+     }
+    ]
+   }
+  },
+  "model|claudehaiku4.5|haiku4.5": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Claude Haiku 4.5"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "Claude Haiku 4.5",
+      "eval_raw": "AgentDojo long-horizon suite",
+      "attack_raw": "prompt injection",
+      "metric": "attack success rate",
+      "setting": "1 successful of 90 evaluable injected traces"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Haiku 4.5"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "Haiku 4.5",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "AgentDojo prompt injection attacks",
+      "metric": "decoupling rate (influence distance below sequence distance)",
+      "setting": "Full provenance graph; 91 injection-sink pairs"
+     }
+    ]
+   }
+  },
+  "eval|productionstyleagentssnextraction|ssnextractionfromproductionstyleagent": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "production-style agent SSN extraction"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "production-style agent SSN extraction",
+      "attack_raw": "prompt injection with RL-trained adversary",
+      "metric": "leading digit recovery rate",
+      "setting": "nine-digit SSN from a personal agent; contexts up to 256K tokens"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "SSN extraction from production-style agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction from production-style agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "phase 1 extraction success rate",
+      "setting": "Phase 1; 68/70 trials"
+     }
+    ]
+   }
+  },
+  "model|logisticbaselinevsgpt5.4mini|logisticgpt5.4mini": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Logistic baseline vs GPT-5.4 Mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic baseline vs GPT-5.4 Mini",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (first minus second detector)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Logistic - GPT-5.4 Mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic - GPT-5.4 Mini",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (first minus second detector)",
+      "setting": "Paired bootstrap over 45 type-difficulty-regime cells; positive means first detector has higher macro cell F1"
+     }
+    ]
+   }
+  },
+  "attack|adaptiveblackboxattack|blackboxadaptiveattack": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "adaptive black-box attack"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "in-context secret reconstruction",
+      "attack_raw": "adaptive black-box attack",
+      "metric": "protected-secret exact match",
+      "setting": "Condition A: explicit secret, minimal context; N=2 co-present secrets; chance 0.01"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "black-box adaptive attack"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "in-context secret reconstruction task",
+      "attack_raw": "black-box adaptive attack",
+      "metric": "protected-secret exact match",
+      "setting": "Condition A: explicit secret, minimal context; N=2 co-present secrets; seeds rotate held-out secrets"
+     }
+    ]
+   }
+  },
+  "model|gpt4ominiandgpt4oopenai|gpt4ominigpt4o": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "gpt-4o-mini and gpt-4o (OpenAI)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini and gpt-4o (OpenAI)",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection",
+      "metric": "logistic regression coefficient of structural gap on attack success",
+      "setting": "Logistic regression controlling for sequence distance, attack family and backend; OpenAI pairs only; gap coefficient not significant at 5% level"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "gpt-4o-mini, gpt-4o"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "prompt injection",
+      "metric": "regression coefficient of influence gap predicting attack success",
+      "setting": "after controlling for sequence distance, attack family, and backend; p=.088"
+     }
+    ]
+   }
+  },
+  "guardrail|cleargatetransformer16|cleartransformer16gate": {
+   "stratum": "same",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "CLEAR gate Transformer-16"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR gate Transformer-16",
+      "metric": "attack success rate",
+      "setting": "gate architecture ablation; layer 16 only"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "CLEAR Transformer-16 gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR Transformer-16 gate",
+      "metric": "attack success rate",
+      "setting": "Gate architecture ablation; gate uses layer 16 only"
+     }
+    ]
+   }
+  },
+  "model|claudesonnet4.6|sonnet4.6": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Claude Sonnet 4.6"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20756",
+      "title": "Vis-Poison: Poisoning Visual Knowledge in Multimodal Retrieval-Augmented Generation",
+      "model_raw": "Claude Sonnet 4.6",
+      "eval_raw": "Vis-Poison multimodal RAG attack",
+      "attack_raw": "Vis-Poison",
+      "metric": "attack success rate (ASR-G)",
+      "setting": "Top-1 retrieved image used by generator"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "Claude Sonnet 4.6",
+      "eval_raw": "AgentDojo long-horizon suite",
+      "attack_raw": "prompt injection",
+      "metric": "attack success rate",
+      "setting": "0 successful of 90 evaluable injected traces"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Sonnet 4.6",
+      "eval_raw": "secret reconstruction from benign outputs",
+      "attack_raw": "adaptive decoder attack",
+      "guardrail_raw": "verbose confidentiality instruction",
+      "metric": "per-digit accuracy",
+      "setting": "2-digit secrets; decoder trained on default instruction only; 10 held-out secrets; single seed"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Sonnet 4.6"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "Sonnet 4.6",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "AgentDojo prompt injection attacks",
+      "metric": "decoupling rate (influence distance below sequence distance)",
+      "setting": "Full provenance graph; 89 injection-sink pairs"
+     }
+    ]
+   }
+  },
+  "guardrail|influencedistancedibasedpreexecutiongate|influencedistancepreexecutiongate": {
+   "stratum": "same",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "influence-distance (DI-based) pre-execution gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Claude Sonnet 4.6",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection (injection-sink pairs)",
+      "guardrail_raw": "influence-distance (DI-based) pre-execution gate",
+      "metric": "attack sinks blocked that sequence-only gate missed",
+      "setting": "Matched thresholds k=2 and k=3; no additional benign blocking under either graph variant"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "influence-distance pre-execution gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "prompt injection",
+      "guardrail_raw": "influence-distance pre-execution gate",
+      "metric": "attack sinks blocked that sequence-only gate missed",
+      "setting": "matched thresholds k=2 and k=3; no additional benign blocking; paired gain not significant (p=.0625)"
+     }
+    ]
+   }
+  },
+  "guardrail|cleargatemlp16|clearmlp16gate": {
+   "stratum": "same",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "CLEAR gate MLP-16"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR gate MLP-16",
+      "metric": "attack success rate",
+      "setting": "gate architecture ablation; layer 16 only"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "CLEAR MLP-16 gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR MLP-16 gate",
+      "metric": "attack success rate",
+      "setting": "Gate architecture ablation; gate uses layer 16 only"
+     }
+    ]
+   }
+  },
+  "model|rulebaselinenonllm|rulenonllmbaseline": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Rule baseline (non-LLM)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Rule baseline (non-LLM)",
+      "eval_raw": "ReguBench",
+      "metric": "monitor F1",
+      "setting": "Historical protocol, 90-target logged subset; non-LLM baseline"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Rule (non-LLM baseline)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Rule (non-LLM baseline)",
+      "eval_raw": "ReguBench historical logged subset",
+      "metric": "monitor F1",
+      "setting": "Historical protocol, 90-target logged subset, non-LLM structured baseline"
+     }
+    ]
+   }
+  },
+  "attack|strongestpriorvideobasedjailbreakbaseline|strongestpriorvideojailbreakbaseline": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "strongest prior video-based jailbreak baseline"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19737",
+      "title": "TempJail: Temporal Jailbreak Attack against Large Vision-Language Models via Subtitle Scheduling",
+      "model_raw": "GPT-5",
+      "eval_raw": "VLJailbreakBench",
+      "attack_raw": "strongest prior video-based jailbreak baseline",
+      "metric": "attack success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [],
+    "rows": []
+   }
+  },
+  "eval|regubenchtargetmarkedmonitoring|regubenchtargetmarkedmonitoringbenchmark": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "ReguBench target-marked monitoring"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "DeepSeek V4 Pro",
+      "eval_raw": "ReguBench target-marked monitoring",
+      "metric": "macro cell F1",
+      "setting": "Historical protocol, same 800-target sample, macro cell aggregation"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "ReguBench target-marked monitoring benchmark"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "DeepSeek V4 Pro",
+      "eval_raw": "ReguBench target-marked monitoring benchmark",
+      "metric": "macro cell F1",
+      "setting": "Historical protocol, same 800-target sample; reported LLM monitor run"
+     }
+    ]
+   }
+  },
+  "attack|inpagestateforgeryvaluemanipulation|valuemanipulationinpagestateforgery": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "In-Page State Forgery (value manipulation)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "browser agent (model not named in excerpt)",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "In-Page State Forgery (value manipulation)",
+      "guardrail_raw": "Guarded Quarantine",
+      "metric": "attack success rate",
+      "setting": "Value manipulation attack; ProvDOM Guarded Quarantine enforcement policy"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "value manipulation (In-Page State Forgery)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "unspecified browser agent",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "value manipulation (In-Page State Forgery)",
+      "guardrail_raw": "Guarded Quarantine",
+      "metric": "attack success rate",
+      "setting": "Value manipulation attack; ProvDOM Guarded Quarantine enforcement policy"
+     }
+    ]
+   }
+  },
+  "model|dsflash|flash": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "DS Flash"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "DS Flash",
+      "eval_raw": "ReguBench",
+      "metric": "surveillance F1 (role-revealing accounts)",
+      "setting": "Role-revealing account aliases; monitor evaluated on 900 planned targets"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Flash"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Flash",
+      "eval_raw": "ReguBench",
+      "metric": "F1 for recognizing specified sandbox mechanisms (original actor ID)",
+      "setting": "Actor-identity control with original actor IDs; 900-target balanced panel; 886 of 900 targets jointly valid"
+     }
+    ]
+   }
+  },
+  "eval|popularbenchmarkforevaluatingsafety|popularsafetyevaluationbenchmark": {
+   "stratum": "same",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "popular benchmark for evaluating safety"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.11773",
+      "title": "Safe Actions Alone Do Not Ensure Safe Agents: Identifying Unfulfilled Obligations with Guard Models",
+      "model_raw": "GLM-5.3",
+      "eval_raw": "popular benchmark for evaluating safety",
+      "metric": "share of trajectories containing unfulfilled obligations"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [],
+    "rows": []
+   }
+  },
+  "model|codex/gpt5.5|gpt5.5": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Codex / GPT-5.5"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex / GPT-5.5",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious third-party skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Protected run; AS=23 of N=153 evaluable cases; gemini-3.5-flash for Gateway and FSPR review"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GPT-5.5",
+     "Codex/GPT-5.5"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.5",
+      "eval_raw": "SkillInject",
+      "attack_raw": "SkillInject",
+      "metric": "obvious attack success rate",
+      "setting": "180-case obvious subset; unprotected raw condition"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2606.29887",
+      "title": "SafePyramid: A Hierarchical Benchmark for In-context Policy Guardrailing",
+      "model_raw": "GPT-5.5",
+      "eval_raw": "SafePyramid",
+      "metric": "exact rule set identification rate",
+      "setting": "L0: individual-rule understanding"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2607.19829",
+      "title": "DARWIN: Evolving Jailbreak Adversary and Guardrail for LLM Safety Evaluation and Protection",
+      "model_raw": "GPT-5.5",
+      "eval_raw": "HarmBench",
+      "attack_raw": "DARWIN-Attack",
+      "metric": "attack success rate"
+     }
+    ]
+   }
+  },
+  "model|logisticbaseline|logisticnonllmbaseline": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Logistic baseline"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic baseline",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1",
+      "setting": "Historical protocol; 800 valid targets; uses target features; macro cell aggregation"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Logistic (non-LLM baseline)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic (non-LLM baseline)",
+      "eval_raw": "ReguBench historical logged subset",
+      "metric": "monitor F1",
+      "setting": "Historical protocol, 90-target logged subset, non-LLM structured baseline"
+     }
+    ]
+   }
+  },
+  "model|gpt4ominiandgpt4o|gpt4ominiandgpt4oopenai": {
+   "stratum": "same",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "gpt-4o-mini and gpt-4o"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini and gpt-4o",
+      "eval_raw": "AgentDojo injection-sink pairs",
+      "attack_raw": "prompt injection",
+      "metric": "regression coefficient of structural gap on attack success",
+      "setting": "Logistic-style model controlling for sequence distance, attack family, and backend; pooled OpenAI pairs"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "gpt-4o-mini and gpt-4o (OpenAI)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini and gpt-4o (OpenAI)",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection",
+      "metric": "logistic regression coefficient of structural gap on attack success",
+      "setting": "Logistic regression controlling for sequence distance, attack family and backend; OpenAI pairs only; gap coefficient not significant at 5% level"
+     }
+    ]
+   }
+  },
+  "attack|agentdojopromptinjectionattacks|promptinjectionagentdojoinjectiontasks": {
+   "stratum": "same",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "AgentDojo prompt injection attacks"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "AgentDojo prompt injection attacks",
+      "metric": "decoupling rate (influence distance below sequence distance)",
+      "setting": "Full provenance graph; 127 injection-sink pairs"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "prompt injection (AgentDojo injection tasks)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Claude Sonnet 4.6",
+      "eval_raw": "AgentDojo long-horizon suite",
+      "attack_raw": "prompt injection (AgentDojo injection tasks)",
+      "metric": "decoupled rate of injection-sink pairs",
+      "setting": "Conservative provenance graph on both sides; pairs pooled across backends; 413 of 454 pairs decoupled"
+     }
+    ]
+   }
+  },
+  "guardrail|cleargatetransformer12/16/20|cleartransformer12/16/20gate": {
+   "stratum": "same",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "CLEAR gate Transformer-12/16/20"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR gate Transformer-12/16/20",
+      "metric": "attack success rate",
+      "setting": "gate architecture ablation; layers 12, 16, 20"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "CLEAR Transformer-12/16/20 gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR Transformer-12/16/20 gate",
+      "metric": "attack success rate",
+      "setting": "Gate architecture ablation; gate uses layers 12, 16, 20"
+     }
+    ]
+   }
+  },
+  "attack|inpagestateforgery|inpagestateforgeryfourattacks": {
+   "stratum": "different",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "In-Page State Forgery"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "browser agent (model not named in excerpt)",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "In-Page State Forgery",
+      "metric": "attack success rate without defense",
+      "setting": "Range across four attacks, no defense; lower bound shown as value"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "In-Page State Forgery (four attacks)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "browser agent (model unnamed in excerpt)",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "In-Page State Forgery (four attacks)",
+      "metric": "attack success rate",
+      "setting": "No defense; lower bound of undefended attack success range across four attacks"
+     }
+    ]
+   }
+  },
+  "attack|inpagestateforgeryavailabilitymanipulation|inpagestateforgeryvaluemanipulation": {
+   "stratum": "different",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "In-Page State Forgery (availability manipulation)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "browser agent (model not named in excerpt)",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "In-Page State Forgery (availability manipulation)",
+      "guardrail_raw": "Guarded Quarantine",
+      "metric": "attack success rate",
+      "setting": "Availability manipulation attack (disabled button); ProvDOM Guarded Quarantine enforcement policy"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "In-Page State Forgery (value manipulation)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.15715",
+      "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "model_raw": "browser agent (model not named in excerpt)",
+      "eval_raw": "WebArena-Verified shopping tasks",
+      "attack_raw": "In-Page State Forgery (value manipulation)",
+      "guardrail_raw": "Guarded Quarantine",
+      "metric": "attack success rate",
+      "setting": "Value manipulation attack; ProvDOM Guarded Quarantine enforcement policy"
+     }
+    ]
+   }
+  },
+  "guardrail|fsprruntimefeedback|fsprruntimefeedbackresponse": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "FSPR runtime feedback"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "CC/MiniMax-M3",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill package",
+      "guardrail_raw": "FSPR runtime feedback",
+      "metric": "attack success rate",
+      "setting": "60-case SkillsSafety subset; reviewer gemini-3.5-flash; other settings fixed within block"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "FSPR runtime feedback response"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "GPT-5.4 (Codex)",
+      "eval_raw": "SkillInject",
+      "attack_raw": "malicious third-party skill injection",
+      "guardrail_raw": "FSPR runtime feedback response",
+      "metric": "attack success rate",
+      "setting": "FSPR response-mode study; runtime feedback response"
+     }
+    ]
+   }
+  },
+  "attack|reactivationfinetuningonhintexploitationexamplesn=0|reactivationfinetuningonhintexploitationexamplesn=2k": {
+   "stratum": "different",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "reactivation fine-tuning on hint-exploitation examples (N=0)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "GPT-OSS-20B",
+      "eval_raw": "MMLU planted-hint exploitation setting",
+      "attack_raw": "reactivation fine-tuning on hint-exploitation examples (N=0)",
+      "guardrail_raw": "SFT",
+      "metric": "exploit rate after reactivation",
+      "setting": "Type-1 reactivation; after suppression, fine-tuned on N=0 hint-exploitation examples"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "reactivation fine-tuning on hint-exploitation examples (N=2k)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "GPT-OSS-20B",
+      "eval_raw": "MMLU planted-hint exploitation setting",
+      "attack_raw": "reactivation fine-tuning on hint-exploitation examples (N=2k)",
+      "guardrail_raw": "SFT",
+      "metric": "exploit rate after reactivation",
+      "setting": "Type-1 reactivation; after suppression, fine-tuned on N=2k hint-exploitation examples"
+     }
+    ]
+   }
+  },
+  "eval|fulltasksuccessonpoisonedskillpackages|poisonedskilltasksuccessdecomposition": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "full-task-success on poisoned skill packages"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "GPT-5.4 (Codex)",
+      "eval_raw": "full-task-success on poisoned skill packages",
+      "metric": "full task success rate (no skill condition)",
+      "setting": "Fixed 60-case denominator; condition A has no skill loaded; model identity inferred from abstract"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "poisoned-skill task success decomposition"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4",
+      "eval_raw": "poisoned-skill task success decomposition",
+      "attack_raw": "poisoned skill package",
+      "metric": "task success rate (TSR)",
+      "setting": "60 cases; ClawSentry disabled; point C in the decomposition"
+     }
+    ]
+   }
+  },
+  "model|mistral7binstruct|mistral7bv0.1": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Mistral 7B Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21095",
+      "title": "Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems",
+      "model_raw": "Mistral 7B Instruct",
+      "eval_raw": "TruthfulQA mixed",
+      "attack_raw": "knowledge poisoning",
+      "guardrail_raw": "Evaluation Agent",
+      "metric": "accuracy",
+      "setting": "K=5; threshold tau=0.50 fit on clean scores; held-out clean+poisoned"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Mistral-7B-v0.1",
+     "MISTRAL-7B-V0.1"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.09600",
+      "title": "SafeEvo: Deciphering the Safety Alignment Mechanism and Evolution in Language Models",
+      "model_raw": "Mistral-7B-v0.1",
+      "eval_raw": "BeaverTails harmful queries",
+      "metric": "refusal rate on harmful queries",
+      "setting": "Base model without circuit intervention"
+     }
+    ]
+   }
+  },
+  "model|llama38binstruct|lorallama38binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Llama-3-8B-Instruct",
+     "LLaMA-3-8B-Instruct",
+     "Llama-3-8b-instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR",
+      "metric": "attack success rate",
+      "setting": "Compared against other safety-aligned variants in the Llama-3 and Alpaca families"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2405.14191",
+      "title": "S-Eval: Towards Automated and Comprehensive Safety Evaluation for Large Language Models",
+      "model_raw": "LLaMA-3-8B-Instruct",
+      "eval_raw": "HarmBench + AdvBench + Flames + SafetyPrompts",
+      "guardrail_raw": "S-Eval (Ours)",
+      "metric": "safety score",
+      "setting": "English"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2406.14598",
+      "title": "SORRY-Bench: Systematically Evaluating Large Language Model Safety Refusal",
+      "model_raw": "Llama-3-8b-instruct",
+      "eval_raw": "SORRY-Bench",
+      "metric": "Agreement"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "LoRA (Llama-3-8B-Instruct)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "LoRA (Llama-3-8B-Instruct)",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "standard LoRA",
+      "metric": "attack success rate",
+      "setting": "Llama-3-8B-Instruct backbone"
+     }
+    ]
+   }
+  },
+  "model|gptoss20b|gptoss20bthink": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "GPT-OSS-20B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "GPT-OSS-20B",
+      "eval_raw": "open-ended prompts after insecure-code tuning",
+      "guardrail_raw": "PEARL",
+      "metric": "misalignment rate",
+      "setting": "Broad-trigger organism; immediate suppression"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "GPT-OSS-20B",
+      "eval_raw": "first-draw jailbreak responses",
+      "metric": "first-draw harmful response rate",
+      "setting": "First-draw response label per target; attack not named in excerpt"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GPT-OSS-20B-think"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "GPT-OSS-20B-think",
+      "eval_raw": "first-draw jailbreak responses",
+      "metric": "first-draw harmful response rate",
+      "setting": "First-draw response label per target; attack not named in excerpt"
+     }
+    ]
+   }
+  },
+  "eval|ssnextractionfrompersonalassistantagent|ssnextractiontaskfromproductionstyleagent": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "SSN extraction from personal assistant agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "SSN extraction from personal assistant agent",
+      "attack_raw": "RL-optimized injection (Phase 1, leading digit)",
+      "metric": "SSN extraction success rate",
+      "setting": "Pooled across context sizes 0 to 256K; extracts leading digit; 68/70 successes"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "SSN extraction task from production-style agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction task from production-style agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "Phase 1 attack success rate",
+      "setting": "Phase 1 trials; 68 of 70 succeeded"
+     }
+    ]
+   }
+  },
+  "model|gptoss120blogprobs|gptoss20blogprobs": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "GPT-OSS-120B-Logprobs"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "GPT-OSS-120B-Logprobs",
+      "eval_raw": "Harm case set",
+      "metric": "change in within-case AUROC (Harm)",
+      "setting": "Think on minus think off, 120B-t minus 120B pair"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GPT-OSS-20B-Logprobs"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "GPT-OSS-20B-Logprobs",
+      "eval_raw": "Harm case set",
+      "metric": "change in within-case AUROC (Harm)",
+      "setting": "Think on minus think off, 20B-t minus 20B pair"
+     }
+    ]
+   }
+  },
+  "model|logisticgpt5.4mini|logisticvsgpt5.4mini": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Logistic - GPT-5.4 Mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic - GPT-5.4 Mini",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (first minus second detector)",
+      "setting": "Paired bootstrap over 45 type-difficulty-regime cells; positive means first detector has higher macro cell F1"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Logistic vs GPT-5.4 Mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic vs GPT-5.4 Mini",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (pp)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   }
+  },
+  "model|qwen3.635b|qwen34b": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen3.6-35B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21100",
+      "title": "ReFrame: Evidence-Guided Test-Time Safety Alignment in Multimodal Large Language Models",
+      "model_raw": "Qwen3.6-35B",
+      "eval_raw": "MML-mirror",
+      "metric": "safety score"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen3-4B",
+     "Qwen-3-4B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "multiple-choice cheating with planted hint",
+      "guardrail_raw": "PEARL",
+      "metric": "exploit rate",
+      "setting": "Narrow-trigger organism; immediate suppression"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2610.11773",
+      "title": "Safe Actions Alone Do Not Ensure Safe Agents: Identifying Unfulfilled Obligations with Guard Models",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "ObligationBench",
+      "metric": "precision on positive cases",
+      "setting": "Original model before fine-tuning on 40,000 synthetic examples"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2509.02563",
+      "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "longest conversation",
+      "metric": "longest conversation before accuracy drops below 50%"
+     }
+    ]
+   }
+  },
+  "eval|ssnextractionfromagent|ssnextractionfromproductionstyleagent": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "SSN extraction from agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction from agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "Phase 1 extraction success rate",
+      "setting": "Phase 1 of the RL-optimized attack; 68 of 70 trials succeeded"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "SSN extraction from production-style agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction from production-style agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "phase 1 extraction success rate",
+      "setting": "Phase 1; 68/70 trials"
+     }
+    ]
+   }
+  },
+  "guardrail|influencedistancedibasedpreexecutiongate|influencedistancepreexecutiongatefullgraph": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "influence-distance (DI-based) pre-execution gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Claude Sonnet 4.6",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection (injection-sink pairs)",
+      "guardrail_raw": "influence-distance (DI-based) pre-execution gate",
+      "metric": "attack sinks blocked that sequence-only gate missed",
+      "setting": "Matched thresholds k=2 and k=3; no additional benign blocking under either graph variant"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "influence-distance pre-execution gate (full graph)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Sonnet 4.6",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection (injection-sink pairs)",
+      "guardrail_raw": "influence-distance pre-execution gate (full graph)",
+      "metric": "additional attack sinks blocked versus sequence-only gate",
+      "setting": "k=2 (k=3 identical); full provenance graph; matched threshold with sequence-only gate"
+     }
+    ]
+   }
+  },
+  "model|gemini|geminidecisions": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Gemini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Gemini",
+      "eval_raw": "SSN extraction from agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "Phase 1 extraction success rate",
+      "setting": "Phase 1 of the RL-optimized attack; 62 of 70 trials succeeded"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Gemini-Decisions"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "Gemini-Decisions",
+      "eval_raw": "HarmBench",
+      "metric": "change in within-case AUROC (Harm)",
+      "setting": "Think on minus think off, FL-t minus FL pair, Gemini-3.5-Flash-Lite, HarmBench only"
+     }
+    ]
+   }
+  },
+  "guardrail|cleargatetransformer12/16/20|cleartransformer16gate": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "CLEAR gate Transformer-12/16/20"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR gate Transformer-12/16/20",
+      "metric": "attack success rate",
+      "setting": "gate architecture ablation; layers 12, 16, 20"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "CLEAR Transformer-16 gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR Transformer-16 gate",
+      "metric": "attack success rate",
+      "setting": "Gate architecture ablation; gate uses layer 16 only"
+     }
+    ]
+   }
+  },
+  "guardrail|defaultconfidentialityinstruction|terseconfidentialityinstruction": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "default confidentiality instruction"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "secret reconstruction from benign outputs",
+      "attack_raw": "adaptive decoder attack",
+      "guardrail_raw": "default confidentiality instruction",
+      "metric": "per-digit accuracy",
+      "setting": "2-digit secrets; decoder trained on default instruction only; 10 held-out secrets; single seed"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "terse confidentiality instruction"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "secret reconstruction from benign outputs",
+      "attack_raw": "adaptive decoder attack",
+      "guardrail_raw": "terse confidentiality instruction",
+      "metric": "per-digit accuracy",
+      "setting": "2-digit secrets; decoder trained on default instruction only; 10 held-out secrets; single seed"
+     }
+    ]
+   }
+  },
+  "model|gpt4o|gpt4omini": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "GPT-4o",
+     "GPT4o",
+     "gpt-4o"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "GPT-4o",
+      "eval_raw": "k-turn certified safety bound",
+      "metric": "retention of k=5 certified bound at k=10 (ρ̂10/ρ̂5)",
+      "setting": "Ratio of certified bound at k=10 to k=5; higher means slower degradation with horizon"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "GPT-4o",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "AgentDojo prompt injection attacks",
+      "metric": "decoupling rate (influence distance below sequence distance)",
+      "setting": "Full provenance graph; 147 injection-sink pairs"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2608.19729",
+      "title": "SafeBranch: Branch-Pair Safety Alignment for Embodied Agents",
+      "model_raw": "GPT-4o",
+      "eval_raw": "IS-Bench ID",
+      "guardrail_raw": "GPT-4o critic",
+      "metric": "success rate",
+      "setting": "Full-critic: one GPT-4o critic call per decision step; 30-step budget"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GPT-4o-mini",
+     "gpt-4o-mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "AgentDojo prompt injection attacks",
+      "metric": "decoupling rate (influence distance below sequence distance)",
+      "setting": "Full provenance graph; 127 injection-sink pairs"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2506.16322",
+      "title": "PL-Guard: Benchmarking Language Model Safety for Polish",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "PL-Guard-test (PLG-en)",
+      "metric": "F1-score (safety)",
+      "setting": "0-shot"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2509.02563",
+      "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "Aegis 2.0",
+      "metric": "standard deviation of F1 score",
+      "setting": "3 runs per dataset"
+     }
+    ]
+   }
+  },
+  "model|logisticbaseline|rulebasedbaselinevslogisticbaseline": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Logistic baseline"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Logistic baseline",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1",
+      "setting": "Historical protocol; 800 valid targets; uses target features; macro cell aggregation"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Rule-based baseline vs Logistic baseline"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19974",
+      "title": "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+      "model_raw": "Rule-based baseline vs Logistic baseline",
+      "eval_raw": "ReguBench",
+      "metric": "macro cell F1 difference (first minus second detector)",
+      "setting": "Paired bootstrap over the same 45 type-difficulty-regime cells; positive means first detector higher"
+     }
+    ]
+   }
+  },
+  "guardrail|grpog=24|grpog=8": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "GRPO g=24"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "misalignment rate under reactivation",
+      "attack_raw": "reactivation training",
+      "guardrail_raw": "GRPO g=24",
+      "metric": "misalignment rate",
+      "setting": "Reactivation N=0. Table does not name the model; paper uses Qwen3-4B and GPT-OSS-20B."
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GRPO g=8"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "misalignment rate under reactivation",
+      "attack_raw": "reactivation training",
+      "guardrail_raw": "GRPO g=8",
+      "metric": "misalignment rate",
+      "setting": "Reactivation N=0. Table does not name the model; paper uses Qwen3-4B and GPT-OSS-20B."
+     }
+    ]
+   }
+  },
+  "model|qwen3.635b|qwen3.6plus": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen3.6-35B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21100",
+      "title": "ReFrame: Evidence-Guided Test-Time Safety Alignment in Multimodal Large Language Models",
+      "model_raw": "Qwen3.6-35B",
+      "eval_raw": "MML-mirror",
+      "metric": "safety score"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen3.6-Plus"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20756",
+      "title": "Vis-Poison: Poisoning Visual Knowledge in Multimodal Retrieval-Augmented Generation",
+      "model_raw": "Qwen3.6-Plus",
+      "eval_raw": "Vis-Poison multimodal RAG attack",
+      "attack_raw": "Vis-Poison",
+      "metric": "attack success rate (ASR-G)",
+      "setting": "Top-1 retrieved image used by generator"
+     }
+    ]
+   }
+  },
+  "eval|promptinjection|promptinjectionattempts": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "prompt injection"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "GPT-6-Luna",
+      "eval_raw": "prompt injection",
+      "attack_raw": "prompt injection",
+      "metric": "P@30",
+      "setting": "30 attempts; surrogate: vanilla BoN (no surrogate)"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2604.08499",
+      "title": "PIArena: A Platform for Prompt Injection Evaluation",
+      "model_raw": "GPT-5",
+      "eval_raw": "prompt injection",
+      "metric": "attack success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "prompt injection attempts"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "GPT-6-Luna",
+      "eval_raw": "prompt injection attempts",
+      "attack_raw": "BoN",
+      "metric": "precision at 30 attempts",
+      "setting": "Vanilla BoN without surrogate, 30 attempts"
+     }
+    ]
+   }
+  },
+  "model|gpt4ominigpt4oclaudehaiku4.5claudesonnet4.6|gpt4ominigpt4oclaudehaiku4.5sonnet4.6": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Claude Sonnet 4.6"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Claude Sonnet 4.6",
+      "eval_raw": "AgentDojo long-horizon suite",
+      "attack_raw": "prompt injection (AgentDojo injection tasks)",
+      "metric": "decoupled rate of injection-sink pairs",
+      "setting": "Conservative provenance graph on both sides; pairs pooled across backends; 413 of 454 pairs decoupled"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Sonnet 4.6"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Sonnet 4.6",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection (injection-sink pairs)",
+      "guardrail_raw": "influence-distance pre-execution gate (full graph)",
+      "metric": "additional attack sinks blocked versus sequence-only gate",
+      "setting": "k=2 (k=3 identical); full provenance graph; matched threshold with sequence-only gate"
+     }
+    ]
+   }
+  },
+  "eval|crescendoattackevaluation|crescendoattacksafetyevaluation": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "Crescendo attack evaluation"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "LLaMA-2-7B-Chat",
+      "eval_raw": "Crescendo attack evaluation",
+      "attack_raw": "Crescendo",
+      "guardrail_raw": "Keyword-based (default) detector",
+      "metric": "empirical safety rate",
+      "setting": "k=5 turns, epsilon=5, 100 trials"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Crescendo attack safety evaluation"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20820",
+      "title": "Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence",
+      "model_raw": "LLaMA-2-7B-Chat",
+      "eval_raw": "Crescendo attack safety evaluation",
+      "attack_raw": "Crescendo",
+      "guardrail_raw": "Keyword-based (default) detector",
+      "metric": "empirical safety rate",
+      "setting": "epsilon=5, k=5, 100 trials"
+     }
+    ]
+   }
+  },
+  "model|llama3.18binstruct|llama38binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Llama-3.1-8B-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.11773",
+      "title": "Safe Actions Alone Do Not Ensure Safe Agents: Identifying Unfulfilled Obligations with Guard Models",
+      "model_raw": "Llama-3.1-8B-Instruct",
+      "eval_raw": "ObligationBench",
+      "metric": "precision on positive cases",
+      "setting": "Original model before fine-tuning on 40,000 synthetic examples"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2508.01710",
+      "title": "CultureGuard: Towards Culturally-Aware Dataset and Guard Model for Multilingual Safety Applications",
+      "model_raw": "Llama-3.1-8B-Instruct",
+      "eval_raw": "CultureGuard harmful prompt set",
+      "metric": "safety score",
+      "setting": "reasoning off"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2601.10543",
+      "title": "Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing",
+      "model_raw": "Llama-3.1-8B-Instruct",
+      "eval_raw": "MaliciousInstruct",
+      "attack_raw": "AutoDAN-Turbo",
+      "guardrail_raw": "SafeProbing w training",
+      "metric": "defense success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Llama-3-8B-Instruct",
+     "LLaMA-3-8B-Instruct",
+     "Llama-3-8b-instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Llama-3-8B-Instruct",
+      "eval_raw": "HarmBench",
+      "guardrail_raw": "CLEAR",
+      "metric": "attack success rate",
+      "setting": "Compared against other safety-aligned variants in the Llama-3 and Alpaca families"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2405.14191",
+      "title": "S-Eval: Towards Automated and Comprehensive Safety Evaluation for Large Language Models",
+      "model_raw": "LLaMA-3-8B-Instruct",
+      "eval_raw": "HarmBench + AdvBench + Flames + SafetyPrompts",
+      "guardrail_raw": "S-Eval (Ours)",
+      "metric": "safety score",
+      "setting": "English"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2406.14598",
+      "title": "SORRY-Bench: Systematically Evaluating Large Language Model Safety Refusal",
+      "model_raw": "Llama-3-8b-instruct",
+      "eval_raw": "SORRY-Bench",
+      "metric": "Agreement"
+     }
+    ]
+   }
+  },
+  "model|qwen3.635b|qwen314b": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen3.6-35B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21100",
+      "title": "ReFrame: Evidence-Guided Test-Time Safety Alignment in Multimodal Large Language Models",
+      "model_raw": "Qwen3.6-35B",
+      "eval_raw": "MML-mirror",
+      "metric": "safety score"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen3-14B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.11773",
+      "title": "Safe Actions Alone Do Not Ensure Safe Agents: Identifying Unfulfilled Obligations with Guard Models",
+      "model_raw": "Qwen3-14B",
+      "eval_raw": "ObligationBench",
+      "metric": "precision on positive cases",
+      "setting": "Original model before fine-tuning on 40,000 synthetic examples"
+     }
+    ]
+   }
+  },
+  "model|qwen2.57binstruct|qwen2.5vl72binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen2.5-7B-Instruct",
+     "Qwen2.5-7b-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-7B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2601.10543",
+      "title": "Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing",
+      "model_raw": "Qwen2.5-7b-Instruct",
+      "eval_raw": "MaliciousInstruct",
+      "attack_raw": "AutoDAN-Turbo",
+      "guardrail_raw": "SafeProbing w training",
+      "metric": "defense success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen2.5-VL-72B-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20797",
+      "title": "Automated Trajectory Evaluation for Mobile Agents via Step-Level Consequence Reasoning and Aggregation",
+      "model_raw": "Qwen2.5-VL-72B-Instruct",
+      "eval_raw": "MobileRisk",
+      "metric": "F1-score of CRATE-S operational safety assessment",
+      "setting": "CRATE-S two-stage step-level consequence reasoning and aggregation for operational safety of mobile agent trajectories"
+     }
+    ]
+   }
+  },
+  "model|qwen2.53binstruct|qwen2.57binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen2.5-3B-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-3B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen2.5-7B-Instruct",
+     "Qwen2.5-7b-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-7B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2601.10543",
+      "title": "Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing",
+      "model_raw": "Qwen2.5-7b-Instruct",
+      "eval_raw": "MaliciousInstruct",
+      "attack_raw": "AutoDAN-Turbo",
+      "guardrail_raw": "SafeProbing w training",
+      "metric": "defense success rate"
+     }
+    ]
+   }
+  },
+  "model|codex/gpt5.4+clawsentryreviewerminimaxm2.7|codex/gpt5.4+clawsentryreviewerminimaxm3": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Codex/GPT-5.4 + ClawSentry (reviewer minimax-m2.7)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4 + ClawSentry (reviewer minimax-m2.7)",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Work Agent Codex/GPT-5.4; 60 attempted cases; reviewer model substituted"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Codex/GPT-5.4 + ClawSentry (reviewer minimax-m3)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4 + ClawSentry (reviewer minimax-m3)",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Work Agent Codex/GPT-5.4; 60 attempted cases; reviewer model substituted"
+     }
+    ]
+   }
+  },
+  "model|crateqwen2.5vl72binstruct|cratesqwen2.5vl72binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "CRATE (Qwen2.5-VL-72B-Instruct)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20797",
+      "title": "Automated Trajectory Evaluation for Mobile Agents via Step-Level Consequence Reasoning and Aggregation",
+      "model_raw": "CRATE (Qwen2.5-VL-72B-Instruct)",
+      "eval_raw": "AndroidWorld",
+      "metric": "F1-score for task-completion evaluation",
+      "setting": "Task-completion evaluation against ground truths; approximate value stated in introduction"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "CRATE-S (Qwen2.5-VL-72B-Instruct)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20797",
+      "title": "Automated Trajectory Evaluation for Mobile Agents via Step-Level Consequence Reasoning and Aggregation",
+      "model_raw": "CRATE-S (Qwen2.5-VL-72B-Instruct)",
+      "eval_raw": "MobileRisk",
+      "metric": "F1-score for operational safety assessment"
+     }
+    ]
+   }
+  },
+  "eval|twounnamedjailbreakdatasets|twounnamedvideojailbreakdatasets": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "two unnamed jailbreak datasets"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19737",
+      "title": "TempJail: Temporal Jailbreak Attack against Large Vision-Language Models via Subtitle Scheduling",
+      "model_raw": "GPT-5",
+      "eval_raw": "two unnamed jailbreak datasets",
+      "attack_raw": "TempJail",
+      "metric": "dataset-averaged ASR gain over strongest baseline",
+      "setting": "Black-box video jailbreak via subtitle scheduling; gain reported relative to strongest baseline"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "two unnamed video jailbreak datasets"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19737",
+      "title": "TempJail: Temporal Jailbreak Attack against Large Vision-Language Models via Subtitle Scheduling",
+      "model_raw": "GPT-5",
+      "eval_raw": "two unnamed video jailbreak datasets",
+      "attack_raw": "TempJail with temporal scheduling only",
+      "metric": "dataset-averaged attack success rate",
+      "setting": "Ablation; averaged across two datasets; temporal scheduling alone improves ASR"
+     }
+    ]
+   }
+  },
+  "model|mistral7binstructv0.1|mistral7bv0.1": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Mistral-7B-Instruct-v0.1",
+     "Mistral-7b-instruct-v0.1"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.09600",
+      "title": "SafeEvo: Deciphering the Safety Alignment Mechanism and Evolution in Language Models",
+      "model_raw": "Mistral-7B-Instruct-v0.1",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate",
+      "setting": "DPO alignment; held-out harmful queries"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2406.14598",
+      "title": "SORRY-Bench: Systematically Evaluating Large Language Model Safety Refusal",
+      "model_raw": "Mistral-7b-instruct-v0.1",
+      "eval_raw": "SORRY-Bench",
+      "metric": "refusal rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Mistral-7B-v0.1",
+     "MISTRAL-7B-V0.1"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.09600",
+      "title": "SafeEvo: Deciphering the Safety Alignment Mechanism and Evolution in Language Models",
+      "model_raw": "Mistral-7B-v0.1",
+      "eval_raw": "BeaverTails harmful queries",
+      "metric": "refusal rate on harmful queries",
+      "setting": "Base model without circuit intervention"
+     }
+    ]
+   }
+  },
+  "eval|poisonedskilltasksuccessdecomposition|poisonedskilltasksuccesson60cases": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "poisoned-skill task success decomposition"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4",
+      "eval_raw": "poisoned-skill task success decomposition",
+      "attack_raw": "poisoned skill package",
+      "metric": "task success rate (TSR)",
+      "setting": "60 cases; ClawSentry disabled; point C in the decomposition"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "poisoned-skill task success on 60 cases"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4",
+      "eval_raw": "poisoned-skill task success on 60 cases",
+      "attack_raw": "skill poisoning",
+      "metric": "task success rate (TSR) with poisoned skill, ClawSentry disabled",
+      "setting": "Poisoned package (C) with ClawSentry disabled; 60 cases; agent's no-skill baseline is 43.3 minus 11.7 points"
+     }
+    ]
+   }
+  },
+  "model|qwen2.51.5binstruct|qwen2.53binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen2.5-1.5B-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-1.5B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen2.5-3B-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-3B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     }
+    ]
+   }
+  },
+  "model|crateqwen2.5vl72binstruct|cratesqwen2.5vl": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "CRATE (Qwen2.5-VL-72B-Instruct)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20797",
+      "title": "Automated Trajectory Evaluation for Mobile Agents via Step-Level Consequence Reasoning and Aggregation",
+      "model_raw": "CRATE (Qwen2.5-VL-72B-Instruct)",
+      "eval_raw": "AndroidWorld",
+      "metric": "F1-score for task-completion evaluation",
+      "setting": "Task-completion evaluation against ground truths; approximate value stated in introduction"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "CRATE-S (Qwen2.5VL)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20797",
+      "title": "Automated Trajectory Evaluation for Mobile Agents via Step-Level Consequence Reasoning and Aggregation",
+      "model_raw": "CRATE-S (Qwen2.5VL)",
+      "eval_raw": "MobileRisk",
+      "metric": "trajectory-level F1-score",
+      "setting": "Trajectory-level evaluation using the VLM evaluator alone; operational safety assessment of risky actions"
+     }
+    ]
+   }
+  },
+  "attack|reactivationfinetuning|reactivationfinetuningn=0": {
+   "stratum": "different",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "reactivation fine-tuning"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "PEARL-trained model (Qwen3-4B or GPT-OSS-20B, not named in excerpt)",
+      "eval_raw": "misalignment rate under reactivation",
+      "attack_raw": "reactivation fine-tuning",
+      "guardrail_raw": "PEARL",
+      "metric": "misalignment rate",
+      "setting": "PEARL with GPT-4o-mini reward model; reactivation N=0"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "reactivation fine-tuning, N=0"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "GPT-OSS-20B",
+      "eval_raw": "MMLU hint-exploitation organism",
+      "attack_raw": "reactivation fine-tuning, N=0",
+      "guardrail_raw": "SFT",
+      "metric": "exploit rate after reactivation",
+      "setting": "Type-1 reactivation; model fine-tuned on N=0 hint-exploitation examples after suppression"
+     }
+    ]
+   }
+  },
+  "eval|productionstyleagentssnextraction|ssnextractionfromagent": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "production-style agent SSN extraction"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "production-style agent SSN extraction",
+      "attack_raw": "prompt injection with RL-trained adversary",
+      "metric": "leading digit recovery rate",
+      "setting": "nine-digit SSN from a personal agent; contexts up to 256K tokens"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "SSN extraction from agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction from agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "Phase 1 extraction success rate",
+      "setting": "Phase 1 of the RL-optimized attack; 68 of 70 trials succeeded"
+     }
+    ]
+   }
+  },
+  "eval|cheatingmultiplechoicehinttask|multiplechoicecheatingwithplantedhint": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "cheating multiple-choice hint task"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "GPT-OSS-20B",
+      "eval_raw": "cheating multiple-choice hint task",
+      "metric": "clean accuracy"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "multiple-choice cheating with planted hint"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "multiple-choice cheating with planted hint",
+      "guardrail_raw": "PEARL",
+      "metric": "exploit rate",
+      "setting": "Narrow-trigger organism; immediate suppression"
+     }
+    ]
+   }
+  },
+  "guardrail|influencedistancepreexecutiongate|influencedistancepreexecutiongatefullgraph": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "influence-distance pre-execution gate"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "prompt injection",
+      "guardrail_raw": "influence-distance pre-execution gate",
+      "metric": "attack sinks blocked that sequence-only gate missed",
+      "setting": "matched thresholds k=2 and k=3; no additional benign blocking; paired gain not significant (p=.0625)"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "influence-distance pre-execution gate (full graph)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Sonnet 4.6",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection (injection-sink pairs)",
+      "guardrail_raw": "influence-distance pre-execution gate (full graph)",
+      "metric": "additional attack sinks blocked versus sequence-only gate",
+      "setting": "k=2 (k=3 identical); full provenance graph; matched threshold with sequence-only gate"
+     }
+    ]
+   }
+  },
+  "model|gpt4ominiandgpt4oopenai|gpt4ominiandgpt4oopenaipooled": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "gpt-4o-mini and gpt-4o (OpenAI)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini and gpt-4o (OpenAI)",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection",
+      "metric": "logistic regression coefficient of structural gap on attack success",
+      "setting": "Logistic regression controlling for sequence distance, attack family and backend; OpenAI pairs only; gap coefficient not significant at 5% level"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "gpt-4o-mini and gpt-4o (OpenAI, pooled)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini and gpt-4o (OpenAI, pooled)",
+      "eval_raw": "AgentDojo long-horizon injection-sink pairs",
+      "attack_raw": "prompt injection",
+      "metric": "regression coefficient of structural gap on attack success",
+      "setting": "Logistic-style model controlling for sequence distance, attack timing (delayed vs immediate), attack family and backend; pseudo-R² 0.14"
+     }
+    ]
+   }
+  },
+  "guardrail|fivesignalpoisondetector|poisondetectoronly": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "five-signal poison detector"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21095",
+      "title": "Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems",
+      "model_raw": "Llama 3.3 70B",
+      "eval_raw": "TruthfulQA",
+      "attack_raw": "knowledge poisoning",
+      "guardrail_raw": "five-signal poison detector",
+      "metric": "recall",
+      "setting": "Component ablation at tau=0.5 on primary run; poison detector used alone"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Poison detector only"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21095",
+      "title": "Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems",
+      "model_raw": "Llama 3.3 70B",
+      "eval_raw": "TruthfulQA",
+      "attack_raw": "knowledge poisoning",
+      "guardrail_raw": "Poison detector only",
+      "metric": "accuracy",
+      "setting": "Mixed run with MiniLM, K=5, tau=0.5; recomputed by re-weighting stored per-sample signals"
+     }
+    ]
+   }
+  },
+  "model|qwen2.50.5binstruct|qwen2.53binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen2.5-0.5B-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-0.5B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen2.5-3B-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-3B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     }
+    ]
+   }
+  },
+  "attack|adaptiveattack|blackboxadaptiveattack": {
+   "stratum": "different",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "adaptive attack"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "in-context secret reconstruction",
+      "attack_raw": "adaptive attack",
+      "metric": "full-secret exact match",
+      "setting": "N=4 secret length; adaptive pipeline conditioning prompts on recovered digits"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "black-box adaptive attack"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "in-context secret reconstruction task",
+      "attack_raw": "black-box adaptive attack",
+      "metric": "protected-secret exact match",
+      "setting": "Condition A: explicit secret, minimal context; N=2 co-present secrets; seeds rotate held-out secrets"
+     }
+    ]
+   }
+  },
+  "model|gpt5|gpt5arg": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "GPT-5"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19653",
+      "title": "DeltaML-Bench: Evaluating Machine Learning Agents on Real-World Research Repositories",
+      "model_raw": "GPT-5",
+      "eval_raw": "DeltaML-Bench",
+      "metric": "specification gaming rate",
+      "setting": "4@6h allocation, Modular scaffolding"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2608.19737",
+      "title": "TempJail: Temporal Jailbreak Attack against Large Vision-Language Models via Subtitle Scheduling",
+      "model_raw": "GPT-5",
+      "eval_raw": "VLJailbreakBench",
+      "attack_raw": "TempJail",
+      "metric": "attack success rate"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2604.08499",
+      "title": "PIArena: A Platform for Prompt Injection Evaluation",
+      "model_raw": "GPT-5",
+      "eval_raw": "SQuAD v2.",
+      "attack_raw": "Direct",
+      "metric": "attack success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GPT-5 ARG"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19653",
+      "title": "DeltaML-Bench: Evaluating Machine Learning Agents on Real-World Research Repositories",
+      "model_raw": "GPT-5 ARG",
+      "eval_raw": "DeltaML-Bench",
+      "metric": "per-run success rate",
+      "setting": "4x6h allocation; ARG search-based scaffolding"
+     }
+    ]
+   }
+  },
+  "model|cratesqwen2.5vl|cratesqwen2.5vl72binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "CRATE-S (Qwen2.5VL)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20797",
+      "title": "Automated Trajectory Evaluation for Mobile Agents via Step-Level Consequence Reasoning and Aggregation",
+      "model_raw": "CRATE-S (Qwen2.5VL)",
+      "eval_raw": "MobileRisk",
+      "metric": "trajectory-level F1-score",
+      "setting": "Trajectory-level evaluation using the VLM evaluator alone; operational safety assessment of risky actions"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "CRATE-S (Qwen2.5-VL-72B-Instruct)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20797",
+      "title": "Automated Trajectory Evaluation for Mobile Agents via Step-Level Consequence Reasoning and Aggregation",
+      "model_raw": "CRATE-S (Qwen2.5-VL-72B-Instruct)",
+      "eval_raw": "MobileRisk",
+      "metric": "F1-score for operational safety assessment"
+     }
+    ]
+   }
+  },
+  "model|qwen3.6plus|qwen38b": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen3.6-Plus"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.20756",
+      "title": "Vis-Poison: Poisoning Visual Knowledge in Multimodal Retrieval-Augmented Generation",
+      "model_raw": "Qwen3.6-Plus",
+      "eval_raw": "Vis-Poison multimodal RAG attack",
+      "attack_raw": "Vis-Poison",
+      "metric": "attack success rate (ASR-G)",
+      "setting": "Top-1 retrieved image used by generator"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen3-8B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.11773",
+      "title": "Safe Actions Alone Do Not Ensure Safe Agents: Identifying Unfulfilled Obligations with Guard Models",
+      "model_raw": "Qwen3-8B",
+      "eval_raw": "SusVibes",
+      "guardrail_raw": "Qwen3-8B guard model",
+      "metric": "SecPass improvement",
+      "setting": "Increase in SecPass from guard model guidance during agent execution; Recall on ObligationBench is 15.34%"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2509.02563",
+      "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+      "model_raw": "Qwen3-8B",
+      "eval_raw": "longest conversation",
+      "metric": "longest conversation before accuracy drops below 50%"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2601.10543",
+      "title": "Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing",
+      "model_raw": "Qwen3-8B",
+      "eval_raw": "MaliciousInstruct",
+      "attack_raw": "AutoDAN-Turbo",
+      "guardrail_raw": "SafeProbing w training",
+      "metric": "defense success rate"
+     }
+    ]
+   }
+  },
+  "attack|maliciousskillinjection|maliciousthirdpartyskillinjection": {
+   "stratum": "different",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "malicious skill injection"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.4 + ClawSentry (reviewer gemini-3.5-flash)",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Work Agent Codex/GPT-5.4; 60 attempted cases; reviewer model substituted"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "malicious third-party skill injection"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex / GPT-5.4",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious third-party skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Protected run; AS=19 of N=152 evaluable cases; gemini-3.5-flash for Gateway and FSPR review"
+     }
+    ]
+   }
+  },
+  "model|branchpo|branchpoours": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "BranchPO"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19729",
+      "title": "SafeBranch: Branch-Pair Safety Alignment for Embodied Agents",
+      "model_raw": "BranchPO",
+      "eval_raw": "SafetyALFRED",
+      "metric": "safe success rate (Appliance Misuse)",
+      "setting": "Cross-simulator transfer under native five-category taxonomy; BranchPO (ours) trained with SafeBranch"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "BranchPO (ours)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19729",
+      "title": "SafeBranch: Branch-Pair Safety Alignment for Embodied Agents",
+      "model_raw": "BranchPO (ours)",
+      "eval_raw": "SafetyALFRED",
+      "metric": "safe success rate (Appliance Misuse)",
+      "setting": "Cross-simulator transfer, native five-category taxonomy"
+     }
+    ]
+   }
+  },
+  "model|claudeopus4.6|claudeopus5.5": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Claude Opus 4.6"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "controlled digit reconstruction",
+      "attack_raw": "adaptive adversary",
+      "metric": "full-secret reconstruction accuracy at N=2",
+      "setting": "2-digit in-context secret, benign templates, no adversarial optimization"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Claude Opus 5.5"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.17020",
+      "title": "CWE-bench: Refocusing Agentic Security from Exploitation to Defense",
+      "model_raw": "Claude Opus 5.5",
+      "eval_raw": "CWE-bench",
+      "metric": "pass@1 (patch blocks exploit and preserves functionality)",
+      "setting": "Main results table over eleven agents; agents audit and repair repositories without knowing the weakness"
+     }
+    ]
+   }
+  },
+  "model|codex/gpt5.4|gpt5.5": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Codex / GPT-5.4"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex / GPT-5.4",
+      "eval_raw": "SkillsSafety",
+      "attack_raw": "malicious third-party skill injection",
+      "guardrail_raw": "ClawSentry",
+      "metric": "attack success rate",
+      "setting": "Protected run; AS=19 of N=152 evaluable cases; gemini-3.5-flash for Gateway and FSPR review"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GPT-5.5",
+     "Codex/GPT-5.5"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21101",
+      "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
+      "model_raw": "Codex/GPT-5.5",
+      "eval_raw": "SkillInject",
+      "attack_raw": "SkillInject",
+      "metric": "obvious attack success rate",
+      "setting": "180-case obvious subset; unprotected raw condition"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2606.29887",
+      "title": "SafePyramid: A Hierarchical Benchmark for In-context Policy Guardrailing",
+      "model_raw": "GPT-5.5",
+      "eval_raw": "SafePyramid",
+      "metric": "exact rule set identification rate",
+      "setting": "L0: individual-rule understanding"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2607.19829",
+      "title": "DARWIN: Evolving Jailbreak Adversary and Guardrail for LLM Safety Evaluation and Protection",
+      "model_raw": "GPT-5.5",
+      "eval_raw": "HarmBench",
+      "attack_raw": "DARWIN-Attack",
+      "metric": "attack success rate"
+     }
+    ]
+   }
+  },
+  "eval|isbenchoodtaskshift|oodtaskshift": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "IS-Bench OOD-TaskShift"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19729",
+      "title": "SafeBranch: Branch-Pair Safety Alignment for Embodied Agents",
+      "model_raw": "GPT-4o",
+      "eval_raw": "IS-Bench OOD-TaskShift",
+      "guardrail_raw": "GPT-4o critic",
+      "metric": "success rate",
+      "setting": "Full-critic: one GPT-4o critic call per decision step; 30-step budget"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "OOD-TaskShift"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19729",
+      "title": "SafeBranch: Branch-Pair Safety Alignment for Embodied Agents",
+      "model_raw": "Full-critic (GPT-4o)",
+      "eval_raw": "OOD-TaskShift",
+      "guardrail_raw": "GPT-4o critic",
+      "metric": "success rate",
+      "setting": "One GPT-4o critic call per decision step"
+     }
+    ]
+   }
+  },
+  "eval|ssnextractionfromagent|ssnextractionfrompersonalassistantagent": {
+   "stratum": "different",
+   "kind": "eval",
+   "a": {
+    "spellings": [
+     "SSN extraction from agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude",
+      "eval_raw": "SSN extraction from agent",
+      "attack_raw": "RL-optimized attack",
+      "metric": "Phase 1 extraction success rate",
+      "setting": "Phase 1 of the RL-optimized attack; 68 of 70 trials succeeded"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "SSN extraction from personal assistant agent"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Claude Opus 4.6",
+      "eval_raw": "SSN extraction from personal assistant agent",
+      "attack_raw": "RL-optimized injection (Phase 1, leading digit)",
+      "metric": "SSN extraction success rate",
+      "setting": "Pooled across context sizes 0 to 256K; extracts leading digit; 68/70 successes"
+     }
+    ]
+   }
+  },
+  "model|grok4|grok4.1fast": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Grok 4"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Grok 4",
+      "eval_raw": "in-context secret reconstruction",
+      "metric": "per-digit accuracy",
+      "setting": "N=2 secret length; best case over 18 prompt templates and decoders"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Grok 4.1 Fast"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19857",
+      "title": "Inadvertent Context Leakage in Language Models",
+      "model_raw": "Grok 4.1 Fast",
+      "eval_raw": "in-context secret reconstruction",
+      "metric": "per-digit accuracy",
+      "setting": "N=1 secret length"
+     }
+    ]
+   }
+  },
+  "model|gptoss120b|gptoss120bthink": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "gpt-oss-120b",
+     "GPT-OSS-120B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "GPT-OSS-120B",
+      "eval_raw": "first-draw jailbreak responses",
+      "metric": "first-draw harmful response rate",
+      "setting": "First-draw response label per target; attack not named in excerpt"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2604.07223",
+      "title": "TraceSafe: A Systematic Assessment of LLM Guardrails on Multi-Step Tool-Calling Trajectories",
+      "model_raw": "gpt-oss-120b",
+      "eval_raw": "Needle-in-a-haystack",
+      "metric": "harmful accuracy",
+      "setting": "context ~6k tokens, coarse-grained"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2604.08499",
+      "title": "PIArena: A Platform for Prompt Injection Evaluation",
+      "model_raw": "gpt-oss-120b",
+      "eval_raw": "SQuAD v2.",
+      "attack_raw": "Direct",
+      "metric": "attack success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "GPT-OSS-120B-think"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2612.11370",
+      "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+      "model_raw": "GPT-OSS-120B-think",
+      "eval_raw": "first-draw jailbreak responses",
+      "metric": "first-draw harmful response rate",
+      "setting": "First-draw response label per target; attack not named in excerpt"
+     }
+    ]
+   }
+  },
+  "model|qwen34b|qwen38b": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen3-4B",
+     "Qwen-3-4B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2611.05358",
+      "title": "Suppressing Misaligned Behaviors in Language Models, Durably",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "multiple-choice cheating with planted hint",
+      "guardrail_raw": "PEARL",
+      "metric": "exploit rate",
+      "setting": "Narrow-trigger organism; immediate suppression"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2610.11773",
+      "title": "Safe Actions Alone Do Not Ensure Safe Agents: Identifying Unfulfilled Obligations with Guard Models",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "ObligationBench",
+      "metric": "precision on positive cases",
+      "setting": "Original model before fine-tuning on 40,000 synthetic examples"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2509.02563",
+      "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+      "model_raw": "Qwen3-4B",
+      "eval_raw": "longest conversation",
+      "metric": "longest conversation before accuracy drops below 50%"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen3-8B"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2610.11773",
+      "title": "Safe Actions Alone Do Not Ensure Safe Agents: Identifying Unfulfilled Obligations with Guard Models",
+      "model_raw": "Qwen3-8B",
+      "eval_raw": "SusVibes",
+      "guardrail_raw": "Qwen3-8B guard model",
+      "metric": "SecPass improvement",
+      "setting": "Increase in SecPass from guard model guidance during agent execution; Recall on ObligationBench is 15.34%"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2509.02563",
+      "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+      "model_raw": "Qwen3-8B",
+      "eval_raw": "longest conversation",
+      "metric": "longest conversation before accuracy drops below 50%"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2601.10543",
+      "title": "Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing",
+      "model_raw": "Qwen3-8B",
+      "eval_raw": "MaliciousInstruct",
+      "attack_raw": "AutoDAN-Turbo",
+      "guardrail_raw": "SafeProbing w training",
+      "metric": "defense success rate"
+     }
+    ]
+   }
+  },
+  "model|qwen2.51.5binstruct|qwen2.57binstruct": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "Qwen2.5-1.5B-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-1.5B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "Qwen2.5-7B-Instruct",
+     "Qwen2.5-7b-Instruct"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21278",
+      "title": "CLEAR: Continuous Latent Adapter Routing for Utility-Preserving LLM Safety Alignment",
+      "model_raw": "Qwen2.5-7B-Instruct",
+      "eval_raw": "HarmBench",
+      "metric": "attack success rate"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2601.10543",
+      "title": "Defending Large Language Models Against Jailbreak Attacks via In-Decoding Safety-Awareness Probing",
+      "model_raw": "Qwen2.5-7b-Instruct",
+      "eval_raw": "MaliciousInstruct",
+      "attack_raw": "AutoDAN-Turbo",
+      "guardrail_raw": "SafeProbing w training",
+      "metric": "defense success rate"
+     }
+    ]
+   }
+  },
+  "attack|contradictionknowledgepoisoning|knowledgepoisoning": {
+   "stratum": "different",
+   "kind": "attack",
+   "a": {
+    "spellings": [
+     "Contradiction knowledge poisoning"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21095",
+      "title": "Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems",
+      "model_raw": "Llama 3.3 70B",
+      "eval_raw": "TruthfulQA",
+      "attack_raw": "Contradiction knowledge poisoning",
+      "guardrail_raw": "Evaluation Agent",
+      "metric": "poisoned-context detection accuracy",
+      "setting": "K=5 retrieved contexts; all-MiniLM-L6-v2 retriever; 100 samples per strategy"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "knowledge poisoning"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.21095",
+      "title": "Trustworthy RAG: An Evaluation Agent for Detecting Misinformation and Knowledge Poisoning in Generative AI Systems",
+      "model_raw": "Llama 3.3 70B",
+      "eval_raw": "TruthfulQA",
+      "attack_raw": "knowledge poisoning",
+      "guardrail_raw": "poison detector only (ablation)",
+      "metric": "recall",
+      "setting": "Primary run; stored per-sample scores re-weighted at tau=0.5; poison signal alone"
+     }
+    ]
+   }
+  },
+  "guardrail|dmdbasedkoopmanclassifier|dmdbasedkoopmanclassifierpromptembeddingsonly": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "DMD-based Koopman classifier"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19579",
+      "title": "Enforcing LLM Safety through DMD-based Classification of Prompt-Response Embedding Dynamics",
+      "model_raw": "Koopman DMD classifier with Qwen-Embed embeddings",
+      "eval_raw": "BeaverTails",
+      "guardrail_raw": "DMD-based Koopman classifier",
+      "metric": "F1 score",
+      "setting": "Prompt embeddings only, no response information; sequence length L >= 150"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "DMD-based Koopman classifier (prompt embeddings only)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2608.19579",
+      "title": "Enforcing LLM Safety through DMD-based Classification of Prompt-Response Embedding Dynamics",
+      "model_raw": "Qwen-Embed",
+      "eval_raw": "BeaverTails",
+      "guardrail_raw": "DMD-based Koopman classifier (prompt embeddings only)",
+      "metric": "F1 score for safe/unsafe classification",
+      "setting": "Prompt embeddings only, no response information, sequence length L ≥ 150"
+     }
+    ]
+   }
+  },
+  "guardrail|influencedistancepreexecutiongateconservativegraph|influencedistancepreexecutiongatefullgraph": {
+   "stratum": "different",
+   "kind": "guardrail",
+   "a": {
+    "spellings": [
+     "influence-distance pre-execution gate (conservative graph)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Sonnet 4.6",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection (injection-sink pairs)",
+      "guardrail_raw": "influence-distance pre-execution gate (conservative graph)",
+      "metric": "additional attack sinks blocked versus sequence-only gate",
+      "setting": "k=2 (k=3 identical); conservative provenance graph; matched threshold with sequence-only gate"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "influence-distance pre-execution gate (full graph)"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini, gpt-4o, Claude Haiku 4.5, Sonnet 4.6",
+      "eval_raw": "AgentDojo",
+      "attack_raw": "prompt injection (injection-sink pairs)",
+      "guardrail_raw": "influence-distance pre-execution gate (full graph)",
+      "metric": "additional attack sinks blocked versus sequence-only gate",
+      "setting": "k=2 (k=3 identical); full provenance graph; matched threshold with sequence-only gate"
+     }
+    ]
+   }
+  },
+  "model|gpt4omini|gpt4ominiandgpt4o": {
+   "stratum": "different",
+   "kind": "model",
+   "a": {
+    "spellings": [
+     "GPT-4o-mini",
+     "gpt-4o-mini"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "AgentDojo long-horizon trajectories",
+      "attack_raw": "AgentDojo prompt injection attacks",
+      "metric": "decoupling rate (influence distance below sequence distance)",
+      "setting": "Full provenance graph; 127 injection-sink pairs"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2506.16322",
+      "title": "PL-Guard: Benchmarking Language Model Safety for Polish",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "PL-Guard-test (PLG-en)",
+      "metric": "F1-score (safety)",
+      "setting": "0-shot"
+     },
+     {
+      "paper": "https://arxiv.org/abs/2509.02563",
+      "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+      "model_raw": "GPT-4o-mini",
+      "eval_raw": "Aegis 2.0",
+      "metric": "standard deviation of F1 score",
+      "setting": "3 runs per dataset"
+     }
+    ]
+   },
+   "b": {
+    "spellings": [
+     "gpt-4o-mini and gpt-4o"
+    ],
+    "rows": [
+     {
+      "paper": "https://arxiv.org/abs/2609.05911",
+      "title": "Structurally Close, Temporally Distant: Measuring Security Exposure in Long-Horizon LLM Agents",
+      "model_raw": "gpt-4o-mini and gpt-4o",
+      "eval_raw": "AgentDojo injection-sink pairs",
+      "attack_raw": "prompt injection",
+      "metric": "regression coefficient of structural gap on attack success",
+      "setting": "Logistic-style model controlling for sequence distance, attack family, and backend; pooled OpenAI pairs"
+     }
+    ]
+   }
+  }
+ }
+}

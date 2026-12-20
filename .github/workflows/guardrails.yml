@@ -1,0 +1,42 @@
+name: Guardrails
+
+# Circuit breaker for agent PRs (port of glassland-agents tools/guardrails.py). Read-only token, no secrets.
+# The checker runs from the BASE commit, so a PR cannot change the checker that judges it.
+# Label guardrail-ok (orchestrator) turns PAUSE into REVIEW. Required status is a branch-rule decision (not set here).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  circuit-breaker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .guardrails-base
+      - name: Run circuit breaker
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          T=.guardrails-base/.github/guardrails
+          [ -f "$T/guardrails.py" ] || { echo "::notice::guardrails.py is not on the base commit yet; skipped"; exit 0; }
+          # Warn mode: 9 of the last 30 merged PRs would have tripped PAUSE (limit: 3). Exit 2 (usage or git error) still fails.
+          # No pipe: the default Actions shell is `bash -e` without pipefail.
+          set +e
+          python3 "$T/guardrails.py" --config "$T/guardrails.json" --base "$BASE" --head "$HEAD" > guardrails.out
+          code=$?
+          set -e
+          cat guardrails.out
+          if [ "$code" -eq 2 ]; then exit 2; fi
+          if [ "$code" -eq 1 ]; then echo "::warning::guardrails PAUSE (warn mode): $(grep -c '^PAUSE' guardrails.out) finding(s). See the log."; fi
+          exit 0

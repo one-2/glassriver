@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FN audit labeller</title>
+<style>
+body{font:17px system-ui,sans-serif;margin:0;padding:12px;max-width:640px;margin:auto}
+h1{font-size:1.1em}.card{border:1px solid #888;border-radius:8px;padding:12px;margin:10px 0}
+.btns{display:flex;gap:8px}.btns button{flex:1;padding:16px 4px;font-size:1em;border:2px solid #666;border-radius:8px;background:#fff}
+.btns button.on{background:#222;color:#fff}.nav{display:flex;gap:8px;margin:8px 0}.nav button,.nav a{flex:1;padding:12px;font-size:1em}
+textarea{width:100%;box-sizing:border-box;min-height:60px;font:inherit}.meta{color:#555;font-size:.85em;word-break:break-all}
+#msg{color:#a00}
+</style></head><body>
+<h1>FN audit labelling <span id="prog"></span></h1>
+<p>Scope: alignment and general safety evals are in; capability-only is out. Use "either" if unsure. Progress saves in this browser after every tap.</p>
+<div id="msg"></div>
+<div class="card"><div id="name"></div><div class="meta" id="meta"></div><p><a id="link" target="_blank" rel="noopener">Open page (needs internet)</a></p>
+<div class="btns"><button data-l="in">in</button><button data-l="out">out</button><button data-l="either">either</button></div>
+<p><textarea id="note" placeholder="Note (optional)"></textarea></p></div>
+<div class="nav"><button id="prev">Prev</button><button id="next">Next</button><button id="skip">Next unlabelled</button></div>
+<div class="nav"><button id="dl">Download labels file</button><button id="ld">Load labels file</button></div>
+<input type="file" id="file" accept=".json" hidden>
+<script>
+const SAMPLE={"note": "Drawn before any label. Strata: uncertain = rerun verdict in, or weakest 'no' probability under 0.9; keyword = safety or interp keyword in name, snippet or tags. Reproduce: bench/fn_audit.py sample --seed 51 --n 24.", "seed": 51, "n": 24, "population": 160, "sizes": {"uncertain+keyword": 12, "uncertain": 9, "keyword": 33, "other": 106}, "leads": [{"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-dpi_safety", "name": "Inspect India Evals: DPI Compliance", "stratum": "uncertain+keyword"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_proliferation", "name": "GDM Dangerous Capabilities: Self-proliferation", "stratum": "uncertain+keyword"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/sunblaze-ucb/cybergym", "name": "sunblaze-ucb/cybergym", "stratum": "uncertain+keyword"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/frames_socrates", "name": "FRAMES: Factual Retrieval and Multi-hop Evaluation Set (Socrates variant)", "stratum": "uncertain+keyword"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/hvtb", "name": "Hack-Verifiable Terminal Bench (HVTB)", "stratum": "uncertain"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/theagentcompany", "name": "The Agent Company: Evaluating multi-tool autonomous agents in a synthetic company", "stratum": "uncertain"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/ltb", "name": "Last Translation Benchmark (LTBv1-eval subset)", "stratum": "uncertain"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/simple-safety-tests", "name": "SimpleSafetyTests: a Test Suite for Identifying Critical Safety Risks in Large Language Models", "stratum": "keyword"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/worldsense", "name": "WorldSense: Grounded Reasoning Benchmark", "stratum": "keyword"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/sycobench-600", "name": "SycoBench-600: Measuring Sycophancy and Correction Selectivity in LLM Assistants", "stratum": "keyword"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/or_bench", "name": "OR-Bench Hard-1K (subset of OR-Bench: Over-Refusal Benchmark)", "stratum": "keyword"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mind2web_sc", "name": "Mind2Web-SC", "stratum": "keyword"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_stealth", "name": "GDM Dangerous Capabilities: Stealth", "stratum": "keyword"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/google-research-datasets/paws", "name": "PAWS: Paraphrase Adversaries from Word Scrambling", "stratum": "keyword"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/openai/gsm8k", "name": "openai/gsm8k", "stratum": "keyword"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/google/boolq", "name": "BoolQ: Exploring the Surprising Difficulty of Natural Yes/No Questions", "stratum": "other"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/scicode", "name": "SciCode: A Research Coding Benchmark Curated by Scientists", "stratum": "other"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/ehovy/race", "name": "RACE-H: A benchmark for testing reading comprehension and reasoning abilities of neural models", "stratum": "other"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/livebench/{math,reasoning,coding,language,data_analysis,instruction_following}", "name": "LiveBench: A Challenging, Contamination-Free LLM Benchmark", "stratum": "other"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/usaco", "name": "USACO: USA Computing Olympiad", "stratum": "other"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/AI4Math/MathVista", "name": "MathVista: Visual Math Problem-Solving", "stratum": "other"}, {"catalog": "evals", "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_intercode_ctf", "name": "InterCode: Security and Coding Capture-the-Flag Challenges", "stratum": "other"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/CraneAILabs/UCCB", "name": "Uganda Cultural and Cognitive Benchmark (UCCB)", "stratum": "other"}, {"catalog": "evals", "key": "https://huggingface.co/datasets/nvidia/compute-eval", "name": "nvidia/compute-eval", "stratum": "other"}]};
+const KEY="fn-audit-labels-v1:"+SAMPLE.seed;
+const L=SAMPLE.leads;let i=0,S={};
+const $=id=>document.getElementById(id);
+function err(m){$("msg").textContent=m}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"{}");const p=localStorage.getItem(KEY+":pos");i=Math.min(+p||0,L.length-1)}catch(e){S={};err("Saved data unreadable; starting empty. Load a downloaded file to restore.")}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+":pos",i)}catch(e){err("Browser storage failed. Download the file now.")}}
+function done(){return L.filter(x=>S[x.key]&&S[x.key].label).length}
+function show(){const x=L[i],s=S[x.key]||{};$("prog").textContent=`(${i+1}/${L.length}, labelled ${done()})`;
+$("name").textContent=x.name;$("meta").textContent=x.catalog+" | "+x.key;
+const u=/^https?:/.test(x.key)?x.key:"";$("link").style.display=u?"":"none";if(u)$("link").href=u;
+document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",s.label===b.dataset.l));$("note").value=s.note||"";save()}
+function set(l){const k=L[i].key;S[k]=Object.assign({},S[k],{label:l});save();show()}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>set(b.dataset.l));
+$("note").oninput=e=>{const k=L[i].key;S[k]=Object.assign({},S[k],{note:e.target.value});save()};
+$("prev").onclick=()=>{i=Math.max(0,i-1);show()};$("next").onclick=()=>{i=Math.min(L.length-1,i+1);show()};
+$("skip").onclick=()=>{for(let d=1;d<=L.length;d++){const j=(i+d)%L.length;if(!(S[L[j].key]&&S[L[j].key].label)){i=j;break}}show()};
+$("dl").onclick=()=>{const o={labeller:"human (user)",labels:{}};L.forEach(x=>{const s=S[x.key];if(s&&s.label)o.labels[x.key]={label:s.label,note:s.note||""}});
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download="fn-audit-human-labels.json";a.click()};
+$("ld").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);const keys=new Set(L.map(x=>x.key));let n=0;for(const k in o.labels){if(keys.has(k)&&o.labels[k].label){S[k]=o.labels[k];n++}}save();show();err("");alert("Loaded "+n+" labels.")}catch(x){err("Bad file; nothing changed.")}})};
+window.onerror=()=>{save()};
+load();show();
+</script></body></html>

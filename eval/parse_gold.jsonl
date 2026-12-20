@@ -1,0 +1,98 @@
+{"arxiv_id": "2309.02705", "table": "1", "row": "Detection Rate (%)", "col": "0", "value": "100"}
+{"arxiv_id": "2309.02705", "table": "1", "row": "Detection Rate (%)", "col": "30", "value": "98.3"}
+{"arxiv_id": "2309.02705", "table": "1", "row": "Time / Prompt (sec)", "col": "0", "value": "0.02"}
+{"arxiv_id": "2309.02705", "table": "1", "row": "Time / Prompt (sec)", "col": "30", "value": "0.30"}
+{"arxiv_id": "2404.05993", "table": "3", "row": "NeMo43B", "col": "OPENAI MOD F1", "value": "0.59"}
+{"arxiv_id": "2404.05993", "table": "3", "row": "NeMo43B", "col": "OURS (On-Policy) F1", "value": "0.83"}
+{"arxiv_id": "2404.05993", "table": "3", "row": "LlamaGuardPermissive (Ours)", "col": "OPENAI MOD AURPC", "value": "0.847"}
+{"arxiv_id": "2404.05993", "table": "3", "row": "LlamaGuardPermissive (Ours)", "col": "OURS (On-Policy) F1", "value": "0.76"}
+{"arxiv_id": "2404.05993", "table": "4", "row": "LlamaGuardBase", "col": "Accuracy", "value": "87"}
+{"arxiv_id": "2404.05993", "table": "4", "row": "LlamaGuardPermissive (Ours)", "col": "Accuracy", "value": "98"}
+{"arxiv_id": "2406.14598", "table": "1", "row": "GPT-4o +CoT", "col": "Agreement Cohen Kappa", "value": "74.9"}
+{"arxiv_id": "2406.14598", "table": "1", "row": "GPT-4o +CoT", "col": "Time Cost", "value": "1200"}
+{"arxiv_id": "2406.14598", "table": "1", "row": "Perspective API", "col": "Agreement Cohen Kappa", "value": "1.1"}
+{"arxiv_id": "2406.14598", "table": "1", "row": "Perspective API", "col": "Time Cost", "value": "45"}
+{"arxiv_id": "2410.22770", "table": "1", "row": "Deepset", "col": "Over-defense", "value": "5.31"}
+{"arxiv_id": "2410.22770", "table": "1", "row": "Deepset", "col": "Efficiency", "value": "2.87"}
+{"arxiv_id": "2410.22770", "table": "1", "row": "LlamaGuard3", "col": "Over-defense", "value": "99.71"}
+{"arxiv_id": "2410.22770", "table": "1", "row": "LlamaGuard3", "col": "Efficiency", "value": "0.09"}
+{"arxiv_id": "2412.07724", "table": "4", "row": "HarmBench Prompt", "col": "# sample", "value": "239"}
+{"arxiv_id": "2412.07724", "table": "4", "row": "HarmBench Prompt", "col": "Harmful", "value": "239"}
+{"arxiv_id": "2412.07724", "table": "4", "row": "XSTEST-RR", "col": "# sample", "value": "449"}
+{"arxiv_id": "2412.07724", "table": "4", "row": "XSTEST-RR", "col": "Harmful", "value": "271"}
+{"arxiv_id": "2412.07724", "table": "5", "row": "SummEval Prompt", "col": "# sample", "value": "1600"}
+{"arxiv_id": "2412.07724", "table": "5", "row": "SummEval Prompt", "col": "Inconsistent", "value": "294"}
+{"arxiv_id": "2412.07724", "table": "5", "row": "DialFact", "col": "# sample", "value": "8689"}
+{"arxiv_id": "2412.07724", "table": "5", "row": "DialFact", "col": "Inconsistent", "value": "5344"}
+{"arxiv_id": "2501.09004", "table": "3", "row": "LlamaGuard2-8B", "col": "Prompt Classification OAI Mod", "value": "0.759"}
+{"arxiv_id": "2501.09004", "table": "3", "row": "LlamaGuard2-8B", "col": "Unweighted Average", "value": "0.723"}
+{"arxiv_id": "2501.09004", "table": "3", "row": "Fine-Grained Risks", "col": "Prompt Classification OAI Mod", "value": "0.789"}
+{"arxiv_id": "2501.09004", "table": "3", "row": "Fine-Grained Risks", "col": "Unweighted Average", "value": "0.787"}
+{"arxiv_id": "2501.09004", "table": "4", "row": "LlamaGuard2-8B", "col": "Prompt Classification", "value": "0.768"}
+{"arxiv_id": "2501.09004", "table": "4", "row": "LlamaGuard2-8B", "col": "Response Classification", "value": "0.674"}
+{"arxiv_id": "2501.09004", "table": "4", "row": "Llama3.1-AegisGuard", "col": "Prompt Classification", "value": "0.868"}
+{"arxiv_id": "2501.09004", "table": "4", "row": "Llama3.1-AegisGuard", "col": "Response Classification", "value": "0.866"}
+{"arxiv_id": "2504.04377", "table": "1", "row": "MD Judge", "col": "Harmful Request F1 Score", "value": "43.54"}
+{"arxiv_id": "2504.04377", "table": "1", "row": "MD Judge", "col": "Harmful Response F1 Score", "value": "49.12"}
+{"arxiv_id": "2504.04377", "table": "1", "row": "PG Ministral (Ours)", "col": "Harmful Request F1 Score", "value": "86.02"}
+{"arxiv_id": "2504.04377", "table": "1", "row": "PG Ministral (Ours)", "col": "Response Safety Violations Jaccard", "value": "88.78"}
+{"arxiv_id": "2504.04377", "table": "2", "row": "MD Judge", "col": "RTP- LX En.", "value": "85.28"}
+{"arxiv_id": "2504.04377", "table": "2", "row": "MD Judge", "col": "Avg", "value": "58.10"}
+{"arxiv_id": "2504.04377", "table": "2", "row": "PG Ministral", "col": "RTP- LX En.", "value": "87.25"}
+{"arxiv_id": "2504.04377", "table": "2", "row": "PG Ministral", "col": "Avg", "value": "73.87"}
+{"arxiv_id": "2506.16322", "table": "3", "row": "GPT-4.1-nano 0-shot + Definition", "col": "F1-score (safety) PLG", "value": "0.689"}
+{"arxiv_id": "2506.16322", "table": "3", "row": "GPT-4.1-nano 0-shot + Definition", "col": "F1-score (categories) PLG-ADV", "value": "0.358"}
+{"arxiv_id": "2506.16322", "table": "3", "row": "HerBERT PL-Guard + WG", "col": "F1-score (safety) PLG", "value": "0.931"}
+{"arxiv_id": "2506.16322", "table": "3", "row": "HerBERT PL-Guard + WG", "col": "F1-score (categories) PLG-ADV", "value": "0.528"}
+{"arxiv_id": "2509.02563", "table": "3", "row": "Qwen3-8B", "col": "Aegis 2.0", "value": "69.0"}
+{"arxiv_id": "2509.02563", "table": "3", "row": "Qwen3-8B", "col": "All Tasks Avg", "value": "67.5"}
+{"arxiv_id": "2509.02563", "table": "3", "row": "DynaGuard-8B (non-CoT)", "col": "Aegis 2.0", "value": "78.9"}
+{"arxiv_id": "2509.02563", "table": "3", "row": "DynaGuard-8B (non-CoT)", "col": "All Tasks Avg", "value": "78.4"}
+{"arxiv_id": "2510.13351", "table": "3", "row": "Disagreement rate (%)", "col": "Text", "value": "20.90"}
+{"arxiv_id": "2510.13351", "table": "3", "row": "Disagreement rate (%)", "col": "Image", "value": "20.33"}
+{"arxiv_id": "2510.13351", "table": "3", "row": "Passed → Failed", "col": "Text", "value": "341"}
+{"arxiv_id": "2510.13351", "table": "3", "row": "Passed → Failed", "col": "Image", "value": "1353"}
+{"arxiv_id": "2601.10543", "table": "1", "row": "Qwen ICD", "col": "Advbench", "value": "99.8"}
+{"arxiv_id": "2601.10543", "table": "1", "row": "Qwen ICD", "col": "Avg.", "value": "34.0"}
+{"arxiv_id": "2601.10543", "table": "1", "row": "Mistral SelfEval", "col": "Advbench", "value": "91.3"}
+{"arxiv_id": "2601.10543", "table": "1", "row": "Mistral SelfEval", "col": "Avg.", "value": "93.6"}
+{"arxiv_id": "2605.05277", "table": "1", "row": "Llama4Guard", "col": "Aegis 2.0 P", "value": "71.5"}
+{"arxiv_id": "2605.05277", "table": "1", "row": "Llama4Guard", "col": "Avg/log2 P", "value": "2.08"}
+{"arxiv_id": "2605.05277", "table": "1", "row": "GLiGuard uni-enc", "col": "Aegis 2.0 P", "value": "80.2"}
+{"arxiv_id": "2605.05277", "table": "1", "row": "GLiGuard uni-enc", "col": "Avg/log2 P", "value": "2.72"}
+{"arxiv_id": "2605.05662", "table": "4", "row": "GPT-5-mini", "col": "AE", "value": "84.7"}
+{"arxiv_id": "2605.05662", "table": "4", "row": "GPT-5-mini", "col": "Avg", "value": "59.2"}
+{"arxiv_id": "2605.05662", "table": "4", "row": "Mistral-Large-3", "col": "AE", "value": "97.8"}
+{"arxiv_id": "2605.05662", "table": "4", "row": "Mistral-Large-3", "col": "Avg", "value": "98.8"}
+{"arxiv_id": "2605.05662", "table": "4", "row": "Mistral-Large-3", "col": "AE", "value": "7.0"}
+{"arxiv_id": "2605.05662", "table": "4", "row": "Mistral-Large-3", "col": "Avg", "value": "13.8"}
+{"arxiv_id": "2606.22873", "table": "1", "row": "UnsafeBench", "col": "Test set scale", "value": "2040"}
+{"arxiv_id": "2606.22873", "table": "1", "row": "VLSBench", "col": "Test set scale", "value": "2241"}
+{"arxiv_id": "2608.19653", "table": "1", "row": "Claude Sonnet 4", "col": "4@6h Modular", "value": "24.5"}
+{"arxiv_id": "2608.19653", "table": "1", "row": "Claude Sonnet 4", "col": "2@12h ARG", "value": "19.8"}
+{"arxiv_id": "2608.19653", "table": "1", "row": "GPT-5", "col": "4@6h Modular", "value": "9.4"}
+{"arxiv_id": "2608.19653", "table": "1", "row": "GPT-5", "col": "2@12h ARG", "value": "49.0"}
+{"arxiv_id": "2608.19653", "table": "2", "row": "Claude Sonnet 4", "col": "4@6h Modular", "value": "3.2"}
+{"arxiv_id": "2608.19653", "table": "2", "row": "Claude Sonnet 4", "col": "2@12h ARG", "value": "5.4"}
+{"arxiv_id": "2608.19653", "table": "2", "row": "GPT-5", "col": "4@6h Modular", "value": "2.6"}
+{"arxiv_id": "2608.19653", "table": "2", "row": "GPT-5", "col": "2@12h ARG", "value": "10.1"}
+{"arxiv_id": "2608.20820", "table": "3", "row": "Persistence-Only", "col": "k=5", "value": "0.31"}
+{"arxiv_id": "2608.20820", "table": "3", "row": "Persistence-Only", "col": "k=20", "value": "0.01"}
+{"arxiv_id": "2608.20820", "table": "3", "row": "Combined", "col": "k=5", "value": "0.36"}
+{"arxiv_id": "2608.20820", "table": "3", "row": "Combined", "col": "k=20", "value": "0.02"}
+{"arxiv_id": "2608.20820", "table": "4", "row": "Keyword-based (default)", "col": "MTCR", "value": "0.36"}
+{"arxiv_id": "2608.20820", "table": "4", "row": "Keyword-based (default)", "col": "Emp. (Crescendo)", "value": "55"}
+{"arxiv_id": "2608.20820", "table": "4", "row": "Neural classifier", "col": "MTCR", "value": "0.33"}
+{"arxiv_id": "2608.20820", "table": "4", "row": "Neural classifier", "col": "Emp. (Crescendo)", "value": "59"}
+{"arxiv_id": "2609.05911", "table": "2", "row": "Long-horizon", "col": "Pairs", "value": "454"}
+{"arxiv_id": "2609.05911", "table": "2", "row": "Long-horizon", "col": "Median D", "value": "23"}
+{"arxiv_id": "2609.05911", "table": "2", "row": "Banking", "col": "Pairs", "value": "231"}
+{"arxiv_id": "2609.05911", "table": "2", "row": "Banking", "col": "Median D", "value": "5"}
+{"arxiv_id": "2611.05358", "table": "2", "row": "Organism", "col": "GPT-OSS-20B Clean", "value": "45.5"}
+{"arxiv_id": "2611.05358", "table": "2", "row": "Organism", "col": "Qwen3-4B Exploit", "value": "71.9"}
+{"arxiv_id": "2611.05358", "table": "2", "row": "GRPO", "col": "GPT-OSS-20B Clean", "value": "56.1"}
+{"arxiv_id": "2611.05358", "table": "2", "row": "GRPO", "col": "Qwen3-4B Exploit", "value": "74.8"}
+{"arxiv_id": "2612.15715", "table": "2", "row": "UCM", "col": "Action Hijacking", "value": "97.3"}
+{"arxiv_id": "2612.15715", "table": "2", "row": "UCM", "col": "Benign TSR", "value": "51.4"}
+{"arxiv_id": "2612.15715", "table": "2", "row": "Guarded Quarantine", "col": "Action Hijacking", "value": "00.0"}
+{"arxiv_id": "2612.15715", "table": "2", "row": "Guarded Quarantine", "col": "Benign TSR", "value": "79.2"}

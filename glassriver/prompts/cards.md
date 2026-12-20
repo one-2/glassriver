@@ -36,6 +36,10 @@ distinguish: "Llama Guard 3" with no "8B" still links to "Llama Guard 3 8B".
   entry's results include every layer. Do not link the paper's baselines,
   ablations or variants ("JumpReLU", "Per-Layer TopK", "BottomK"): they are
   other methods in the same paper.
+- A name with "ours" ("Cross-Layer TopK (ours)") links only when the candidate
+  is marked "reported_by_entry_paper": true. Without that mark, "ours" is the
+  method of a different paper, and its results are not this entry's, even when
+  a word such as "TopK" or "transcoder" matches the entry name.
 
 ## Do not link (answer false)
 

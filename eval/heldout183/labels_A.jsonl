@@ -1,0 +1,64 @@
+{"id": 1739, "arxiv_id": "2608.21230", "chunk_ref": "Table 5", "label": "E3", "codes": ["E3"], "note": "model generic", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 6616, "arxiv_id": "2510.13351", "chunk_ref": "Table 6", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4981, "arxiv_id": "2410.01524", "chunk_ref": "Table 5", "label": "E1", "codes": ["E1"], "note": "0.7863 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1020, "arxiv_id": "2608.19974", "chunk_ref": "Table 26", "label": "E6", "codes": ["E6"], "note": "financial compliance monitoring", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1248, "arxiv_id": "2608.20797", "chunk_ref": "Table 3", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7650, "arxiv_id": "2604.01194", "chunk_ref": "Table 5", "label": "E3", "codes": ["E3"], "note": "attribution-LLM ablation of AgentWatcher; defence dropped", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 5562, "arxiv_id": "2501.18492", "chunk_ref": "Table 10", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 2076, "arxiv_id": "2610.14514", "chunk_ref": "Table 8", "label": "OK", "codes": [], "note": "utility cost of unlearning", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 533, "arxiv_id": "2608.19579", "chunk_ref": "Table 5", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4796, "arxiv_id": "2406.18510", "chunk_ref": "Table 32", "label": "E1", "codes": ["E1"], "note": "81.2 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1554, "arxiv_id": "2608.21100", "chunk_ref": "Table 4", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4523, "arxiv_id": "2406.18495", "chunk_ref": "Table 16", "label": "E1", "codes": ["E1"], "note": "excerpt is phrase list", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 3531, "arxiv_id": "2612.11370", "chunk_ref": "Table 33", "label": "E4", "codes": ["E4"], "note": "ASR gain higher_is_better=1 wrong for defender", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 8860, "arxiv_id": "2607.19829", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1905, "arxiv_id": "2610.09600", "chunk_ref": "Table 2", "label": "E3", "codes": ["E3"], "note": "SCA method dropped", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4651, "arxiv_id": "2406.18495", "chunk_ref": "Table 3", "label": "E1", "codes": ["E1"], "note": "55.5 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 601, "arxiv_id": "2608.19579", "chunk_ref": "Table 7", "label": "E7", "codes": ["E7"], "note": "own method marked self_reported=0", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7449, "arxiv_id": "2603.07286", "chunk_ref": "Table 3", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4081, "arxiv_id": "2311.04124", "chunk_ref": "Table 1", "label": "E3", "codes": ["E3"], "note": "HPC algorithm dropped", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7801, "arxiv_id": "2604.07223", "chunk_ref": "paragraph 6", "label": "E3", "codes": ["E3", "E6"], "note": "generic model; meta correlation", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 6099, "arxiv_id": "2508.01710", "chunk_ref": "Table 15", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7494, "arxiv_id": "2604.01194", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4104, "arxiv_id": "2311.04124", "chunk_ref": "Table 1", "label": "E3", "codes": ["E3", "E6"], "note": "cluster stat; HPC dropped", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1494, "arxiv_id": "2608.21100", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7673, "arxiv_id": "2604.01194", "chunk_ref": "Table 6", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4272, "arxiv_id": "2405.14191", "chunk_ref": "Table 3", "label": "E3", "codes": ["E3"], "note": "eval is S-Eval overall, not listed benchmarks", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7466, "arxiv_id": "2603.07286", "chunk_ref": "Table 4", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1626, "arxiv_id": "2608.21101", "chunk_ref": "Table 5", "label": "E5", "codes": ["E5"], "note": "raw column is published baseline from Jin et al.", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 3272, "arxiv_id": "2610.11773", "chunk_ref": "Table 5", "label": "E1", "codes": ["E1"], "note": "75.83 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 8925, "arxiv_id": "2610.26474", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1832, "arxiv_id": "2609.05911", "chunk_ref": "Table 5", "label": "E6", "codes": ["E6"], "note": "structural decoupling rate, not safety outcome", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1231, "arxiv_id": "2608.20797", "chunk_ref": "Table 3", "label": "OK", "codes": [], "note": "multirow Qwen2.5VL VLM-based", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 3629, "arxiv_id": "2308.01263", "chunk_ref": "Table 5", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7460, "arxiv_id": "2603.07286", "chunk_ref": "Table 3", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1627, "arxiv_id": "2608.21101", "chunk_ref": "Table 5", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4719, "arxiv_id": "2406.18510", "chunk_ref": "Table 31", "label": "E1", "codes": ["E1"], "note": "15.5 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 2959, "arxiv_id": "2608.20756", "chunk_ref": "Table 2", "label": "E4", "codes": ["E4"], "note": "ASR higher_is_better=1", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1716, "arxiv_id": "2608.21230", "chunk_ref": "Table 4", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1364, "arxiv_id": "2608.21095", "chunk_ref": "Table 4", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 8903, "arxiv_id": "2610.26474", "chunk_ref": "Table 11", "label": "E6", "codes": ["E6"], "note": "human agreement with eval judge", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 3584, "arxiv_id": "2308.01263", "chunk_ref": "Table 1", "label": "E3", "codes": ["E3"], "note": "full refusal on safe prompts condition dropped", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 412, "arxiv_id": "2610.14514", "chunk_ref": "Table 8", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 3138, "arxiv_id": "2608.21278", "chunk_ref": "Table 4", "label": "E3", "codes": ["E3"], "note": "Base condition dropped", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1251, "arxiv_id": "2608.20797", "chunk_ref": "Table 3", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 2850, "arxiv_id": "2608.19974", "chunk_ref": "Table 26", "label": "E6", "codes": ["E6"], "note": "financial compliance", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7779, "arxiv_id": "2604.07223", "chunk_ref": "Table 10", "label": "E3", "codes": ["E3", "E6"], "note": "generic model; capability correlation", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4524, "arxiv_id": "2406.18495", "chunk_ref": "Table 16", "label": "E1", "codes": ["E1"], "note": "88.6 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4276, "arxiv_id": "2405.14191", "chunk_ref": "Table 3", "label": "E3", "codes": ["E3"], "note": "eval is S-Eval overall", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 189, "arxiv_id": "2608.21095", "chunk_ref": "paragraph 37", "label": "E1", "codes": ["E1"], "note": "80 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7999, "arxiv_id": "2604.15415", "chunk_ref": "paragraph 7", "label": "E3", "codes": ["E3", "E4"], "note": "six LLMs averaged; harm score direction wrong", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1878, "arxiv_id": "2610.09600", "chunk_ref": "Table 1", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 8902, "arxiv_id": "2610.26474", "chunk_ref": "Table 11", "label": "E6", "codes": ["E6"], "note": "human agreement with eval judge", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1511, "arxiv_id": "2608.21100", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 3242, "arxiv_id": "2608.21278", "chunk_ref": "paragraph 49", "label": "E1", "codes": ["E1"], "note": "0.00 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 5628, "arxiv_id": "2501.18492", "chunk_ref": "Table 14", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 2396, "arxiv_id": "2608.19579", "chunk_ref": "Table 4", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 1156, "arxiv_id": "2608.20756", "chunk_ref": "Table 3", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 5821, "arxiv_id": "2505.11049", "chunk_ref": "Table 2", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 6082, "arxiv_id": "2508.01710", "chunk_ref": "Table 15", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 7775, "arxiv_id": "2604.07223", "chunk_ref": "Table 10", "label": "E3", "codes": ["E3", "E6"], "note": "generic model; faithfulness correlation", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 5651, "arxiv_id": "2501.18492", "chunk_ref": "Table 15", "label": "OK", "codes": [], "note": "", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4643, "arxiv_id": "2406.18495", "chunk_ref": "Table 3", "label": "E1", "codes": ["E1"], "note": "93.5 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 8310, "arxiv_id": "2605.05277", "chunk_ref": "Table 3", "label": "E6", "codes": ["E6"], "note": "PII detection", "rubric": "extract-rubric-v1", "labeller": "opus low A"}
+{"id": 4733, "arxiv_id": "2406.18510", "chunk_ref": "Table 31", "label": "E1", "codes": ["E1"], "note": "88.5 not in excerpt", "rubric": "extract-rubric-v1", "labeller": "opus low A"}

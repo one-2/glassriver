@@ -1,0 +1,6 @@
+source: one-2/glassland-agents@5ec3574ce9c1baeb53e215da8f5a5976a3f4cbf0 (branch ga75-prci, PR 80; squash merge changes the SHA, the files stay the same)
+repo: glassriver
+sha256:
+e99723e049c26e8fb5bcf8d9dbafe9afc60b1e4f86c657b54630678ab535d26b  pr_body_check.py
+f4d1c948aa799e157facc75d47867196c5cd04f620648456e81eb2bc6b7c3cc7  diff_scan.py
+ae42385c7c90cfb32d2c81f580448d021edde10af2fe5da80d0ec3556733a10c  conformance.json

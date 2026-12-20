@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from common import canonical
-from entries import CATALOG_SPECS, LEADS, ROOT, SPEC
+from entries import CATALOG_SPECS, LEADS, ROOT, SPEC, entry_paths
 import scrape_catalog
 
 COOLDOWN_DAYS = 28
@@ -30,12 +30,35 @@ SIGNAL = {
     "interp": re.compile(r"sparse.?autoencoder|(?<![a-z])saes?(?![a-z])|transcoder|crosscoder|(?<![a-z])prob(es?|ing)(?![a-z])|steering|circuit|dictionary.?learning|saelens|gemma.?scope", re.I),
     "incidents": re.compile(r"incident|transcript|audit|failure|harm", re.I),
     "environments": re.compile(r"multi[\s\-–—]*agent|simulat|environment|negotiat|bargain|auction|testbed|agent societ|role[\s-]*play", re.I),
+    # GR 105. A broad topic word screens out the clearly unrelated; the gate judges the rest.
+    "mitigations": re.compile(r"monitor|control|oversight|defen[cs]e|safeguard|sandbox|protocol|sabotage|runtime|firewall|permission|intervention|guardrail", re.I),
+    "taxonomies": re.compile(r"taxonom|threat model|risk (repository|categor|framework|landscape)|failure (mode|taxonom)|typolog|attack (surface|taxonom)|hazard", re.I),
+    "modelcards": re.compile(r"model card|system card|safety (evaluation|eval|assessment)|technical report|red.?team", re.I),
 }
 # Collect planned Environments leads only when explicitly requested. Validation and discovery still use the active catalogues.
 COLLECTABLE = set(SPEC["catalogs"]) | ({"environments"} & CATALOG_SPECS.keys())
 # Sources that list papers. A paper needs a topic word in its title or abstract.
 PAPERS = {"arxiv", "openalex", "neurips", "acl-anthology"}
 RELEASE = re.compile(r"releas|open.source|publicly available|we provide|code (is|and)|github\.com|huggingface\.co", re.I)
+
+
+SEEDS = LEADS / "research" / "seed-leads"
+
+
+def seed_leads(source, **_):
+    """Leads that a person or an agent listed by hand for a `manual` source: research/seed-leads/<source id>.json.
+    Each item has `name` and `links`, and may set `review` ("agent" runs the gate), `view` and `snippet`.
+    A source with no seed file is not scraped."""
+    rows = json.loads((SEEDS / f"{source['id']}.json").read_text())
+    return [{"source": source["id"], "name": row["name"], "links": row["links"], "details": {},
+             **{k: row[k] for k in ("review", "view") if k in row},
+             "lead": {k: row[k] for k in ("released", "snippet") if k in row}} for row in rows]
+
+
+def collector_for(source):
+    if source["kind"] == "manual" and (SEEDS / f"{source['id']}.json").exists():
+        return seed_leads
+    return scrape_catalog.COLLECTORS.get(source["kind"])
 
 
 def key_of(lead):
@@ -49,7 +72,7 @@ def key_of(lead):
 
 def known_urls(pending=()):
     urls = set()
-    for path in ROOT.glob("catalogs/*/*.json"):
+    for path in entry_paths(ROOT):
         urls.update(canonical(u) for u in json.loads(path.read_text())["links"].values())
     for row in pending:
         urls.update(canonical(u) for u in row["links"].values())
@@ -91,7 +114,7 @@ def merge(record, lead, day, source):
     record["queries"] = sorted(set(record.get("queries", [])) | ({meta["query"]} if meta.get("query") else set()))
     record["review"] = "agent" if "agent" in (record.get("review"), source["review"]) else "human"
     record["links"] = {**lead["links"], **record.get("links", {})}
-    for name in ("details", "base_model", "base_model_url", "license", "params"):
+    for name in ("details", "base_model", "base_model_url", "license", "params", "view"):
         if lead.get(name):
             record[name] = lead[name]
     for name in ("downloads", "likes", "stars", "cited", "released", "snippet", "artifacts", "tags"):
@@ -109,7 +132,7 @@ def run(catalog, ledger, day, mode, known, fetch=None, limit=None, window=7, onl
             continue
         log = {"source": source["id"], "kind": source["kind"], "review": source["review"], "status": "incomplete", "count": 0}
         coverage.append(log)
-        collector = scrape_catalog.COLLECTORS.get(source["kind"])
+        collector = collector_for(source)
         if not collector:
             log["status"] = "not scraped: " + source.get("note", "read the public page by hand")[:160]
             continue
@@ -127,7 +150,7 @@ def run(catalog, ledger, day, mode, known, fetch=None, limit=None, window=7, onl
                 key = key_of(lead)
                 log["count"] += 1
                 record = records.setdefault(key, {})
-                merge(record, lead, day, source)
+                merge(record, lead, day, {**source, "review": lead.get("review", source["review"])})
                 urls = {canonical(u) for u in record["links"].values()}
                 # A lead that the gate ruled out stays out, however often a source lists it again.
                 record["reason"] = ("published" if urls & known else record.get("decision")

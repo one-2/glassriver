@@ -1,6 +1,6 @@
 """Live update pipeline: ingest -> prefilter -> gate -> fetch -> chunk -> extract -> verify -> consolidate -> export.
 
-Runs against cloud API endpoints (`live_stage_endpoint` in config.yaml), tracks
+Runs against local endpoints, USD 0 (`live_stage_endpoint` in config.yaml; the paid path is off), tracks
 completed papers in the published DB's `processed` table so CI runs with an
 ephemeral work DB skip them, and stops cleanly without failing when `usd_cap`
 is reached.
@@ -8,23 +8,16 @@ is reached.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
-from . import chunk, consolidate, db, export, extract, fetch, gate, ingest, verify
+from . import chunk, consolidate, db, export, extract, fetch, gate, ingest, ledger, verify
 
 DEFAULT_LIVE_ENDPOINTS = {
-    "gate": "api_extractor",
-    "extract": "api_extractor",
-    "verify": "api_judge",
-    "consolidate": "api_judge",
+    "gate": "local_qwen36",
+    "extract": "local_qwen36",
+    "verify": "local_qwen36",
+    "consolidate": "local_qwen36",
 }
-
-
-def _spent_usd(spend_path: Path) -> float:
-    if not spend_path.exists():
-        return 0.0
-    return float(json.loads(spend_path.read_text()).get("spent_usd", 0.0))
 
 
 def _live_cfg(cfg: dict, usd_cap: float | None, las_new_papers: Path | None) -> dict:
@@ -52,7 +45,7 @@ def _record_processed(c: dict) -> int:
         stamp = db.now()
         added = 0
         rows = work.execute(
-            "SELECT arxiv_id, prefilter, gate, source_fmt, extracted_at FROM corpus"
+            "SELECT arxiv_id, prefilter, gate, source_fmt, extracted_at, gate_lineage, extract_lineage FROM corpus"
         ).fetchall()
         for r in rows:
             aid = r["arxiv_id"]
@@ -68,9 +61,11 @@ def _record_processed(c: dict) -> int:
                 outcome = "extracted" if aid in has_results else "no_rows"
             else:
                 continue
+            lineage_id = (r["gate_lineage"] if outcome == "gate_no"
+                          else r["extract_lineage"] if outcome in ("extracted", "no_rows") else None)
             pub.execute(
-                "INSERT OR IGNORE INTO processed (arxiv_id, outcome, processed_at) VALUES (?,?,?)",
-                (aid, outcome, stamp),
+                "INSERT OR IGNORE INTO processed (arxiv_id, outcome, processed_at, lineage_id) VALUES (?,?,?,?)",
+                (aid, outcome, stamp, lineage_id),
             )
             added += 1
         if added:
@@ -86,13 +81,14 @@ def run(
     since: str | None = None,
     usd_cap: float | None = None,
     las_new_papers: Path | None = None,
+    sync: bool = False,
     gate_limit: int | None = None,
     extract_limit: int | None = None,
 ) -> dict:
     """Run one live update cycle. Stops LLM stages cleanly on `usd_cap`."""
     c = _live_cfg(cfg, usd_cap, las_new_papers)
-    spend_path = c["work_db"].parent / "spend.json"
-    spent_before = _spent_usd(spend_path)
+    spend_path = ledger.shared_path()
+    booked_before = ledger.booked(spend_path)
 
     pub = db.published(c)
     try:
@@ -105,6 +101,8 @@ def run(
     finally:
         pub.close()
 
+    if sync:
+        ingest.sync_las_new_papers(c)
     files, new_papers = ingest.from_las_new_papers(c, since=since, skip_ids=skip_ids)
     if pending_papers:
         work = db.work(c)
@@ -171,7 +169,7 @@ def run(
         export_out = export.run(c)
 
     processed_added = _record_processed(c)
-    usd_spent = round(max(0.0, _spent_usd(spend_path) - spent_before), 6)
+    usd_spent = round(max(0.0, ledger.booked(spend_path) - booked_before), 6)  # this run only
 
     return {
         "ingest": {"files": files, "new_papers": new_papers},

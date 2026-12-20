@@ -1,0 +1,22 @@
+name: workflow-guard
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  workflow-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if the PR changes workflows without label workflow-ok
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)')
+          grep -q '^\.github/workflows/' <<<"$files" || { echo "No workflow change."; exit 0; }
+          gh pr view "$PR" -R "$REPO" --json labels --jq '.labels[].name' | grep -qx workflow-ok && exit 0
+          echo "::error::PR changes .github/workflows/**. Only the user adds label workflow-ok (web UI)."
+          exit 1

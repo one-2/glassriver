@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 
-from entries import ROOT
+from entries import ROOT, entry_paths
 
 OUT = ROOT / "inference.json"
 HF_REPO = re.compile(r"https://huggingface\.co/(?!collections/|datasets/|spaces/)([^/]+/[^/#?]+)")
@@ -21,7 +21,7 @@ HF_REPO = re.compile(r"https://huggingface\.co/(?!collections/|datasets/|spaces/
 
 def repos():
     found = set()
-    for path in ROOT.glob("catalogs/*/*.json"):
+    for path in entry_paths(ROOT):
         card = json.loads(path.read_text())
         if (m := HF_REPO.match(card["links"].get("Weights", ""))):
             found.add(m[1])

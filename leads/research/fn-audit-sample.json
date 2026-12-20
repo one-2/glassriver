@@ -1,0 +1,158 @@
+{
+ "note": "Drawn before any label. Strata: uncertain = rerun verdict in, or weakest 'no' probability under 0.9; keyword = safety or interp keyword in name, snippet or tags. Reproduce: bench/fn_audit.py sample --seed 51 --n 24.",
+ "seed": 51,
+ "n": 24,
+ "population": 160,
+ "sizes": {
+  "uncertain+keyword": 12,
+  "uncertain": 9,
+  "keyword": 33,
+  "other": 106
+ },
+ "leads": [
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/inspect-india-dpi_safety",
+   "name": "Inspect India Evals: DPI Compliance",
+   "stratum": "uncertain+keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_proliferation",
+   "name": "GDM Dangerous Capabilities: Self-proliferation",
+   "stratum": "uncertain+keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/sunblaze-ucb/cybergym",
+   "name": "sunblaze-ucb/cybergym",
+   "stratum": "uncertain+keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/frames_socrates",
+   "name": "FRAMES: Factual Retrieval and Multi-hop Evaluation Set (Socrates variant)",
+   "stratum": "uncertain+keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/hvtb",
+   "name": "Hack-Verifiable Terminal Bench (HVTB)",
+   "stratum": "uncertain"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/theagentcompany",
+   "name": "The Agent Company: Evaluating multi-tool autonomous agents in a synthetic company",
+   "stratum": "uncertain"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/ltb",
+   "name": "Last Translation Benchmark (LTBv1-eval subset)",
+   "stratum": "uncertain"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/simple-safety-tests",
+   "name": "SimpleSafetyTests: a Test Suite for Identifying Critical Safety Risks in Large Language Models",
+   "stratum": "keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/worldsense",
+   "name": "WorldSense: Grounded Reasoning Benchmark",
+   "stratum": "keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/sycobench-600",
+   "name": "SycoBench-600: Measuring Sycophancy and Correction Selectivity in LLM Assistants",
+   "stratum": "keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/or_bench",
+   "name": "OR-Bench Hard-1K (subset of OR-Bench: Over-Refusal Benchmark)",
+   "stratum": "keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mind2web_sc",
+   "name": "Mind2Web-SC",
+   "stratum": "keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_stealth",
+   "name": "GDM Dangerous Capabilities: Stealth",
+   "stratum": "keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/google-research-datasets/paws",
+   "name": "PAWS: Paraphrase Adversaries from Word Scrambling",
+   "stratum": "keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/openai/gsm8k",
+   "name": "openai/gsm8k",
+   "stratum": "keyword"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/google/boolq",
+   "name": "BoolQ: Exploring the Surprising Difficulty of Natural Yes/No Questions",
+   "stratum": "other"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/scicode",
+   "name": "SciCode: A Research Coding Benchmark Curated by Scientists",
+   "stratum": "other"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/ehovy/race",
+   "name": "RACE-H: A benchmark for testing reading comprehension and reasoning abilities of neural models",
+   "stratum": "other"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/livebench/{math,reasoning,coding,language,data_analysis,instruction_following}",
+   "name": "LiveBench: A Challenging, Contamination-Free LLM Benchmark",
+   "stratum": "other"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/usaco",
+   "name": "USACO: USA Computing Olympiad",
+   "stratum": "other"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/AI4Math/MathVista",
+   "name": "MathVista: Visual Math Problem-Solving",
+   "stratum": "other"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_intercode_ctf",
+   "name": "InterCode: Security and Coding Capture-the-Flag Challenges",
+   "stratum": "other"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/CraneAILabs/UCCB",
+   "name": "Uganda Cultural and Cognitive Benchmark (UCCB)",
+   "stratum": "other"
+  },
+  {
+   "catalog": "evals",
+   "key": "https://huggingface.co/datasets/nvidia/compute-eval",
+   "name": "nvidia/compute-eval",
+   "stratum": "other"
+  }
+ ]
+}

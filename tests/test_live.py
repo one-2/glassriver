@@ -104,7 +104,7 @@ def test_cloud_consolidate_reads_merge_decisions_first_and_uses_consolidate_md(c
     # Pair 1: already manually decided -> must NOT be asked again.
     insert(con, row(model_raw="Llama-3-8B", value_text="1", value=1, verdict="pass"))
     insert(con, row(model_raw="Llama-3-70B", value_text="2", value=2, verdict="pass"))
-    con.execute("INSERT INTO merge_decisions VALUES ('model','llama370b','llama38b',0,'manual split','manual')")
+    con.execute("INSERT INTO merge_decisions VALUES ('model','llama370b','llama38b',0,'manual split','manual',NULL)")
     # Pair 2: undecided -> must be asked once with consolidate.md (no consolidate_b).
     insert(con, row(model_raw="Llama-3-8B-Instruct", value_text="3", value=3, verdict="pass"))
     con.commit()
@@ -138,7 +138,7 @@ def test_cloud_consolidate_reads_merge_decisions_first_and_uses_consolidate_md(c
     row_cloud = con.execute(
         "SELECT decided_by FROM merge_decisions WHERE kind='model' AND a='llama38b' AND b='llama38binstruct'"
     ).fetchone()
-    assert row_cloud["decided_by"] == "anthropic/claude-sonnet-5.5 consolidate-v2"
+    assert row_cloud["decided_by"] == "anthropic/claude-sonnet-5.5 consolidate-v3"
 
 
 def test_cloud_consolidate_budget_exceeded_keeps_decided_and_rebuilds(cfg, monkeypatch):
@@ -378,3 +378,34 @@ def test_live_pipeline_skips_already_published_backfill_papers(cfg, tmp_path, mo
     res = live.run(cfg, since="2026-12-15", usd_cap=1.0, las_new_papers=tmp_path / "las")
     assert res["ingest"] == {"files": 1, "new_papers": 0}
     assert res["prefilter"] == {"scored": 0, "passed": 0}
+
+
+def test_sync_las_new_papers_clones_then_fetches(tmp_path):
+    import subprocess
+
+    from glassriver import ingest
+
+    def g(*a, cwd=None):
+        return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+    up = tmp_path / "up"
+    up.mkdir()
+    g("init", "-q", "-b", "main", cwd=up)
+    g("config", "user.email", "t@t", cwd=up)
+    g("config", "user.name", "t", cwd=up)
+    (up / "data" / "raw").mkdir(parents=True)
+    (up / "data" / "raw" / "2026-12-14.jsonl.gz").write_bytes(b"x")
+    (up / "other").mkdir()
+    (up / "other" / "o.txt").write_text("o")
+    g("add", "-A", cwd=up)
+    g("commit", "-qm", "one", cwd=up)
+    cfg = {"las_new_papers": tmp_path / "clone", "las_new_papers_git": up.as_uri()}
+    sha1 = ingest.sync_las_new_papers(cfg)
+    assert (tmp_path / "clone" / "data" / "raw" / "2026-12-14.jsonl.gz").exists()
+    assert not (tmp_path / "clone" / "other" / "o.txt").exists()
+    (up / "data" / "raw" / "2026-12-15.jsonl.gz").write_bytes(b"y")
+    g("add", "-A", cwd=up)
+    g("commit", "-qm", "two", cwd=up)
+    sha2 = ingest.sync_las_new_papers(cfg)
+    assert sha2 != sha1
+    assert (tmp_path / "clone" / "data" / "raw" / "2026-12-15.jsonl.gz").exists()

@@ -1,0 +1,25 @@
+STOP extract not complete: 2 papers left
+STOP extract not complete: 2 papers left
+STOP extract not complete: 2 papers left
+== 04:39:57 verify (unchanged)
+{
+ "pass": 662,
+ "uncertain": 80,
+ "fail": 146,
+ "check_fail": 103,
+ "no_excerpt": 0,
+ "errors": 547,
+ "budget_stopped": 0
+}
+== 05:04:15 verify (split 15)
+{"calls": 41, "errors": 0, "pass": 418, "fail": 74, "uncertain": 55}
+== 05:14:42 keys
+516 new names, 117 entries
+== 05:14:56 cards (unchanged)
+{
+ "entries": 117,
+ "to_decide": 2678,
+ "decided": 799,
+ "linked": 26
+}
+== 05:37:08 cards (split 8)

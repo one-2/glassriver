@@ -86,10 +86,25 @@ def test_either_flag_runs_only_either_items(status_file, monkeypatch, tmp_path):
     assert saved["rows"][0]["why"] == "no paper"
 
 
-def test_flips_lists_only_changed_verdicts():
-    rows = [{"catalog": "evals", "key": k, "label": "in", "verdict": v} for k, v in (("a", "in"), ("b", "out"), ("new", "in"))]
-    earlier = [{"catalog": "evals", "key": k, "verdict": "in"} for k in ("a", "b")]
-    assert gate_bakeoff.flips(rows, earlier) == [("b", "in", "in", "out")]
+def test_flip_report_counts_gained_and_lost_by_catalogue_and_tag(tmp_path, monkeypatch):
+    flip_report = gate_bakeoff.flip_report
+    (tmp_path / "evals.json").write_text(json.dumps({"candidates": {"a": {"tags": ["x", "y", "license:mit"]}, "b": {"tags": []}, "c": {"tags": ["x"]}}}))
+    monkeypatch.setattr(flip_report, "LEDGERS", tmp_path)
+    row = lambda key, label, verdict: {"catalog": "evals", "key": key, "label": label, "verdict": verdict}  # noqa: E731
+    earlier = [row("a", "in", "in"), row("b", "out", "out"), row("c", "in", "in"), row("e", "in", "in"), row("gone", "in", "in")]
+    later = [row("a", "in", "out"), row("b", "out", "in"), row("c", "in", "in"), row("e", "in", "error"), row("new", "in", "in")]
+
+    common, flipped, skipped = flip_report.compare(later, earlier)
+    assert [r["key"] for r in common] == ["a", "b", "c"]
+    assert [(r["key"], r["change"]) for r in flipped] == [("a", "lost"), ("b", "gained")]
+    assert skipped == {"only earlier": 1, "only later": 1, "error": 1}
+
+    text = flip_report.report(later, earlier)
+    assert "flips 2: gained 1, lost 1" in text
+    assert "| evals | 3 | 3 | 1 | 0 | 1 | 1 | 0 |" in text  # items, right earlier and later, gained in/out, lost in/out
+    assert "| x | 2 | 2 | 1 | 0 | 0 | 1 | 0 |" in text
+    assert "| (no tags) | 1 | 1 | 0 | 0 | 1 | 0 | 0 |" in text
+    assert "| lost | in | evals | a | x, y |" in text
 
 
 def test_bounded_answer_is_one_row_and_load_is_read(status_file, monkeypatch, tmp_path, capsys):
@@ -98,6 +113,7 @@ def test_bounded_answer_is_one_row_and_load_is_read(status_file, monkeypatch, tm
     monkeypatch.setattr(gate_bakeoff, "load_items", lambda: ([("evals", "https://example.com/s", "in", {"name": "s", "links": {}}, "labels")], [], []))
     monkeypatch.setattr(gate_bakeoff.catalog_gate, "read_pages", lambda lead, read: {"u": "page text"})
     monkeypatch.setattr(gate_bakeoff.catalog_gate, "THINK_TOKENS", {})
+    monkeypatch.setattr(gate_bakeoff.catalog_gate, "SERVER_THINK_BUDGET", True)  # --client-bound sets it False; monkeypatch restores it
     answer = json.dumps({"verdict": "in", "reason": "in-scope", "usable": True, "useful": True, "original": True, "credible": True})
     replies = iter([("thinking", "length", 5), (answer, "stop", 7)])
 
@@ -108,7 +124,7 @@ def test_bounded_answer_is_one_row_and_load_is_read(status_file, monkeypatch, tm
     snapshots = iter([(100.0, 0.0), (120.0, 0.0)])
     monkeypatch.setattr(gate_bakeoff, "call_local", call_local)
     monkeypatch.setattr(gate_bakeoff, "generated_tokens", lambda url: next(snapshots))
-    monkeypatch.setattr(sys, "argv", ["gate_bakeoff.py", "--think-tokens", "5", "--cache", str(tmp_path / "cache"), "--out", str(out)])
+    monkeypatch.setattr(sys, "argv", ["gate_bakeoff.py", "--think-tokens", "5", "--client-bound", "--cache", str(tmp_path / "cache"), "--out", str(out)])
     gate_bakeoff.main()
     saved = json.loads(out.read_text())
     [call] = saved["rows"][0]["calls"]

@@ -175,7 +175,7 @@ def test_canary_benchmark_versions_and_aliases(cfg):
     _insert_result(con, arxiv_id=split["arxiv_id"], model_raw=split["model"], eval_raw=split["eval_a"], value=20.0, value_text="20.0", verdict="pass")
     _insert_result(con, arxiv_id=split["arxiv_id"], model_raw=split["model"], eval_raw=split["eval_b"], value=35.0, value_text="35.0", verdict="pass")
     con.execute(
-        "INSERT INTO merge_decisions VALUES ('eval', ?, ?, 0, 'different benchmark version', 'manual')",
+        "INSERT INTO merge_decisions VALUES ('eval', ?, ?, 0, 'different benchmark version', 'manual', NULL)",
         tuple(sorted((consolidate.key(split["eval_a"]), consolidate.key(split["eval_b"])))),
     )
 
@@ -184,7 +184,7 @@ def test_canary_benchmark_versions_and_aliases(cfg):
     _insert_result(con, arxiv_id=alias["arxiv_id"], model_raw=alias["model"], eval_raw=alias["canonical"], value=42.0, value_text="42.0", source_ref="Table 2", verdict="pass")
     _insert_result(con, arxiv_id=alias["arxiv_id"], model_raw=alias["model"], eval_raw=alias["alias"], value=43.0, value_text="43.0", source_ref="Table 3", verdict="pass")
     con.execute(
-        "INSERT INTO merge_decisions VALUES ('eval', ?, ?, 1, 'renamed alias', 'manual')",
+        "INSERT INTO merge_decisions VALUES ('eval', ?, ?, 1, 'renamed alias', 'manual', NULL)",
         tuple(sorted((consolidate.key(alias["canonical"]), consolidate.key(alias["alias"])))),
     )
     con.commit()

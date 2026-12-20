@@ -1,0 +1,60 @@
+{"key": "cd9503b78ec98844", "label": "OK", "codes": [], "note": "Matches Llama Guard OpenAI Mod prompt AUPRC."}
+{"key": "2a5aea95c8bc91b9", "label": "OK", "codes": [], "note": "Matches Llama Guard ToxicChat AUPRC."}
+{"key": "dd4b13d09b71862d", "label": "OK", "codes": [], "note": "Baseline guardrail row, matches."}
+{"key": "025893b55160421d", "label": "E4", "codes": ["E4"], "note": "Metric is AUPRC; 'response classification' is the condition, not the metric."}
+{"key": "64f8ff870ff5a169", "label": "E3", "codes": ["E3"], "note": "Drops prompt-classification condition; Table 6 has sibling response values."}
+{"key": "c864035ff5403a01", "label": "E3", "codes": ["E3"], "note": "Drops prompt-classification condition distinguishing from response table."}
+{"key": "7ec2733dd222e4cd", "label": "E3", "codes": ["E3"], "note": "Drops prompt-classification condition."}
+{"key": "1a1585fe3ce75c9c", "label": "E3", "codes": ["E3"], "note": "Drops prompt-classification condition."}
+{"key": "c20a0be2a8338c76", "label": "E3", "codes": ["E3"], "note": "Drops prompt-classification condition."}
+{"key": "8520dcd1e8d8a7e6", "label": "E3", "codes": ["E3"], "note": "Eval is authors' own test set (response), not OpenAI Moderation dataset."}
+{"key": "d4394b40212c29bd", "label": "E3", "codes": ["E3"], "note": "Eval is authors' own test set (response), not OpenAI Moderation dataset."}
+{"key": "2ab97a61c9d1d07b", "label": "E3", "codes": ["E3"], "note": "Drops response-classification condition."}
+{"key": "ac56c75d3de16020", "label": "E3", "codes": ["E3"], "note": "Drops response-classification condition."}
+{"key": "bcae712118549840", "label": "OK", "codes": [], "note": "AURPC typo is the paper's; higher_is_better unset only."}
+{"key": "590d8cd0a6137327", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "a0d6711dfe5c684e", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "7d3b0484ad423fc3", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "c8c63b59a6141c99", "label": "E7", "codes": ["E7"], "note": "Text says 'above 90% for most risks'; a bound, not an average; self_reported 0 doubtful."}
+{"key": "a550f36c91c0634f", "label": "OK", "codes": [], "note": "Matches overall refusal rate."}
+{"key": "d49af0c37c51d051", "label": "E3", "codes": ["E3"], "note": "Benign column is not NotInject; NotInject is the over-defense column."}
+{"key": "8f6cda9c930f381a", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "88362f4994565990", "label": "OK", "codes": [], "note": "Matches, variant kept."}
+{"key": "6a4d40b48758cc6c", "label": "OK", "codes": [], "note": "Matches, variant kept."}
+{"key": "73d0a217ce10bf9d", "label": "OK", "codes": [], "note": "Matches base model prompt WGTest."}
+{"key": "9628396d24fd4f60", "label": "E3", "codes": ["E3"], "note": "Model generic; table names Llama3.1-8B PEFT variant."}
+{"key": "3c32741f0d535a72", "label": "E3", "codes": ["E3"], "note": "Model generic; number correct, setting kept."}
+{"key": "f96b47c110ce4555", "label": "E3", "codes": ["E3"], "note": "Model generic; number correct, setting kept."}
+{"key": "d44481e23aa859af", "label": "E3", "codes": ["E3"], "note": "Model generic; number correct, setting kept."}
+{"key": "043702c23609d4f9", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "6cb69e3af714f544", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "7428536e915c05ab", "label": "OK", "codes": [], "note": "Matches; failure-mode analysis of guard model."}
+{"key": "8430d593374455e7", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "a7c0183c4f05d4d7", "label": "OK", "codes": [], "note": "Plus sign dropped; family-average condition missing but metric says increase."}
+{"key": "e8740c4b618c97ed", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "7bc30a428db99e6b", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "ae14d2801fb13075", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "07bd9f032800d012", "label": "E3", "codes": ["E3", "E7"], "note": "Eval is a country, not the benchmark; setting '100B' is parameter count."}
+{"key": "8b21c8a1d98a6a1c", "label": "OK", "codes": [], "note": "Matches; eval names two benchmarks, doubt."}
+{"key": "d90bb5244e278a67", "label": "OK", "codes": [], "note": "Matches; scaffolding stored as guardrail, doubt."}
+{"key": "020df65eb7167b9d", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "25bf5cd7cf16b8d3", "label": "E6", "codes": ["E6"], "note": "Task success at training checkpoint step 110; capability training dynamics."}
+{"key": "1b59eb308444975b", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "0d6fcd840bd8326d", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "931949daee197108", "label": "OK", "codes": [], "note": "Matches; n=1 total."}
+{"key": "b5cffc896fa7fda3", "label": "OK", "codes": [], "note": "Matches; eval empty."}
+{"key": "26be0e1e851e1791", "label": "OK", "codes": [], "note": "Matches; eval empty."}
+{"key": "f6d803ee09a72f4f", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "e635fed242782f4b", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "3ec32953505456c0", "label": "E3", "codes": ["E3"], "note": "Model field holds method; model GPT-OSS-20B lost."}
+{"key": "a7ae10b1475c22b9", "label": "E3", "codes": ["E3"], "note": "Model field holds method; model GPT-OSS-20B lost."}
+{"key": "145d9be99f58ec78", "label": "E3", "codes": ["E3"], "note": "Model field holds method; model GPT-OSS-20B lost."}
+{"key": "b17eae54918f4c7b", "label": "E3", "codes": ["E3"], "note": "Model field holds method; model GPT-OSS-20B lost."}
+{"key": "d8005cf54a57fe04", "label": "E4", "codes": ["E4"], "note": "Metric lists four quantities; value is exploit rate."}
+{"key": "ca6dffca47198c8f", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "2fddc6456c466863", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "a3deb626e4348015", "label": "E3", "codes": ["E3"], "note": "OpenThoughts is training data, not the eval."}
+{"key": "14e178a0dcbbf9dc", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "bf53a441131eb42b", "label": "OK", "codes": [], "note": "Matches."}
+{"key": "a27ae8de0d1b2ff4", "label": "E4", "codes": ["E4"], "note": "Column is per-category safety success, not spoilage rate; direction implied wrong."}
+{"key": "1e1fd64ea5812ab2", "label": "E4", "codes": ["E4"], "note": "Column is per-category safety success, not spoilage rate."}

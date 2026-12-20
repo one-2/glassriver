@@ -52,6 +52,7 @@ endpoints:
     model: nvidia/Qwen3.6-35B-A3B-NVFP4
     key_env: ""
     usd_per_m: [0, 0]
+    max_model_len: 16384              # caps max_tokens by prompt size (llm.Client.cap_tokens)
   # API endpoints for prototyping. Same models as GlassBay's pipeline.
   # Prices: OpenRouter list prices read 2026-12-15.
   api_extractor:
@@ -69,6 +70,11 @@ endpoints:
     model: anthropic/claude-haiku-5.5
     key_env: OPENROUTER_API_KEY
     usd_per_m: [0.10, 0.50]
+    prompt_cache: marker              # measured to work on this model (bench/opt/README.md); needs a marker on Anthropic models
+
+# Optional endpoint keys, each off unless set (see the top of glassriver/llm.py): prompt_cache, answer_cache,
+# think_tokens, thinking_budget, strict_json, extra_body. Turn one on for a model only after
+# `python3 bench/opt_bench.py --endpoint <name>` reports "works" for that model. Results: bench/opt/README.md.
 
 # Which endpoint each LLM stage uses. Prototyping: api_*. Backfill: local_*.
 stage_endpoint:
@@ -79,17 +85,18 @@ stage_endpoint:
   consolidate_b: local_qwen         # second judge, sceptical rubric (prompts/consolidate_b.md)
   cards: local_qwen
 
-# Endpoints for `glassriver live` (GitHub Action daily updates).
+# Endpoints for `glassriver live` (daily updates).
+# Local endpoints, USD 0 (user decision 2026-12-16: no paid model service for live updates).
 live_stage_endpoint:
-  gate: api_extractor
-  extract: api_extractor
-  verify: api_judge
-  consolidate: api_judge            # uses prompts/consolidate.md alone (no consolidate_b)
+  gate: local_qwen36
+  extract: local_qwen36
+  verify: local_qwen36
+  consolidate: local_qwen36         # uses prompts/consolidate.md alone (no consolidate_b)
 
 judge_rubric: judge_v4.md
 # verify_stage1: api_haiku        # first-pass judge; Sonnet re-judges every row Haiku does not pass
 
-usd_cap: 10.0                    # hard cap on API spend, all runs combined (ledger: data/work/spend.json)
+usd_cap: 10.0                    # hard cap on API spend, all runs and worktrees (ledger: glassriver/ledger.py)
 usd_account_floor: 0.75           # never spend the shared OpenRouter account below this credit
 concurrency: 16                     # in-flight requests per stage
 harness: llm                        # "opencode" routes LOCAL endpoints through opencode (see glassriver/opencode_llm.py); API endpoints always use llm.py
