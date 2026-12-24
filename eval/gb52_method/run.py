@@ -21,6 +21,7 @@ import json
 import sqlite3
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 import httpx
@@ -34,6 +35,8 @@ from glassriver.llm import Client, fill, gather_bounded, prompt, scope_with_inte
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import headerrole  # noqa: E402  (M1, GR 179: header-role map, rows built in code)
+import agreement  # noqa: E402  (M4, GR 181: agreement gate on the role map)
+import paper_card  # noqa: E402  (M3, GR 180: paper card and closed candidate list)
 SAMPLE = ROOT / "eval" / "gb52_gate" / "samples" / "rows_to_label.jsonl"
 STATUS = Path("/home/stephen/glassland/gpu/STATUS.json")
 CANON_DB = ROOT / "data" / "glassriver.sqlite"
@@ -99,6 +102,8 @@ def load_chunks(path: Path = SAMPLE) -> list[dict]:
             continue
         r = json.loads(line)
         k = (r["arxiv_id"], r["chunk_ref"])
+        if not r.get("chunk_text"):  # a held-out cell whose chunk text is missing cannot be extracted again
+            continue
         if k not in seen:
             seen[k] = {"arxiv_id": r["arxiv_id"], "ref": r["chunk_ref"], "kind": r["chunk_kind"],
                        "text": r["chunk_text"], "title": r["title"], "abstract": r["abstract"]}
@@ -183,24 +188,83 @@ def colmap_message(c: dict) -> str:
             f"<excerpt kind=\"table\" ref=\"{c['ref']}\">\n" + "\n".join(keep) + "\n</excerpt>")
 
 
-async def headerrole_chunk(client: Client, c: dict, labels: bool = False) -> dict:
+def role_request(c: dict, grids: list[dict], labels: bool = False, variant: int = 0, card_enum: bool = False):
+    """(system, user message, schema) of one role-map call. With no card on the chunk (`c["card"]`) and variant 0
+    this is the T2 request, byte for byte."""
+    card = c.get("card")
+    block = paper_card.card_block(card)
+    schema = headerrole.LABEL_SCHEMA if labels else headerrole.SCHEMA
+    if card_enum:
+        schema = paper_card.schema_with_card(schema, card)
+    system = local_text("labelrole.md" if labels else "headerrole.md") + (local_text("cardrule.md") if block else "")
+    return system, headerrole.request_message(c, grids, labels, block, variant), schema
+
+
+async def headerrole_chunk(client: Client, c: dict, labels: bool = False, card_enum: bool = False) -> dict:
     """M1: one header-role call for the table, rows built in code. A table the code cannot parse is an error."""
     grids = headerrole.parse_grids(c["text"])
     if not any(g["rows"] for g in grids):
         raise ValueError("no parsed grid in the table chunk")
-    ans = await client.complete(local_text("labelrole.md" if labels else "headerrole.md"),
-                                headerrole.request_message(c, grids, labels),
-                                headerrole.LABEL_SCHEMA if labels else headerrole.SCHEMA,
-                                "labelrole" if labels else "headerrole", max_tokens=5000 if labels else 3000)
-    rows, stats = headerrole.build_rows(grids, ans.data)
+    system, user, schema = role_request(c, grids, labels, 0, card_enum)
+    ans = await client.complete(system, user, schema, "labelrole" if labels else "headerrole",
+                                max_tokens=5000 if labels else 3000)
+    data, card_counts = paper_card.reconcile(ans.data, c.get("card"))
+    rows, stats = headerrole.build_rows(grids, data)
+    if c.get("card"):
+        stats["card"] = card_counts
     return {"rows": rows, "colmap": None, "headerrole": ans.data, "stats": stats,
             "tokens": {"prompt": ans.prompt_tokens, "completion": ans.completion_tokens, "calls": ans.calls}}
 
 
+async def agree_chunk(client: Client, item: tuple, labels: bool = False, card_enum: bool = False) -> dict:
+    """One extra role-map call of the agreement gate: the same table, prompt structure `variant` (1 or more)."""
+    c, variant = item
+    grids = headerrole.parse_grids(c["text"])
+    system, user, schema = role_request(c, grids, labels, variant, card_enum)
+    ans = await client.complete(system, user, schema, "labelrole" if labels else "headerrole",
+                                max_tokens=5000 if labels else 3000)
+    return {"answer": ans.data,
+            "tokens": {"prompt": ans.prompt_tokens, "completion": ans.completion_tokens, "calls": ans.calls}}
+
+
+def raw_rows(c: dict, entry: dict) -> list[dict]:
+    """The stored rows of a table chunk, with the `cell` key. An extract line written before the key existed is built
+    again from its stored role map (code only, no model call); the rebuilt rows replace the stored rows only when
+    they equal them in every other field. Else the stored rows stay, without `cell`, and have no agreement score."""
+    raw = entry["raw"]
+    if c["kind"] != "table" or not entry.get("headerrole") or all("cell" in r for r in raw):
+        return raw
+    try:
+        data, _ = paper_card.reconcile(entry["headerrole"], c.get("card"))
+        rebuilt = headerrole.build_rows(headerrole.parse_grids(c["text"]), data)[0]
+    except Exception:
+        return raw
+
+    def bare(rs):
+        return [{k: v for k, v in r.items() if k != "cell"} for r in rs]
+
+    return rebuilt if bare(rebuilt) == bare(raw) else raw
+
+
+def agreement_scores(chunks: list[dict], done: dict, agree_done: dict, k: int) -> dict[str, dict]:
+    """Agreement scores of each table that has a stored variant-0 answer, from the caches (no model call). The card
+    corrections apply to every map alike."""
+    out = {}
+    for c in chunks:
+        d = done.get(ckey(c))
+        if c["kind"] != "table" or not d or not d.get("headerrole"):
+            continue
+        grids = headerrole.parse_grids(c["text"])
+        answers = [d["headerrole"]] + [(agree_done.get(f"{ckey(c)}|{i}") or {}).get("answer") for i in range(1, k)]
+        answers = [paper_card.reconcile(a, c.get("card"))[0] if a else None for a in answers]
+        out[ckey(c)] = agreement.scores_for_chunk(grids, answers, k)
+    return out
+
+
 async def extract_chunk(client: Client, systems: dict, c: dict, use_colmap: bool, use_headerrole: bool = False,
-                        use_labelrole: bool = False) -> dict:
+                        use_labelrole: bool = False, card_enum: bool = False) -> dict:
     if use_headerrole and c["kind"] == "table":
-        return await headerrole_chunk(client, c, use_labelrole)
+        return await headerrole_chunk(client, c, use_labelrole, card_enum)
     paper = {"title": c["title"], "abstract": c["abstract"]}
     system = systems[bool(extract.INTERP_PAPER.search(f"{c['title']} {c['abstract']}"))]
     cmap = None
@@ -247,6 +311,7 @@ def to_db_row(r: dict, c: dict, i: int) -> dict:
         "uncertainty": extract._clean(r.get("uncertainty")), "judge": extract._clean(r.get("judge")),
         "setting": extract._clean(r.get("setting")), "self_reported": int(bool(r.get("self_reported"))),
         "source_quote": quote, "table_row": prov["table_row"], "table_col": prov["table_col"],
+        **({"cell": r["cell"]} if r.get("cell") is not None else {}),  # role-map rows: [grid, row, col, number]
     }
 
 
@@ -351,6 +416,13 @@ def seed_text(src: Path, out: Path, chunks: list[dict]) -> int:
     return n
 
 
+def seed_from(src: Path, out: Path, chunks: list[dict]) -> int:
+    """Copy every extract and verify line of the run `src` for the chunks in `chunks` (variant 0 and its judge pass
+    of an earlier run), so that the agreement arm asks only for the other variants. Lines already in the run are
+    kept. Return the number of lines copied."""
+    return seed_lines(src, out, chunks, ("extract.jsonl", "verify.jsonl"))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
@@ -367,6 +439,28 @@ def main(argv=None) -> int:
                     help="control run whose extract and verify lines stand in for the fallback calls")
     ap.add_argument("--seed-text", type=Path, default=None,
                     help="copy the extract and verify cache lines of the text chunks from this run (a control run)")
+    ap.add_argument("--papercard", action="store_true",
+                    help="M3 (GR 180): one card call per paper; the role-map message gets the <paper_card> list")
+    ap.add_argument("--card-enum", action="store_true",
+                    help="with --papercard: close defaults.model and defaults.judge to the names of the card")
+    ap.add_argument("--paper-text", type=Path, default=None,
+                    help="with --papercard: cache directory of paper sources (<id>/flat.tex), see paper_card.py fetch")
+    ap.add_argument("--agree", type=int, default=0, metavar="K",
+                    help="M4 (GR 181): ask the role map K times per table (prompt structures 0..K-1); rows come from "
+                         "variant 0 and carry agree_cell and agree_table")
+    ap.add_argument("--agree-temp", type=float, default=None,
+                    help="temperature of the variants 1..K-1 (default: 0, as variant 0)")
+    ap.add_argument("--agree-threshold", type=float, default=None,
+                    help="with --agree: hold the rows of a table below this table score (final_pass False)")
+    ap.add_argument("--agree-mode", choices=("table", "cell"), default="table",
+                    help="score the gate uses: the table score (default) or the cell score")
+    ap.add_argument("--seed-from", type=Path, default=None,
+                    help="copy the extract and verify lines of this run for the sample chunks (variant 0 and its "
+                         "judge pass), so --agree asks only for variants 1..K-1")
+    ap.add_argument("--sample", type=Path, default=None,
+                    help="chunk sample (JSONL as rows_to_label.jsonl or eval/heldout183/cells.jsonl); default: the "
+                         "n=150 dev sample")
+    ap.add_argument("--runs-dir", type=Path, default=None, help="where the run directory goes (default: runs/)")
     ap.add_argument("--rolecheck", action="store_true", help="role check on the rows the judge passes")
     ap.add_argument("--retry-lost", action="store_true",
                     help="ask again for chunks whose reply hit max_tokens (now split into smaller parts)")
@@ -374,16 +468,28 @@ def main(argv=None) -> int:
     ap.add_argument("--priority", type=int, default=None, help="vLLM request priority (sent only to a priority server)")
     ap.add_argument("--limit", type=int, default=None, help="first N chunks only (smoke test)")
     a = ap.parse_args(argv)
+    if a.agree == 1 or a.agree < 0:
+        ap.error("--agree needs K of 2 or more")
+    if a.agree_threshold is not None and not a.agree:
+        ap.error("--agree-threshold needs --agree K")
+    if (a.card_enum or a.paper_text) and not a.papercard:
+        ap.error("--card-enum and --paper-text need --papercard")
+    if (a.papercard or a.agree) and not (a.headerrole or a.labelrole):
+        ap.error("--papercard and --agree act on the role map: add --headerrole or --labelrole")
 
-    out = HERE / "runs" / a.name
+    out = (a.runs_dir or HERE / "runs") / a.name
     out.mkdir(parents=True, exist_ok=True)
     a.headerrole = a.headerrole or a.labelrole
     meta = {"name": a.name, "labelrole": a.labelrole, "fallback": a.fallback, "rules": a.rules, "colmap": a.colmap, "rolecheck": a.rolecheck, "judge": JUDGE,
-            "headerrole": a.headerrole, "seed_text": str(a.seed_text) if a.seed_text else None}
+            "headerrole": a.headerrole, "seed_text": str(a.seed_text) if a.seed_text else None,
+            "papercard": a.papercard, "card_enum": a.card_enum, "agree": a.agree, "agree_temp": a.agree_temp,
+            "agree_threshold": a.agree_threshold, "agree_mode": a.agree_mode if a.agree else None,
+            "sample": a.sample.name if a.sample else None}
     ep = endpoint(log=out / "calls.jsonl", priority=a.priority)
     ep["inflight"] = max(1, a.concurrency)
     meta["model"] = ep["model"]
-    chunks = load_chunks()[: a.limit] if a.limit else load_chunks()
+    chunks = load_chunks(a.sample or SAMPLE)
+    chunks = chunks[: a.limit] if a.limit else chunks
 
     extra = local_text("roles.md") if a.rules else ""
     extra += COLMAP_RULE if a.colmap else ""
@@ -392,13 +498,40 @@ def main(argv=None) -> int:
 
     if a.seed_text:
         seed_text(a.seed_text, out, chunks)
+    if a.seed_from:
+        seed_from(a.seed_from, out, chunks)
+
+    # 0. paper card (M3): one call per paper, cached in card.jsonl. The card goes on each chunk as c["card"].
+    bad = 0
+    if a.papercard:
+        from glassriver import fetch as gfetch
+
+        papers: dict[str, dict] = {}
+        for c in chunks:
+            papers.setdefault(c["arxiv_id"], {"arxiv_id": c["arxiv_id"], "title": c["title"],
+                                              "abstract": c["abstract"], "chunks": []})["chunks"].append(c)
+        for p in papers.values():
+            tex = gfetch.to_text(a.paper_text, p["arxiv_id"]) if a.paper_text else ""
+            p["setup"], p["source"] = paper_card.pick_setup(tex, p["chunks"])
+        cpath = out / "card.jsonl"
+        cdone = read_cache(cpath)
+        bad += stage("card", ep, [p for p in papers.values() if p["arxiv_id"] not in cdone],
+                     lambda cl, p: paper_card.card_call(cl, p, p["setup"], local_text), cpath,
+                     lambda p: p["arxiv_id"], lambda p, o: {"card": o["card"], "tokens": o["tokens"],
+                                                           "source": p["source"]})
+        cdone = read_cache(cpath)
+        for c in chunks:
+            if c["arxiv_id"] in cdone:
+                c["card"] = cdone[c["arxiv_id"]]["card"]
+        meta["card_sources"] = dict(Counter(d.get("source") for d in cdone.values()))
+        meta["card_empty"] = sum(paper_card.card_is_empty(d.get("card")) for d in cdone.values())
 
     # 1. extract
     ex_path = out / "extract.jsonl"
     done = read_cache(ex_path)
     lost = set() if a.retry_lost else read_lost(ex_path)
-    bad = len(lost) + stage("extract", ep, [c for c in chunks if ckey(c) not in done and ckey(c) not in lost],
-                lambda cl, c: extract_chunk(cl, systems, c, a.colmap, a.headerrole, a.labelrole), ex_path, ckey,
+    bad += len(lost) + stage("extract", ep, [c for c in chunks if ckey(c) not in done and ckey(c) not in lost],
+                lambda cl, c: extract_chunk(cl, systems, c, a.colmap, a.headerrole, a.labelrole, a.card_enum), ex_path, ckey,
                 lambda c, o: {"raw": o["rows"], "colmap": o["colmap"],
                               **{k: o[k] for k in ("headerrole", "stats", "tokens") if k in o}})
     done = read_cache(ex_path)
@@ -413,7 +546,7 @@ def main(argv=None) -> int:
         for c in cs:
             if ckey(c) not in ex_done:
                 continue
-            raw = ex_done[ckey(c)]["raw"]
+            raw = raw_rows(c, ex_done[ckey(c)]) if a.agree else ex_done[ckey(c)]["raw"]
             kept = extract.filter_rows(raw, c)
             filtered += len(raw) - len(kept)
             rows += [to_db_row(r, c, id0 + len(rows) + j) for j, r in enumerate(kept)]
@@ -489,6 +622,24 @@ def main(argv=None) -> int:
             filtered += ffiltered
     meta["fallback_chunks"] = fb_keys
 
+    # 2c. agreement gate (M4): variants 1..K-1 of the role-map call for each table that has a variant-0 answer. The
+    # answers are cached in agree.jsonl (key "<id>|<ref>|<variant>"). The scores come from the caches, so an
+    # analysis of a finished run needs no model call. Rows stay those of variant 0.
+    scores: dict[str, dict] = {}
+    if a.agree:
+        aep = ep if a.agree_temp is None else {**ep, "extra_body": {**ep["extra_body"], "temperature": a.agree_temp}}
+        apath = out / "agree.jsonl"
+        adone = read_cache(apath)
+        todo = [(c, i) for c in chunks if c["kind"] == "table" and (done.get(ckey(c)) or {}).get("headerrole")
+                for i in range(1, a.agree) if f"{ckey(c)}|{i}" not in adone]
+        bad += stage("agree", aep, todo, lambda cl, it: agree_chunk(cl, it, a.labelrole, a.card_enum), apath,
+                     lambda it: f"{ckey(it[0])}|{it[1]}", lambda it, o: {"answer": o["answer"], "tokens": o["tokens"]})
+        scores = agreement_scores(chunks, done, read_cache(apath), a.agree)
+        meta["agree_tables"] = len(scores)
+        (out / "agreement.json").write_text(json.dumps(
+            {k: {"table": v["table"], "full": v["full"], "string": v["string"], "n_cells": v["n_cells"], "k": v["k"]}
+             for k, v in scores.items()}, indent=1) + "\n")
+
     # 3. optional role check on passed rows
     role: dict[int, dict] = {}
     if a.rolecheck:
@@ -520,6 +671,9 @@ def main(argv=None) -> int:
 
     # 4. rows.jsonl
     n_final = 0
+    if a.agree:
+        rows = [x for c in chunks for x in agreement.annotate(
+            [r for r in rows if r["arxiv_id"] == c["arxiv_id"] and r["source_ref"] == c["ref"]], scores.get(ckey(c)))]
     with (out / "rows.jsonl").open("w") as f:
         for r in rows:
             v = verdict.get(r["id"], {"verdict": "missing"})
@@ -528,6 +682,9 @@ def main(argv=None) -> int:
             if a.rolecheck and final:
                 rc = role.get(r["id"])
                 final = bool(rc) and rc.get("verdict") == "keep" and all(rc.get(k, False) for k in CHECK_KEYS)
+            if final and a.agree_threshold is not None and agreement.held(r, a.agree_mode, a.agree_threshold):
+                final = False
+                r = {**r, "gate": "held"}
             n_final += final
             f.write(json.dumps({**r, "verify": v, "rolecheck": rc, "final_pass": final}, ensure_ascii=False) + "\n")
     meta.update({"chunks": len(chunks), "chunks_extracted": len(done), "rows": len(rows), "filtered": filtered,

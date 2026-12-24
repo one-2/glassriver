@@ -10,6 +10,7 @@ Pure functions only: no model call, no file write. `run.py --headerrole` calls t
 from __future__ import annotations
 
 import json
+import random
 import re
 
 FIELDS = ("model", "eval", "attack", "guardrail", "interp", "layer", "metric", "setting", "judge")
@@ -166,7 +167,38 @@ def label_strings(grids: list[dict]) -> dict[str, list[str]]:
     return {c: list(ts) for c, ts in out.items() if len(ts) <= MAX_LABELS_PER_COLUMN}
 
 
-def request_message(chunk: dict, grids: list[dict], labels: bool = False) -> str:
+# Prompt structures for the agreement gate (GR 181). Variant 0 is the T2 message, byte for byte. The others change only
+# the order of the lists, the number of sample cells and the place of the caption. A role map does not depend on that
+# order, so a disagreement between variants is a sign that the map is not stable. Temperature stays 0.
+VARIANTS = (
+    {"strings": "order", "cols": "order", "samples": MAX_SAMPLES, "caption_last": False},
+    {"strings": "reverse", "cols": "order", "samples": MAX_SAMPLES, "caption_last": False},
+    {"strings": "sorted", "cols": "reverse", "samples": 2, "caption_last": False},
+    {"strings": "shuffle", "cols": "order", "samples": 4, "caption_last": True},
+    {"strings": "reverse", "cols": "reverse", "samples": 1, "caption_last": True},
+)
+
+
+def variant_spec(i: int) -> dict:
+    """The prompt structure of variant i (0 is the plain T2 message). More than 5 variants cycle with a new shuffle seed."""
+    return {**VARIANTS[i % len(VARIANTS)], "seed": i}
+
+
+def _order(items: list, how: str, seed: int) -> list:
+    if how == "reverse":
+        return items[::-1]
+    if how == "sorted":
+        return sorted(items, key=str.lower)
+    if how == "shuffle":
+        out = list(items)
+        random.Random(seed).shuffle(out)
+        return out
+    return list(items)
+
+
+def request_message(chunk: dict, grids: list[dict], labels: bool = False, card_block: str | None = None,
+                    variant: int = 0) -> str:
+    spec = variant_spec(variant)
     blocks = []
     for gi, g in enumerate(grids):
         lines = []
@@ -176,18 +208,28 @@ def request_message(chunk: dict, grids: list[dict], labels: bool = False) -> str
                 v = row["cells"].get(ci) or next((t for c2, t in row["labels"] if c2 == ci), None)
                 if v and v.strip() not in _MISSING and v != "(unnamed row)" and v not in samples:
                     samples.append(v)
-                if len(samples) >= MAX_SAMPLES:
+                if len(samples) >= spec["samples"]:
                     break
             lines.append(f"{json.dumps(c, ensure_ascii=False)} | sample cells: {json.dumps(samples, ensure_ascii=False)}")
+        lines = _order(lines, spec["cols"], spec["seed"]) if spec["cols"] != "order" else lines
         blocks.append(("" if len(grids) == 1 else f"<grid n=\"{gi + 1}\">\n") + "\n".join(lines)
                       + ("" if len(grids) == 1 else "\n</grid>"))
     caption = next((ln[len("Caption:"):].strip() for ln in chunk["text"].split("\n") if ln.startswith("Caption:")), "")
-    strings = "\n".join(json.dumps(s, ensure_ascii=False) for s in header_strings(grids))
+    strings = "\n".join(json.dumps(s, ensure_ascii=False)
+                        for s in _order(header_strings(grids), spec["strings"], spec["seed"]))
+    cap = f"<caption ref=\"{chunk['ref']}\">{caption}</caption>\n"
     msg = (f"<paper_title>{chunk['title']}</paper_title>\n<paper_abstract>{chunk['abstract']}</paper_abstract>\n"
-           f"<caption ref=\"{chunk['ref']}\">{caption}</caption>\n<columns>\n" + "\n".join(blocks) + "\n</columns>\n"
+           + ("" if spec["caption_last"] else cap) + "<columns>\n" + "\n".join(blocks) + "\n</columns>\n"
            f"<header_strings>\n{strings}\n</header_strings>")
+    if spec["caption_last"]:
+        msg += "\n" + cap.rstrip("\n")
     if labels:
-        msg += f"\n<row_labels>\n{json.dumps(label_strings(grids), ensure_ascii=False, indent=0)}\n</row_labels>"
+        ls = label_strings(grids)
+        if spec["strings"] != "order":
+            ls = {c: _order(ts, spec["strings"], spec["seed"]) for c, ts in ls.items()}
+        msg += f"\n<row_labels>\n{json.dumps(ls, ensure_ascii=False, indent=0)}\n</row_labels>"
+    if card_block:
+        msg += "\n" + card_block
     return msg
 
 
@@ -243,11 +285,11 @@ def build_rows(grids: list[dict], answer: dict) -> tuple[list[dict], dict]:
     multi = [m for m in (d.get("multi_metrics") or []) if m]
     rows: list[dict] = []
     stats = {"cells": 0, "built": 0, "missing": 0, "multi_unplaced": 0, "no_role": 0, "unparsed": 0}
-    for g in grids:
+    for gi, g in enumerate(grids):
         cols = g["cols"]
         section: dict[str, str] = {}
         ext: dict[int, list[str]] = {}  # extra header pieces from a header row, by column
-        for row in g["rows"]:
+        for ri, row in enumerate(g["rows"]):
             if is_context_row(row):
                 if row["cells"]:  # a header row: each text extends the header of its column
                     ext = {ci: [t] for ci, t in row["cells"].items() if t.strip() not in _MISSING}
@@ -300,7 +342,7 @@ def build_rows(grids: list[dict], answer: dict) -> tuple[list[dict], dict]:
                         stats["missing" if cell.strip().lower() in _MISSING else "unparsed"] += 1
                         continue
                     items = [(pc[0], pc[1], None)]
-                for vt, unc, metric in items:
+                for ki, (vt, unc, metric) in enumerate(items):
                     num = _NUM.search(vt)
                     value = to_float(num.group(0)) if num else None
                     if value is None:
@@ -313,6 +355,6 @@ def build_rows(grids: list[dict], answer: dict) -> tuple[list[dict], dict]:
                         "metric": f2.get("metric", ""), "value": value, "value_text": vt,
                         "unit": "%" if "%" in vt or unit_pct else None, "higher_is_better": hib, "n_samples": None,
                         "uncertainty": unc, "judge": f2.get("judge"), "setting": f2.get("setting"),
-                        "self_reported": True, "cited_from_other_work": False})
+                        "self_reported": True, "cited_from_other_work": False, "cell": [gi, ri, ci, ki]})
                     stats["built"] += 1
     return rows, stats

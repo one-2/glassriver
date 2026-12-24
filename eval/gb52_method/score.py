@@ -8,6 +8,11 @@ the labelled row's fields. Otherwise its label comes from eval/gb52_method/label
   python3 eval/gb52_method/score.py runs/control-r1 runs/roles-r1 ...      print the table
   python3 eval/gb52_method/score.py --emit to_label.jsonl runs/...          write the rows that need a label
   --extra N: also sample N passed rows per run that match no labelled cell (seed 52) and score them apart.
+  --split test: score against the held-out cells of eval/heldout183 (GR 183) instead of the n=150 dev cells. New
+      labels for that split go to labels_test.jsonl (not labels.jsonl).
+  --gate-table T / --gate-cell T: hold the rows whose agree_table / agree_cell (run.py --agree) is below T, then score.
+  --curve table|cell: the precision and coverage curve of the agreement gate over the runs (pooled, per run, with
+      Wilson 95% and a cell-clustered bootstrap). --choose (dev split only) prints the threshold that the rule picks.
 """
 from __future__ import annotations
 
@@ -26,6 +31,10 @@ sys.path.insert(0, str(ROOT))
 from glassriver import extract, provenance, verify
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import agreement  # noqa: E402  (M4, GR 181)
+HELDOUT = ROOT / "eval" / "heldout183"
+POOL_TEST = HERE / "labels_test.jsonl"
 SAMPLE = ROOT / "eval" / "gb52_gate" / "samples" / "rows_to_label.jsonl"
 GATE_LABELS = ROOT / "eval" / "gb52_gate" / "precision_labels.jsonl"
 POOL = HERE / "labels.jsonl"
@@ -103,6 +112,44 @@ def load_sample() -> list[dict]:
                  "title": r["title"], "abstract": r["abstract"]}
         out.append({"id": r["id"], "chunk": chunk, "row": r["row"], "label": labels[r["id"]]["label"],
                     "cell": cell_of(chunk, r["row"])})
+    return out
+
+
+def load_heldout() -> list[dict]:
+    """The held-out cells (eval/heldout183, GR 183) in the shape of load_sample(). The label of a cell is the
+    production label: labeller A, else B, and the redo label over both. A cell with no chunk text is left out."""
+    labels: dict[int, dict] = {}
+    for name in ("labels_B.jsonl", "labels_A.jsonl", "labels_redo.jsonl"):  # later files win
+        f = HELDOUT / name
+        if f.exists():
+            for line in f.read_text().splitlines():
+                if line.strip():
+                    d = json.loads(line)
+                    labels[int(d["id"])] = d
+    out = []
+    for line in (HELDOUT / "cells.jsonl").read_text().splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if not r.get("chunk_text") or int(r["id"]) not in labels:
+            continue
+        chunk = {"arxiv_id": r["arxiv_id"], "ref": r["chunk_ref"], "kind": r["chunk_kind"], "text": r["chunk_text"],
+                 "title": r["title"], "abstract": r["abstract"]}
+        out.append({"id": int(r["id"]), "chunk": chunk, "row": r["row"], "label": labels[int(r["id"])]["label"],
+                    "cell": cell_of(chunk, r["row"])})
+    return out
+
+
+def units_for_run(sample: list[dict], rows: list[dict], pool: dict, run: str, split: str) -> list[dict]:
+    """One unit per labelled cell of a run, for agreement.curve: kept (a passed row matches the cell), its label
+    (None when kept and unlabelled), and the table and cell scores of that row (None when it has none)."""
+    out = []
+    for i, (s, m) in enumerate(zip(sample, match(sample, rows))):
+        kept = m["status"] == "kept"
+        r = m["row"] if kept else None
+        out.append({"run": run, "cell": s["id"], "split": split, "kept": kept,
+                    "label": label_of(s, r, pool) if kept else None,
+                    "tscore": r.get("agree_table") if r else None, "cscore": r.get("agree_cell") if r else None})
     return out
 
 
@@ -241,11 +288,30 @@ def main(argv=None) -> int:
     ap.add_argument("--extra", type=int, default=0)
     ap.add_argument("--transitions", action="store_true")
     ap.add_argument("--json", type=Path, help="write the per-run results as JSON")
+    ap.add_argument("--split", choices=("dev", "test"), default="dev",
+                    help="dev: the n=150 cells (default); test: the held-out cells of eval/heldout183")
+    ap.add_argument("--gate-table", type=float, default=None, metavar="T")
+    ap.add_argument("--gate-cell", type=float, default=None, metavar="T")
+    ap.add_argument("--curve", choices=("table", "cell"), default=None)
+    ap.add_argument("--thetas", type=float, nargs="+", default=list(agreement.THETAS))
+    ap.add_argument("--choose", action="store_true", help="with --curve and --split dev: print the chosen threshold")
     a = ap.parse_args(argv)
-    sample, pool = load_sample(), load_pool()
-    todo_all, table = [], {}
+    if a.choose and (not a.curve or a.split != "dev"):
+        ap.error("--choose needs --curve and --split dev: the threshold is never chosen on the test cells")
+    if a.gate_table is not None and a.gate_cell is not None:
+        ap.error("give --gate-table or --gate-cell, not both")
+    sample = load_sample() if a.split == "dev" else load_heldout()
+    pool = load_pool(POOL if a.split == "dev" else POOL_TEST)
+    todo_all, table, units = [], {}, []
     for d in a.runs:
-        res, todo = score_run(sample, load_run(d), pool, a.extra)
+        rows = load_run(d)
+        if a.curve:
+            units += units_for_run(sample, rows, pool, d.name if d.suffix != ".jsonl" else d.stem, a.split)
+        if a.gate_table is not None:
+            rows = agreement.gate(rows, "table", a.gate_table)
+        if a.gate_cell is not None:
+            rows = agreement.gate(rows, "cell", a.gate_cell)
+        res, todo = score_run(sample, rows, pool, a.extra)
         todo_all += todo
         name = f"{d.parent.name}:{d.stem}" if d.suffix == ".jsonl" else d.name
         table[name] = fmt(res)
@@ -253,8 +319,16 @@ def main(argv=None) -> int:
             table[name]["transitions"] = {f"{o}->{n}": c for (o, n), c in sorted(res["transitions"].items())}
     for name, row in table.items():
         print(name, json.dumps(row))
+    if a.curve:
+        cells = [s["id"] for s in sample]
+        result = {"mode": a.curve, "split": a.split, "cells": len(cells), "runs": len(a.runs),
+                  "curve": agreement.curve(units, a.curve, a.thetas, cells, len(a.runs))}
+        if a.choose:
+            result["chosen"] = agreement.choose_threshold(units, a.curve, a.thetas, n_cells=len(cells) * len(a.runs))
+        print(json.dumps(result, default=str))
+        table["_curve"] = result
     if a.json:
-        a.json.write_text(json.dumps(table, indent=1) + "\n")
+        a.json.write_text(json.dumps(table, indent=1, default=str) + "\n")
     if a.emit:
         items = emit_items(todo_all)
         with a.emit.open("w") as f:
