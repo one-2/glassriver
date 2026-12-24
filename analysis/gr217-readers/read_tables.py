@@ -75,7 +75,7 @@ def cell_records(aid: str, tables) -> list[dict]:
             out.append({
                 "arxiv": aid, "table": ti, "label": t.label, "caption": t.caption[:200],
                 "row": c.row, "col": c.col, "col_headers": list(c.col_headers),
-                "row_header": c.row_header, "cell": text, "numeric": is_numeric(text),
+                "row_header": c.row_header, "corner": c.corner, "cell": text, "numeric": is_numeric(text),
             })
     return out
 

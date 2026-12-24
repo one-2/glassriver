@@ -86,3 +86,23 @@ Verdict "ok" means: value, row label and column label agree with the PDF. "unkno
 - Aliases of entry names in the leaderboard matches.
 - Cells in the 12 papers with no numeric cell.
 - Any cell in the 13 unknown cases.
+
+## Update: label fix and second measurement
+
+Cause of the 9 label errors in the first sample: group labels (rowspan), sub-row or condition columns,
+a corner header that names a sub-table, and a leading full-span banner row that replaced the header row.
+`latex_table.py` now joins up to 3 label columns when the row names are not unique,
+keeps the corner header in `TableCell.corner`, and keeps a leading banner as a group.
+`row_headers`, `rows` and `format_parsed_table` are unchanged. Tests: `tests/test_latex_table_labels.py` (5).
+
+Second method: PDF text lines, plus a whole-row match (a PDF line that holds the row's numbers in order).
+
+| Sample | n | ok | error | unknown | Precision (ok / checked) | Wilson 95% |
+|---|---|---|---|---|---|---|
+| Seed 217, before fix | 50 | 28 | 9 | 13 | 0.76 (n=37) | 0.60 to 0.87 |
+| Seed 217, after fix (fitted to this sample) | 50 | 49 | 1 | 0 | 0.98 | 0.89 to 1.00 |
+| Seed 218, new, after fix | 50 | 38 | 0 | 12 | 1.00 (n=38) | 0.91 to 1.00 |
+
+Seed 218: the 12 unknown cells have no PDF line that holds the row values. Lower bound if all are wrong: 38/50 = 0.76.
+The PDF check does not confirm column labels independently.
+Open error type (n=1): two blocks side by side in one tabular (the second block takes the first block's row name).

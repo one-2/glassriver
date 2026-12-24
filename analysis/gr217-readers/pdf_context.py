@@ -68,6 +68,44 @@ def context(pdf: Path, rec: dict, above: int = 4) -> list[str]:
     return out[:3]
 
 
+def nz(x: str) -> str:
+    """Compare form of a number token: no sign, comma, percent sign, brackets or unicode minus."""
+    x = x.replace("\u2212", "-").replace(",", "").strip("()[]*†‡")
+    return x.lstrip("+").rstrip("%")
+
+
+def row_match(pdf: Path, siblings: list[str], target: str, head: list[str]) -> list[str]:
+    """Lines of the PDF that hold the numeric values of the whole parsed row, in order.
+
+    A match of the full row (not one value) shows that the reader joined the right cells.
+    `head` are the first words of the row header. They are reported, not required.
+    """
+    toks = [value_token(c) for c in siblings]
+    toks = [nz(t) for t in toks if re.fullmatch(r"[-+]?\d+(?:[.,]\d+)*", t)]
+    want = nz(value_token(target))
+    if want not in toks or len(toks) < 2:
+        return []
+    need = max(2, -(-len(toks) * 3 // 4))
+    out = []
+    with pymupdf.open(pdf) as doc:
+        for pno, page in enumerate(doc, 1):
+            lines = page_lines(page)
+            for i, ln in enumerate(lines):
+                words = [nz(w) for w in ln.split()]
+                k = j = 0
+                for w in words:
+                    if j < len(toks) and w == toks[j]:
+                        j += 1
+                        k += 1
+                    elif w in toks[j:]:
+                        j = toks.index(w, j) + 1
+                        k += 1
+                if k >= need and want in words:
+                    named = all(h in norm(" ".join(lines[max(0, i - 3): i + 1])) for h in head)
+                    out.append(f"  (row match {k}/{len(toks)}, row words {'found' if named else 'NOT found'}) p{pno}: {ln}")
+    return out[:2]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", required=True)
@@ -99,6 +137,11 @@ def main() -> None:
         pdf = d / f"{r['arxiv']}.pdf"
         hits = context(pdf, r) if pdf.exists() else []
         print("\n".join(hits) if hits else "  (no PDF line holds the value and the row words)")
+        if rows and pdf.exists():
+            sib = [c["cell"] for c in rows.get((r["arxiv"], r["table"], r["row"]), [])]
+            head = norm(clean_header(r["row_header"])).split()[:2]
+            rm = row_match(pdf, sib, r["cell"], head)
+            print("\n".join(rm) if rm else "  (no PDF line holds the row values)")
 
 
 if __name__ == "__main__":
