@@ -1,0 +1,387 @@
+"""GR 57: eval scores that a lab states on its own public Hugging Face model card.
+
+Reads public cards (README.md of a model repo) and the model API. It calls no model and no paid API.
+It writes rows to a JSONL file. It never writes data/glassriver.sqlite. Run it by hand; no workflow runs it.
+
+What counts as a row: a number in the column (or row) of a table that names the card's own model, or an
+entry of the card's `model-index` front matter. Scores of other models in the same table are not rows.
+A table that names the card's model twice, or not at all, gives no row (precision over recall).
+Card text is data. It is parsed, never executed. YAML is read with safe_load.
+
+  python leads/modelcard_scores.py --orgs Qwen microsoft --per-org 5 --cache-dir cache --out rows.jsonl
+  python leads/modelcard_scores.py --models Qwen/Qwen3-30B-A3B --offline --cache-dir cache --out rows.jsonl
+"""
+import argparse
+import datetime
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+from pathlib import Path
+
+import yaml
+
+HOST = "huggingface.co"
+AGENT = "glassriver-modelcard-scores/1 (research; public cards only; robots.txt respected)"
+MIN_INTERVAL = 1.5  # seconds between two requests to the host
+MAX_CARD = 2_000_000  # bytes
+MAX_ROWS_PER_CARD = 400
+# Labs whose public cards are read by default. Gated repos answer 401 and are skipped, not worked around.
+DEFAULT_ORGS = ["Qwen", "microsoft", "mistralai", "deepseek-ai", "allenai", "ibm-granite", "nvidia", "HuggingFaceTB",
+                "openai", "CohereLabs", "zai-org", "moonshotai", "LiquidAI", "tiiuae"]
+REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,95}/[A-Za-z0-9][A-Za-z0-9._-]{0,95}$")
+NAME_HEADER = re.compile(r"benchmark|metric|eval|task|dataset|name", re.I)
+NUMBER = re.compile(r"^[-+]?\d+(?:\.\d+)?\s*%?")
+# Tokens that say the table is about another kind of checkpoint than the card's repo.
+STOP_TOKENS = {"instruct", "it", "chat", "hf", "preview", "model", "the"}
+# Repo tokens that name a kind of checkpoint. If the repo has one and the table label lacks it, the row is `partial_variant`.
+VARIANT_TOKENS = {"instruct", "it", "chat", "base", "thinking", "sft", "dpo", "fp8", "nvfp4", "gguf", "awq", "gptq"}
+
+
+class Refused(Exception):
+    """A URL that robots.txt, the host rule or the repo-name rule refuses."""
+
+
+class Client:
+    """One polite reader. Fail closed: if robots.txt cannot be read, nothing is fetched."""
+
+    def __init__(self, interval=MIN_INTERVAL, sleep=time.sleep, clock=time.monotonic, opener=None):
+        self.interval, self.sleep, self.clock = interval, sleep, clock
+        self.opener = opener or urllib.request.build_opener(_SameHost()).open
+        self.last = None
+        self.robots = None
+        self.requests = 0
+
+    def _wait(self):
+        if self.last is not None:
+            gap = self.interval - (self.clock() - self.last)
+            if gap > 0:
+                self.sleep(gap)
+        self.last = self.clock()
+
+    def _open(self, url):
+        self._wait()
+        self.requests += 1
+        request = urllib.request.Request(url, headers={"User-Agent": AGENT})
+        with self.opener(request, timeout=30) as response:
+            return response.status, response.read(MAX_CARD + 1)
+
+    def allowed(self, url):
+        if self.robots is None:
+            parser = urllib.robotparser.RobotFileParser()
+            try:
+                status, body = self._open(f"https://{HOST}/robots.txt")
+            except (urllib.error.URLError, OSError) as error:
+                raise Refused(f"robots.txt not readable: {error}") from None
+            parser.parse(body.decode("utf-8", "replace").splitlines())
+            self.robots = parser
+        return self.robots.can_fetch(AGENT, url)
+
+    def get(self, url):
+        """Return (status, bytes). One retry on a 5xx or a network error. 401, 403, 404 return the status."""
+        parts = urllib.parse.urlsplit(url)
+        if parts.scheme != "https" or parts.netloc != HOST:
+            raise Refused("host outside " + HOST)
+        if not self.allowed(url):
+            raise Refused("robots.txt disallows " + parts.path)
+        for attempt in (0, 1):
+            try:
+                status, body = self._open(url)
+                if len(body) > MAX_CARD:
+                    raise Refused("response too large")
+                return status, body
+            except urllib.error.HTTPError as error:
+                if error.code < 500 or attempt:
+                    return error.code, b""
+            except (urllib.error.URLError, OSError):
+                if attempt:
+                    return 0, b""
+            self.sleep(5)
+        return 0, b""
+
+
+class _SameHost(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urllib.parse.urlsplit(newurl).netloc != HOST:
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+# ---------- parsing (pure functions; tests read fixtures, not the network) ----------
+
+def tokens(text):
+    """Lower-case alphanumeric words. `Qwen3-30B-A3B` gives qwen3, 30b, a3b."""
+    return [t for t in re.split(r"[^a-z0-9]+", text.lower()) if t]
+
+
+def clean(cell):
+    """Cell text without markdown marks, links, HTML tags and footnote stars."""
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", cell)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = text.replace("**", "").replace("__", "").replace("`", "")
+    text = re.sub(r"^_+|_+$|(?<=\s)_|_(?=\s)", "", text)
+    return " ".join(text.split())
+
+
+def names_model(label, repo_name):
+    """True if every token of the table label is a token of the repo name (ignoring stop tokens)."""
+    want = [t for t in tokens(label) if t not in STOP_TOKENS]
+    have = set(tokens(repo_name))
+    return bool(want) and all(t in have for t in want) and len(label) <= 80
+
+
+def name_match(label, repo_name):
+    """full: the label carries every variant word of the repo name. partial_variant: it does not
+    (`SmolLM2-360M` in the card of `SmolLM2-360M-Instruct` may be the base model)."""
+    missing = (set(tokens(repo_name)) & VARIANT_TOKENS) - set(tokens(label))
+    return "partial_variant" if missing else "full"
+
+
+def parse_value(cell):
+    """(value, unit, uncertainty_text) for a cell that starts with a number, else None.
+    '85.0 (-1.5, 1.5)' -> 85.0, None, '(-1.5, 1.5)'. '66.76%' -> 66.76, '%', None. '-', 'N/A', '9.3 / 12' -> None."""
+    text = clean(cell).replace("\\*", "*")
+    match = NUMBER.match(text)
+    if not match:
+        return None
+    rest = text[match.end():].strip()
+    unit = "%" if match.group(0).rstrip().endswith("%") else None
+    number = float(match.group(0).rstrip("% ").strip())
+    if rest in ("", "*", "†", "‡"):
+        return number, unit, None
+    paren = re.fullmatch(r"\*?\(([^()]{1,40})\)\*?", rest)
+    if paren and re.search(r"\d", paren.group(1)) and not re.search(r"[a-zA-Z]{3,}", paren.group(1)):
+        return number, unit, "(" + paren.group(1) + ")"
+    return None  # a second number or words follow: not a plain score
+
+
+def split_label(label):
+    """'MMLU Pro (5-shot CoT)' -> ('MMLU Pro', '5-shot CoT'). Only a trailing parenthesis is a setting."""
+    match = re.fullmatch(r"(.*?\S)\s*\(([^()]+)\)", label)
+    return (match.group(1), match.group(2)) if match else (label, None)
+
+
+def tables(text):
+    """Yield (start_line, heading, rows) for each pipe table. rows = list of lists of raw cells."""
+    heading, block, start = "", [], 0
+    lines = text.splitlines()
+    for number, line in enumerate(lines + [""], 1):
+        if line.lstrip().startswith("|"):
+            if not block:
+                start = number
+            block.append(line)
+            continue
+        if block:
+            rows = [[c.strip() for c in row.strip().strip("|").split("|")] for row in block]
+            if len(rows) >= 3 and all(re.fullmatch(r":?-{2,}:?", c.replace(" ", "")) for c in rows[1] if c):
+                yield start, heading, [rows[0]] + rows[2:], block
+            block = []
+        stripped = line.lstrip("# ").strip() if line.startswith("#") else None
+        if stripped is not None:
+            heading = clean(stripped)[:120]
+
+
+def front_matter(text):
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    if end < 0:
+        return {}
+    try:
+        data = yaml.safe_load(text[3:end])
+    except yaml.YAMLError:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def rows_from_table(repo, start, heading, rows, block):
+    """Scores of the card's own model from one table. Two layouts:
+    B: models in columns, benchmarks in rows. A: models in rows, benchmarks in columns."""
+    name = repo.split("/", 1)[1]
+    header = [clean(c) for c in rows[0]]
+    body = rows[1:]
+    def best(items, label):
+        """Keep only the candidates with the most matching tokens: `Llama-3.1-70B` loses to `Llama-3.1-Nemotron-70B`."""
+        scored = [(len([t for t in tokens(label(x)) if t not in STOP_TOKENS]), x) for x in items if names_model(label(x), name)]
+        top = max((n for n, _ in scored), default=0)
+        return [x for n, x in scored if n == top]
+
+    columns = best([i for i in range(1, len(header))], lambda i: header[i])
+    subject_rows = best([r for r in body if len(r) > 1], lambda r: clean(r[0]))
+    if len(columns) > 1 or len(subject_rows) > 1 or (columns and subject_rows):
+        return [], "ambiguous"
+    out, matched = [], ""
+    if columns:  # layout B
+        col = columns[0]
+        matched = header[col]
+        label_cols = [i for i, h in enumerate(header) if i < col and NAME_HEADER.search(h)]
+        label_col = label_cols[-1] if label_cols else 0
+        for k, r in enumerate(body):
+            if len(r) != len(header):
+                continue
+            parsed = parse_value(r[col])
+            label = clean(r[label_col])
+            if parsed and label and label_col != col:
+                out.append((label, parsed, clean(r[col]), block[k + 2]))
+        method = "table_models_in_columns"
+    elif subject_rows:  # layout A
+        row = subject_rows[0]
+        matched = clean(row[0])
+        if len(row) != len(header):
+            return [], "ragged"
+        line = block[body.index(row) + 2]
+        for i, cell in enumerate(row):
+            parsed = parse_value(cell) if i > 0 else None
+            if parsed and header[i]:
+                out.append((header[i], parsed, clean(cell), line))
+        method = "table_models_in_rows"
+    else:
+        return [], "no_subject"
+    result = []
+    for label, (value, unit, unc), raw, line in out:
+        benchmark, setting = split_label(label)
+        result.append({"benchmark": benchmark, "setting": setting, "value": value, "unit": unit,
+                       "stated_uncertainty": unc, "raw_cell": raw, "method": method, "matched_label": matched,
+                       "name_match": name_match(matched, name),
+                       "table_heading": heading, "line": start, "quote": " ".join(line.split())[:300]})
+    return result, "ok"
+
+
+def rows_from_model_index(card):
+    index = card.get("model-index")
+    out = []
+    if not isinstance(index, list):
+        return out
+    for model in index:
+        for result in (model.get("results") if isinstance(model, dict) else None) or []:
+            if not isinstance(result, dict):
+                continue
+            dataset = result.get("dataset") if isinstance(result.get("dataset"), dict) else {}
+            for metric in result.get("metrics") or []:
+                if not isinstance(metric, dict) or isinstance(metric.get("value"), bool) or not isinstance(metric.get("value"), (int, float)):
+                    continue
+                name = str(dataset.get("name") or dataset.get("type") or "")[:120]
+                if not name:
+                    continue
+                setting = " ".join(str(x) for x in (dataset.get("config"), dataset.get("split")) if x) or None
+                out.append({"benchmark": name, "setting": setting, "metric": str(metric.get("type") or metric.get("name") or "")[:60] or None,
+                            "value": float(metric["value"]), "unit": None, "stated_uncertainty": None, "raw_cell": str(metric["value"]),
+                            "method": "model_index", "table_heading": "", "line": None, "quote": None,
+                            "verified": metric.get("verified") if isinstance(metric.get("verified"), bool) else None})
+    return out
+
+
+def extract(repo, text):
+    """All rows of one card, plus a dict of table outcomes. Pure function."""
+    rows, outcomes = [], {"ok": 0, "ambiguous": 0, "no_subject": 0, "ragged": 0}
+    rows += rows_from_model_index(front_matter(text))
+    for start, heading, table_rows, block in tables(text):
+        found, status = rows_from_table(repo, start, heading, table_rows, block)
+        outcomes[status] += 1 if status != "ok" or found else 0
+        rows += found
+    seen, unique = set(), []
+    for row in rows:
+        key = (row["benchmark"], row["setting"], row["value"], row["table_heading"], row.get("metric"))
+        if key not in seen:
+            seen.add(key)
+            unique.append(row)
+    return unique[:MAX_ROWS_PER_CARD], outcomes
+
+
+# ---------- fetching and output ----------
+
+def card_paths(repo):
+    if not REPO.match(repo):
+        raise Refused("bad repo name")
+    return f"https://{HOST}/api/models/{repo}", f"https://{HOST}/{repo}/raw/main/README.md"
+
+
+def list_models(client, org, limit):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,95}", org):
+        raise Refused("bad org name")
+    query = urllib.parse.urlencode({"author": org, "pipeline_tag": "text-generation", "sort": "downloads", "direction": "-1", "limit": limit})
+    status, body = client.get(f"https://{HOST}/api/models?{query}")
+    if status != 200:
+        return []
+    return [m["id"] for m in json.loads(body) if isinstance(m, dict) and REPO.match(str(m.get("id", ""))) and m["id"].split("/")[0].lower() == org.lower()]
+
+
+def read_card(client, repo, cache):
+    """(meta, text, note). Cache holds <repo with / as __>.md and .json. Gated or missing: text is None."""
+    stem = repo.replace("/", "__")
+    if cache and (cache / (stem + ".md")).exists():
+        return json.loads((cache / (stem + ".json")).read_text()), (cache / (stem + ".md")).read_text(), "cache"
+    if client is None:
+        return None, None, "not in cache"
+    api, raw = card_paths(repo)
+    status, body = client.get(api)
+    if status != 200:
+        return None, None, f"api {status}"
+    info = json.loads(body)
+    if info.get("gated") or info.get("private"):
+        return None, None, "gated"
+    status, body = client.get(raw)
+    if status != 200:
+        return None, None, f"card {status}"
+    meta = {"sha": str(info.get("sha", ""))[:40], "lastModified": str(info.get("lastModified", ""))[:10],
+            "createdAt": str(info.get("createdAt", ""))[:10], "fetched_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
+    text = body.decode("utf-8", "replace")
+    if cache:
+        cache.mkdir(parents=True, exist_ok=True)
+        (cache / (stem + ".md")).write_text(text)
+        (cache / (stem + ".json")).write_text(json.dumps(meta))
+    return meta, text, "fetched"
+
+
+def card_rows(repo, meta, text):
+    rows, outcomes = extract(repo, text)
+    source = f"https://{HOST}/{repo}/blob/{meta['sha']}/README.md" if meta.get("sha") else f"https://{HOST}/{repo}"
+    for row in rows:
+        row.update({"model": repo, "org": repo.split("/")[0], "provenance": "self_reported", "source_url": source,
+                    "source_revision": meta.get("sha"), "source_date": meta.get("lastModified"), "fetched_at": meta.get("fetched_at")})
+    return rows, outcomes
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--orgs", nargs="*", default=None, help="labs to list; default: DEFAULT_ORGS")
+    ap.add_argument("--per-org", type=int, default=5, help="most-downloaded text-generation repos per lab")
+    ap.add_argument("--models", nargs="*", default=[], help="explicit org/name repos")
+    ap.add_argument("--cache-dir", type=Path, default=None)
+    ap.add_argument("--offline", action="store_true", help="read the cache only; make no request")
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args(argv)
+    client = None if args.offline else Client()
+    repos = list(args.models)
+    try:
+        for org in (args.orgs if args.orgs is not None else ([] if args.models else DEFAULT_ORGS)):
+            if client:
+                repos += list_models(client, org, args.per_org)
+    except Refused as error:
+        print("refused:", error, file=sys.stderr)
+        return 2
+    all_rows, report = [], []
+    for repo in dict.fromkeys(repos):
+        try:
+            meta, text, note = read_card(client, repo, args.cache_dir)
+        except Refused as error:
+            meta, text, note = None, None, "refused: " + str(error)
+        if text is None:
+            report.append((repo, note, 0))
+            continue
+        rows, _ = card_rows(repo, meta, text)
+        all_rows += rows
+        report.append((repo, note, len(rows)))
+    args.out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in all_rows))
+    for repo, note, n in report:
+        print(f"{repo}\t{note}\t{n} rows")
+    print(f"{len(all_rows)} rows from {sum(1 for r in report if r[2])} of {len(report)} cards; {client.requests if client else 0} requests")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

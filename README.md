@@ -279,6 +279,15 @@ The comparison treats two models as independent samples, also when they answer t
 The check skips a group when the best or second-best model has no reliable interval (no interval, or
 `inconsistent`). The summary counts these groups. The output also lists these assumptions.
 
+### Model-card scores (GR 57)
+
+`python leads/modelcard_scores.py --orgs Qwen microsoft --per-org 5 --cache-dir cache --out rows.jsonl` reads public Hugging Face model cards and writes eval scores that a lab states for its own model to a JSONL file. It calls no model and no paid API. It does not write `data/glassriver.sqlite`. No workflow runs it; run it by hand.
+- Rows: the column (or row) of a pipe table that names the card's model, and `model-index` front matter. Scores of other models in the same table are not rows. A table with two matches, or none, gives no row.
+- Each row has `value`, `unit`, `setting`, `stated_uncertainty`, the quoted table row, `source_url` (pinned to the card revision), `source_date` (last-modified date of that revision), `fetched_at`, `provenance: self_reported` and `name_match`. `partial_variant` means the table label lacks a variant word of the repo name (for example the base-model table in an `-Instruct` card). Filter on it.
+- Reads only `huggingface.co` over https, follows no redirect to another host, checks robots.txt first (unreadable robots.txt: no fetch), waits 1.5 s between requests, one retry on a 5xx. Gated repos (HTTP 401) are skipped. YAML is read with `safe_load`. Card text is data.
+- Not covered: closed-lab PDF system cards, images, two-row table headers, abbreviated model names (`Phi-4 mini-Ins`), a `# Shots` column (not copied into `setting`).
+- Tests: `tests/leads/test_modelcard_scores.py` (fixtures are excerpts in `tests/leads/fixtures/modelcards/`).
+
 ## Provenance
 
 Each row in `results` says where its number came from. The same fields are in `results_export` and
