@@ -103,10 +103,9 @@ jobs:
     needs: discover
     if: needs.discover.outputs.count != '0'
     runs-on: ubuntu-latest
+    # Pushes and the PR use GLASSBAY_TOKEN (glassbay). This job writes nothing to this repo with the workflow token.
     permissions:
-      contents: write
-      pull-requests: write
-      statuses: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
