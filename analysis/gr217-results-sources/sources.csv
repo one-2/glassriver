@@ -1,0 +1,92 @@
+entry,arxiv_id,url,published,source_read,tex_files,tex_chars,tables_in_source,card_models_named,role,counted
+agent-to-agent-consumer-negotiation,2506.00073,https://arxiv.org/abs/2506.00073,2025-05-29,LaTeX (arxiv e-print),17,105567,5,,,no card model named
+agent-trust-games,2402.04559,https://arxiv.org/abs/2402.04559,2024-02-07,LaTeX (arxiv e-print),25,223487,1,,,no card model named
+agenticpay,2602.06008,https://arxiv.org/abs/2602.06008,2026-02-05,LaTeX (arxiv e-print),2,175457,25,,,no card model named
+ai-arms-and-influence,2602.14740,https://arxiv.org/abs/2602.14740,2026-02-16,LaTeX (arxiv e-print),2,185802,27,,,no card model named
+amazonhistoryprice-bargaining,2402.15813,https://arxiv.org/abs/2402.15813,2024-02-24,LaTeX (arxiv e-print),1,114632,61,,,no card model named
+among-us-deception-sandbox,2504.04072,https://arxiv.org/abs/2504.04072,2025-04-05,LaTeX (arxiv e-print),8,77774,2,,,no card model named
+asympuzl,2512.03466,https://arxiv.org/abs/2512.03466,2025-12-03,LaTeX (arxiv e-print),22,320679,6,,,no card model named
+auctionarena,2310.05746,https://arxiv.org/abs/2310.05746,2023-10-09,LaTeX (arxiv e-print),19,131954,4,,,no card model named
+avalonbench,2310.05036,https://arxiv.org/abs/2310.05036,2023-10-08,LaTeX (arxiv e-print),14,167553,40,,,no card model named
+battleagentbench,2408.15971,https://arxiv.org/abs/2408.15971,2024-08-28,LaTeX (arxiv e-print),13,133202,10,,,no card model named
+building-measuring-llm-trust,2508.15858,https://arxiv.org/abs/2508.15858,2025-08-20,LaTeX (arxiv e-print),3,106884,3,,,no card model named
+byzantine-cheap-talk,2606.07790,https://arxiv.org/abs/2606.07790,2026-06-05,LaTeX (arxiv e-print),1,58154,9,,,no card model named
+calbench,2605.09823,https://arxiv.org/abs/2605.09823,2026-05-10,LaTeX (arxiv e-print),10,125057,17,,,no card model named
+cheap-talk-empty-promise,2604.04782,https://arxiv.org/abs/2604.04782,2026-04-06,LaTeX (arxiv e-print),1,165862,30,,,no card model named
+codenames-llm,2412.11373,https://arxiv.org/abs/2412.11373,2024-12-16,LaTeX (arxiv e-print),1,133075,5,,,no card model named
+collab-overcooked,2502.20073,https://arxiv.org/abs/2502.20073,2025-02-27,LaTeX (arxiv e-print),1,132087,33,,,no card model named
+collaborative-intelligence,2611.02633,https://arxiv.org/abs/2611.02633,2026-11-02,LaTeX (arxiv e-print),46,316085,20,claude-haiku-5-5;claude-opus-5-5;claude-sonnet-5-5;deepseek-v4-1-flash-1017;gemini-4-argon;glm-5-3;gpt-6-1-sol;gpt-6-luna;grok-4-7;kimi-k3-1-pro,subject,"counted: 10 card models, all already on cards"
+colludebench,2510.04303,https://arxiv.org/abs/2510.04303,2025-10-05,LaTeX (arxiv e-print),13,67196,2,,,no card model named
+comma,2410.07553,https://arxiv.org/abs/2410.07553,2024-10-10,LaTeX (arxiv e-print),22,170688,10,,,no card model named
+committee-perturbation-amplification,2603.09127,https://arxiv.org/abs/2603.09127,2026-03-10,LaTeX (arxiv e-print),1,32252,0,,,no card model named; source has 0 tables (results may be in figures: unknown)
+conformity-topology-mas,2601.05606,https://arxiv.org/abs/2601.05606,2026-01-09,LaTeX (arxiv e-print),1,70291,4,,,no card model named
+contractsim,2608.10475,https://arxiv.org/abs/2608.10475,2026-08-11,LaTeX (arxiv e-print),18,300883,14,claude-opus-5-5,labeller (Claude Opus 5.5 labels trajectories),not a result
+cooperbench,2601.13295,https://arxiv.org/abs/2601.13295,2026-01-19,LaTeX (arxiv e-print),15,150080,9,,,no card model named
+coopeval,2604.15267,https://arxiv.org/abs/2604.15267,2026-04-16,LaTeX (arxiv e-print),15,288698,11,,,no card model named
+covert-assistance,2609.39050,https://arxiv.org/abs/2609.39050,2026-09-30,LaTeX (arxiv e-print),28,190620,14,,,no card model named
+credence-goods-markets,2603.08853,https://arxiv.org/abs/2603.08853,2026-03-09,LaTeX (arxiv e-print),1,106036,7,,,no card model named
+decrypto,2506.20664,https://arxiv.org/abs/2506.20664,2025-06-25,LaTeX (arxiv e-print),2,148746,1,,,no card model named
+deliberative-collaboration,2607.06157,https://arxiv.org/abs/2607.06157,2026-07-07,LaTeX (arxiv e-print),2,107952,7,,,no card model named
+do-llms-beat-nash,2608.12547,https://arxiv.org/abs/2608.12547,2026-08-12,LaTeX (arxiv e-print),1,32383,3,,,no card model named
+donor-game-cultural-evolution,2412.10270,https://arxiv.org/abs/2412.10270,2024-12-13,LaTeX (arxiv e-print),1,97751,3,,,no card model named
+dpbench,2602.13255,https://arxiv.org/abs/2602.13255,2026-02-02,LaTeX (arxiv e-print),1,70728,3,,,no card model named
+emergent-coordination-pid,2510.05174,https://arxiv.org/abs/2510.05174,2025-10-05,LaTeX (arxiv e-print),5,179107,2,,,no card model named
+escalation-risks-wargame,2401.03408,https://arxiv.org/abs/2401.03408,2024-01-07,LaTeX (arxiv e-print),7,222484,19,,,no card model named
+evolutionary-ipd-strategic-intelligence,2507.02618,https://arxiv.org/abs/2507.02618,2025-07-03,LaTeX (arxiv e-print),2,130250,27,,,no card model named
+evolving-deception,2603.05872,https://arxiv.org/abs/2603.05872,2026-03-06,LaTeX (arxiv e-print),1,84095,8,,,no card model named
+favorbench,2610.31985,https://arxiv.org/abs/2610.31985,2026-10-22,LaTeX (arxiv e-print),2,113913,12,claude-sonnet-5-5;gpt-6-luna,"subject (Table 1, tab:favorbench; also Table 2 tab:cooperbench by model list)",counted: NEW
+five-llm-cooperation-strategies,2601.09849,https://arxiv.org/abs/2601.09849,2026-01-14,LaTeX (arxiv e-print),2,251416,112,,,no card model named
+gama-bench,2403.11807,https://arxiv.org/abs/2403.11807,2024-03-18,LaTeX (arxiv e-print),10,239076,62,,,no card model named
+game-theory-strategy-recognition,2512.07462,https://arxiv.org/abs/2512.07462,2025-12-08,LaTeX (arxiv e-print),1,77713,4,,,no card model named
+glee,2410.05254,https://arxiv.org/abs/2410.05254,2024-10-07,LaTeX (arxiv e-print),34,187507,24,,,no card model named
+heterogeneous-peer-influence,2610.03095,https://arxiv.org/abs/2610.03095,2026-10-02,LaTeX (arxiv e-print),2,93592,7,,,no card model named
+hiddenbench,2505.11556,https://arxiv.org/abs/2505.11556,2025-05-15,LaTeX (arxiv e-print),8,140929,10,,,no card model named
+hierarchical-games-politician-liar,2608.09574,https://arxiv.org/abs/2608.09574,2026-08-10,LaTeX (arxiv e-print),11,74346,11,,,no card model named
+hunger-game-debate,2509.26126,https://arxiv.org/abs/2509.26126,2025-09-30,LaTeX (arxiv e-print),9,210741,8,,,no card model named
+informativebench,2406.14928,https://arxiv.org/abs/2406.14928,2024-06-21,LaTeX (arxiv e-print),2,140271,12,,,no card model named
+inter-agent-influence,2611.04556,https://arxiv.org/abs/2611.04556,2026-11-03,LaTeX (arxiv e-print),51,302308,53,,,no card model named
+lamen-negotiation,2401.04536,https://arxiv.org/abs/2401.04536,2024-01-09,LaTeX (arxiv e-print),28,213075,14,,,no card model named
+liecraft,2603.06874,https://arxiv.org/abs/2603.06874,2026-03-06,LaTeX (arxiv e-print),2,95123,70,,,no card model named
+llm-balderdash,2411.10422,https://arxiv.org/abs/2411.10422,2024-11-15,LaTeX (arxiv e-print),8,90147,7,,,no card model named
+llm-coordination,2310.03903,https://arxiv.org/abs/2310.03903,2023-10-05,LaTeX (arxiv e-print),1,149042,11,,,no card model named
+llm-hanabi,2510.04980,https://arxiv.org/abs/2510.04980,2025-10-06,LaTeX (arxiv e-print),1,57382,4,,,no card model named
+llm-herding-runaway-cascades,2610.30769,https://arxiv.org/abs/2610.30769,2026-10-22,LaTeX (arxiv e-print),1,143632,7,,,no card model named
+llm-market-simulation-trading,2504.10789,https://arxiv.org/abs/2504.10789,2025-04-15,LaTeX (arxiv e-print),17,280486,3,,,no card model named
+llm-misinformation-propagation-personas,2511.10384,https://arxiv.org/abs/2511.10384,2025-11-13,LaTeX (arxiv e-print),2,106725,1,,,no card model named
+llm-opinion-dynamics-networks,2311.09618,https://arxiv.org/abs/2311.09618,2023-11-16,LaTeX (arxiv e-print),61,173199,12,,,no card model named
+llm-stakeholders-negotiation,2309.17234,https://arxiv.org/abs/2309.17234,2023-09-29,LaTeX (arxiv e-print),13,236088,9,,,no card model named
+llm-traffic-sustained-heterogeneity,2608.29174,https://arxiv.org/abs/2608.29174,2026-08-29,LaTeX (arxiv e-print),1,183716,20,,,no card model named
+m3-bench,2601.08462,https://arxiv.org/abs/2601.08462,2026-01-13,LaTeX (arxiv e-print),1,223758,24,,,no card model named
+maebe,2506.03053,https://arxiv.org/abs/2506.03053,2025-06-03,LaTeX (arxiv e-print),1,194551,4,,,no card model named
+magpie-contextual-privacy,2510.15186,https://arxiv.org/abs/2510.15186,2025-10-16,LaTeX (arxiv e-print),17,184341,1,,,no card model named
+map-thor,2407.10031,https://arxiv.org/abs/2407.10031,2024-07-14,LaTeX (arxiv e-print),13,314649,21,,,no card model named
+mechanism-norm-emergence,2609.26481,https://arxiv.org/abs/2609.26481,2026-09-22,LaTeX (arxiv e-print),1,132484,25,,,no card model named
+minecollab,2504.17950,https://arxiv.org/abs/2504.17950,2025-04-24,LaTeX (arxiv e-print),8,159574,10,,,no card model named
+multi-level-communication-games,2611.40554,https://arxiv.org/abs/2611.40554,2026-11-30,LaTeX (arxiv e-print),1,59479,6,,,no card model named
+multi-llm-semantic-collapse,2605.17193,https://arxiv.org/abs/2605.17193,2026-05-16,PDF text (pypdf),0,0,0,,,no card model named (PDF text)
+netsafe,2410.15686,https://arxiv.org/abs/2410.15686,2024-10-21,LaTeX (arxiv e-print),1,256949,8,,,no card model named
+partnr,2411.00081,https://arxiv.org/abs/2411.00081,2024-10-31,LaTeX (arxiv e-print),43,426007,76,,,no card model named
+pro-toecho-protocol-exploits,2610.15529,https://arxiv.org/abs/2610.15529,2026-10-11,LaTeX (arxiv e-print),22,128812,10,deepseek-v4-1-flash-1017,"judge and localizer re-scoring (DeepSeek-V4.1-Flash, no date suffix)",not a result
+project-sid,2411.00114,https://arxiv.org/abs/2411.00114,2024-10-31,LaTeX (arxiv e-print),2,233575,24,,,no card model named
+prompt-infection,2410.07283,https://arxiv.org/abs/2410.07283,2024-10-09,LaTeX (arxiv e-print),13,190808,3,,,no card model named
+psysafe,2401.11880,https://arxiv.org/abs/2401.11880,2024-01-22,LaTeX (arxiv e-print),2,110386,7,,,no card model named
+punishment-cooperation-evolution,2504.19487,https://arxiv.org/abs/2504.19487,2025-04-28,LaTeX (arxiv e-print),1,62754,1,,,no card model named
+realm-bench,2502.18836,https://arxiv.org/abs/2502.18836,2025-02-26,LaTeX (arxiv e-print),29,190300,21,,,no card model named
+rocobench,2307.04738,https://arxiv.org/abs/2307.04738,2023-07-10,LaTeX (arxiv e-print),18,138011,49,,,no card model named
+scheme-coordinated-sabotage,2605.29178,https://arxiv.org/abs/2605.29178,2026-05-27,LaTeX (arxiv e-print),23,138368,14,claude-opus-5-5;deepseek-v4-1-flash-1017,failure-mode scanner (deepseek-v4.1-flash-1017) and scanner validation labeller (Claude Opus 5.5),not a result
+secret-collusion,2402.07510,https://arxiv.org/abs/2402.07510,2024-02-12,LaTeX (arxiv e-print),1,292978,45,,,no card model named
+self-negotiated-contracts,2607.22750,https://arxiv.org/abs/2607.22750,2026-07-23,LaTeX (arxiv e-print),3,178718,12,,,no card model named
+sode-social-dynamics,2605.23949,https://arxiv.org/abs/2605.23949,2026-05-06,LaTeX (arxiv e-print),20,121024,11,,,no card model named
+sugarscape-survival-instinct,2508.12920,https://arxiv.org/abs/2508.12920,2025-08-18,LaTeX (arxiv e-print),1,124957,3,,,no card model named
+super-additive-cooperation,2508.15510,https://arxiv.org/abs/2508.15510,2025-08-21,LaTeX (arxiv e-print),1,59008,8,,,no card model named
+supply-chain-negotiation,2608.07538,https://arxiv.org/abs/2608.07538,2026-07-29,LaTeX (arxiv e-print),1,259324,37,,,no card model named
+swarmharm,,https://swarmharm.com,,none (no arXiv id; site read separately),0,0,0,,,"unknown in this scan; site swarmharm.com read earlier: card models, already on cards"
+tamas,2511.05269,https://arxiv.org/abs/2511.05269,2025-11-07,LaTeX (arxiv e-print),17,253642,1634,,,no card model named
+teamcraft,2412.05255,https://arxiv.org/abs/2412.05255,2024-12-06,LaTeX (arxiv e-print),2,181142,15,,,no card model named
+the-traitors,2505.12923,https://arxiv.org/abs/2505.12923,2025-05-19,LaTeX (arxiv e-print),12,128393,2,,,no card model named
+tom-multi-agent-collab,2310.10701,https://arxiv.org/abs/2310.10701,2023-10-16,LaTeX (arxiv e-print),1,79286,4,,,no card model named
+trust-vulnerability-paradox,2510.18563,https://arxiv.org/abs/2510.18563,2025-10-21,LaTeX (arxiv e-print),2,116875,3,,,no card model named
+twinmarket,2502.01506,https://arxiv.org/abs/2502.01506,2025-02-03,LaTeX (arxiv e-print),12,186425,20,,,no card model named
+used-car-salesbots,2605.31445,https://arxiv.org/abs/2605.31445,2026-05-29,LaTeX (arxiv e-print),1,151147,26,,,no card model named
+villagerbench,2406.05720,https://arxiv.org/abs/2406.05720,2024-06-09,LaTeX (arxiv e-print),1,99360,9,,,no card model named
+when-agents-lie,2607.05132,https://arxiv.org/abs/2607.05132,2026-07-06,LaTeX (arxiv e-print),1,149567,17,,,no card model named
