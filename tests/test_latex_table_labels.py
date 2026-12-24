@@ -71,3 +71,41 @@ Claude & 11 & 21 & 31 \\
     (c,) = _find(cells, "20")
     assert c.col_headers[-1] == "4"
     assert "GPT-5" in c.row_header
+
+
+def test_banner_above_text_header_keeps_old_result():
+    # a title row, then a text table: the second row is data, not a header
+    tex = r"""\begin{tabular}{ll}
+\multicolumn{2}{c}{Mapping from A to B} \\
+S & Sexual, Profanity \\
+H & Hate \\
+V & Violence \\
+\end{tabular}"""
+    (t,) = parse_latex_tables(tex)
+    # same result as before the label fix: the title stays a column header, not a row name
+    assert t.col_headers[0][0] == "Mapping from A to B"
+    assert not any("Mapping" in h for h in t.row_headers)
+
+
+def test_blank_continuation_row_joins_label_column():
+    tex = r"""\begin{tabular}{llc}
+Method & Set & Cap \\
+Clef & Alpha & 200 \\
+ & ClearHarm & 300 \\
+Other & Alpha & 400 \\
+ & ClearHarm & 500 \\
+\end{tabular}"""
+    _, cells = _cells(tex)
+    (c,) = _find(cells, "300")
+    assert c.row_header == "Clef | ClearHarm"
+
+
+def test_banner_above_two_column_label_list_keeps_old_result():
+    tex = r"""\begin{tabular}{ll}
+\multicolumn{2}{l}{Provider tests} \\
+\quad OpenAI pooled & 1.73 \\
+\quad Google pooled & 1.86 \\
+\quad Qwen pooled & 0.78 \\
+\end{tabular}"""
+    (t,) = parse_latex_tables(tex)
+    assert any("OpenAI" in h for h in t.row_headers)

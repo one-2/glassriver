@@ -565,6 +565,18 @@ RawRow = tuple[list[tuple[int, int, str]], bool, bool]
 _STARTS_NUMERIC = re.compile(r"^[\s\W]*[-+\u2212]?\d[\d.,]*\s*(?:%|±|\(|/|\[|$|\s)")
 
 
+def _fill_down_label(rows: list[list[str]]) -> list[list[str]]:
+    """Copy column 0 down over blank continuation rows, for naming cells only."""
+    out, last = [], ""
+    for r in rows:
+        if r and not r[0].strip() and any(v.strip() for v in r[1:]):
+            r = [last] + r[1:]
+        elif r:
+            last = r[0].strip()
+        out.append(r)
+    return out
+
+
 def _label_column_count(rows: list[list[str]], groups: list[str | None], max_cols: int) -> int:
     """Number of leading columns that name the row.
 
@@ -618,7 +630,9 @@ def build_table(parsed_rows: list[RawRow], n_header: int | None = None, caption:
     leading_banner: str | None = None
     if n_header == 1 and len(parsed_rows) > 2:
         first, second = parsed_rows[0][0], parsed_rows[1][0]
-        if len(first) == 1 and first[0][0] >= 2 and first[0][2] and not (len(second) == 1 and second[0][0] >= 2):
+        third = [c[2] for c in parsed_rows[2][0]]
+        if (len(first) == 1 and first[0][0] >= 2 and first[0][0] >= 3 and first[0][2] and not (len(second) == 1 and second[0][0] >= 2)
+                and _looks_numeric_row(third)):
             leading_banner = first[0][2]
             parsed_rows = parsed_rows[1:]
 
@@ -696,17 +710,18 @@ def build_table(parsed_rows: list[RawRow], n_header: int | None = None, caption:
             continue
         kept.append((r, current_group))
 
-    n_label = _label_column_count([r for r, _ in kept], [g for _, g in kept], max_cols)
+    label_rows = _fill_down_label([r for r, _ in kept])
+    n_label = _label_column_count(label_rows, [g for _, g in kept], max_cols)
     corner = " ".join(dict.fromkeys(v for v in (header_grid[i][0].strip() for i in range(len(header_grid))) if v)) if header_grid else ""
 
-    for r, current_group in kept:
+    for (r, current_group), lr in zip(kept, label_rows):
         def with_group(base_rh: str) -> str:
             if current_group and not re.match(r"^(?:overall|macro\s*avg\.?|average|total)\b", base_rh, re.I):
                 return f"{current_group} | {base_rh}" if base_rh else current_group
             return base_rh
 
         row_header = with_group(r[0])
-        cell_row_header = with_group(" | ".join(dict.fromkeys(v for v in r[:n_label] if v)))
+        cell_row_header = with_group(" | ".join(dict.fromkeys(v for v in lr[:n_label] if v)))
         body_idx = len(body_rows)
         body_rows.append(r)
         row_headers.append(row_header)

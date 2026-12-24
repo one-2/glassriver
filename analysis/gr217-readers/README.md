@@ -93,7 +93,16 @@ Cause of the 9 label errors in the first sample: group labels (rowspan), sub-row
 a corner header that names a sub-table, and a leading full-span banner row that replaced the header row.
 `latex_table.py` now joins up to 3 label columns when the row names are not unique,
 keeps the corner header in `TableCell.corner`, and keeps a leading banner as a group.
-`row_headers`, `rows` and `format_parsed_table` are unchanged. Tests: `tests/test_latex_table_labels.py` (5).
+`row_headers`, `rows` and `format_parsed_table` change for some tables.
+Measured on main vs this branch, `format_table_block` over every float of 99 cached papers (n=1283 floats):
+6ce118b differs in 20 floats (10 papers). The head after the review fixes differs in 17 floats (8 papers, 1.3%).
+The reviewer measured 9 of 217 floats (16 papers) at 6ce118b, and 3 of the 9 were regressions (a leading banner above a text table).
+The banner rule now needs a first row that spans 3 or more columns and a numeric third row. Both regression types have a test.
+Most differing floats are clean-ups of `\rotatebox`, `\raisebox` and `\midrule` markup and longer row names. I read only the first differing line of each of the 17.
+I did not re-run the reviewer's 16 papers (the ids are not in this repo).
+A blank continuation row in column 0 now takes the label above it, so a row such as Clef / ClearHarm keeps both names.
+`read_tables.py sample` now includes cells with an empty row label and prints their count (0 of 35069 numeric cells in the 99 papers).
+Tests: `tests/test_latex_table_labels.py` (7).
 
 Second method: PDF text lines, plus a whole-row match (a PDF line that holds the row's numbers in order).
 

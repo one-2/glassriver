@@ -21,7 +21,6 @@ from glassriver import fetch, latex_table
 
 FLOAT = re.compile(r"\\begin\{(table\*?|sidewaystable\*?|wraptable|longtable)\}(.*?)\\end\{\1\}", re.S)
 NUMERIC = re.compile(r"^[-+\u2212]?\d+(?:[.,]\d+)?(?:\s*%)?(?=$|[\s\[(\u00b1/$])")
-MIN_NUMERIC_COLS = 1
 
 
 def is_numeric(cell: str) -> bool:
@@ -138,7 +137,8 @@ def cmd_read(a) -> None:
 
 def cmd_sample(a) -> None:
     recs = [json.loads(x) for x in open(a.cells) if x.strip()]
-    num = [r for r in recs if r["numeric"] and r["row_header"] and any(r["col_headers"])]
+    num = [r for r in recs if r["numeric"] and any(r["col_headers"])]
+    n_empty = sum(1 for r in num if not r["row_header"])
     papers = sorted({r["arxiv"] for r in num})
     rng = random.Random(a.seed)
     # one table per paper first, so the sample spans papers; then fill at random
@@ -147,7 +147,7 @@ def cmd_sample(a) -> None:
         pool = [r for r in num if r["arxiv"] == aid]
         pick.append(rng.choice(pool))
     Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in pick))
-    print(len(num), "eligible numeric cells in", len(papers), "papers; sampled", len(pick), "seed", a.seed)
+    print(len(num), "eligible numeric cells,", n_empty, "with an empty row label, in", len(papers), "papers; sampled", len(pick), "seed", a.seed)
 
 
 def main(argv=None) -> None:
