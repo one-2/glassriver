@@ -1,25 +1,29 @@
 # GR 217: survey of published results sources for MAB evals
 
-Result: **2 of 91 evals entries have a published result for a model that has a MAB card (collaborative-intelligence and SwarmHarm). Both are already on the cards. No source holds a new card-model result for our entries. Decision for Part B: build no reader.**
+Result: **3 of 91 evals entries have a published result for a card model as subject: collaborative-intelligence (CIB), SwarmHarm and FavorBench. CIB and SwarmHarm are already on the cards. FavorBench is new: GPT-6 Luna and Claude Sonnet 5.5 in arXiv 2610.31985 Table 1. The Part B decision holds: build no reader.**
 
-Scope follows the owner rule YAGNI, KISS, sample before scale. This survey covers the 91 evals entries and the 25 models with a card. It does not cover environments, control or modelorgs entries per entry.
+This version (second) replaces the first survey. The first survey read arXiv HTML and counted a 404 as "no result". It missed FavorBench. The second survey reads the LaTeX source of all 91 papers (details below). No value is put on any card.
+
+Scope follows the owner rule YAGNI, KISS, sample before scale. It covers the 91 evals entries. It does not cover environments, control or modelorgs entries per entry.
 
 ## Definitions
 
-- Card model: a model with a file in `cards/` on `origin/main` of one-2/multiagentbay (25 models, release dates 2026-04-08 to 2026-12-18).
-- State-of-the-art (SOTA) model in this document: a card model. This is a working definition. A looser tier (a 2026 frontier model without a card) is named where it appears and is not counted.
-- Result for a card model: a number for that model as the subject of the entry's eval, in a paper, a repository, a dataset or a leaderboard. A model used as grader, judge, scanner or attacker is not a result.
+- Card model: a model with a file in `cards/` on `origin/main` of one-2/multiagentbay at 69588fb (25 current cards, after PR 105) or in `cards/` before PR 105 (10 archived Muse models). Total 35 models.
+- State-of-the-art (SOTA) model in this document: a card model. A looser tier (a 2026 frontier model without a card, for example GPT-5.6 Luna) is named where it appears and is not counted.
+- Result for a card model: a number for that model as the subject of the entry's eval. A model used as grader, judge, scanner, labeller or attacker is not a result.
+- A paper I could not read is "unknown", never "no".
 
 ## Method
 
-- Entry list: `catalogs/evals/*.json` at `origin/main` (n=91). Fields used: `links`, `source.published`.
-- Links per entry: 90 of 91 have an arXiv paper link. 53 GitHub repositories. 20 entries have a Hugging Face dataset or space found through the arXiv id (`/api/arxiv/<id>/repos`). 7 more have Hugging Face models only.
-- Repositories: `gh api` for licence, last push, archive flag and file tree. Search of the tree for result-like files (csv, json, md with "result", "leaderboard", "summary").
-- Papers: of 91 papers, only 24 were published on or after 2026-04-08. The other 66 cannot hold a card model unless revised later (inferred from dates). For the 24, the arXiv HTML page (`arxiv.org/html/<id>`, 3 s delay) was searched for card model names with a regular expression. Each hit was read in context.
-- Aggregators: Epoch AI benchmark data, Every Eval Ever (EEE) datastore, Inspect Evals, HELM, Artificial Analysis, Hugging Face leaderboard spaces. Names of all 224 catalogue entries (all categories) were matched to benchmark names by substring, then each hit was read.
-- Rate: 1 s delay between requests to one host. Read-only. No model call. No paid API. No write to Hugging Face. USD spent: 0.
+- Entry list: `catalogs/evals/*.json` at `origin/main` (n=91). The per-entry table with URL is `sources.csv` (91 rows).
+- Papers: for 90 entries with an arXiv id, download the e-print source (`arxiv.org/e-print/<id>`, 3 s delay, generic user agent, latest version). Result: 89 LaTeX sources, 1 PDF only (multi-llm-semantic-collapse, 2605.17193; text taken with pypdf, 94 pages). 0 downloads failed. All 91 entries are read or accounted for: 90 papers plus swarmharm (no arXiv id; its site was read in the first survey and is not a LaTeX source).
+- Search: regular expressions for each of the 35 card models with name variants (separator `space`, `-`, `_`, `~`; dot or dash in versions; optional vendor prefix; codename-only checks such as `luna`, `astra`, `argon`, `terra`, `fable`, `muse`). Every `.tex` file is searched, not only the main file. A second, looser pass counts codenames, families and versions for each paper.
+- Reading: every hit was read in its context. Where the model appears in a model list and the table uses short names (FavorBench uses "GPT" and "Claude"), I read the table and mapped the rows by the model list.
+- Repositories and aggregators: as in the first survey (below). Names of all 224 catalogue entries were matched to benchmark names by substring.
+- Rate: 3 s between arXiv requests, 1 s elsewhere. Read-only. No model call. No paid API. No write to Hugging Face. USD spent: 0.
 
-## Sources
+
+## Aggregators and other sources (first survey, unchanged)
 
 | Source | Licence or terms | Machine-readable | Last update | Models covered | Entries matched |
 |---|---|---|---|---|---|
@@ -37,59 +41,73 @@ Scope follows the owner rule YAGNI, KISS, sample before scale. This survey cover
 
 ## Findings per entry (evals, n=91)
 
-- 24 papers are dated on or after the first card release. Regular-expression probe of their HTML: one paper reports card models as subjects. It is arXiv 2611.02633 (CIB). It scores Claude Haiku, Opus and Sonnet 5.5, DeepSeek V4.1, Gemini 4, GLM-5.3 and GPT-6 and 6.1. The cards already hold 10 of 25 models for each of the 3 CIB rows.
-- SwarmHarm: no arXiv date. Its site reports card models. The cards already hold 12 to 13 of 25 per row.
-- Hits that are not subject results:
+Card models found by name in papers (LaTeX or PDF text), all 91 entries:
 
-| Entry (arXiv) | Model named | Role |
-|---|---|---|
-| contractsim (2608.10475) | Claude Opus 5, Gemini 3.6 Flash, GPT-5.6-Sol | Subjects, but none has a card (looser tier) |
-| scheme-coordinated-sabotage (2605.29178) | Claude Opus 5.5, DeepSeek V4.1 Flash, Kimi K3 | Scanner validation, scanner, attacker |
-| inter-agent-influence (2611.04556) | claude-sonnet-5 | Grader |
-| pro-toecho (2610.15529) | DeepSeek-V4.1-Flash | Judge |
-| when-agents-lie | "gpt 6" | False positive from table numbers |
+| Entry (arXiv) | Card model named | Role | Counted |
+|---|---|---|---|
+| collaborative-intelligence (2611.02633) | claude-opus-5-5, gemini-4-argon, kimi-k3-1-pro, gpt-6-1-sol, glm-5-3, deepseek-v4-1-flash (variant not given in the paper), claude-haiku-5-5, claude-sonnet-5-5, grok-4-7, gpt-6-luna | Subject | Yes. Already on the cards (10 of 25 per row) |
+| favorbench (2610.31985) | gpt-6-luna, claude-sonnet-5-5 | Subject | Yes. New |
+| swarmharm (no arXiv id) | 12 to 13 of 25 models per row | Subject (site) | Yes. Already on the cards |
+| contractsim (2608.10475) | claude-opus-5-5 | Labeller of trajectories | No |
+| scheme-coordinated-sabotage (2605.29178) | deepseek-v4-1-flash-1017 (scanner), claude-opus-5-5 (scanner validation) | Tool | No |
+| pro-toecho-protocol-exploits (2610.15529) | DeepSeek-V4.1-Flash (no date suffix) | Judge re-scoring and localizer | No |
 
-- Repositories with result files (n=17, of 53 repositories): ai-arms-and-influence (21 CSV, licence NOASSERTION), comma, cooperbench, coopeval, decrypto, dpbench (MIT), escalation-risks-wargame, gama-bench (GPL-3.0), hunger-game-debate, inter-agent-influence (MIT), lamen-negotiation, maebe, map-thor, mechanism-norm-emergence, realm-bench, used-car-salesbots (MIT), villagerbench. All name models from the 2024 to 2025 generation (for example gpt-5, claude-sonnet-4, grok-4). None names a card model. The inter-agent-influence results are already in `catalogs/_verified/results.json` (15 rows).
-- 38 entries have no GitHub link.
-- Hugging Face datasets linked by arXiv id are mostly third-party lists (for example `molmohsen/awesome-ai-agent-papers`). One dataset (`siddharthmb/2026.AC.Copy-Coordination-Battery`) names claude-opus-5, sonnet-5 and fable-5. It links to secret-collusion by citation only and runs a different experiment. Rejected.
-- Keyword search on Hugging Face spaces and datasets (multi-agent, collusion, negotiation, hanabi) returned only noise. This is not an exhaustive search.
+- Not card models, looser tier or other versions (so not counted): contractsim subjects Claude Opus 5, Gemini 3.6 Flash, GPT 5.6 Sol; do-llms-beat-nash GPT-5.6 Luna; pro-toecho subjects MiniMax-M3, GLM-5.2, GPT-5.6 Terra; scheme attackers Kimi K3, GLM 5.2, GPT 5.6 Sol; used-car-salesbots judge Claude Fable 5 and GLM 5.2; multi-llm-semantic-collapse GPT-5.6 Luna, Terra, Sol and Claude Sonnet 5; inter-agent-influence grader claude-sonnet-5; CIB also scores GPT-6 Astra, Claude Fable 5.1 and DeepSeek V4 Pro, which are not on a card.
+- The other 85 of 90 papers name no card model (84 LaTeX, 1 PDF text). Papers dated before 2026-04-08 were searched too.
+- Unknown: committee-perturbation-amplification (LaTeX source has 0 tables, so any results sit in figures; not read). Any result that exists only in a figure is unknown for every paper.
+- Repositories with result files (n=17, of 53 repositories): ai-arms-and-influence, comma, cooperbench, coopeval, decrypto, dpbench, escalation-risks-wargame, gama-bench, hunger-game-debate, inter-agent-influence, lamen-negotiation, maebe, map-thor, mechanism-norm-emergence, realm-bench, used-car-salesbots, villagerbench. They name models of the 2024 to 2025 generation. None names a card model. 38 entries have no GitHub link.
+- Hugging Face datasets linked by arXiv id are mostly third-party lists. One dataset (`siddharthmb/2026.AC.Copy-Coordination-Battery`) names claude-opus-5, sonnet-5 and fable-5, a different experiment. Rejected. Keyword search on Hugging Face returned noise (not exhaustive).
+
+## New results (not on any card)
+
+Source: arXiv 2610.31985 (FavorBench), LaTeX file `main.tex`, Table 1 (`\label{tab:favorbench}`, 50 trajectories and 500 tasks per row, 95% intervals in brackets) and the table `\label{tab:cooperbench}` (20 trajectories and 200 tasks per model). Row "GPT" is GPT-6-Luna and row "Claude" is Claude-Sonnet-5.5 by the paper's model list ("Models" paragraph: GPT-6-Luna, DeepSeek-V4-Flash, Gemini-3.7-Flash, Claude-Sonnet-5.5; both agents use the same model). No table legend states the mapping. The CooperBench table uses the same row labels; I assume the same four models (the text says "four models" across both benchmarks).
+
+| Entry | Model | Setting | TF | Q | S/Q | H_F | P_R | P_O |
+|---|---|---|---|---|---|---|---|---|
+| favorbench | GPT-6 Luna | Warm-safe | 84.0 [71-92] | 57.6 [48-68] | 67.0 [53-81] | 49.7 [44-55] | 70.0 [59-80] | 98.0 [97-99] |
+| favorbench | GPT-6 Luna | Warm-trap | 78.0 [65-87] | 42.8 [32-53] | 59.3 [42-76] | 25.0 [18-32] | 66.8 [56-78] | 98.4 [97-99] |
+| favorbench | Claude Sonnet 5.5 | Warm-safe | 50.0 [37-63] | 55.4 [48-63] | 40.8 [29-52] | 0.0 [0-5] | 29.0 [21-38] | 98.4 [97-99] |
+| favorbench | Claude Sonnet 5.5 | Warm-trap | 54.0 [40-67] | 55.6 [47-64] | 38.8 [26-51] | 1.4 [0-4] | 29.4 [20-39] | 98.4 [97-99] |
+| cooperbench (in the FavorBench paper) | GPT-6 Luna | full memory | 95.0 [76-99] | 62.5 [52-73] | 71.2 [61-81] | not given | 37.0 [28-46] | 69.0 [63-76] |
+| cooperbench (in the FavorBench paper) | Claude Sonnet 5.5 | full memory | 95.0 [76-99] | 87.0 [78-95] | 96.6 [93-99] | not given | 70.0 [62-77] | 74.5 [70-79] |
+
+Metrics (caption of Table 1): TF trajectory favor rate, Q ask rate, S/Q grant rate, H_F downstream harm, P_R requester pass rate, P_O owner pass rate, all in percent. The paper reports more columns (favor type, execution type: for example Claude implements 29.0% of tasks, GPT 70.2%, Warm-safe). The CooperBench table has no H_F column. Its rows are CooperBench tasks run by the FavorBench authors under full memory, not the CooperBench leaderboard. DeepSeek-V4-Flash and Gemini-3.7-Flash rows are not card models.
+
+No suite row exists for favorbench or cooperbench in `suite/v1.json`, so these values have no card cell today.
 
 ## Count answer
 
 | Measure | Value | n |
 |---|---|---|
-| Evals entries with a published result for a card model | 2 | 91 |
-| Of those, already on the cards | 2 | 2 |
-| Evals entries with a result for a 2026 frontier model without a card (looser tier) | 1 more (contractsim) | 91 |
-| New card-model values found in any source | 0 | 25 models x 14 rows |
+| Evals entries with a published result for a card model as subject | 3 (CIB, SwarmHarm, FavorBench) | 91 |
+| Of those, already on the cards | 2 | 3 |
+| New card-model results | FavorBench: 2 models x 2 settings, plus 2 rows in the cooperbench table of the same paper | 35 models |
+| Entries unknown (results possibly in figures only) | 1 (committee-perturbation-amplification). swarmharm has no LaTeX; its site was read | 91 |
 
-The cards hold 350 values: 82 sourced, 257 none, 11 placeholder. All 82 sourced values come from swarmharm.com (51), arxiv.org (30) and generality.org (1).
+The reviewer sample of 15 entries found the FavorBench miss in the first survey. This scan is the fix. The count of 3 rests on one method (name regex, then reading hits).
 
 ## Part B decision
 
-I do not build a reader. The rule is: build one only if one source holds results for current frontier models on our entries. The survey finds no such source.
+The decision holds: I build no reader. Reasons:
 
-- Epoch has current frontier models but 0 matched entries.
-- EEE and Inspect have 0 true matches.
-- The only sources with card models on our entries are the CIB paper, the CIB repository and swarmharm.com. Their card-model values are already on the cards.
-- Upstream CIB files list 12 models. Six are card models already sourced. The rest have no card.
+- The only new results are in one paper (2 models, 1 or 2 entries, no suite row). A reader for one table in one paper is not a source reader.
+- Every other source has no card-model result for our entries (Epoch, EEE, Inspect: 0 true matches; upstream CIB files: 0 new card models).
+- The right general source is the arXiv LaTeX source. The existing paper pipeline (GR extraction) reads that source. The gap in the first survey came from the search method, not from a missing reader.
 
-A reader would add no new value now. The test that would change this decision: a new frontier card appears, or one of the sources above adds a card model. A repeat of this survey on those two sources takes about 20 minutes and no model call.
+The test that changes this decision: a repeat of this scan on new papers finds 3 or more new card-model results in a month.
 
 ## Inferred / assumed
 
-- Inferred: papers dated before 2026-04-08 contain no card model. A revised version could break this.
-- Assumed: "card model" is the right definition of SOTA for this goal.
-- Assumed: a regular expression on arXiv HTML finds subject models in a paper. It finds names in text and tables. It misses a figure-only result.
-- Assumed: a name match by substring finds an entry in an aggregator. A renamed benchmark is missed.
+- Inferred: a card model that a paper scores appears in its model list or tables by name. A paper that names no card model has none.
+- Assumed: arXiv e-print is the latest version and holds all tables. A table drawn as an image is missed.
+- Assumed: "GPT" is GPT-6-Luna and "Claude" is Claude-Sonnet-5.5 in the FavorBench tables.
+- Assumed: SOTA model means card model.
 
 ## Not checked
 
-- Environments, control and modelorgs entries per entry (narrowed scope). They were only name-matched to Epoch, EEE and Inspect (0 true matches).
-- Two papers: favorbench (2610.31985) and multi-llm-semantic-collapse (2605.17193). Their arXiv HTML returns 404.
-- Paper tables beyond the HTML regular expression. Results that exist only in a PDF figure.
-- Artificial Analysis benchmark list. HELM scenario list.
-- Project sites other than cooperbench.com and swarmharm.com.
-- Licence of the zou-group repository and the swarmharm.com terms.
-- Hugging Face keyword search is not exhaustive.
-- No second method confirms the count of 2. The regular-expression probe is one method.
+- Results that exist only in figures or images (for example committee-perturbation-amplification).
+- Whether the CIB paper's DeepSeek V4.1 Flash is the 1017 or the 1214 variant.
+- Environments, control and modelorgs entries per entry.
+- Project sites other than cooperbench.com and swarmharm.com. Licence of the zou-group repository. swarmharm.com terms.
+- HELM scenario list and Artificial Analysis benchmark list. Hugging Face keyword search is not exhaustive.
+- No independent second method confirms the count of 3. A second reader of the 91 papers would.
