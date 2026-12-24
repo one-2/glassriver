@@ -41,9 +41,9 @@ NAME_HEADER = re.compile(r"benchmark|metric|eval|task|dataset|name", re.I)
 SETTING_HEADER = re.compile(r"(eval(uation)? )?(settings?|modes?|configuration|config)", re.I)
 UNIT_NUMBER = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?\s?[kKmMbBtT]%?")  # `2.81B`, `5.7T`: a size, so the row holds data
 NUMBER = re.compile(r"^[-+]?\d+(?:\.\d+)?\s*%?")
-# Tokens that say the table is about another kind of checkpoint than the card's repo.
-STOP_TOKENS = {"instruct", "it", "chat", "hf", "preview", "model", "the"}
-# Repo tokens that name a kind of checkpoint. If the repo has one and the table label lacks it, the row is `partial_variant`.
+# Tokens that carry no identity. Variant words (Instruct, Base, Distill, size, version) are not here: they must match.
+STOP_TOKENS = {"hf", "model", "the"}
+# Words that name a kind of checkpoint. A label made only of these (`Instruct`) names no model.
 VARIANT_TOKENS = {"instruct", "it", "chat", "base", "thinking", "sft", "dpo", "fp8", "nvfp4", "gguf", "awq", "gptq"}
 
 
@@ -134,10 +134,13 @@ def clean(cell):
 
 
 def names_model(label, repo_name):
-    """True if every token of the table label is a token of the repo name (ignoring stop tokens)."""
+    """True if the table label is the repo name, or the repo name without its leading words (`K2 Thinking` for
+    `Kimi-K2-Thinking`). A label that lacks a trailing word is another model: `DeepSeek-R1` is not
+    `DeepSeek-R1-Distill-Qwen-32B`, `Qwen3-4B` is not `Qwen3-4B-Instruct-2507`. Doubt gives no match."""
     want = [t for t in tokens(label) if t not in STOP_TOKENS]
-    have = set(tokens(repo_name))
-    return bool(want) and all(t in have for t in want) and len(label) <= 80
+    have = [t for t in tokens(repo_name) if t not in STOP_TOKENS]
+    return (bool(want) and len(want) <= len(have) and have[len(have) - len(want):] == want
+            and any(t not in VARIANT_TOKENS for t in want) and len(label) <= 80)
 
 
 # Columns that hold a length, count, size, time or cost, not a quality score.
@@ -159,13 +162,6 @@ def fold_header(rows):
     merged = [first[0] + " " + rows[1][0] if clean(rows[1][0]) and clean(first[0]) == "" else first[0]]
     merged += [(first[i] + " " + rows[1][i]).strip() if clean(rows[1][i]) else first[i] for i in range(1, len(first))]
     return [merged] + rows[2:], True
-
-
-def name_match(label, repo_name):
-    """full: the label carries every variant word of the repo name. partial_variant: it does not
-    (`SmolLM2-360M` in the card of `SmolLM2-360M-Instruct` may be the base model)."""
-    missing = (set(tokens(repo_name)) & VARIANT_TOKENS) - set(tokens(label))
-    return "partial_variant" if missing else "full"
 
 
 def parse_value(cell):
@@ -300,7 +296,7 @@ def rows_from_table(repo, start, heading, rows, block):
     body = rows[1:]
     def best(items, label):
         """Keep only the candidates with the most matching tokens: `Llama-3.1-70B` loses to `Llama-3.1-Nemotron-70B`."""
-        scored = [(len([t for t in tokens(label(x)) if t not in STOP_TOKENS]), x) for x in items if names_model(label(x), name)]
+        scored = [(len(tokens(label(x))), x) for x in items if names_model(label(x), name)]
         top = max((n for n, _ in scored), default=0)
         return [x for n, x in scored if n == top]
 
@@ -320,21 +316,24 @@ def rows_from_table(repo, start, heading, rows, block):
         setting_cols = [i for i, h in enumerate(header) if i != col and i != label_col
                         and (SETTING_HEADER.fullmatch(h) or re.fullmatch(r"metrics?", h, re.I))]
         shots_cols = [i for i, h in enumerate(header) if re.search(r"shots?\b", h, re.I) and i != col]
+        # No column is named like a benchmark (`supercategory | category | Model`): every text column left of the model is the label.
+        parts = [label_col] if label_cols else [i for i in range(col) if i not in setting_cols and i not in shots_cols] or [0]
+        label_col = parts[-1]
         parent, previous = "", ""
         for k, r in enumerate(body):
             if len(r) != len(header):
                 continue
             parsed = parse_value(r[col])
-            label = clean(r[label_col])
-            if not label and previous and any(clean(c) for i, c in enumerate(r) if i != label_col):
+            label = " ".join(x for x in (clean(r[i]) for i in parts) if x)
+            if not label and previous and any(clean(c) for i, c in enumerate(r) if i not in parts):
                 label = previous  # a blank benchmark cell repeats the benchmark above it: `| | w/ tools | 44.9 |`
-            if not any(clean(c) for i, c in enumerate(r) if i != label_col):
+            if not any(clean(c) for i, c in enumerate(r) if i not in parts):
                 parent = label  # a group row with no values: `TauBench V2`
             elif r[label_col].lstrip().startswith(("&nbsp;", "&#160;", "\xa0")) and parent:
                 label = parent + " " + label  # an indented row belongs to the group row above it
-            if label and any(clean(c) for i, c in enumerate(r) if i != label_col):
+            if label and any(clean(c) for i, c in enumerate(r) if i not in parts):
                 previous = label
-            if parsed and label and label_col != col:
+            if parsed and label and col not in parts:
                 shots = [clean(r[i]) for i in shots_cols if re.search(r"\d", clean(r[i]))]
                 modes = [clean(r[i]) for i in setting_cols if clean(r[i]) and not parse_value(r[i])]
                 out.append((label, parsed, clean(r[col]), block[k + 2 + folded], " ".join(modes + shots[:1]) or None))
@@ -360,7 +359,6 @@ def rows_from_table(repo, start, heading, rows, block):
         setting = " ".join(x for x in (setting, shots) if x) or None
         result.append({"benchmark": benchmark, "setting": setting, "value": value, "unit": unit,
                        "stated_uncertainty": unc, "raw_cell": raw, "method": method, "matched_label": matched,
-                       "name_match": name_match(matched, name),
                        "table_heading": heading, "line": start, "quote": " ".join(line.split())[:300]})
     return result
 

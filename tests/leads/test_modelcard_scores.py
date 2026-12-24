@@ -16,12 +16,16 @@ def rows(repo, fixture):
 
 
 def test_models_in_rows_layout_and_percent():
-    got = {r["benchmark"]: r for r in rows("mistralai/Mistral-Small-3.1-24B-Instruct-2503", "Mistral-Small-3.1-24B-Instruct-2503")}
+    got = {r["benchmark"]: r for r in rows("mistralai/Mistral-Small-3.1-24B-Instruct", "Mistral-Small-3.1-24B-Instruct-2503")}
     assert got["MMLU"]["value"] == 80.62 and got["MMLU"]["unit"] == "%"
     assert got["MMLU Pro"]["setting"] == "5-shot CoT" and got["MMLU Pro"]["value"] == 66.76
     assert got["SimpleQA"]["setting"] == "TotalAcc"
-    assert len(got) == 8 and all(r["name_match"] == "full" for r in got.values())
+    assert len(got) == 8
     assert "Gemma" not in json.dumps(list(got.values()))  # other models' scores are not rows
+
+
+def test_row_label_without_the_release_tag_gives_no_row():
+    assert rows("mistralai/Mistral-Small-3.1-24B-Instruct-2503", "Mistral-Small-3.1-24B-Instruct-2503") == []  # `Small 3.1 24B Instruct` lacks `2503`
 
 
 def test_models_in_columns_longest_name_wins_and_uncertainty():
@@ -32,10 +36,40 @@ def test_models_in_columns_longest_name_wins_and_uncertainty():
     assert {r["matched_label"] for r in got} == {"Llama-3.1-Nemotron-70B-Instruct"}  # not Llama-3.1-70B-Instruct
 
 
-def test_base_table_in_instruct_repo_is_flagged():
-    got = rows("HuggingFaceTB/SmolLM2-360M-Instruct", "SmolLM2-360M-Instruct")
-    assert got and {r["name_match"] for r in got} == {"partial_variant"}
-    assert got[0]["table_heading"] == "Base Pre-Trained Model" and got[0]["quote"].startswith("| HellaSwag")
+def test_base_table_in_instruct_repo_gives_no_row():
+    assert rows("HuggingFaceTB/SmolLM2-360M-Instruct", "SmolLM2-360M-Instruct") == []  # the column is the base model
+
+
+@pytest.mark.parametrize("label,repo,ok", [
+    ("DeepSeek-R1", "DeepSeek-R1-Distill-Qwen-32B", False),  # the teacher's column
+    ("DeepSeek-R1-Distill-Qwen-1.5B", "DeepSeek-R1-Distill-Qwen-32B", False),  # a sibling size
+    ("DeepSeek-R1-Distill-Qwen-32B", "DeepSeek-R1-Distill-Qwen-32B", True),
+    ("Qwen3-4B", "Qwen3-4B-Instruct-2507", False),  # lacks Instruct and the version
+    ("Qwen3-4B-Instruct-2507", "Qwen3-4B-Instruct-2507", True),
+    ("SmolLM2-360M", "SmolLM2-360M-Instruct", False),
+    ("Llama-3.1-70B-Instruct", "Llama-3.1-Nemotron-70B-Instruct-HF", False),
+    ("Llama-3.1-Nemotron-70B-Instruct", "Llama-3.1-Nemotron-70B-Instruct-HF", True),  # HF carries no identity
+    ("K2 Thinking", "Kimi-K2-Thinking", True),  # leading family word may be absent
+    ("K2", "Kimi-K2-Thinking", False),
+    ("Instruct", "Foo-Instruct", False),  # a variant word alone names no model
+    ("Phi-4-mini", "Phi-4-mini-instruct", False),
+    ("", "Foo", False),
+])
+def test_column_names_the_whole_repo_or_nothing(label, repo, ok):
+    assert m.names_model(label, repo) is ok
+
+
+def test_sibling_and_teacher_columns_give_no_row():
+    text = "| Benchmark | DeepSeek-R1 | DeepSeek-R1-Distill-Qwen-1.5B |\n|---|---|---|\n| AIME | 79.8 | 28.9 |\n"
+    assert m.extract("a/DeepSeek-R1-Distill-Qwen-32B", text) == []
+    assert [r["value"] for r in m.extract("a/DeepSeek-R1-Distill-Qwen-1.5B", text)] == [28.9]
+
+
+def test_text_columns_left_of_the_model_all_label_the_row():
+    text = ("| supercategory | category | Foo-7B | Other |\n|:--|:--|--:|--:|\n| Culture | Economy | 61.0 | 28.0 |\n"
+            "| Culture | Law | 32.4 | 22.8 |\n| Language | Grammar | 27.5 | 23.3 |\n")
+    assert [(r["benchmark"], r["value"]) for r in m.extract("a/Foo-7B", text)] == [("Culture Economy", 61.0), ("Culture Law", 32.4), ("Language Grammar", 27.5)]
+
 
 
 def test_empty_input_and_no_table():
