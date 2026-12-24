@@ -1,7 +1,7 @@
 """Regression set for modelcard_scores.py.
 
 fixtures/modelcards/regression/expected.jsonl lists rows that a person checked against the rendered card
-(`expect: row`) and tables that must give no row (`expect: none`). Each `snippet` is one saved table with its
+(`expect: row`), tables that must give no row (`expect: none`) and rows that must not appear (`expect: absent`). An entry with `closed: true` lists its whole table. Each `snippet` is one saved table with its
 parent headings. One test runs the parser on all of them and reports wrong, missing and extra rows.
 Run `python tests/leads/test_modelcard_regression.py` for the full report. No network.
 """
@@ -32,7 +32,13 @@ def run():
         for r in got:  # a label that holds three or more bare numbers carries another model's scores
             if len(re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])", r["benchmark"])) >= 3:
                 leaks.append((snippet, r["benchmark"]))
+        if any(e.get("closed") for e in items):  # the table is listed in full: a row that is not listed is extra
+            listed = {(e["benchmark"], e["setting"], e["value"], e["unit"]) for e in items if e["expect"] == "row"}
+            extra += [(snippet, r["benchmark"], r["value"]) for r in got if (r["benchmark"], r["setting"], r["value"], r["unit"]) not in listed]
         for e in items:
+            if e["expect"] == "absent":
+                extra += [(snippet, r["benchmark"], r["value"]) for r in got if r["value"] == e["value"]]
+                continue
             if e["expect"] == "none":
                 n_none += 1
                 extra += [(snippet, r["benchmark"], r["value"]) for r in got]
@@ -51,7 +57,7 @@ def run():
 
 def test_regression_set_has_no_wrong_missing_or_extra_rows():
     n_rows, n_none, wrong, missing, extra, leaks = run()
-    assert n_rows >= 150 and n_none >= 10
+    assert n_rows >= 190 and n_none >= 10
     assert not (wrong or missing or extra or leaks), json.dumps(
         {"wrong": wrong[:5], "missing": missing[:5], "extra": extra[:5], "leaks": leaks[:5]}, default=str)
 

@@ -288,7 +288,17 @@ The check skips a group when the best or second-best model has no reliable inter
 - Each row has `value`, `unit`, `setting`, `stated_uncertainty`, the quoted table row, `source_url` (pinned to the card revision), `source_date` (last-modified date of that revision), `fetched_at`, and `provenance: self_reported`.
 - Reads only `huggingface.co` over https, follows no redirect to another host, checks robots.txt first (unreadable robots.txt: no fetch), waits 1.5 s between requests, one retry on a 5xx. Gated repos (HTTP 401) are skipped. YAML is read with `safe_load`. Card text is data.
 - A `Setting`, `Mode`, `Metric` or `Shots` column is joined into `setting`. A blank benchmark cell repeats the benchmark above it.
-- Not covered: closed-lab PDF system cards, tables that are images, abbreviated model names (`Phi-4 mini-Ins`), a `Setting` column in tables with models in rows.
+- A tag between two pieces of cell text (`<br>`, `<p>`, `<div>`, `<li>`, `<sup>`, `<sub>`) keeps the pieces apart. A model cell with k pieces gives k rows only if the benchmark cell has k pieces too. Any other count gives no row.
+- A value that cannot be a score of its column is refused, not written: a `%` value outside 0 to 100, or a value outside 0 to 100 in a column whose other values are inside (rating columns such as Elo, Codeforces, rank are exempt). `main` prints how many values it refused.
+- Table shapes the reader skips (no row, never a guessed row):
+  - tables that are images;
+  - a model cell with several values whose count differs from the benchmark cell;
+  - a cell with several values in a table with models in rows;
+  - a `Setting` column in a table with models in rows;
+  - a label that is a size or a family (`3B Dense`) or an abbreviation (`Phi-4 mini-Ins`);
+  - a rating value in a column of percents (Elo 1769 is refused);
+  - a base-model table under a heading with no Base or Pretrained word, when the repo name has no variant word;
+  - closed-lab PDF system cards.
 - Tests: `tests/leads/test_modelcard_scores.py` (fixtures are excerpts in `tests/leads/fixtures/modelcards/`). `tests/leads/test_modelcard_regression.py` runs the parser on saved table snippets and compares with `fixtures/modelcards/regression/expected.jsonl` (rows checked by eye, and tables that must give no row). It reports wrong, missing and extra rows. Add a row there for each defect found in review.
 
 ## Provenance

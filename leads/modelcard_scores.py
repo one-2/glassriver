@@ -123,10 +123,21 @@ def tokens(text):
     return [t for t in re.split(r"[^a-z0-9]+", text.lower()) if t]
 
 
+# A tag that ends one piece of text and starts the next. Removing it without a space would fuse `17.2<br>20` into `17.220`.
+SEPARATOR_TAG = re.compile(r"<\s*/?\s*(br|p|div|li|ul|ol|sup|sub|tr|td|th|table|hr|h[1-6])\b[^>]*>", re.I)
+BREAK_TAG = re.compile(r"<\s*/?\s*(?:br|p|div|li)\b[^>]*>", re.I)
+
+
+def pieces(cell):
+    """The texts of one cell that a line break (`<br>`, `<p>`, `<div>`, `<li>`) separates. Empty pieces stay: `<br>19.3<br>88.5` is 3."""
+    return [clean(x) for x in BREAK_TAG.split(html.unescape(cell))]
+
+
 def clean(cell):
-    """Cell text without markdown marks, links, HTML tags and footnote stars."""
+    """Cell text without markdown marks, links, HTML tags and footnote stars. A separator tag becomes a space."""
     text = html.unescape(cell).replace("\xa0", " ")
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = SEPARATOR_TAG.sub(" ", text)
     text = re.sub(r"<[^>]+>", "", text)
     text = text.replace("**", "").replace("__", "").replace("`", "")
     text = re.sub(r"^_+|_+$|(?<=\s)_|_(?=\s)", "", text)
@@ -155,7 +166,8 @@ def fold_header(rows):
         return rows, False
     cells = rows[1][1:]
     filled = [c for c in cells if clean(c)]
-    if not filled or len({clean(c) for c in filled}) == 1 and len(filled) > 2:
+    spread = [clean(c) for c in rows[1] if clean(c)]
+    if not filled or len(spread) > 1 and len(set(spread)) == 1:
         return rows, False  # one text across the row: a spanning group row (`colspan`), not a header
     if any(parse_value(c) or UNIT_NUMBER.fullmatch(clean(c)) for c in cells) or not all(re.search(r"[A-Za-z]", clean(c)) for c in filled):
         return rows, False
@@ -207,10 +219,14 @@ class _HtmlCells(html.parser.HTMLParser):
         elif self.depth == 1 and tag in ("td", "th") and self.rows:
             attrs = dict(attrs)
             self.cell, self.span = [], (self._span(attrs.get("rowspan")), self._span(attrs.get("colspan")))
-        elif self.cell is not None and tag in ("br", "p", "div", "table", "tr", "td", "th"):
+        elif self.cell is not None and tag in ("br", "p", "div", "li"):
+            self.cell.append("<br>")  # the same marker a pipe table carries, so one code path splits both
+        elif self.cell is not None and tag in ("table", "tr", "td", "th", "ul", "ol", "sup", "sub"):
             self.cell.append(" ")
 
     def handle_endtag(self, tag):
+        if self.cell is not None and tag in ("sup", "sub", "p", "div", "li"):
+            self.cell.append(" " if tag in ("sup", "sub") else "<br>")
         if tag == "table":
             self.depth -= 1
         elif self.depth == 1 and tag in ("td", "th") and self.cell is not None:
@@ -240,7 +256,11 @@ def html_grid(snippet):
                 return []  # a span bomb: no table
     height = len(parser.rows)
     width = max((c for _, c in placed), default=-1) + 1
-    return [[" ".join(placed.get((r, c), "").split()) for c in range(width)] for r in range(height)]
+    def tidy(text):  # `</p><p>` gives two markers: one break; a marker at either end separates nothing
+        return re.sub(r"^(\s*<br>)+|(<br>\s*)+$", "", re.sub(r"(\s*<br>)+", "<br>", " ".join(text.split()))).strip()
+    grid = [[tidy(placed.get((r, c), "")) for c in range(width)] for r in range(height)]
+    keep = [c for c in range(width) if any(clean(row[c]) for row in grid)]  # an image cell with a rowspan leaves an empty column
+    return [[row[c] for c in keep] for row in grid]
 
 
 def parents(stack):
@@ -296,7 +316,42 @@ def front_matter(text):
     return data if isinstance(data, dict) else {}
 
 
-def rows_from_table(repo, start, heading, rows, block):
+RATING = re.compile(r"\b(elo|rating|codeforces|rank)\b", re.I)
+
+
+def plausible(label, value, unit, peers):
+    """False for a value that cannot be a score of its column: outside 0 to 100 with `%`, or outside 0 to 100 where
+    the other values of the column lie inside it (a fused `824378.6`). Ratings (Elo, Codeforces) may be larger."""
+    if unit == "%":
+        return 0 <= value <= 100
+    if RATING.search(label) or 0 <= value <= 100:
+        return True
+    inside = sorted(v for v in peers if 0 <= v <= 100)
+    return len(inside) * 2 <= len(peers)  # most values of the column are above 100: not a percent scale
+
+
+def expand_breaks(body, header, col, parts):
+    """Yields (index, row) of the rows of one table. A model cell that holds several values (`17.2<br>20<br>48.5`) gives one
+    row each, paired with the pieces of the benchmark cell; a different count gives no row. Other cells with the same
+    count are split too. A text column that is part of the label is never split: `Instruction<br>Following` is one word pair."""
+    for k, r in enumerate(body):
+        if len(r) != len(header):
+            continue
+        values = pieces(r[col])
+        if len(values) == 1:
+            yield k, r
+            continue
+        if len(pieces(r[parts[-1]])) != len(values):
+            continue
+        for n in range(len(values)):
+            row = list(r)
+            for i in range(len(r)):
+                if i not in parts[:-1] and len(pieces(r[i])) == len(values):
+                    row[i] = pieces(r[i])[n]
+            yield k, row
+
+
+def rows_from_table(repo, start, heading, rows, block, refused=None):
     """Scores of the card's own model from one table. Two layouts:
     B: models in columns, benchmarks in rows. A: models in rows, benchmarks in columns."""
     name = repo.split("/", 1)[1]
@@ -328,16 +383,15 @@ def rows_from_table(repo, start, heading, rows, block):
         # No column is named like a benchmark (`supercategory | category | Model`): every text column left of the model is the label.
         # A column of numbers is another model's scores, never a label (`| | Phi-4 | Phi-4-reasoning |`).
         def is_text(i):
-            cells = [clean(r[i]) for r in body if len(r) == len(header) and clean(r[i])]
-            return bool(cells) and 2 * sum(1 for c in cells if parse_value(c)) < len(cells)
+            cells = [[x for x in pieces(r[i]) if x] for r in body if len(r) == len(header)]
+            cells = [c for c in cells if c]
+            return bool(cells) and 2 * sum(1 for c in cells if all(parse_value(x) for x in c)) < len(cells)
         parts = [label_col] if label_cols else [i for i in range(col) if i not in setting_cols and i not in shots_cols and is_text(i)]
         if not parts:
             return []
         label_col = parts[-1]
         parent, previous = "", ""
-        for k, r in enumerate(body):
-            if len(r) != len(header):
-                continue
+        for k, r in expand_breaks(body, header, col, parts):
             parsed = parse_value(r[col])
             label = " ".join(x for x in (clean(r[i]) for i in parts) if x)
             if not label and previous and any(clean(c) for i, c in enumerate(r) if i not in parts):
@@ -360,15 +414,20 @@ def rows_from_table(repo, start, heading, rows, block):
             return []
         line = block[body.index(row) + 2 + folded]
         for i, cell in enumerate(row):
-            parsed = parse_value(cell) if i > 0 else None
+            parsed = parse_value(cell) if i > 0 and len(pieces(cell)) == 1 else None  # two values in one cell: no row
             if parsed and header[i]:
                 out.append((header[i], parsed, clean(cell), line, None))
         method = "table_models_in_rows"
     else:
         return []
     result = []
+    peers = [p[0] for _, p, _, _, _ in out]
     for label, (value, unit, unc), raw, line, shots in out:
         if NOT_SCORE.search(label):
+            continue
+        if not plausible(label, value, unit, peers):
+            if refused is not None:
+                refused.append({"benchmark": label, "value": value, "unit": unit, "raw_cell": raw})
             continue
         benchmark, setting = split_label(label)
         setting = " ".join(x for x in (setting, shots) if x) or None
@@ -423,13 +482,13 @@ def other_variant(name, headings):
     return False
 
 
-def extract(repo, text):
-    """All rows of one card. Pure function."""
+def extract(repo, text, refused=None):
+    """All rows of one card. Pure function. A value that cannot be a score of its column is not a row; with `refused` (a list) it is appended there."""
     rows = []
     rows += rows_from_model_index(front_matter(text))
     for start, heading, above, table_rows, block in tables(text):
         if not other_variant(repo.split("/", 1)[1], above + [heading]):
-            rows += rows_from_table(repo, start, heading, table_rows, block)
+            rows += rows_from_table(repo, start, heading, table_rows, block, refused)
     seen, unique = set(), []
     for row in rows:
         key = (row["benchmark"], row["setting"], row["value"], row["table_heading"], row.get("metric"))
@@ -484,8 +543,8 @@ def read_card(client, repo, cache):
     return meta, text, "fetched"
 
 
-def card_rows(repo, meta, text):
-    rows = extract(repo, text)
+def card_rows(repo, meta, text, refused=None):
+    rows = extract(repo, text, refused)
     source = f"https://{HOST}/{repo}/blob/{meta['sha']}/README.md" if meta.get("sha") else f"https://{HOST}/{repo}"
     for row in rows:
         row.update({"model": repo, "org": repo.split("/")[0], "provenance": "self_reported", "source_url": source,
@@ -511,7 +570,7 @@ def main(argv=None):
     except Refused as error:
         print("refused:", error, file=sys.stderr)
         return 2
-    all_rows, report = [], []
+    all_rows, report, refused = [], [], []
     for repo in dict.fromkeys(repos):
         try:
             meta, text, note = read_card(client, repo, args.cache_dir)
@@ -520,13 +579,13 @@ def main(argv=None):
         if text is None:
             report.append((repo, note, 0))
             continue
-        rows = card_rows(repo, meta, text)
+        rows = card_rows(repo, meta, text, refused)
         all_rows += rows
         report.append((repo, note, len(rows)))
     args.out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in all_rows))
     for repo, note, n in report:
         print(f"{repo}\t{note}\t{n} rows")
-    print(f"{len(all_rows)} rows from {sum(1 for r in report if r[2])} of {len(report)} cards; {client.requests if client else 0} requests")
+    print(f"{len(all_rows)} rows from {sum(1 for r in report if r[2])} of {len(report)} cards; {client.requests if client else 0} requests; {len(refused)} values refused (cannot be a score of their column)")
     return 0
 
 

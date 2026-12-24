@@ -338,3 +338,68 @@ def test_size_row_under_the_header_is_data_not_a_second_header():
     text = ("| | Benchmark | Base | Foo |\n|---|---|---|---|\n| | Activated Param | 2.81B | 2.24B |\n"
             "| | Training Tokens | 9T | 5.7T |\n| English | MMLU | 54.7 | 70.0 |\n")
     assert [(r["benchmark"], r["value"]) for r in m.extract("a/Foo", text)] == [("MMLU", 70.0)]
+
+
+def table_rows(repo, table, refused=None):
+    return m.extract(repo, "## Evaluation\n\n" + table, refused)
+
+
+BR_TABLE = (
+    "<table><tr><th>Category</th><th>Benchmark</th><th>Model-A</th><th>Model-B</th></tr>"
+    "<tr><td>LongContext</td><td>PenguinScrolls<br>longbench-v2<br>FRAMES</td><td>82<br>43<br>78.6</td><td>1<br>2<br>3</td></tr>"
+    "</table>\n"
+)
+
+
+def test_br_in_a_cell_gives_one_row_for_each_value():
+    got = {r["benchmark"]: r["value"] for r in table_rows("org/Model-A", BR_TABLE)}
+    assert got == {"PenguinScrolls": 82.0, "longbench-v2": 43.0, "FRAMES": 78.6}
+
+
+@pytest.mark.parametrize("tag", ["<p>{}</p>", "<div>{}</div>", "<li>{}</li>"])
+def test_other_block_tags_keep_values_apart(tag):
+    cells = lambda *v: "".join(tag.format(x) for x in v)
+    table = f"<table><tr><th>Benchmark</th><th>Model-A</th></tr><tr><td>{cells('AAA', 'BBB')}</td><td>{cells('11', '22')}</td></tr></table>\n"
+    assert {r["benchmark"]: r["value"] for r in table_rows("org/Model-A", table)} == {"AAA": 11.0, "BBB": 22.0}
+
+
+def test_count_mismatch_gives_no_row():
+    table = "<table><tr><th>Benchmark</th><th>Model-A</th></tr><tr><td>AAA<br>BBB<br>CCC</td><td>11<br>22</td></tr></table>\n"
+    assert table_rows("org/Model-A", table) == []
+
+
+def test_sup_footnote_does_not_fuse_with_the_value():
+    table = "<table><tr><th>Benchmark</th><th>Model-A</th></tr><tr><td>AAA<sup>1</sup></td><td>55.5</td></tr></table>\n"
+    got = table_rows("org/Model-A", table)
+    assert [(r["benchmark"], r["value"]) for r in got] == [("AAA 1", 55.5)]
+
+
+def test_layout_a_cell_with_two_values_gives_no_row():
+    table = "| Model | AAA | BBB |\n|---|---|---|\n| Model-A | 1<br>2 | 77 |\n"
+    got = table_rows("org/Model-A", table)
+    assert [(r["benchmark"], r["value"]) for r in got] == [("BBB", 77.0)]  # the two-value cell gives no row, never 12
+
+
+def test_value_that_cannot_be_a_score_is_refused_and_counted():
+    refused = []
+    table = "| Benchmark | Model-A | Model-B |\n|---|---|---|\n| AAA (%) | 81.5 | 70 |\n| BBB (%) | 824378.6 | 60 |\n| CCC (%) | 90 | 61 |\n"
+    got = table_rows("org/Model-A", table, refused)
+    assert [(r["benchmark"], r["value"]) for r in got] == [("AAA", 81.5), ("CCC", 90.0)]
+    assert [x["value"] for x in refused] == [824378.6]
+
+
+def test_rating_column_is_not_refused():
+    refused = []
+    table = "| Benchmark | Model-A |\n|---|---|\n| Codeforces rating | 1769 |\n"
+    got = table_rows("org/Model-A", table, refused)
+    assert refused == [] and [r["value"] for r in got] == [1769.0]
+
+
+def test_html_grid_drops_an_empty_column():
+    grid = m.html_grid("<table><tr><td></td><td>a</td></tr><tr><td></td><td>b</td></tr></table>")
+    assert all(len(r) == 1 for r in grid)
+
+
+def test_spanning_row_is_not_folded_into_the_header():
+    rows_ = [["Benchmark", "Model-A"], ["Mathematics", "Mathematics"], ["MATH", "90"]]
+    assert m.fold_header(rows_) == (rows_, False)
