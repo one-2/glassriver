@@ -243,10 +243,16 @@ def html_grid(snippet):
     return [[" ".join(placed.get((r, c), "").split()) for c in range(width)] for r in range(height)]
 
 
+def parents(stack):
+    """The headings above the nearest one, outermost first."""
+    return [stack[k] for k in sorted(stack)[:-1]]
+
+
 def tables(text):
-    """Yield (start_line, heading, rows, block) for each pipe table and each HTML table.
+    """Yield (start_line, heading, parents, rows, block) for each pipe table and each HTML table.
+    heading = the nearest heading, parents = the headings above it (`Base Model` over `Standard Benchmarks`).
     rows = list of lists of raw cells. block = the source lines, laid out so that block[k + 2] is body row k."""
-    heading, block, start, html_lines = "", [], 0, None
+    heading, block, start, html_lines, stack = "", [], 0, None, {}
     lines = text.splitlines()
     for number, line in enumerate(lines + [""], 1):
         if html_lines is not None or re.search(r"<table\b", line, re.I):
@@ -257,7 +263,7 @@ def tables(text):
                 rows = html_grid("\n".join(html_lines))
                 html_lines = None
                 if len(rows) >= 2 and len(rows[0]) >= 2:
-                    yield start, heading, rows, ["| " + " | ".join(r) + " |" for r in rows[:1] + [[]] + rows[1:]]
+                    yield start, heading, parents(stack), rows, ["| " + " | ".join(r) + " |" for r in rows[:1] + [[]] + rows[1:]]
             continue
         if line.lstrip().startswith("|"):
             if not block:
@@ -267,11 +273,14 @@ def tables(text):
         if block:
             rows = [[c.strip() for c in row.strip().strip("|").split("|")] for row in block]
             if len(rows) >= 3 and all(re.fullmatch(r":?-{2,}:?", c.replace(" ", "")) for c in rows[1] if c):
-                yield start, heading, [rows[0]] + rows[2:], block
+                yield start, heading, parents(stack), [rows[0]] + rows[2:], block
             block = []
         stripped = line.lstrip("# ").strip() if line.startswith("#") else None
         if stripped is not None:
             heading = clean(stripped)[:120]
+            level = len(line) - len(line.lstrip("#"))
+            stack = {k: v for k, v in stack.items() if k < level}
+            stack[level] = heading
 
 
 def front_matter(text):
@@ -317,7 +326,13 @@ def rows_from_table(repo, start, heading, rows, block):
                         and (SETTING_HEADER.fullmatch(h) or re.fullmatch(r"metrics?", h, re.I))]
         shots_cols = [i for i, h in enumerate(header) if re.search(r"shots?\b", h, re.I) and i != col]
         # No column is named like a benchmark (`supercategory | category | Model`): every text column left of the model is the label.
-        parts = [label_col] if label_cols else [i for i in range(col) if i not in setting_cols and i not in shots_cols] or [0]
+        # A column of numbers is another model's scores, never a label (`| | Phi-4 | Phi-4-reasoning |`).
+        def is_text(i):
+            cells = [clean(r[i]) for r in body if len(r) == len(header) and clean(r[i])]
+            return bool(cells) and 2 * sum(1 for c in cells if parse_value(c)) < len(cells)
+        parts = [label_col] if label_cols else [i for i in range(col) if i not in setting_cols and i not in shots_cols and is_text(i)]
+        if not parts:
+            return []
         label_col = parts[-1]
         parent, previous = "", ""
         for k, r in enumerate(body):
@@ -387,12 +402,34 @@ def rows_from_model_index(card):
     return out
 
 
+VARIANTS = {"base": r"base|pre-?trained", "chat": r"instruct(ion)?|chat|it", "distill": r"distill(ed|ation)?",
+            "quant": r"fp8|nvfp4|awq|gptq|gguf|int[48]|quanti[sz]ed"}
+
+
+def variants(text):
+    return {k for k, pattern in VARIANTS.items() if re.search(rf"(?<![a-z0-9])({pattern})(?![a-z0-9])", text, re.I)}
+
+
+def other_variant(name, headings):
+    """True when the nearest heading that names a variant (Base, Instruct, Chat, Distill, quantised) names none of the repo's.
+    A repo name without a variant word holds the chat model (assumed): `DeepSeek-V3` keeps `Chat Model`, drops `Base Model`."""
+    own = variants(name)
+    if "base" not in own:
+        own.add("chat")
+    for heading in reversed(headings):
+        named = variants(heading)
+        if named:
+            return not (named & own)
+    return False
+
+
 def extract(repo, text):
     """All rows of one card. Pure function."""
     rows = []
     rows += rows_from_model_index(front_matter(text))
-    for start, heading, table_rows, block in tables(text):
-        rows += rows_from_table(repo, start, heading, table_rows, block)
+    for start, heading, above, table_rows, block in tables(text):
+        if not other_variant(repo.split("/", 1)[1], above + [heading]):
+            rows += rows_from_table(repo, start, heading, table_rows, block)
     seen, unique = set(), []
     for row in rows:
         key = (row["benchmark"], row["setting"], row["value"], row["table_heading"], row.get("metric"))

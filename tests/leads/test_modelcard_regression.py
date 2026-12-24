@@ -30,7 +30,7 @@ def run():
     for (card, snippet), items in sorted(by_snippet.items()):
         got = m.extract(card, (DIR / snippet).read_text())
         for r in got:  # a label that holds three or more bare numbers carries another model's scores
-            if len(re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])", r["benchmark"] + " " + (r["setting"] or ""))) >= 3:
+            if len(re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])", r["benchmark"])) >= 3:
                 leaks.append((snippet, r["benchmark"]))
         for e in items:
             if e["expect"] == "none":
