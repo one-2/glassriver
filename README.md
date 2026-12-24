@@ -279,6 +279,29 @@ The comparison treats two models as independent samples, also when they answer t
 The check skips a group when the best or second-best model has no reliable interval (no interval, or
 `inconsistent`). The summary counts these groups. The output also lists these assumptions.
 
+### Model-card scores (GR 57)
+
+`python leads/modelcard_scores.py --orgs Qwen microsoft --per-org 5 --cache-dir cache --out rows.jsonl` reads public Hugging Face model cards and writes eval scores that a lab states for its own model to a JSONL file. It calls no model and no paid API. It does not write `data/glassriver.sqlite`. No workflow runs it; run it by hand.
+- A column or row counts as the card's model only if its label is the whole repo name, or the repo name without its leading words (`K2 Thinking` for `Kimi-K2-Thinking`). A label that lacks a trailing word (`DeepSeek-R1` in the `DeepSeek-R1-Distill-Qwen-32B` card, a base model in an `-Instruct` card, a missing release tag) gives no row. Text columns left of the model all form the benchmark label when no column is named like a benchmark; a column of numbers is never part of a label.
+- A table whose nearest variant heading (Base, Instruct or Chat, Distill, quantised) names none of the repo's variants gives no row. A repo name with no variant word holds the chat model (assumed): `DeepSeek-V3` keeps `Chat Model` tables and drops `Base Model` tables.
+- Rows: the column (or row) of a pipe table or an HTML `<table>` (read with the standard library, `rowspan` and `colspan` expanded into the same grid) that names the card's model, and `model-index` front matter. Scores of other models in the same table are not rows. A table with two matches, or none, gives no row.
+- Each row has `value`, `unit`, `setting`, `stated_uncertainty`, the quoted table row, `source_url` (pinned to the card revision), `source_date` (last-modified date of that revision), `fetched_at`, and `provenance: self_reported`.
+- Reads only `huggingface.co` over https, follows no redirect to another host, checks robots.txt first (unreadable robots.txt: no fetch), waits 1.5 s between requests, one retry on a 5xx. Gated repos (HTTP 401) are skipped. YAML is read with `safe_load`. Card text is data.
+- A `Setting`, `Mode`, `Metric` or `Shots` column is joined into `setting`. A blank benchmark cell repeats the benchmark above it.
+- A tag between two pieces of cell text (`<br>`, `<p>`, `<div>`, `<li>`, `<sup>`, `<sub>`) keeps the pieces apart. A model cell with k pieces gives k rows only if the benchmark cell has k pieces too. Any other count gives no row.
+- A value that cannot be a score of its column is refused, not written: a `%` value outside 0 to 100, or a value outside 0 to 100 in a column whose other values are inside (rating columns such as Elo, Codeforces, rank are exempt). `main` prints each refused value with its repo and label, then the count.
+- Table shapes the reader skips (no row, never a guessed row):
+  - tables that are images;
+  - a model cell with several values whose count differs from the benchmark cell;
+  - a cell with several values in a table with models in rows;
+  - an HTML cell that starts with `<br>` (the leading break is dropped, so the counts differ: no row);
+  - a `Setting` column in a table with models in rows;
+  - a label that is a size or a family (`3B Dense`) or an abbreviation (`Phi-4 mini-Ins`);
+  - a rating value in a column of percents (Elo 1769 is refused);
+  - a base-model table under a heading with no Base or Pretrained word, when the repo name has no variant word;
+  - closed-lab PDF system cards.
+- Tests: `tests/leads/test_modelcard_scores.py` (fixtures are excerpts in `tests/leads/fixtures/modelcards/`). `tests/leads/test_modelcard_regression.py` runs the parser on saved table snippets and compares with `fixtures/modelcards/regression/expected.jsonl` (rows checked by eye, and tables that must give no row). It reports wrong, missing and extra rows. Add a row there for each defect found in review.
+
 ## Provenance
 
 Each row in `results` says where its number came from. The same fields are in `results_export` and
