@@ -24,7 +24,7 @@ _DROP_ZERO_ARG_CMDS = re.compile(
 )
 _DROP_ONE_ARG_CMDS = (
     "cellcolor", "rowcolor", "color", "hspace*", "hspace", "vspace*", "vspace",
-    "phantom", "hphantom", "vphantom", "footnotetext", "label",
+    "phantom", "hphantom", "vphantom", "footnotetext", "label", "arrayrulecolor",
 )
 _UNWRAP_ONE_ARG_CMDS = (
     "textbf", "textit", "emph", "texttt", "text", "textrm", "textsf", "textsc",
@@ -33,7 +33,7 @@ _UNWRAP_ONE_ARG_CMDS = (
     "makecell", "thead", "shortstack",
     "Cref", "cref", "ref", "eqref", "autoref", "nameref",
 )
-_UNWRAP_TWO_ARG_SECOND = ("textcolor", "colorbox")
+_UNWRAP_TWO_ARG_SECOND = ("textcolor", "colorbox", "rotatebox", "raisebox")
 
 
 @dataclass(frozen=True)
@@ -43,6 +43,8 @@ class TableCell:
     col_headers: tuple[str, ...]
     row_header: str
     cell: str
+    # Header text of the first (row label) column. It names the table when subtables share a float.
+    corner: str = ""
 
 
 @dataclass
@@ -53,6 +55,7 @@ class ParsedTable:
     row_headers: list[str]
     rows: list[list[str]]
     group_headers: list[str | None]
+    # `row_headers` and `rows` keep the first column as the row label. `cells` use every label column.
     cells: list[TableCell]
 
     def to_grid_records(self) -> list[tuple[tuple[str, ...], str, str]]:
@@ -167,6 +170,7 @@ def clean_cell_text(s: str) -> str:
             s = _strip_cmd_with_args(s, cmd, keep_arg=1)
 
     s = _DROP_ZERO_ARG_CMDS.sub("", s)
+    s = re.sub(r"\\(?:top|mid|bottom)rule(?![a-zA-Z@])|\\hline(?![a-zA-Z@])", "", s)
     # Preserve citation keys cleanly without gluing \citet to the key when braces are stripped.
     s = re.sub(r"\\cite\w*\*?(?:\[[^\]]*\])*\{([^}]*)\}", r"[\1]", s)
 
@@ -558,6 +562,40 @@ def _parse_tabular_body(env: str, body: str, caption: str = "", label: str = "")
 RawRow = tuple[list[tuple[int, int, str]], bool, bool]
 
 
+_STARTS_NUMERIC = re.compile(r"^[\s\W]*[-+\u2212]?\d[\d.,]*\s*(?:%|±|\(|/|\[|$|\s)")
+
+
+def _fill_down_label(rows: list[list[str]]) -> list[list[str]]:
+    """Copy column 0 down over blank continuation rows, for naming cells only."""
+    out, last = [], ""
+    for r in rows:
+        if r and not r[0].strip() and any(v.strip() for v in r[1:]):
+            r = [last] + r[1:]
+        elif r:
+            last = r[0].strip()
+        out.append(r)
+    return out
+
+
+def _label_column_count(rows: list[list[str]], groups: list[str | None], max_cols: int) -> int:
+    """Number of leading columns that name the row.
+
+    Column 0 always names the row. A further text column joins it when the names so far
+    are not unique (a group label that spans rows, or a sub-row label kept in its own column).
+    """
+    n = 1
+    while n < min(max_cols - 1, 3):
+        ids = [(g, " | ".join(v for v in r[:n] if v)) for r, g in zip(rows, groups)]
+        ids = [i for i in ids if i[1]]
+        if len(set(ids)) == len(ids):
+            break
+        col = [r[n].strip() for r in rows if n < len(r) and r[n].strip()]
+        if len(col) < 0.5 * len(rows) or sum(1 for v in col if _STARTS_NUMERIC.match(v)) > 0.1 * len(col):
+            break
+        n += 1
+    return n
+
+
 def build_table(parsed_rows: list[RawRow], n_header: int | None = None, caption: str = "", label: str = "") -> ParsedTable | None:
     """Expand spans and name every cell. `n_header` None means: find the header rows from rules and numbers.
 
@@ -587,6 +625,16 @@ def build_table(parsed_rows: list[RawRow], n_header: int | None = None, caption:
             n_header = max(1, min(n_header, len(parsed_rows) - 1))
         else:
             n_header = 0
+
+    # A header of one full-span banner row only: the banner names the first section and the next row holds the column names.
+    leading_banner: str | None = None
+    if n_header == 1 and len(parsed_rows) > 2:
+        first, second = parsed_rows[0][0], parsed_rows[1][0]
+        third = [c[2] for c in parsed_rows[2][0]]
+        if (len(first) == 1 and first[0][0] >= 2 and first[0][0] >= 3 and first[0][2] and not (len(second) == 1 and second[0][0] >= 2)
+                and _looks_numeric_row(third)):
+            leading_banner = first[0][2]
+            parsed_rows = parsed_rows[1:]
 
     # Expand rowspan / colspan into a 2D grid, tagging full-span body banners.
     active_rowspans: dict[int, tuple[int, str]] = {}
@@ -651,31 +699,42 @@ def build_table(parsed_rows: list[RawRow], n_header: int | None = None, caption:
     row_headers: list[str] = []
     group_headers: list[str | None] = []
     cells_out: list[TableCell] = []
-    current_group: str | None = None
+    current_group: str | None = leading_banner
 
+    kept: list[tuple[list[str], str | None]] = []
     for r, is_banner in zip(grid_rows[n_header:], row_is_banner[n_header:]):
         if is_banner:
             current_group = r[0]
             continue
         if not any(cell for cell in r):
             continue
-        base_rh = r[0]
-        if current_group and not re.match(r"^(?:overall|macro\s*avg\.?|average|total)\b", base_rh, re.I):
-            row_header = f"{current_group} | {base_rh}" if base_rh else current_group
-        else:
-            row_header = base_rh
+        kept.append((r, current_group))
+
+    label_rows = _fill_down_label([r for r, _ in kept])
+    n_label = _label_column_count(label_rows, [g for _, g in kept], max_cols)
+    corner = " ".join(dict.fromkeys(v for v in (header_grid[i][0].strip() for i in range(len(header_grid))) if v)) if header_grid else ""
+
+    for (r, current_group), lr in zip(kept, label_rows):
+        def with_group(base_rh: str) -> str:
+            if current_group and not re.match(r"^(?:overall|macro\s*avg\.?|average|total)\b", base_rh, re.I):
+                return f"{current_group} | {base_rh}" if base_rh else current_group
+            return base_rh
+
+        row_header = with_group(r[0])
+        cell_row_header = with_group(" | ".join(dict.fromkeys(v for v in lr[:n_label] if v)))
         body_idx = len(body_rows)
         body_rows.append(r)
         row_headers.append(row_header)
         group_headers.append(current_group)
-        col_indices = range(max_cols) if max_cols == 1 else range(1, max_cols)
+        col_indices = range(max_cols) if max_cols == 1 else range(n_label, max_cols)
         for c in col_indices:
             cells_out.append(TableCell(
                 row=body_idx,
                 col=c,
                 col_headers=col_headers[c],
-                row_header=row_header,
+                row_header=cell_row_header,
                 cell=r[c],
+                corner=corner,
             ))
 
     if not body_rows:
