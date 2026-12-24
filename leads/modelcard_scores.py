@@ -39,6 +39,7 @@ DEFAULT_ORGS = ["Qwen", "microsoft", "mistralai", "deepseek-ai", "allenai", "ibm
 REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,95}/[A-Za-z0-9][A-Za-z0-9._-]{0,95}$")
 NAME_HEADER = re.compile(r"benchmark|metric|eval|task|dataset|name", re.I)
 SETTING_HEADER = re.compile(r"(eval(uation)? )?(settings?|modes?|configuration|config)", re.I)
+UNIT_NUMBER = re.compile(r"[-+]?\d[\d,]*(?:\.\d+)?\s?[kKmMbBtT]%?")  # `2.81B`, `5.7T`: a size, so the row holds data
 NUMBER = re.compile(r"^[-+]?\d+(?:\.\d+)?\s*%?")
 # Tokens that say the table is about another kind of checkpoint than the card's repo.
 STOP_TOKENS = {"instruct", "it", "chat", "hf", "preview", "model", "the"}
@@ -153,7 +154,7 @@ def fold_header(rows):
     filled = [c for c in cells if clean(c)]
     if not filled or len({clean(c) for c in filled}) == 1 and len(filled) > 2:
         return rows, False  # one text across the row: a spanning group row (`colspan`), not a header
-    if any(parse_value(c) for c in cells) or not all(re.search(r"[A-Za-z]", clean(c)) for c in filled):
+    if any(parse_value(c) or UNIT_NUMBER.fullmatch(clean(c)) for c in cells) or not all(re.search(r"[A-Za-z]", clean(c)) for c in filled):
         return rows, False
     merged = [first[0] + " " + rows[1][0] if clean(rows[1][0]) and clean(first[0]) == "" else first[0]]
     merged += [(first[i] + " " + rows[1][i]).strip() if clean(rows[1][i]) else first[i] for i in range(1, len(first))]

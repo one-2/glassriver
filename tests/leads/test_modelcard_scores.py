@@ -298,3 +298,9 @@ def test_spanning_group_row_is_not_folded_into_the_header():
 def test_span_bomb_gives_no_table():
     cells = "<td colspan=50 rowspan=50>x</td>" * 100
     assert m.html_grid(f"<table><tr>{cells}</tr></table>") == []
+
+
+def test_size_row_under_the_header_is_data_not_a_second_header():
+    text = ("| | Benchmark | Base | Foo |\n|---|---|---|---|\n| | Activated Param | 2.81B | 2.24B |\n"
+            "| | Training Tokens | 9T | 5.7T |\n| English | MMLU | 54.7 | 70.0 |\n")
+    assert [(r["benchmark"], r["value"]) for r in m.extract("a/Foo", text)] == [("MMLU", 70.0)]
