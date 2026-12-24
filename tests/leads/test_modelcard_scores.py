@@ -403,3 +403,22 @@ def test_html_grid_drops_an_empty_column():
 def test_spanning_row_is_not_folded_into_the_header():
     rows_ = [["Benchmark", "Model-A"], ["Mathematics", "Mathematics"], ["MATH", "90"]]
     assert m.fold_header(rows_) == (rows_, False)
+
+
+def test_parent_text_of_a_multi_value_cell_stays_in_the_label():
+    table = "| Benchmark | Model-A |\n|---|---|\n| Kitab<br><small>No Context<br>With Context</small> | <br>19.3<br>88.5 |\n"
+    assert {r["benchmark"]: r["value"] for r in table_rows("org/Model-A", table)} == {"Kitab No Context": 19.3, "Kitab With Context": 88.5}
+
+
+def test_hyphenated_token_in_a_benchmark_name_is_a_score():
+    text = "| Benchmark | Foo |\n|---|---|\n| FlenQA [3K-token subset] | 97.7 |\n| Output tokens | 900 |\n"
+    assert [(r["benchmark"], r["value"]) for r in m.extract("a/Foo", text)] == [("FlenQA [3K-token subset]", 97.7)]
+
+
+def test_cli_names_each_refused_value_with_its_label(tmp_path, capsys):
+    (tmp_path / "cache").mkdir()
+    (tmp_path / "cache" / "a__Foo.md").write_text("| Benchmark | Foo |\n|---|---|\n| MMLU | 80 |\n| GPQA | 60 |\n| CFEval | 2071 |\n")
+    (tmp_path / "cache" / "a__Foo.json").write_text(json.dumps({"sha": "d" * 40, "lastModified": "2025-01-01", "fetched_at": "t"}))
+    m.main(["--offline", "--models", "a/Foo", "--cache-dir", str(tmp_path / "cache"), "--out", str(tmp_path / "rows.jsonl")])
+    out = capsys.readouterr().out
+    assert "a/Foo\tCFEval\t2071\trefused" in out and "1 values refused" in out

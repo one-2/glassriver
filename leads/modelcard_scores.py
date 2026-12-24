@@ -155,7 +155,7 @@ def names_model(label, repo_name):
 
 
 # Columns that hold a length, count, size, time or cost, not a quality score.
-NOT_SCORE = re.compile(r"\b(length|count|latency|tokens?|time|size|cost|price|throughput|speed|params?|parameters|memory|vram|characters|words)\b", re.I)
+NOT_SCORE = re.compile(r"\b(length|count|latency|(?<!-)tokens?|time|size|cost|price|throughput|speed|params?|parameters|memory|vram|characters|words)\b", re.I)
 
 
 def fold_header(rows):
@@ -343,11 +343,17 @@ def expand_breaks(body, header, col, parts):
             continue
         if len(pieces(r[parts[-1]])) != len(values):
             continue
+        parent = ""
         for n in range(len(values)):
             row = list(r)
             for i in range(len(r)):
                 if i not in parts[:-1] and len(pieces(r[i])) == len(values):
                     row[i] = pieces(r[i])[n]
+            if not values[n] and clean(row[parts[-1]]):
+                parent = clean(row[parts[-1]])  # `Kitab<br>No Context<br>With Context` over `<br>19.3<br>88.5`: the label with no value heads the rest
+                continue
+            if parent:
+                row[parts[-1]] = parent + " " + clean(row[parts[-1]])
             yield k, row
 
 
@@ -579,7 +585,10 @@ def main(argv=None):
         if text is None:
             report.append((repo, note, 0))
             continue
+        before = len(refused)
         rows = card_rows(repo, meta, text, refused)
+        for item in refused[before:]:
+            print(f"{repo}\t{item['benchmark']}\t{item['raw_cell']}\trefused: cannot be a score of its column")
         all_rows += rows
         report.append((repo, note, len(rows)))
     args.out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in all_rows))
