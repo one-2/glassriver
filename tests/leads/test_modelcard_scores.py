@@ -177,3 +177,38 @@ def test_cli_writes_only_the_out_file(tmp_path):
     assert m.main(["--offline", "--models", "a/Foo", "--cache-dir", str(tmp_path / "cache"), "--out", str(out)]) == 0
     assert json.loads(out.read_text())["value"] == 80.0
     assert sorted(p.name for p in tmp_path.iterdir()) == ["cache", "rows.jsonl"]
+
+
+def test_second_header_row_is_folded_into_labels():
+    got = {r["benchmark"] + "|" + str(r["setting"]): r["value"] for r in rows("nvidia/Llama-3.1-Nemotron-70B-Instruct-HF", "Llama-3.1-Nemotron-70B-Instruct-HF")}
+    assert got == {"Arena Hard|95% CI": 85.0, "AlpacaEval 2 LC|SE": 57.6, "MT-Bench|GPT-4-Turbo": 8.98}
+
+
+def test_length_and_count_columns_are_not_scores():
+    assert "Mean Response Length" not in json.dumps(rows("nvidia/Llama-3.1-Nemotron-70B-Instruct-HF", "Llama-3.1-Nemotron-70B-Instruct-HF"))
+    text = "| Benchmark | Foo |\n|---|---|\n| MMLU | 80 |\n| Output tokens | 900 |\n| Latency (s) | 1.2 |\n"
+    assert [r["benchmark"] for r in m.extract("a/Foo", text)[0]] == ["MMLU"]
+
+
+def test_first_row_of_dashes_is_not_a_second_header():
+    text = "| Benchmark | Foo | Bar |\n|---|---|---|\n| MMLU | - | N/A |\n| GSM8K | 70 | 60 |\n"
+    got = m.extract("a/Foo", text)[0]
+    assert [(r["benchmark"], r["value"]) for r in got] == [("GSM8K", 70.0)]
+
+
+def test_second_header_row_zero_rows_and_ragged():
+    assert m.fold_header([["a", "b"], ["c", "d"]]) == ([["a", "b"], ["c", "d"]], False)  # too few rows
+    assert m.fold_header([["a", "b"], ["x"], ["1", "2"]])[1] is False  # ragged second row
+
+
+def test_indented_rows_take_their_group_label_and_entities_are_decoded():
+    text = "| Benchmark | Foo | Bar |\n|---|---|---|\n| **TauBench V2** | | |\n| &nbsp;&nbsp;Airline | 56.2 | 66.0 |\n| &nbsp;&nbsp;Retail | 62.8 | 62.6 |\n| MMLU | 80 | 70 |\n"
+    got = [(r["benchmark"], r["value"]) for r in m.extract("a/Foo", text)[0]]
+    assert got == [("TauBench V2 Airline", 56.2), ("TauBench V2 Retail", 62.8), ("MMLU", 80.0)]
+    assert m.clean("a&nbsp;&amp;&nbsp;b") == "a & b"
+
+
+def test_shots_column_goes_into_setting():
+    text = "| Benchmark | # Shots | Foo | Bar |\n|---|---|---|---|\n| MMLU (EM) | 5-shot | 80 | 70 |\n| GSM8K | - | 50 | 40 |\n"
+    got = {r["benchmark"]: r["setting"] for r in m.extract("a/Foo", text)[0]}
+    assert got == {"MMLU": "EM 5-shot", "GSM8K": None}

@@ -13,6 +13,7 @@ Card text is data. It is parsed, never executed. YAML is read with safe_load.
 """
 import argparse
 import datetime
+import html
 import json
 import re
 import sys
@@ -120,7 +121,8 @@ def tokens(text):
 
 def clean(cell):
     """Cell text without markdown marks, links, HTML tags and footnote stars."""
-    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", cell)
+    text = html.unescape(cell).replace("\xa0", " ")
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"<[^>]+>", "", text)
     text = text.replace("**", "").replace("__", "").replace("`", "")
     text = re.sub(r"^_+|_+$|(?<=\s)_|_(?=\s)", "", text)
@@ -132,6 +134,25 @@ def names_model(label, repo_name):
     want = [t for t in tokens(label) if t not in STOP_TOKENS]
     have = set(tokens(repo_name))
     return bool(want) and all(t in have for t in want) and len(label) <= 80
+
+
+# Columns that hold a length, count, size, time or cost, not a quality score.
+NOT_SCORE = re.compile(r"\b(length|count|latency|tokens?|time|size|cost|price|throughput|speed|params?|parameters|memory|vram|characters|words)\b", re.I)
+
+
+def fold_header(rows):
+    """A second header row (`2 LC (SE)` under `AlpacaEval`) holds no number. Join it to the first, cell by cell,
+    so the benchmark label keeps its qualifier. Returns (rows, folded)."""
+    first = rows[0]
+    if len(rows) < 3 or len(rows[1]) != len(first):
+        return rows, False
+    cells = rows[1][1:]
+    filled = [c for c in cells if clean(c)]
+    if not filled or any(parse_value(c) for c in cells) or not all(re.search(r"[A-Za-z]", clean(c)) for c in filled):
+        return rows, False
+    merged = [first[0] + " " + rows[1][0] if clean(rows[1][0]) and clean(first[0]) == "" else first[0]]
+    merged += [(first[i] + " " + rows[1][i]).strip() if clean(rows[1][i]) else first[i] for i in range(1, len(first))]
+    return [merged] + rows[2:], True
 
 
 def name_match(label, repo_name):
@@ -202,6 +223,7 @@ def rows_from_table(repo, start, heading, rows, block):
     """Scores of the card's own model from one table. Two layouts:
     B: models in columns, benchmarks in rows. A: models in rows, benchmarks in columns."""
     name = repo.split("/", 1)[1]
+    rows, folded = fold_header(rows)
     header = [clean(c) for c in rows[0]]
     body = rows[1:]
     def best(items, label):
@@ -220,30 +242,40 @@ def rows_from_table(repo, start, heading, rows, block):
         matched = header[col]
         label_cols = [i for i, h in enumerate(header) if i < col and NAME_HEADER.search(h)]
         label_col = label_cols[-1] if label_cols else 0
+        shots_cols = [i for i, h in enumerate(header) if re.search(r"shots?\b", h, re.I) and i != col]
+        parent = ""
         for k, r in enumerate(body):
             if len(r) != len(header):
                 continue
             parsed = parse_value(r[col])
             label = clean(r[label_col])
+            if not any(clean(c) for i, c in enumerate(r) if i != label_col):
+                parent = label  # a group row with no values: `TauBench V2`
+            elif r[label_col].lstrip().startswith(("&nbsp;", "&#160;", "\xa0")) and parent:
+                label = parent + " " + label  # an indented row belongs to the group row above it
             if parsed and label and label_col != col:
-                out.append((label, parsed, clean(r[col]), block[k + 2]))
+                shots = [clean(r[i]) for i in shots_cols if re.search(r"\d", clean(r[i]))]
+                out.append((label, parsed, clean(r[col]), block[k + 2 + folded], shots[0] if shots else None))
         method = "table_models_in_columns"
     elif subject_rows:  # layout A
         row = subject_rows[0]
         matched = clean(row[0])
         if len(row) != len(header):
             return [], "ragged"
-        line = block[body.index(row) + 2]
+        line = block[body.index(row) + 2 + folded]
         for i, cell in enumerate(row):
             parsed = parse_value(cell) if i > 0 else None
             if parsed and header[i]:
-                out.append((header[i], parsed, clean(cell), line))
+                out.append((header[i], parsed, clean(cell), line, None))
         method = "table_models_in_rows"
     else:
         return [], "no_subject"
     result = []
-    for label, (value, unit, unc), raw, line in out:
+    for label, (value, unit, unc), raw, line, shots in out:
+        if NOT_SCORE.search(label):
+            continue
         benchmark, setting = split_label(label)
+        setting = " ".join(x for x in (setting, shots) if x) or None
         result.append({"benchmark": benchmark, "setting": setting, "value": value, "unit": unit,
                        "stated_uncertainty": unc, "raw_cell": raw, "method": method, "matched_label": matched,
                        "name_match": name_match(matched, name),
