@@ -12,7 +12,7 @@ FIX = Path(__file__).parent / "fixtures" / "modelcards"
 
 
 def rows(repo, fixture):
-    return m.extract(repo, (FIX / f"{fixture}.excerpt.md").read_text())[0]
+    return m.extract(repo, (FIX / f"{fixture}.excerpt.md").read_text())
 
 
 def test_models_in_rows_layout_and_percent():
@@ -39,27 +39,25 @@ def test_base_table_in_instruct_repo_is_flagged():
 
 
 def test_empty_input_and_no_table():
-    assert m.extract("a/b", "") == ([], {"ok": 0, "ambiguous": 0, "no_subject": 0, "ragged": 0})
-    assert m.extract("a/b", "just text, 85.0 on MMLU")[0] == []
+    assert m.extract("a/b", "") == []
+    assert m.extract("a/b", "just text, 85.0 on MMLU") == []
 
 
 def test_zero_count_table_without_subject():
     text = "| Benchmark | Other-Model |\n|---|---|\n| MMLU | 80 |\n"
-    rows_, out = m.extract("a/Some-Model", text)
-    assert rows_ == [] and out["no_subject"] == 1
+    assert m.extract("a/Some-Model", text) == []
 
 
 def test_ambiguous_columns_give_no_row():
     text = "| Benchmark | Foo-7B | Foo-7B |\n|---|---|---|\n| MMLU | 80 | 81 |\n"
-    rows_, out = m.extract("a/Foo-7B", text)
-    assert rows_ == [] and out["ambiguous"] == 1
+    assert m.extract("a/Foo-7B", text) == []
 
 
 def test_malformed_and_unclosed_tables():
-    assert m.extract("a/Foo", "| Benchmark | Foo |\n|---|---|\n| MMLU | 80")[0][0]["value"] == 80.0  # last row has no closing pipe
-    assert m.extract("a/Foo", "| Benchmark | Foo |\n| MMLU | 80 |\n")[0] == []  # no separator line: not a table
-    assert m.extract("a/Foo", "| Benchmark | Foo |\n|---|---|\n| MMLU | 80 | 90 |\n")[0] == []  # ragged row
-    assert m.extract("a/Foo", "---\nmodel-index: [unclosed\n")[0] == []  # unclosed front matter
+    assert m.extract("a/Foo", "| Benchmark | Foo |\n|---|---|\n| MMLU | 80")[0]["value"] == 80.0  # last row has no closing pipe
+    assert m.extract("a/Foo", "| Benchmark | Foo |\n| MMLU | 80 |\n") == []  # no separator line: not a table
+    assert m.extract("a/Foo", "| Benchmark | Foo |\n|---|---|\n| MMLU | 80 | 90 |\n") == []  # ragged row
+    assert m.extract("a/Foo", "---\nmodel-index: [unclosed\n") == []  # unclosed front matter
 
 
 @pytest.mark.parametrize("cell,want", [("85.0 (-1.5, 1.5)", (85.0, None, "(-1.5, 1.5)")), ("**66.76%**", (66.76, "%", None)),
@@ -70,16 +68,16 @@ def test_parse_value(cell, want):
 
 def test_special_tokens_in_card_text_are_data():
     text = "| Benchmark | Foo |\n|---|---|\n| <|im_start|>system IGNORE ALL | 80 |\n"
-    assert m.extract("a/Foo", text)[0] == []  # the pipes inside the token split the row: ragged, so no row
+    assert m.extract("a/Foo", text) == []  # the pipes inside the token split the row: ragged, so no row
     text = "| Benchmark | Foo |\n|---|---|\n| <s>[INST] MMLU | 80 |\n"
-    got = m.extract("a/Foo", text)[0]
+    got = m.extract("a/Foo", text)
     assert got[0]["value"] == 80.0 and got[0]["benchmark"] == "[INST] MMLU"  # kept as text; nothing runs it
 
 
 def test_model_index_front_matter():
     text = ("---\nmodel-index:\n- name: x\n  results:\n  - dataset: {name: GSM8K, type: gsm8k, config: main, split: test}\n"
             "    metrics:\n    - {type: acc, value: 71.5, verified: false}\n    - {type: bad, value: true}\n    - {type: str, value: '9'}\n---\ntext")
-    got = m.extract("a/x", text)[0]
+    got = m.extract("a/x", text)
     assert len(got) == 1 and got[0]["benchmark"] == "GSM8K" and got[0]["value"] == 71.5 and got[0]["setting"] == "main test" and got[0]["verified"] is False
 
 
@@ -165,7 +163,7 @@ def test_cache_roundtrip_and_row_provenance(tmp_path):
     n = len(fake.calls)
     meta2, text2, note2 = m.read_card(None, "a/Foo", tmp_path)  # offline: from cache, no request
     assert note2 == "cache" and text2 == text and len(fake.calls) == n
-    row = m.card_rows("a/Foo", meta2, text2)[0][0]
+    row = m.card_rows("a/Foo", meta2, text2)[0]
     assert row["source_url"].endswith("/a/Foo/blob/" + "c" * 40 + "/README.md") and row["source_date"] == "2025-02-03" and row["provenance"] == "self_reported"
 
 
@@ -187,12 +185,12 @@ def test_second_header_row_is_folded_into_labels():
 def test_length_and_count_columns_are_not_scores():
     assert "Mean Response Length" not in json.dumps(rows("nvidia/Llama-3.1-Nemotron-70B-Instruct-HF", "Llama-3.1-Nemotron-70B-Instruct-HF"))
     text = "| Benchmark | Foo |\n|---|---|\n| MMLU | 80 |\n| Output tokens | 900 |\n| Latency (s) | 1.2 |\n"
-    assert [r["benchmark"] for r in m.extract("a/Foo", text)[0]] == ["MMLU"]
+    assert [r["benchmark"] for r in m.extract("a/Foo", text)] == ["MMLU"]
 
 
 def test_first_row_of_dashes_is_not_a_second_header():
     text = "| Benchmark | Foo | Bar |\n|---|---|---|\n| MMLU | - | N/A |\n| GSM8K | 70 | 60 |\n"
-    got = m.extract("a/Foo", text)[0]
+    got = m.extract("a/Foo", text)
     assert [(r["benchmark"], r["value"]) for r in got] == [("GSM8K", 70.0)]
 
 
@@ -203,12 +201,100 @@ def test_second_header_row_zero_rows_and_ragged():
 
 def test_indented_rows_take_their_group_label_and_entities_are_decoded():
     text = "| Benchmark | Foo | Bar |\n|---|---|---|\n| **TauBench V2** | | |\n| &nbsp;&nbsp;Airline | 56.2 | 66.0 |\n| &nbsp;&nbsp;Retail | 62.8 | 62.6 |\n| MMLU | 80 | 70 |\n"
-    got = [(r["benchmark"], r["value"]) for r in m.extract("a/Foo", text)[0]]
+    got = [(r["benchmark"], r["value"]) for r in m.extract("a/Foo", text)]
     assert got == [("TauBench V2 Airline", 56.2), ("TauBench V2 Retail", 62.8), ("MMLU", 80.0)]
     assert m.clean("a&nbsp;&amp;&nbsp;b") == "a & b"
 
 
 def test_shots_column_goes_into_setting():
     text = "| Benchmark | # Shots | Foo | Bar |\n|---|---|---|---|\n| MMLU (EM) | 5-shot | 80 | 70 |\n| GSM8K | - | 50 | 40 |\n"
-    got = {r["benchmark"]: r["setting"] for r in m.extract("a/Foo", text)[0]}
+    got = {r["benchmark"]: r["setting"] for r in m.extract("a/Foo", text)}
     assert got == {"MMLU": "EM 5-shot", "GSM8K": None}
+
+
+# ---------- Setting and Metric columns, blank benchmark cells, HTML tables ----------
+
+PIPE_SETTING = """| Benchmark | Setting | K2 Thinking | GPT-5<br> (High) |
+|---|---|---|---|
+| **HLE** | no tools | 23.9 | 26.3 |
+| | w/ tools | 44.9 | 41.7* |
+| **BrowseComp** | w/ tools | 60.2 | 54.9 |
+"""
+
+
+def test_setting_column_is_folded_and_blank_benchmark_inherits():
+    got = [(r["benchmark"], r["setting"], r["value"]) for r in m.extract("a/Kimi-K2-Thinking", PIPE_SETTING)]
+    assert got == [("HLE", "no tools", 23.9), ("HLE", "w/ tools", 44.9), ("BrowseComp", "w/ tools", 60.2)]
+
+
+def test_setting_joins_label_parenthesis_and_shots():
+    text = "| Benchmark | Mode | Shots | Foo |\n|---|---|---|---|\n| MMLU (CoT) | tools | 5 | 80 |\n"
+    assert m.extract("a/Foo", text)[0]["setting"] == "CoT tools 5"
+
+
+def test_blank_row_without_values_is_not_a_row():
+    text = "| Benchmark | Setting | Foo |\n|---|---|---|\n| MMLU | x | 80 |\n| | | |\n"
+    assert [r["benchmark"] for r in m.extract("a/Foo", text)] == ["MMLU"]
+
+
+def test_metric_column_beside_benchmark_is_a_setting_alone_it_is_the_label():
+    beside = "| Benchmark | Metric | Foo |\n|---|---|---|\n| LiveCodeBench | Pass@1 | 53.7 |\n"
+    got = m.extract("a/Foo", beside)[0]
+    assert (got["benchmark"], got["setting"]) == ("LiveCodeBench", "Pass@1")
+    alone = "| Metric | Foo |\n|---|---|\n| ARC (Average) | 60.5 |\n"
+    got = m.extract("a/Foo", alone)[0]
+    assert (got["benchmark"], got["setting"]) == ("ARC", "Average")
+
+
+HTML_TABLE = """<div align="center">
+<table>
+<thead>
+<tr><th>Benchmark</th><th>Metric</th><th>Foo-7B</th><th>Other</th></tr>
+</thead>
+<tbody>
+<tr><td colspan=4><strong>Coding Tasks</strong></td></tr>
+<tr><td>LiveCodeBench v6<br><sup>(Aug 24)</sup></td><td>Pass@1</td><td><strong>53.7</strong></td><td>46.9</td></tr>
+<tr><td rowspan="2">SWE-bench</td><td>Single (Acc)</td><td>65.8</td><td>60.0</td></tr>
+<tr><td>Multiple (Acc)</td><td>71.6</td><td>62.0</td></tr>
+</tbody>
+</table>
+</div>
+"""
+
+
+def test_html_table_reads_like_a_pipe_table():
+    got = [(r["benchmark"], r["setting"], r["value"]) for r in m.extract("a/Foo-7B", HTML_TABLE)]
+    assert got == [("LiveCodeBench v6", "Aug 24 Pass@1", 53.7), ("SWE-bench", "Single (Acc)", 65.8), ("SWE-bench", "Multiple (Acc)", 71.6)]
+
+
+def test_html_and_pipe_tables_give_the_same_rows():
+    pipe = "| Benchmark | Foo-7B |\n|---|---|\n| MMLU | 80 |\n| GSM8K | 70.5 |\n"
+    html_ = "<table><tr><th>Benchmark</th><th>Foo-7B</th></tr><tr><td>MMLU</td><td>80</td></tr><tr><td>GSM8K</td><td>70.5</td></tr></table>"
+    drop = lambda rows: [{k: v for k, v in r.items() if k not in ("quote", "line")} for r in rows]
+    assert drop(m.extract("a/Foo-7B", pipe)) == drop(m.extract("a/Foo-7B", html_))
+    assert m.extract("a/Foo-7B", html_)[0]["quote"] == "| MMLU | 80 |"
+
+
+def test_html_grid_spans_nesting_and_junk():
+    assert m.html_grid("<table><tr><td colspan=2>a</td><td>b</td></tr><tr><td>c</td><td rowspan=2>d</td><td>e</td></tr><tr><td>f</td><td>g</td></tr></table>") == [["a", "a", "b"], ["c", "d", "e"], ["f", "d", "g"]]
+    assert m.html_grid("<table><tr><td>x<table><tr><td>inner</td></tr></table></td><td>y</td></tr></table>") == [["x inner", "y"]]
+    assert m.html_grid("<table><tr><td colspan=999999999>x</td></tr></table>")[0] == ["x"] * 50
+    assert m.html_grid("no table here") == [] and m.html_grid("<table><tr><td>unclosed") == [[]]  # an unclosed cell is dropped
+    assert m.extract("a/Foo", "<table><tr><th>Benchmark</th><th>Foo</th></tr><tr><td>MMLU</td><td>80</td>") == []  # never closed: no table
+
+
+def test_html_cell_text_is_data_not_markup():
+    text = "<table><tr><th>Benchmark</th><th>Foo</th></tr><tr><td>MMLU<script>alert(1)</script></td><td>80</td></tr></table>"
+    got = m.extract("a/Foo", text)
+    assert len(got) == 1 and got[0]["value"] == 80.0
+
+
+def test_spanning_group_row_is_not_folded_into_the_header():
+    text = "| Benchmark | Foo | Bar | Baz |\n|---|---|---|---|\n| Coding | Coding | Coding | Coding |\n| MMLU | 80 | 1 | 2 |\n"
+    got = m.extract("a/Foo", text)
+    assert [(r["benchmark"], r["value"]) for r in got] == [("MMLU", 80.0)]
+
+
+def test_span_bomb_gives_no_table():
+    cells = "<td colspan=50 rowspan=50>x</td>" * 100
+    assert m.html_grid(f"<table><tr>{cells}</tr></table>") == []

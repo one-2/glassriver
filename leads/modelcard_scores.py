@@ -14,6 +14,7 @@ Card text is data. It is parsed, never executed. YAML is read with safe_load.
 import argparse
 import datetime
 import html
+import html.parser
 import json
 import re
 import sys
@@ -31,11 +32,13 @@ AGENT = "glassriver-modelcard-scores/1 (research; public cards only; robots.txt 
 MIN_INTERVAL = 1.5  # seconds between two requests to the host
 MAX_CARD = 2_000_000  # bytes
 MAX_ROWS_PER_CARD = 400
+MAX_GRID_CELLS = 200_000  # positions of one HTML table, spans included
 # Labs whose public cards are read by default. Gated repos answer 401 and are skipped, not worked around.
 DEFAULT_ORGS = ["Qwen", "microsoft", "mistralai", "deepseek-ai", "allenai", "ibm-granite", "nvidia", "HuggingFaceTB",
                 "openai", "CohereLabs", "zai-org", "moonshotai", "LiquidAI", "tiiuae"]
 REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,95}/[A-Za-z0-9][A-Za-z0-9._-]{0,95}$")
 NAME_HEADER = re.compile(r"benchmark|metric|eval|task|dataset|name", re.I)
+SETTING_HEADER = re.compile(r"(eval(uation)? )?(settings?|modes?|configuration|config)", re.I)
 NUMBER = re.compile(r"^[-+]?\d+(?:\.\d+)?\s*%?")
 # Tokens that say the table is about another kind of checkpoint than the card's repo.
 STOP_TOKENS = {"instruct", "it", "chat", "hf", "preview", "model", "the"}
@@ -148,7 +151,9 @@ def fold_header(rows):
         return rows, False
     cells = rows[1][1:]
     filled = [c for c in cells if clean(c)]
-    if not filled or any(parse_value(c) for c in cells) or not all(re.search(r"[A-Za-z]", clean(c)) for c in filled):
+    if not filled or len({clean(c) for c in filled}) == 1 and len(filled) > 2:
+        return rows, False  # one text across the row: a spanning group row (`colspan`), not a header
+    if any(parse_value(c) for c in cells) or not all(re.search(r"[A-Za-z]", clean(c)) for c in filled):
         return rows, False
     merged = [first[0] + " " + rows[1][0] if clean(rows[1][0]) and clean(first[0]) == "" else first[0]]
     merged += [(first[i] + " " + rows[1][i]).strip() if clean(rows[1][i]) else first[i] for i in range(1, len(first))]
@@ -186,11 +191,77 @@ def split_label(label):
     return (match.group(1), match.group(2)) if match else (label, None)
 
 
+class _HtmlCells(html.parser.HTMLParser):
+    """Collects (text, rowspan, colspan) cells of the outermost <table> of a snippet. Nested tables read as text."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows, self.depth, self.cell, self.span = [], 0, None, (1, 1)
+
+    @staticmethod
+    def _span(value):
+        return min(int(value), 50) if value and value.strip().isdigit() and int(value) > 0 else 1
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.depth += 1
+        elif self.depth == 1 and tag == "tr":
+            self.rows.append([])
+        elif self.depth == 1 and tag in ("td", "th") and self.rows:
+            attrs = dict(attrs)
+            self.cell, self.span = [], (self._span(attrs.get("rowspan")), self._span(attrs.get("colspan")))
+        elif self.cell is not None and tag in ("br", "p", "div", "table", "tr", "td", "th"):
+            self.cell.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag == "table":
+            self.depth -= 1
+        elif self.depth == 1 and tag in ("td", "th") and self.cell is not None:
+            self.rows[-1].append(("".join(self.cell), *self.span))
+            self.cell = None
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+
+def html_grid(snippet):
+    """Rows of a rectangular grid from one HTML table. A cell with colspan or rowspan fills every position it covers."""
+    parser = _HtmlCells()
+    parser.feed(snippet)
+    placed = {}
+    for r, cells in enumerate(parser.rows):
+        col = 0
+        for text, rowspan, colspan in cells:
+            for c in range(colspan):
+                while (r, col) in placed:
+                    col += 1
+                for dr in range(rowspan):
+                    placed.setdefault((r + dr, col), text)
+                col += 1
+            if len(placed) > MAX_GRID_CELLS:
+                return []  # a span bomb: no table
+    height = len(parser.rows)
+    width = max((c for _, c in placed), default=-1) + 1
+    return [[" ".join(placed.get((r, c), "").split()) for c in range(width)] for r in range(height)]
+
+
 def tables(text):
-    """Yield (start_line, heading, rows) for each pipe table. rows = list of lists of raw cells."""
-    heading, block, start = "", [], 0
+    """Yield (start_line, heading, rows, block) for each pipe table and each HTML table.
+    rows = list of lists of raw cells. block = the source lines, laid out so that block[k + 2] is body row k."""
+    heading, block, start, html_lines = "", [], 0, None
     lines = text.splitlines()
     for number, line in enumerate(lines + [""], 1):
+        if html_lines is not None or re.search(r"<table\b", line, re.I):
+            if html_lines is None:
+                html_lines, start = [], number
+            html_lines.append(line)
+            if re.search(r"</table\s*>", line, re.I):
+                rows = html_grid("\n".join(html_lines))
+                html_lines = None
+                if len(rows) >= 2 and len(rows[0]) >= 2:
+                    yield start, heading, rows, ["| " + " | ".join(r) + " |" for r in rows[:1] + [[]] + rows[1:]]
+            continue
         if line.lstrip().startswith("|"):
             if not block:
                 start = number
@@ -235,33 +306,43 @@ def rows_from_table(repo, start, heading, rows, block):
     columns = best([i for i in range(1, len(header))], lambda i: header[i])
     subject_rows = best([r for r in body if len(r) > 1], lambda r: clean(r[0]))
     if len(columns) > 1 or len(subject_rows) > 1 or (columns and subject_rows):
-        return [], "ambiguous"
+        return []
     out, matched = [], ""
     if columns:  # layout B
         col = columns[0]
         matched = header[col]
-        label_cols = [i for i, h in enumerate(header) if i < col and NAME_HEADER.search(h)]
+        # The benchmark names sit in the last name-like column before the model column. A `Metric` column is the
+        # label only when no other column is (SmolLM2: `Metric | SmolLM2-1.7B`); beside a `Benchmark` column it is a setting.
+        label_cols = [i for i, h in enumerate(header) if i < col and NAME_HEADER.search(h) and not re.fullmatch(r"metrics?", h, re.I)]
+        label_cols = label_cols or [i for i, h in enumerate(header) if i < col and NAME_HEADER.search(h)]
         label_col = label_cols[-1] if label_cols else 0
+        setting_cols = [i for i, h in enumerate(header) if i != col and i != label_col
+                        and (SETTING_HEADER.fullmatch(h) or re.fullmatch(r"metrics?", h, re.I))]
         shots_cols = [i for i, h in enumerate(header) if re.search(r"shots?\b", h, re.I) and i != col]
-        parent = ""
+        parent, previous = "", ""
         for k, r in enumerate(body):
             if len(r) != len(header):
                 continue
             parsed = parse_value(r[col])
             label = clean(r[label_col])
+            if not label and previous and any(clean(c) for i, c in enumerate(r) if i != label_col):
+                label = previous  # a blank benchmark cell repeats the benchmark above it: `| | w/ tools | 44.9 |`
             if not any(clean(c) for i, c in enumerate(r) if i != label_col):
                 parent = label  # a group row with no values: `TauBench V2`
             elif r[label_col].lstrip().startswith(("&nbsp;", "&#160;", "\xa0")) and parent:
                 label = parent + " " + label  # an indented row belongs to the group row above it
+            if label and any(clean(c) for i, c in enumerate(r) if i != label_col):
+                previous = label
             if parsed and label and label_col != col:
                 shots = [clean(r[i]) for i in shots_cols if re.search(r"\d", clean(r[i]))]
-                out.append((label, parsed, clean(r[col]), block[k + 2 + folded], shots[0] if shots else None))
+                modes = [clean(r[i]) for i in setting_cols if clean(r[i]) and not parse_value(r[i])]
+                out.append((label, parsed, clean(r[col]), block[k + 2 + folded], " ".join(modes + shots[:1]) or None))
         method = "table_models_in_columns"
     elif subject_rows:  # layout A
         row = subject_rows[0]
         matched = clean(row[0])
         if len(row) != len(header):
-            return [], "ragged"
+            return []
         line = block[body.index(row) + 2 + folded]
         for i, cell in enumerate(row):
             parsed = parse_value(cell) if i > 0 else None
@@ -269,7 +350,7 @@ def rows_from_table(repo, start, heading, rows, block):
                 out.append((header[i], parsed, clean(cell), line, None))
         method = "table_models_in_rows"
     else:
-        return [], "no_subject"
+        return []
     result = []
     for label, (value, unit, unc), raw, line, shots in out:
         if NOT_SCORE.search(label):
@@ -280,7 +361,7 @@ def rows_from_table(repo, start, heading, rows, block):
                        "stated_uncertainty": unc, "raw_cell": raw, "method": method, "matched_label": matched,
                        "name_match": name_match(matched, name),
                        "table_heading": heading, "line": start, "quote": " ".join(line.split())[:300]})
-    return result, "ok"
+    return result
 
 
 def rows_from_model_index(card):
@@ -308,20 +389,18 @@ def rows_from_model_index(card):
 
 
 def extract(repo, text):
-    """All rows of one card, plus a dict of table outcomes. Pure function."""
-    rows, outcomes = [], {"ok": 0, "ambiguous": 0, "no_subject": 0, "ragged": 0}
+    """All rows of one card. Pure function."""
+    rows = []
     rows += rows_from_model_index(front_matter(text))
     for start, heading, table_rows, block in tables(text):
-        found, status = rows_from_table(repo, start, heading, table_rows, block)
-        outcomes[status] += 1 if status != "ok" or found else 0
-        rows += found
+        rows += rows_from_table(repo, start, heading, table_rows, block)
     seen, unique = set(), []
     for row in rows:
         key = (row["benchmark"], row["setting"], row["value"], row["table_heading"], row.get("metric"))
         if key not in seen:
             seen.add(key)
             unique.append(row)
-    return unique[:MAX_ROWS_PER_CARD], outcomes
+    return unique[:MAX_ROWS_PER_CARD]
 
 
 # ---------- fetching and output ----------
@@ -370,12 +449,12 @@ def read_card(client, repo, cache):
 
 
 def card_rows(repo, meta, text):
-    rows, outcomes = extract(repo, text)
+    rows = extract(repo, text)
     source = f"https://{HOST}/{repo}/blob/{meta['sha']}/README.md" if meta.get("sha") else f"https://{HOST}/{repo}"
     for row in rows:
         row.update({"model": repo, "org": repo.split("/")[0], "provenance": "self_reported", "source_url": source,
                     "source_revision": meta.get("sha"), "source_date": meta.get("lastModified"), "fetched_at": meta.get("fetched_at")})
-    return rows, outcomes
+    return rows
 
 
 def main(argv=None):
@@ -405,7 +484,7 @@ def main(argv=None):
         if text is None:
             report.append((repo, note, 0))
             continue
-        rows, _ = card_rows(repo, meta, text)
+        rows = card_rows(repo, meta, text)
         all_rows += rows
         report.append((repo, note, len(rows)))
     args.out.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in all_rows))
