@@ -87,13 +87,15 @@ def run(
     extract_limit: int | None = None,
     stop_after_h: float | None = None,
 ) -> dict:
-    """Run one live update cycle. Stops LLM stages cleanly on `usd_cap`. `stop_after_h` hours after the start,
-    extraction sends no new chunk; verify, consolidate and export then run on what is done. Verify sends no
-    new batch after 1.5 times that; its other rows stay pending for a later run."""
+    """Run one live update cycle. Stops LLM stages cleanly on `usd_cap`. With `stop_after_h` = H hours, a stage
+    starts no new work after its time from the start: gate and fetch 0.5 H, extraction H, verify 1.5 H,
+    consolidate 1.75 H. The next run does the rest. Export always runs on what is done."""
     start = time.monotonic()
-    deadline = verify_deadline = None
+    early_deadline = deadline = verify_deadline = consolidate_deadline = None
     if stop_after_h is not None:
-        deadline, verify_deadline = start + stop_after_h * 3600, start + 1.5 * stop_after_h * 3600
+        # Gate and fetch end early, so their backlog cannot take the whole extraction time.
+        early_deadline, deadline, verify_deadline, consolidate_deadline = (
+            start + share * stop_after_h * 3600 for share in (0.5, 1, 1.5, 1.75))
     c = _live_cfg(cfg, usd_cap, las_new_papers)
     spend_path = ledger.shared_path()
     booked_before = ledger.booked(spend_path)
@@ -150,11 +152,11 @@ def run(
     export_out: dict[str, int] = {}
 
     if _has_work("SELECT 1 FROM corpus WHERE gate IS NULL AND prefilter >= ? LIMIT 1", (c["prefilter_threshold"],)):
-        gate_out = gate.llm_gate(c, limit=gate_limit)
+        gate_out = gate.llm_gate(c, limit=gate_limit, deadline=early_deadline)
         stopped = stopped or bool(gate_out.get("budget_stopped"))
 
     if _has_work("SELECT 1 FROM corpus WHERE gate = 'yes' AND source_fmt IS NULL LIMIT 1"):
-        fetch_out = fetch.fetch(c)
+        fetch_out = fetch.fetch(c, deadline=early_deadline)
 
     if _has_work("SELECT 1 FROM corpus WHERE source_fmt IN ('latex','pdf') AND chunked_at IS NULL LIMIT 1"):
         chunk_out = chunk.run(c)
@@ -170,7 +172,7 @@ def run(
     verified_count = sum(verify_out.get(k, 0) for k in ("pass", "uncertain", "fail", "check_fail"))
     results_changed = extract_out.get("rows", 0) > 0 or verified_count > 0
     if results_changed:
-        consolidate_out = consolidate.run(c, use_llm=not stopped)
+        consolidate_out = consolidate.run(c, use_llm=not stopped, deadline=consolidate_deadline)
         stopped = stopped or bool(consolidate_out.get("budget_stopped"))
         export_out = export.run(c)
     elif not Path(c["export"]).exists():
