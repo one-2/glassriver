@@ -53,3 +53,23 @@ Options (not tested):
 No fix is required by the issue. I changed no server flags.
 
 Not checked: Nemotron timing after any option; the 659-lead gate; which kernel Qwen3.6 NVFP4 uses (I did not read its startup log).
+
+## Controlled benchmark (GR 136)
+
+Model: nvidia/Qwen3.6-35B-A3B-NVFP4, vLLM 0.27.1, run 2026-12-25, idle server (other clients 0 tokens). 85 labelled leads per run, 3 runs per setting. Numbers are computed from the per-item rows of the runs.
+
+| Setting | Thinking | Cap | Concurrency | Prefix cache | Items done per run | Wall s, mean (sd) | Items per hour, mean (sd) | Accuracy, mean | Wilson 95% | Items with an invalid first answer, per run |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S2 | on | none | 8 | off | 55, 61, 54 | 2048 (131) | 100 (7) | 0.879 | 0.77 to 0.94 | 9, 5, 11 |
+| S4 | on | 1000 | 8 | off | 85 | 1278 (107) | 241 (21) | 0.871 | 0.78 to 0.93 | 15, 11, 16 |
+| S3 | on | none | 8 | on | 85 | 427 (14) | 718 (23) | 0.910 | 0.83 to 0.95 | 10, 14, 14 |
+| S1 | on | 1000 | 8 | on | 85 | 200 (13) | 1534 (99) | 0.894 | 0.81 to 0.94 | 24, 12, 16 |
+| S5 | on | 1000 | 4 | on | 85 | 278 (12) | 1101 (48) | 0.867 | 0.78 to 0.92 | 12, 16, 18 |
+| S6 | on | 1000, client bound (two calls) | 8 | on | 85 | 152 (1) | 2020 (13) | 0.906 | 0.82 to 0.95 | 0, 0, 0 |
+
+- The Wilson interval uses the mean correct count and the mean item count of one run. Repeats on the same item are not independent, so the runs are not pooled.
+- S2 reached the 1800 s limit. Its accuracy covers only the items done.
+- Retry fix, off (inferred from the rows, not run): without the one retry, each item with an invalid first answer has no verdict (5 to 24 items per run, S1 to S5). The retries take 7% to 22% of the summed call seconds.
+- Thinking off is not part of this benchmark. The only thinking-off numbers are the `nothink` rows above (accuracy 0.855).
+- Not measured: the old prompt layout with the prefix cache on (no switch in the code), and the run log (assumed to have no speed effect).
+- S6 is the fastest setting. The code default stays unchanged.
