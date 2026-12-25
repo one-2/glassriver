@@ -69,6 +69,16 @@ Model: nvidia/Qwen3.6-35B-A3B-NVFP4, vLLM 0.27.1, run 2026-12-25, idle server (o
 
 - The Wilson interval uses the mean correct count and the mean item count of one run. Repeats on the same item are not independent, so the runs are not pooled.
 - S2 reached the 1800 s limit. Its accuracy covers only the items done.
+- `Cap none` removes only the thinking bound. Each call still stops at `max_tokens` (3500 with no bound, 2000 with the server-side bound). Calls cut at `max_tokens`, runs 1 to 3 (cut / all calls):
+
+  | S2 | S4 | S3 | S1 | S5 | S6 |
+  |---|---|---|---|---|---|
+  | 54/64, 55/66, 57/65 | 18/100, 13/96, 19/101 | 81/95, 80/99, 86/99 | 30/109, 17/97, 26/101 | 18/97, 22/101, 23/103 | 0/85, 0/85, 0/85 |
+
+- In S3 run 1, 70 of the 81 cut calls still parse. Inferred: the verdict can come from a draft inside unfinished thinking. This limits the S2 and S3 accuracy and each comparison of cap on with cap off.
+- With the retry on, S1 to S5 still end with 1 to 5 items with no answer per run (S6: 0). These items count as verdict `out`.
+- Code of the run: commit c47ec02. `Prefix cache off` is a server restart without `--enable-prefix-caching`; the other flags of the model entry do not change (tensor parallel 2 on both GPUs, max model length 16384, max-num-seqs 40). S2 is `--concurrency 8 --think-tokens 0` and S4 is `--concurrency 8` on that server.
+- S4 against S1 (6.4x) holds for this server configuration only. The cause of its size is not tested. The review saw in the GPU monitor a median utilisation of 99% on both GPUs with the cache on, and of 22% and 98% with it off, with the busy GPU alternating. The cache-off runs ran last, after the restart, and were not interleaved.
 - Retry fix, off (inferred from the rows, not run): without the one retry, each item with an invalid first answer has no verdict (5 to 24 items per run, S1 to S5). The retries take 7% to 22% of the summed call seconds.
 - Thinking off is not part of this benchmark. The only thinking-off numbers are the `nothink` rows above (accuracy 0.855).
 - Not measured: the old prompt layout with the prefix cache on (no switch in the code), and the run log (assumed to have no speed effect).
