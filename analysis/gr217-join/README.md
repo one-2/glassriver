@@ -7,12 +7,15 @@ No result rows are committed: no second method has read them one by one.
 ## Run
 
 From the repository root. `WORK` is a folder outside the repository, `MAB` a checkout of one-2/multiagentbay.
-`ids.txt` holds one arXiv id per catalogue entry (the `Paper` link).
+`ids.txt` holds the distinct arXiv ids of the `Paper` links. This command makes it:
+
+    python -c "import json,re,sys,pathlib; print(*sorted({m[1] for p in pathlib.Path(sys.argv[1]).glob('catalogs/[!_]*/*.json') if (m := re.search(r'arxiv[.]org/(?:abs|pdf|html)/([0-9]{4}[.][0-9]{4,5})', json.loads(p.read_text()).get('links', {}).get('Paper', '')))}), sep=chr(10))" MAB > WORK/ids.txt
 
     PYTHONPATH=. python analysis/gr217-readers/read_tables.py fetch --ids WORK/ids.txt --cache WORK/cache
     PYTHONPATH=. python analysis/gr217-readers/read_tables.py read --ids WORK/ids.txt --cache WORK/cache --out-cells WORK/cells.jsonl --out-stats WORK/stats.json
     python leads/modelcard_scores.py --orgs Qwen microsoft mistralai deepseek-ai allenai ibm-granite nvidia HuggingFaceTB openai CohereLabs zai-org moonshotai LiquidAI tiiuae --per-org 10 --cache-dir WORK/cards-cache --out WORK/card_rows.jsonl
     python analysis/gr217-join/join_results.py --mab MAB --cells WORK/cells.jsonl --card-rows WORK/card_rows.jsonl --out WORK/joined.jsonl
+    python analysis/gr217-join/check_cards.py --mab MAB --joined WORK/joined.jsonl --arxiv 2611.02633
 
 ## Measured (2026-12-25, multiagentbay c6c1ba9, one run)
 
@@ -43,6 +46,8 @@ The paper tables are the only one of the two sources that gives results for the 
 
 ## Limits
 
+- Not every row is a result. At least 81 of the 835 rows come from three tables of counts (sample sizes, SWE runs,
+  circular-trade runs). Other rows are cost or call counts. The rows are not all classified.
 - Names match only when equal. Short names (`GPT`, `Claude`) give no row.
 - A row does not say that the model is the subject. It can be a judge or a partner.
 - 28 rows have `same_header_as_left`: often the spread of a `mean ± sd` pair, not a score.

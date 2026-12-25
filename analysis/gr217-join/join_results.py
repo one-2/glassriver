@@ -49,7 +49,7 @@ def load_entries(mab: Path) -> list[dict]:
     entries = []
     for path in sorted(mab.glob("catalogs/[!_]*/*.json")):
         d = json.loads(path.read_text())
-        ids = ARXIV.findall(d.get("links", {}).get("Paper", "")) or ARXIV.findall(json.dumps(d))
+        ids = ARXIV.findall(d.get("links", {}).get("Paper", ""))
         names = [d.get("name"), d.get("id")] + [a for a in d.get("aliases") or [] if isinstance(a, str)]
         entries.append({"catalog": path.parent.name, "id": d["id"], "arxiv": ids[0] if ids else None,
                         "names": {key(n) for n in names if n}})
