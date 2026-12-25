@@ -526,11 +526,13 @@ def main(argv=None) -> int:
         meta["card_sources"] = dict(Counter(d.get("source") for d in cdone.values()))
         meta["card_empty"] = sum(paper_card.card_is_empty(d.get("card")) for d in cdone.values())
 
-    # 1. extract
+    # 1. extract. In the card arm a chunk of a paper with no card record (the card call failed) is not extracted: it
+    # would be cached under the key of a card run, and a rerun would keep the no-card rows.
     ex_path = out / "extract.jsonl"
     done = read_cache(ex_path)
     lost = set() if a.retry_lost else read_lost(ex_path)
-    bad += len(lost) + stage("extract", ep, [c for c in chunks if ckey(c) not in done and ckey(c) not in lost],
+    bad += len(lost) + stage("extract", ep, [c for c in chunks if ckey(c) not in done and ckey(c) not in lost
+                                       and (not a.papercard or "card" in c)],
                 lambda cl, c: extract_chunk(cl, systems, c, a.colmap, a.headerrole, a.labelrole, a.card_enum), ex_path, ckey,
                 lambda c, o: {"raw": o["rows"], "colmap": o["colmap"],
                               **{k: o[k] for k in ("headerrole", "stats", "tokens") if k in o}})

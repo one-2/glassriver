@@ -283,3 +283,41 @@ def test_units_and_curve_on_a_stub_run(tmp_path):
     c = ag.curve(units, "table", (0.8,), cells, 1, boot=False)
     assert c[0]["kept"] == len(kept) and c[1]["kept"] < c[0]["kept"]
     assert ag.curve([], "table", (0.8,), [], 1, boot=False)[0]["precision"] is None
+
+
+def test_a_failed_card_call_leaves_no_row_in_the_card_arm_and_the_rerun_extracts(tmp_path, monkeypatch):
+    run = _run_module()
+    sample = tmp_path / "sample.jsonl"
+    sample.write_text("".join(json.dumps({"arxiv_id": i, "chunk_ref": "Table 1", "chunk_kind": "table", "chunk_text": TABLE,
+                                          "title": i, "abstract": "a", "row": {}}) + "\n" for i in ("2601.00001", "2601.00002")))
+
+    class CardFails(Stub):
+        fail = True
+
+        async def complete(self, system, user, schema, name, max_tokens=0):
+            if self.fail and name == "papercard" and "2601.00002" in user:
+                raise RuntimeError("stub card failure")
+            return await super().complete(system, user, schema, name, max_tokens)
+
+    async def judge_all(client, batches, inflight, judge="judge_v4"):
+        return [(b, [{"verdict": "pass", "criterion": None, "reason": ""} for _ in b[1]]) for b in batches]
+
+    monkeypatch.setattr(run, "Client", CardFails)
+    monkeypatch.setattr(run, "known_models", lambda: frozenset())
+    monkeypatch.setattr(run.verify, "judge_batches", judge_all)
+    monkeypatch.setattr(run, "server_up", lambda url: True)
+    monkeypatch.setattr(run, "endpoint", lambda **kw: {"model": "stub", "base_url": "http://stub", "extra_body": {}})
+    args = ["--name", "card", "--runs-dir", str(tmp_path), "--sample", str(sample), "--labelrole", "--papercard"]
+    out = tmp_path / "card"
+
+    def ids(fname):
+        return {json.loads(x)["arxiv_id"] for x in (out / fname).read_text().splitlines()}
+
+    assert run.main(args) == 1
+    assert ids("rows.jsonl") == {"2601.00001"}
+    assert set(run.read_cache(out / "extract.jsonl")) == {"2601.00001|Table 1"}
+    CardFails.fail = False
+    Stub.log = []
+    assert run.main(args) == 0
+    assert [n for n, _ in Stub.log] == ["papercard", "labelrole"]  # only the paper that failed
+    assert ids("rows.jsonl") == {"2601.00001", "2601.00002"}
