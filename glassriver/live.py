@@ -8,6 +8,7 @@ is reached.
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 
 from . import chunk, consolidate, db, export, extract, fetch, gate, ingest, ledger, verify
@@ -84,8 +85,15 @@ def run(
     sync: bool = False,
     gate_limit: int | None = None,
     extract_limit: int | None = None,
+    stop_after_h: float | None = None,
 ) -> dict:
-    """Run one live update cycle. Stops LLM stages cleanly on `usd_cap`."""
+    """Run one live update cycle. Stops LLM stages cleanly on `usd_cap`. `stop_after_h` hours after the start,
+    extraction sends no new chunk; verify, consolidate and export then run on what is done. Verify sends no
+    new batch after 1.5 times that; its other rows stay pending for a later run."""
+    start = time.monotonic()
+    deadline = verify_deadline = None
+    if stop_after_h is not None:
+        deadline, verify_deadline = start + stop_after_h * 3600, start + 1.5 * stop_after_h * 3600
     c = _live_cfg(cfg, usd_cap, las_new_papers)
     spend_path = ledger.shared_path()
     booked_before = ledger.booked(spend_path)
@@ -152,11 +160,11 @@ def run(
         chunk_out = chunk.run(c)
 
     if not stopped and _has_work("SELECT 1 FROM corpus WHERE chunked_at IS NOT NULL AND extracted_at IS NULL LIMIT 1"):
-        extract_out = extract.run(c, limit=extract_limit)
+        extract_out = extract.run(c, limit=extract_limit, deadline=deadline)
         stopped = stopped or bool(extract_out.get("budget_stopped"))
 
     if not stopped and _has_pending_results():
-        verify_out = verify.run(c)
+        verify_out = verify.run(c, deadline=verify_deadline)
         stopped = stopped or bool(verify_out.get("budget_stopped"))
 
     verified_count = sum(verify_out.get(k, 0) for k in ("pass", "uncertain", "fail", "check_fail"))

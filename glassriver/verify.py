@@ -10,10 +10,11 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+import time
 from collections import defaultdict
 
 from . import config, db, lineage
-from .llm import BudgetExceeded, Client, fill, gather_bounded, prompt, scope_with_interp
+from .llm import BudgetExceeded, Deferred, Client, fill, gather_bounded, prompt, scope_with_interp
 
 RUBRIC_VERSION = "judge-v3"
 JUDGE_SLICE = 15  # rows per judge call; 40 rows overflowed the 16k context (HTTP 400, GR 20 benchmark)
@@ -229,8 +230,10 @@ def judge_message(excerpt: dict, rows: list[dict], notes: list[list[str]]) -> st
 
 
 async def judge_batches(
-    client: Client, batches: list[tuple[dict, list[dict], list[list[str]]]], limit: int, rubric: str = "judge.md"
+    client: Client, batches: list[tuple[dict, list[dict], list[list[str]]]], limit: int, rubric: str = "judge.md",
+    on_done=None, deadline: float | None = None,
 ):
+    """`deadline` (time.monotonic): a batch not started by then returns Deferred."""
     # A batch with an interp row gets the interpretability scope block. Any other batch gets scope.md
     # alone, so a safety row sees the same prompt as before GR 21.
     systems = {False: fill(rubric, scope=prompt("scope.md")), True: fill(rubric, scope=scope_with_interp())}
@@ -238,6 +241,8 @@ async def judge_batches(
 
     async def one(b):
         excerpt, rows, notes = b
+        if deadline is not None and time.monotonic() >= deadline:
+            raise Deferred
         system = systems[any(r.get("interp_raw") for r in rows)]
         got: dict[int, dict] = {}
         for _ in range(2):  # a reply can skip rows; ask once more
@@ -246,16 +251,20 @@ async def judge_batches(
             if all(i in got for i in range(len(rows))):
                 break
         # A row the judge skipped is uncertain, never silently passed.
-        return [
+        verdicts = [
             apply_checklist(got[i]) if i in got
             else {"verdict": "uncertain", "criterion": "none", "reason": "judge returned no verdict"}
             for i in range(len(rows))
         ]
+        if on_done:
+            on_done(rows, verdicts)
+        return verdicts
 
     return await gather_bounded(batches, one, limit)
 
 
-def run(cfg: dict, rejudge: bool = False) -> dict[str, int]:
+def run(cfg: dict, rejudge: bool = False, deadline: float | None = None) -> dict[str, int]:
+    """`deadline` (time.monotonic): send no new batch after it. Its rows stay pending."""
     work, pub = db.work(cfg), db.published(cfg)
     where = "verdict != 'fail' OR verdict_reason NOT LIKE 'check:%'" if rejudge else "verdict = 'pending'"
     rows = [dict(r) for r in pub.execute(f"SELECT * FROM results WHERE {where}").fetchall()]
@@ -263,7 +272,7 @@ def run(cfg: dict, rejudge: bool = False) -> dict[str, int]:
     for r in rows:
         groups[(r["arxiv_id"], r["source_ref"])].append(r)
 
-    counts = {"percent_fixed": 0, "pass": 0, "uncertain": 0, "fail": 0, "check_fail": 0, "no_excerpt": 0, "errors": 0, "budget_stopped": 0}
+    counts = {"percent_fixed": 0, "pass": 0, "uncertain": 0, "fail": 0, "check_fail": 0, "no_excerpt": 0, "errors": 0, "budget_stopped": 0, "deferred": 0}
     batches = []
     rubric = cfg.get("judge_rubric", "judge.md")
     ep = config.endpoint(cfg, "verify")
@@ -304,16 +313,38 @@ def run(cfg: dict, rejudge: bool = False) -> dict[str, int]:
                 batches.append((dict(ex, context=ctx[0] if ctx and cfg.get("judge_rubric") in SCHEMAS else ""), [keep[i] for i in part], [notes[i] for i in part]))
     pub.commit()
 
-    async def go(eps, bs):
+    write_errors: list[Exception] = []
+
+    def save(rs, verdicts):
+        try:
+            write(rs, verdicts)
+        except Exception as e:
+            pub.rollback()  # no half batch in the next commit
+            write_errors.append(e)
+            raise
+
+    def write(rs, verdicts):
+        for r, v in zip(rs, verdicts):
+            if v is None:
+                counts["budget_stopped"] += 1
+                continue
+            pub.execute(
+                "UPDATE results SET verdict = ?, verdict_reason = ?, judge_model = ?, judge_lineage = ? WHERE id = ?",
+                (v["verdict"], f"{v['criterion']}: {v['reason'][:300]}", tag, lineage.save(pub, lin), r["id"]),
+            )
+            counts[v["verdict"]] += 1
+        pub.commit()  # one commit per batch: a killed run keeps what it judged
+
+    async def go(eps, bs, on_done=None, deadline=None):
         client = Client(eps)
         try:
-            return await judge_batches(client, bs, config.concurrency(cfg, eps), rubric)
+            return await judge_batches(client, bs, config.concurrency(cfg, eps), rubric, on_done, deadline)
         finally:
             await client.aclose()
 
     tag = f"{ep['model']} {RUBRIC_VERSION}"
     if ep1:
-        res1 = asyncio.run(go(ep1, batches))
+        res1 = asyncio.run(go(ep1, batches, deadline=deadline))
         final, batches2, slots = [], [], []
         for (ex, rs, notes), verdicts in res1:
             if isinstance(verdicts, BaseException):
@@ -338,23 +369,21 @@ def run(cfg: dict, rejudge: bool = False) -> dict[str, int]:
         tag = f"{ep1['model']} > {ep['model']} {RUBRIC_VERSION}"
         results = final
     else:
-        results = asyncio.run(go(ep, batches))
+        results = asyncio.run(go(ep, batches, save, deadline))
+        if write_errors:  # gather_bounded returns exceptions: a failed write must fail the run
+            raise write_errors[0]
     for (ex, rs, _), verdicts in results:
         if isinstance(verdicts, BudgetExceeded):
             counts["budget_stopped"] += len(rs)
             continue
+        if isinstance(verdicts, Deferred):
+            counts["deferred"] += len(rs)
+            continue
         if isinstance(verdicts, BaseException):
             counts["errors"] += len(rs)
             continue
-        for r, v in zip(rs, verdicts):
-            if v is None:
-                counts["budget_stopped"] += 1
-                continue
-            pub.execute(
-                "UPDATE results SET verdict = ?, verdict_reason = ?, judge_model = ?, judge_lineage = ? WHERE id = ?",
-                (v["verdict"], f"{v['criterion']}: {v['reason'][:300]}", tag, lineage.save(pub, lin), r["id"]),
-            )
-            counts[v["verdict"]] += 1
+        if ep1:  # two stages save here; one stage saved each batch when it ended
+            save(rs, verdicts)
     pub.commit()
     if batches or counts["check_fail"]:
         lineage.log_run(pub, lin, counts)

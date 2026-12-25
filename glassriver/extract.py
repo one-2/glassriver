@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 
 from . import config, db, lineage, metrics, provenance
-from .llm import BudgetExceeded, fill, gather_bounded, prompt, scope_with_interp
+from .llm import BudgetExceeded, Deferred, ServerDown, fill, gather_bounded, prompt, scope_with_interp
 from .opencode_llm import make_client
 
 PROMPT_VERSION = "extract-v5"
@@ -379,7 +380,9 @@ INTERP_PAPER = re.compile(
     r"\bprobes?\b|\bprobing\b|steering vector|activation patching|circuit tracing", re.I)
 
 
-def run(cfg: dict, limit: int | None = None, endpoint: str | None = None) -> dict[str, int]:
+def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
+        deadline: float | None = None) -> dict[str, int]:
+    """`deadline` (time.monotonic): send no new chunk after it. Each paper is saved when its last chunk ends."""
     work, pub = db.work(cfg), db.published(cfg)
     papers = work.execute(
         "SELECT * FROM corpus WHERE chunked_at IS NOT NULL AND extracted_at IS NULL ORDER BY arxiv_id"
@@ -400,10 +403,91 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None) -> dic
     extractor = f"{ep['model']} {PROMPT_VERSION}"
     lin = lineage.describe(cfg, "extract", [ep], ["extract.md", "scope.md", "scope_interp.md"], ["extract.py", "llm.py", "provenance.py"], SCHEMA)
 
+    counts = {"papers": len(ids), "chunks": len(chunks), "rows": 0, "filtered": 0, "metric_failed": 0, "errors": 0,
+              "budget_stopped": 0, "deferred": 0}
+    failed: set[str] = set()
+    cut: set[str] = set()  # papers the run stopped on (deadline, server down): no rows, the next run does them whole
+    stamp = db.now()
+    left = {aid: 0 for aid in ids}
+    for c in chunks:
+        left[c["arxiv_id"]] += 1
+    got: dict[str, list[tuple[dict, list[dict]]]] = {aid: [] for aid in ids}
+
+    def mark(aid):
+        work.execute("UPDATE corpus SET extracted_at = ?, extract_lineage = ? WHERE arxiv_id = ?", (stamp, lin.id, aid))
+
+    def save(aid):
+        """Write the rows of one finished paper and commit: a killed run keeps every finished paper."""
+        if aid in cut:  # partial rows would repeat under other strings when the paper is extracted again
+            del got[aid]
+            return
+        lineage.save(pub, lin)
+        for c, raw_rows in got.pop(aid):
+            cited = drop_cited(raw_rows, c)
+            counts["filtered"] += len(raw_rows) - len(cited)
+            rows, bad = metrics.apply(cited, c)
+            counts["metric_failed"] += len(bad)
+            if rows:
+                p = by_id[aid]
+                pub.execute(
+                    "INSERT OR IGNORE INTO papers (arxiv_id, title, url, published) VALUES (?,?,?,?)",
+                    (aid, p["title"], p["url"], p["published"]),
+                )
+            for r in rows:
+                quote = derive_quote(c["text"], _clean(r["value_text"]) or "", r["model"])
+                prov = provenance.fields(c, quote, _clean(r["value_text"]) or "")
+                cur = pub.execute(
+                    """INSERT OR IGNORE INTO results
+                    (arxiv_id, model_raw, eval_raw, attack_raw, guardrail_raw, interp_raw, layer, metric, value,
+                     value_text, unit, higher_is_better, n_samples, uncertainty, judge, setting,
+                     self_reported, source_kind, source_ref, source_quote, extractor, extracted_at, extract_lineage,
+                     source_quote_sha256, source_chunk_sha256, table_id, table_row, table_col, cited_vs_original)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (
+                        aid, _clean(r["model"]) or "", _clean(r["eval"]) or "",
+                        _clean(r["attack"]), _clean(r["guardrail"]), _clean(r["interp"]), _clean(r["layer"]),
+                        _clean(r["metric"]) or "",
+                        float(r["value"]), _clean(r["value_text"]) or "",
+                        r["unit"] if r["unit"] in ("%", "fraction", "score", "count") else None,
+                        None if r["higher_is_better"] is None else int(r["higher_is_better"]),
+                        r["n_samples"], _clean(r["uncertainty"]), _clean(r["judge"]),
+                        _clean(r["setting"]), int(bool(r["self_reported"])),
+                        c["kind"], c["ref"], quote, extractor, stamp, lin.id,
+                        prov["source_quote_sha256"], prov["source_chunk_sha256"], prov["table_id"],
+                        prov["table_row"], prov["table_col"], prov["cited_vs_original"],
+                    ),
+                )
+                counts["rows"] += cur.rowcount
+        pub.commit()
+        # A paper with a failed or deferred chunk stays unextracted, so the next run retries it.
+        if aid not in failed:
+            mark(aid)
+            work.commit()
+
     async def one(c):
-        p = by_id[c["arxiv_id"]]
+        aid = c["arxiv_id"]
+        p = by_id[aid]
         system = systems[bool(INTERP_PAPER.search(f"{p['title']} {p['abstract']}"))]
-        return await extract_rows(client, system, p, c)
+        try:
+            if deadline is not None and time.monotonic() >= deadline:
+                raise Deferred
+            got[aid].append((c, await extract_rows(client, system, p, c)))
+        except Exception as e:  # noqa: BLE001
+            counts["budget_stopped" if isinstance(e, BudgetExceeded) else
+                   "deferred" if isinstance(e, Deferred) else "errors"] += 1
+            failed.add(aid)
+            if isinstance(e, (Deferred, ServerDown)):
+                cut.add(aid)
+            if isinstance(e, ServerDown):
+                raise
+        finally:
+            left[aid] -= 1
+            if not left[aid]:
+                try:
+                    save(aid)
+                except Exception:
+                    pub.rollback()  # the next paper's commit must not write half of this one
+                    raise
 
     async def go():
         try:
@@ -411,65 +495,13 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None) -> dic
         finally:
             await client.aclose()
 
-    counts = {"papers": len(ids), "chunks": len(chunks), "rows": 0, "filtered": 0, "metric_failed": 0, "errors": 0,
-              "budget_stopped": 0}
-    failed: set[str] = set()
-    stamp = db.now()
-    done = asyncio.run(go())
-    if done:
-        lineage.save(pub, lin)
-    for c, raw_rows in done:
-        aid = c["arxiv_id"]
-        if isinstance(raw_rows, BudgetExceeded):
-            counts["budget_stopped"] += 1
-            failed.add(aid)
-            continue
-        if isinstance(raw_rows, BaseException):
-            counts["errors"] += 1
-            failed.add(aid)
-            continue
-        cited = drop_cited(raw_rows, c)
-        counts["filtered"] += len(raw_rows) - len(cited)
-        rows, bad = metrics.apply(cited, c)
-        counts["metric_failed"] += len(bad)
-        if rows:
-            p = by_id[aid]
-            pub.execute(
-                "INSERT OR IGNORE INTO papers (arxiv_id, title, url, published) VALUES (?,?,?,?)",
-                (aid, p["title"], p["url"], p["published"]),
-            )
-        for r in rows:
-            quote = derive_quote(c["text"], _clean(r["value_text"]) or "", r["model"])
-            prov = provenance.fields(c, quote, _clean(r["value_text"]) or "")
-            cur = pub.execute(
-                """INSERT OR IGNORE INTO results
-                (arxiv_id, model_raw, eval_raw, attack_raw, guardrail_raw, interp_raw, layer, metric, value,
-                 value_text, unit, higher_is_better, n_samples, uncertainty, judge, setting,
-                 self_reported, source_kind, source_ref, source_quote, extractor, extracted_at, extract_lineage,
-                 source_quote_sha256, source_chunk_sha256, table_id, table_row, table_col, cited_vs_original)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                (
-                    aid, _clean(r["model"]) or "", _clean(r["eval"]) or "",
-                    _clean(r["attack"]), _clean(r["guardrail"]), _clean(r["interp"]), _clean(r["layer"]),
-                    _clean(r["metric"]) or "",
-                    float(r["value"]), _clean(r["value_text"]) or "",
-                    r["unit"] if r["unit"] in ("%", "fraction", "score", "count") else None,
-                    None if r["higher_is_better"] is None else int(r["higher_is_better"]),
-                    r["n_samples"], _clean(r["uncertainty"]), _clean(r["judge"]),
-                    _clean(r["setting"]), int(bool(r["self_reported"])),
-                    c["kind"], c["ref"], quote, extractor, stamp, lin.id,
-                    prov["source_quote_sha256"], prov["source_chunk_sha256"], prov["table_id"],
-                    prov["table_row"], prov["table_col"], prov["cited_vs_original"],
-                ),
-            )
-            counts["rows"] += cur.rowcount
+    for _, out in asyncio.run(go()):
+        if isinstance(out, BaseException):  # `one` catches model errors, so this is a failed write
+            raise out
     for aid in ids:
-        # A paper with a failed chunk stays unextracted, so the next run retries it.
-        if aid not in failed:
-            work.execute("UPDATE corpus SET extracted_at = ?, extract_lineage = ? WHERE arxiv_id = ?",
-                         (stamp, lin.id, aid))
-    pub.commit()
+        if not left[aid] and aid in got:  # a paper with no chunk
+            mark(aid)
     work.commit()
-    if done:
+    if chunks:
         lineage.log_run(pub, lin, counts)
     return counts

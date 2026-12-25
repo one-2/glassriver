@@ -101,7 +101,7 @@ def test_skips_when_tick_stale(env):
 def test_command_queues_live_through_gpusched():
     cmd = run_live.command()
     assert cmd[1] == str(run_live.GPUSCHED) and cmd[2:4] == ["run", "gr1-live"] and "--daily" in cmd
-    assert cmd[cmd.index("--") + 1:] == ["uv", "run", "glassriver", "live"]
+    assert cmd[cmd.index("--") + 1:] == ["uv", "run", "glassriver", "live", "--stop-after-h", "1"]
 
 
 def test_main_logs_skip_and_exits_zero(tmp_path, capsys, monkeypatch):
@@ -122,3 +122,13 @@ def test_installer_writes_units_without_enabling(tmp_path):
     svc = (units / "glassriver-live.service").read_text()
     assert f"ExecStart=/usr/bin/python3 {DEPLOY}/run_live.py" in svc
     assert "OnCalendar=*-*-* 08:15:00 UTC" in (units / "glassriver-live.timer").read_text()
+
+
+def test_main_fails_when_server_does_not_answer(tmp_path, capsys, monkeypatch):
+    status = tmp_path / "STATUS.json"
+    status.write_text(json.dumps({"base_url": "http://127.0.0.1:9/v1"}))  # port 9: nothing listens
+    monkeypatch.setattr(run_live, "skip_reason", lambda now: None)
+    real = run_live.server_error
+    monkeypatch.setattr(run_live, "server_error", lambda: real(status))
+    assert run_live.main() == 1
+    assert "gr1-live FAIL: model server unreachable at http://127.0.0.1:9/v1/models" in capsys.readouterr().out
