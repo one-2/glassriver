@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 
 from . import config, db, lineage
-from .llm import BudgetExceeded, fill, gather_bounded, prompt, NoReply
+from .llm import BudgetExceeded, Deferred, fill, gather_bounded, prompt, NoReply
 from .opencode_llm import make_client
 
 KEYWORDS = re.compile(
@@ -85,7 +86,8 @@ def decide(out: dict) -> str:
     return "yes" if ok else "no"
 
 
-def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
+def llm_gate(cfg: dict, limit: int | None = None, deadline: float | None = None) -> dict[str, int]:
+    """`deadline` (time.monotonic): send no new paper after it. Its gate stays NULL."""
     con = db.work(cfg)
     q = (
         "SELECT arxiv_id, title, abstract FROM corpus "
@@ -98,6 +100,8 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
     lin = lineage.describe(cfg, "gate", [ep], ["gate.md", "scope.md"], ["gate.py", "llm.py"], SCHEMA)
 
     async def one(r):
+        if deadline is not None and time.monotonic() >= deadline:
+            raise Deferred
         user = f"<title>{r['title']}</title>\n<abstract>{r['abstract']}</abstract>"
         try:
             out = await client.json(system, user, SCHEMA, "gate", max_tokens=200)
@@ -123,7 +127,7 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
         finally:
             await client.aclose()
 
-    counts = {"yes": 0, "no": 0, "error": 0, "budget_stopped": 0}
+    counts = {"yes": 0, "no": 0, "error": 0, "budget_stopped": 0, "deferred": 0}
     if rows:  # before the first commit: a killed run must not leave a gate_lineage with no lineage row
         pub = db.published(cfg)
         try:
@@ -134,6 +138,8 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
     for _, out in asyncio.run(run()):
         if isinstance(out, BudgetExceeded):
             counts["budget_stopped"] += 1
+        elif isinstance(out, Deferred):
+            counts["deferred"] += 1
         elif isinstance(out, NoReply):
             counts["error"] += 1  # counted, not stored
         elif isinstance(out, BaseException):  # `one` records model errors, so this is a failed write

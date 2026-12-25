@@ -382,7 +382,8 @@ INTERP_PAPER = re.compile(
 
 def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
         deadline: float | None = None) -> dict[str, int]:
-    """`deadline` (time.monotonic): send no new chunk after it. Each paper is saved when its last chunk ends."""
+    """`deadline` (time.monotonic): send no new chunk after it. Each paper is saved when its last chunk ends.
+    If a chunk fails, the rows of the other chunks stay and the next run sends only the chunks without rows."""
     work, pub = db.work(cfg), db.published(cfg)
     papers = work.execute(
         "SELECT * FROM corpus WHERE chunked_at IS NOT NULL AND extracted_at IS NULL ORDER BY arxiv_id"
@@ -393,7 +394,7 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
     chunks = [
         dict(c)
         for aid in ids
-        for c in work.execute("SELECT * FROM chunks WHERE arxiv_id = ?", (aid,)).fetchall()
+        for c in work.execute("SELECT * FROM chunks WHERE arxiv_id = ? AND extracted IS NULL", (aid,)).fetchall()
     ]
     ep = config.endpoint(cfg, "extract", endpoint)  # `endpoint`, else stage_endpoint.extract in config.yaml
     client = make_client(cfg, ep)
@@ -422,7 +423,8 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
             del got[aid]
             return
         lineage.save(pub, lin)
-        for c, raw_rows in got.pop(aid):
+        done = got.pop(aid)
+        for c, raw_rows in done:
             cited = drop_cited(raw_rows, c)
             counts["filtered"] += len(raw_rows) - len(cited)
             rows, bad = metrics.apply(cited, c)
@@ -459,10 +461,14 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
                 )
                 counts["rows"] += cur.rowcount
         pub.commit()
-        # A paper with a failed or deferred chunk stays unextracted, so the next run retries it.
-        if aid not in failed:
+        # A paper with a failed chunk stays unextracted. Its saved chunks are marked, so no chunk writes rows twice:
+        # a second answer can name a metric or a model differently, and that is a second row.
+        if aid in failed:
+            work.executemany("UPDATE chunks SET extracted = 1 WHERE id = ?", [(c["id"],) for c, _ in done])
+        else:
             mark(aid)
-            work.commit()
+            work.execute("UPDATE chunks SET extracted = NULL WHERE arxiv_id = ?", (aid,))  # a reset paper runs whole
+        work.commit()
 
     async def one(c):
         aid = c["arxiv_id"]

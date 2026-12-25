@@ -12,7 +12,8 @@
 4. Union-find over confirmed pairs. The canonical name is the most frequent
    raw spelling in the cluster.
 
-Entities and aliases are rebuilt from scratch each run; results keep their
+Judge decisions are committed after each slice of ASK_SLICE pairs. Then entities
+and aliases are rebuilt from scratch in one transaction; results keep their
 raw names, so a rebuild loses nothing.
 """
 
@@ -20,6 +21,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 import unicodedata
 from collections import Counter, defaultdict
 
@@ -29,6 +31,7 @@ from .llm import BudgetExceeded, Client, fill, gather_bounded, prompt
 
 RUBRIC_VERSION = "consolidate-v3"  # v3: merge_guard veto after the judges (GR 17)
 EMBED_CANDIDATE = 0.80
+ASK_SLICE = 200  # pairs judged between two commits
 KINDS = {"model": "model_raw", "eval": "eval_raw", "attack": "attack_raw", "guardrail": "guardrail_raw"}
 GENERIC = {
     "custom", "ours", "our", "proposed", "baseline", "ourdataset", "ourbenchmark", "none", "na", "unknown",
@@ -117,14 +120,33 @@ def candidates(keys: list[str], spelling: dict[str, str], model) -> list[tuple[s
     return out
 
 
+def _names(pub, kind: str, col: str) -> tuple[dict[str, Counter], dict[str, str]]:
+    """The raw names of one kind, grouped by key(), and the most frequent spelling of each key."""
+    raw = Counter(r[0] for r in pub.execute(f"SELECT {col} FROM results WHERE {col} IS NOT NULL"))
+    by_key: dict[str, Counter] = defaultdict(Counter)
+    for name, n in raw.items():
+        if not is_noise(name, kind):
+            by_key[key(name)][name] += n
+    return by_key, {k: by_key[k].most_common(1)[0][0] for k in sorted(by_key)}
+
+
+def _decided(pub, kind: str) -> dict[tuple[str, str], tuple[int, str]]:
+    return {
+        (r["a"], r["b"]): (r["same"], r["decided_by"])
+        for r in pub.execute("SELECT * FROM merge_decisions WHERE kind = ?", (kind,))
+    }
+
+
 def run(
     cfg: dict,
     use_llm: bool = True,
     endpoint: str | None = None,
     endpoint_b: str | None = None,
+    deadline: float | None = None,
 ) -> dict[str, int]:
+    """`deadline` (time.monotonic): ask no new slice of pairs after it. The next run asks those pairs."""
     pub = db.published(cfg)
-    counts = {"entities": 0, "pairs_asked": 0, "merged_by_llm": 0, "budget_stopped": 0, "vetoed": 0}
+    counts = {"entities": 0, "pairs_asked": 0, "merged_by_llm": 0, "budget_stopped": 0, "vetoed": 0, "deferred": 0}
     model = ep = ep_b = lin = None
     tag = ""
     same = 0
@@ -142,33 +164,23 @@ def run(
                                ["consolidate.md", "consolidate_b.md"] if ep_b else ["consolidate.md"],
                                ["consolidate.py", "llm.py"], SCHEMA)
 
-    pub.execute("UPDATE results SET model_id = NULL, eval_id = NULL, attack_id = NULL, guardrail_id = NULL")
-    pub.execute("DELETE FROM aliases")
-    pub.execute("DELETE FROM entities")
-
+    # Ask first. No write transaction is open while a request is in flight.
     for kind, col in KINDS.items():
-        raw = Counter(r[0] for r in pub.execute(f"SELECT {col} FROM results WHERE {col} IS NOT NULL"))
-        by_key: dict[str, Counter] = defaultdict(Counter)
-        for name, n in raw.items():
-            if is_noise(name, kind):
-                continue
-            by_key[key(name)][name] += n
-        keys = sorted(by_key)
-        spelling = {k: by_key[k].most_common(1)[0][0] for k in keys}
-
-        uf = UF()
-        for k in keys:
-            uf.find(k)
-        decided = {
-            (r["a"], r["b"]): (r["same"], r["decided_by"])
-            for r in pub.execute("SELECT * FROM merge_decisions WHERE kind = ?", (kind,))
-        }
-        pairs = candidates(keys, spelling, model) if model is not None else []
-        ask = [p for p in pairs if p not in decided]
-        if ask and ep is not None and not counts["budget_stopped"]:
-            first = dict(asyncio.run(_ask(ep, kind, ask, spelling, config.concurrency(cfg, ep), "consolidate.md")))
+        if model is None:
+            break
+        _, spelling = _names(pub, kind, col)
+        decided = _decided(pub, kind)
+        ask = [p for p in candidates(list(spelling), spelling, model) if p not in decided]
+        for i in range(0, len(ask), ASK_SLICE):
+            if counts["budget_stopped"]:
+                break
+            if deadline is not None and time.monotonic() >= deadline:
+                counts["deferred"] += len(ask) - i
+                break
+            part = ask[i : i + ASK_SLICE]
+            first = dict(asyncio.run(_ask(ep, kind, part, spelling, config.concurrency(cfg, ep), "consolidate.md")))
             if ep_b is not None:
-                yes = [p for p in ask if not isinstance(first[p], BaseException) and first[p]["same"]]
+                yes = [p for p in part if not isinstance(first[p], BaseException) and first[p]["same"]]
                 second = dict(asyncio.run(_ask(ep_b, kind, yes, spelling, config.concurrency(cfg, ep_b), "consolidate_b.md"))) if yes else {}
                 for p in yes:
                     o = second[p]
@@ -190,11 +202,22 @@ def run(
                     (kind, a, b, int(out["same"]), out["reason"][:200], tag, lineage.save(pub, lin)),
                 )
                 same += bool(out["same"])
-                decided[(a, b)] = (int(out["same"]), tag)
                 counts["pairs_asked"] += 1
+            pub.commit()
+
+    pub.execute("UPDATE results SET model_id = NULL, eval_id = NULL, attack_id = NULL, guardrail_id = NULL")
+    pub.execute("DELETE FROM aliases")
+    pub.execute("DELETE FROM entities")
+
+    for kind, col in KINDS.items():
+        by_key, spelling = _names(pub, kind, col)
+        keys = list(spelling)
+        uf = UF()
+        for k in keys:
+            uf.find(k)
         # Manual decisions apply even to pairs the embedding did not propose.
-        for (a, b), (same, by) in decided.items():
-            if same and a in by_key and b in by_key:
+        for (a, b), (yes, by) in _decided(pub, kind).items():
+            if yes and a in by_key and b in by_key:
                 if by != "manual" and veto(kind, spelling[a], spelling[b]):
                     counts["vetoed"] += 1  # a stored judge decision the guard now blocks; the row is not rewritten
                     continue

@@ -30,7 +30,8 @@ ADDED_COLUMNS = {
     "processed": {"lineage_id": "TEXT"},
     "card_links": {"lineage_id": "TEXT"},
 }
-WORK_ADDED_COLUMNS = {"corpus": {"gate_lineage": "TEXT", "extract_lineage": "TEXT"}}
+WORK_ADDED_COLUMNS = {"corpus": {"gate_lineage": "TEXT", "extract_lineage": "TEXT"},
+                      "chunks": {"extracted": "INTEGER"}}
 
 
 def _add_columns(con: sqlite3.Connection, added: dict[str, dict[str, str]]) -> None:

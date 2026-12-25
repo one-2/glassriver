@@ -295,17 +295,21 @@ def to_text(cache: Path, aid: str) -> str:
     return ""
 
 
-def fetch(cfg: dict, limit: int | None = None) -> dict[str, int]:
+def fetch(cfg: dict, limit: int | None = None, deadline: float | None = None) -> dict[str, int]:
+    """`deadline` (time.monotonic): start no new paper after it."""
     con = db.work(cfg)
     rows = con.execute(
         "SELECT arxiv_id FROM corpus WHERE gate = 'yes' AND source_fmt IS NULL ORDER BY arxiv_id"
         + (f" LIMIT {int(limit)}" if limit else "")
     ).fetchall()
     cache = Path(cfg["source_cache"])
-    counts = {"latex": 0, "pdf": 0, "none": 0, "error": 0}
+    counts = {"latex": 0, "pdf": 0, "none": 0, "error": 0, "deferred": 0}
     with httpx.Client(headers={"User-Agent": UA}, timeout=120, follow_redirects=True) as http:
         for i, r in enumerate(rows):
             aid = r["arxiv_id"]
+            if deadline is not None and time.monotonic() >= deadline:
+                counts["deferred"] = len(rows) - i
+                break
             if i:
                 time.sleep(cfg["arxiv_delay_s"])
             try:

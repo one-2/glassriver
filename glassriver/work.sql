@@ -29,5 +29,6 @@ CREATE TABLE IF NOT EXISTS chunks (
   ref       TEXT NOT NULL,                -- "Table 3", "Figure 2 caption", "paragraph 41"
   text      TEXT NOT NULL,
   score     REAL NOT NULL,                -- locate score; higher = more likely to hold results
+  extracted INTEGER,                      -- 1: rows are saved, the paper is not done; NULL otherwise
   UNIQUE (arxiv_id, ref)
 );

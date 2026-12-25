@@ -9,7 +9,7 @@ import httpx
 import numpy as np
 import pytest
 
-from glassriver import config, consolidate, db, extract, gate, live, llm, verify
+from glassriver import config, consolidate, db, extract, fetch, gate, live, llm, verify
 from glassriver.llm import Budget, BudgetExceeded, Client
 from test_pipeline import TABLE, insert, row
 
@@ -247,7 +247,7 @@ def test_live_pipeline_end_to_end_and_processed_tracking(cfg, tmp_path, monkeypa
     res1 = live.run(cfg, since="2026-12-15", usd_cap=2.0, las_new_papers=tmp_path / "las")
     assert res1["ingest"] == {"files": 1, "new_papers": 5}
     assert res1["prefilter"] == {"scored": 5, "passed": 4}
-    assert res1["gate"] == {"yes": 3, "no": 1, "error": 0, "budget_stopped": 0}
+    assert res1["gate"] == {"yes": 3, "no": 1, "error": 0, "budget_stopped": 0, "deferred": 0}
     assert res1["extract"]["rows"] == 1
     assert res1["verify"]["pass"] == 1
     assert res1["processed_added"] == 5
@@ -346,7 +346,7 @@ def test_live_pipeline_usd_cap_soft_stop_and_resume(cfg, tmp_path, monkeypatch):
     # neither paper is marked processed, and gate stays NULL for paper 2.
     res1 = live.run(cfg, since="2026-12-15", usd_cap=0.01, las_new_papers=tmp_path / "las")
     assert res1["budget_stopped"] is True
-    assert res1["gate"] == {"yes": 1, "no": 0, "error": 0, "budget_stopped": 1}
+    assert res1["gate"] == {"yes": 1, "no": 0, "error": 0, "budget_stopped": 1, "deferred": 0}
     assert res1["extract"] == {}
     assert res1["processed_added"] == 0
     work = db.work(cfg)
@@ -520,6 +520,68 @@ def test_extract_writes_no_rows_for_a_paper_cut_by_the_deadline(cfg, monkeypatch
     extract.run(cfg)
     got = db.published(cfg).execute("SELECT source_ref, metric FROM results ORDER BY source_ref").fetchall()
     assert [tuple(r) for r in got] == [("S1", "ASR"), ("S2", "ASR")]
+
+
+def test_extract_retries_only_the_failed_chunk(cfg, monkeypatch):
+    monkeypatch.setattr(config, "endpoint", _local_ep)
+    work = db.work(cfg)
+    work.execute("INSERT INTO corpus (arxiv_id, title, abstract, url, categories, chunked_at) VALUES ('2612.60001','t','a','u','[]','x')")
+    for ref in ("S1", "S2"):
+        work.execute("INSERT INTO chunks (arxiv_id, kind, ref, text, score) VALUES ('2612.60001','text',?,'rate 5',1)", (ref,))
+    work.commit()
+    row_from_model = {k: None for k in extract.ROW["required"]} | {
+        "model": "M", "eval": "E", "value": 5, "value_text": "5", "self_reported": True, "cited_from_other_work": False}
+    sent, metric = [], ["attack success rate"]
+
+    async def fake_rows(client, system, paper, chunk):
+        sent.append(chunk["ref"])
+        if chunk["ref"] == "S2" and metric[0] != "ASR":
+            raise llm.NoReply("extract: ReadTimeout")
+        return [dict(row_from_model, metric=metric[0])]
+
+    monkeypatch.setattr(extract, "extract_rows", fake_rows)
+    assert extract.run(cfg)["errors"] == 1
+    metric[0] = "ASR"  # the model words it differently in the next run
+    sent.clear()
+    extract.run(cfg)
+    assert sent == ["S2"]
+    got = db.published(cfg).execute("SELECT source_ref, metric FROM results ORDER BY source_ref").fetchall()
+    assert [tuple(r) for r in got] == [("S1", "attack success rate"), ("S2", "ASR")]
+    assert db.work(cfg).execute("SELECT count(*) FROM corpus WHERE extracted_at IS NULL").fetchone()[0] == 0
+
+
+def test_gate_and_fetch_start_nothing_after_the_deadline(cfg, monkeypatch):
+    monkeypatch.setattr(config, "endpoint", _local_ep)
+    work = db.work(cfg)
+    work.execute("INSERT INTO corpus (arxiv_id, title, abstract, url, categories, prefilter) VALUES ('2612.70001','t','a','u','[]',1)")
+    work.execute("INSERT INTO corpus (arxiv_id, title, abstract, url, categories, gate) VALUES ('2612.70002','t','a','u','[]','yes')")
+    work.commit()
+    out = gate.llm_gate(cfg, deadline=0.0)
+    assert (out["deferred"], out["error"]) == (1, 0)
+    assert fetch.fetch(cfg, deadline=0.0)["deferred"] == 1
+    assert work.execute("SELECT count(*) FROM corpus WHERE gate IS NULL OR source_fmt IS NULL").fetchone()[0] == 2
+
+
+def test_consolidate_keeps_each_slice_and_asks_nothing_after_the_deadline(cfg, monkeypatch):
+    _fake_st_module(monkeypatch)
+    monkeypatch.setattr(config, "endpoint", _local_ep)
+    monkeypatch.setattr(consolidate, "ASK_SLICE", 1)
+    pub = db.published(cfg)
+    for i, name in enumerate(("Llama-3-8B", "Llama-3-70B", "Llama-3-8B-Instruct"), 1):
+        insert(pub, row(model_raw=name, value_text=str(i), value=i, verdict="pass"))
+    pub.commit()
+    now = [0.0]
+    monkeypatch.setattr(consolidate.time, "monotonic", lambda: now[0])
+
+    async def fake_json(self, *a, **kw):
+        now[0] = 10.0  # the first slice passes the deadline
+        return {"same": False, "reason": "no"}
+
+    monkeypatch.setattr(Client, "json", fake_json)
+    out = consolidate.run(cfg, deadline=5.0)
+    assert (out["pairs_asked"], out["deferred"]) == (1, 2)
+    assert db.published(cfg).execute("SELECT count(*) FROM merge_decisions").fetchone()[0] == 1
+    assert db.published(cfg).execute("SELECT count(*) FROM results WHERE model_id IS NULL").fetchone()[0] == 0
 
 
 def _pending_rows(cfg):
