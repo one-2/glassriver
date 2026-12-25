@@ -73,6 +73,10 @@ THINK_TAG = re.compile(r"</?think>")
 THINK_CLOSE = "\n\nI have used my thinking budget. I give the JSON object now.\n" + THINK_END + "\n\n"
 
 
+class ServerDown(RuntimeError):
+    """No connection to the server, also after CONNECT_RETRIES. The client sends nothing more."""
+
+
 class BadAnswer(Exception):
     """The reply text is not the JSON the schema asks for."""
 
@@ -143,6 +147,7 @@ class Client:
             for u in ep["base_url"].split("|")
         ]
         self.turn = 0
+        self.down = ""  # set when the server stays unreachable: every later call fails at once
 
     def cap_tokens(self, system: str, user: str, max_tokens: int, keep: int = 0) -> int:
         """max_tokens that fits the context: prompt + max_tokens <= max_model_len - margin.
@@ -166,6 +171,8 @@ class Client:
         Put the fixed text in `system`: servers cache a shared prompt prefix, not a shared suffix."""
         # The cap comes before the body, the cache key and the worst-case cost. With think_tokens, the
         # second call carries the thinking in its prompt, so that room is kept free too.
+        if self.down:
+            raise ServerDown(self.down)
         if self.run_log is None:
             self.run_log = serving.RunLog(f"llm {self.model}", self.base_url)  # The clock and the cache counters start at the first call.
         answer_max = max_tokens
@@ -296,6 +303,9 @@ class Client:
                     self.budget.settle(worst, answer.booked - before, answer.estimated - guessed)
             if wait:
                 await asyncio.sleep(wait)
+        if isinstance(last, httpx.ConnectError):
+            self.down = f"model server unreachable at {self.base_url}: {last}"
+            raise ServerDown(self.down)
         raise RuntimeError(f"{name}: {last}")
 
     async def _post(self, http, body: dict, name: str, answer: Answer, worst: float) -> dict:
@@ -463,7 +473,8 @@ def _find_json(text: str, schema: dict) -> Any:
 async def gather_bounded(
     items: Iterable[T], fn: Callable[[T], Awaitable[R]], limit: int
 ) -> list[tuple[T, R | BaseException]]:
-    """Run fn over items, at most `limit` at once. Errors are returned, not raised."""
+    """Run fn over items, at most `limit` at once. Errors are returned, not raised, except ServerDown:
+    it is raised after all items end. Work that `fn` saved itself stays saved."""
     sem = asyncio.Semaphore(limit)
 
     async def one(item: T):
@@ -473,4 +484,8 @@ async def gather_bounded(
             except Exception as e:  # noqa: BLE001 - one bad paper must not stop a backfill
                 return item, e
 
-    return await asyncio.gather(*(one(i) for i in items))
+    done = await asyncio.gather(*(one(i) for i in items))
+    for _, out in done:
+        if isinstance(out, ServerDown):
+            raise out
+    return done

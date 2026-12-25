@@ -8,7 +8,7 @@ import httpx
 import numpy as np
 import pytest
 
-from glassriver import config, consolidate, db, live
+from glassriver import config, consolidate, db, extract, gate, live, llm
 from glassriver.llm import Budget, BudgetExceeded, Client
 from test_pipeline import TABLE, insert, row
 
@@ -409,3 +409,51 @@ def test_sync_las_new_papers_clones_then_fetches(tmp_path):
     sha2 = ingest.sync_las_new_papers(cfg)
     assert sha2 != sha1
     assert (tmp_path / "clone" / "data" / "raw" / "2026-12-15.jsonl.gz").exists()
+
+
+# --- GA 274: server down, deadline, saved progress ----------------------------
+
+
+def _local_ep(c, stage, name=None):
+    return {"model": "mock", "base_url": "http://127.0.0.1:9/v1", "api_key": "k", "usd_per_m": [0, 0]}
+
+
+def test_unreachable_server_stops_the_stage_and_judges_no_paper(cfg, monkeypatch):
+    monkeypatch.setattr(llm, "CONNECT_RETRIES", 0)
+
+    async def no_sleep(_):
+        pass
+
+    monkeypatch.setattr(llm.asyncio, "sleep", no_sleep)
+    monkeypatch.setattr(config, "endpoint", _local_ep)
+    work = db.work(cfg)
+    for i in range(3):
+        work.execute("INSERT INTO corpus (arxiv_id, title, abstract, url, categories, prefilter) VALUES (?,'t','a','u','[]',1)",
+                     (f"2612.2000{i}",))
+    work.commit()
+    with pytest.raises(llm.ServerDown, match="unreachable"):
+        gate.llm_gate(cfg)
+    assert work.execute("SELECT count(*) FROM corpus WHERE gate IS NULL").fetchone()[0] == 3
+
+
+def test_extract_saves_each_paper_and_defers_after_the_deadline(cfg, monkeypatch):
+    monkeypatch.setattr(config, "endpoint", _local_ep)
+    work = db.work(cfg)
+    for i in (1, 2):
+        aid = f"2612.3000{i}"
+        work.execute("INSERT INTO corpus (arxiv_id, title, abstract, url, categories, chunked_at) VALUES (?,'t','a','u','[]','x')", (aid,))
+        work.execute("INSERT INTO chunks (arxiv_id, kind, ref, text, score) VALUES (?,'text','S1','text',1)", (aid,))
+    work.commit()
+    now = [0.0]
+    monkeypatch.setattr(extract.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(config, "concurrency", lambda c, ep: 1)
+
+    async def fake_json(self, *a, **kw):
+        now[0] = 10.0  # the first call passes the deadline
+        return {"rows": []}
+
+    monkeypatch.setattr(Client, "json", fake_json)
+    out = extract.run(cfg, deadline=5.0)
+    assert (out["deferred"], out["errors"]) == (1, 0)
+    done = dict(db.work(cfg).execute("SELECT arxiv_id, extracted_at IS NOT NULL FROM corpus").fetchall())
+    assert done == {"2612.30001": 1, "2612.30002": 0}

@@ -10,7 +10,7 @@ import asyncio
 import re
 
 from . import config, db, lineage
-from .llm import BudgetExceeded, fill, gather_bounded, prompt
+from .llm import BudgetExceeded, fill, gather_bounded, prompt, ServerDown
 from .opencode_llm import make_client
 
 KEYWORDS = re.compile(
@@ -99,7 +99,23 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
 
     async def one(r):
         user = f"<title>{r['title']}</title>\n<abstract>{r['abstract']}</abstract>"
-        return await client.json(system, user, SCHEMA, "gate", max_tokens=200)
+        try:
+            out = await client.json(system, user, SCHEMA, "gate", max_tokens=200)
+        except (BudgetExceeded, ServerDown):
+            raise  # not judged: gate stays NULL and a later run asks again
+        except Exception as e:  # noqa: BLE001
+            save(r, "error", str(e)[:300])
+        else:
+            save(r, decide(out), f"subject={out['subject']} area={out['area']} numbers={out['numbers']}: {out['reason']}"[:300])
+
+    def save(r, verdict, reason):
+        # One commit per paper: a killed run keeps what it judged.
+        counts[verdict] += 1
+        con.execute(
+            "UPDATE corpus SET gate = ?, gate_reason = ?, gate_lineage = ? WHERE arxiv_id = ?",
+            (verdict, reason, lin.id, r["arxiv_id"]),
+        )
+        con.commit()
 
     async def run():
         try:
@@ -108,21 +124,11 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
             await client.aclose()
 
     counts = {"yes": 0, "no": 0, "error": 0, "budget_stopped": 0}
-    for r, out in asyncio.run(run()):
+    for _, out in asyncio.run(run()):
         if isinstance(out, BudgetExceeded):
             counts["budget_stopped"] += 1
-            continue
-        if isinstance(out, BaseException):
-            verdict, reason = "error", str(out)[:300]
-        else:
-            verdict = decide(out)
-            reason = f"subject={out['subject']} area={out['area']} numbers={out['numbers']}: {out['reason']}"[:300]
-        counts[verdict] += 1
-        con.execute(
-            "UPDATE corpus SET gate = ?, gate_reason = ?, gate_lineage = ? WHERE arxiv_id = ?",
-            (verdict, reason, lin.id, r["arxiv_id"]),
-        )
-    con.commit()
+        elif isinstance(out, BaseException):  # `one` records model errors, so this is a failed write
+            raise out
     if rows:
         pub = db.published(cfg)
         try:

@@ -229,7 +229,8 @@ def judge_message(excerpt: dict, rows: list[dict], notes: list[list[str]]) -> st
 
 
 async def judge_batches(
-    client: Client, batches: list[tuple[dict, list[dict], list[list[str]]]], limit: int, rubric: str = "judge.md"
+    client: Client, batches: list[tuple[dict, list[dict], list[list[str]]]], limit: int, rubric: str = "judge.md",
+    on_done=None,
 ):
     # A batch with an interp row gets the interpretability scope block. Any other batch gets scope.md
     # alone, so a safety row sees the same prompt as before GR 21.
@@ -246,11 +247,14 @@ async def judge_batches(
             if all(i in got for i in range(len(rows))):
                 break
         # A row the judge skipped is uncertain, never silently passed.
-        return [
+        verdicts = [
             apply_checklist(got[i]) if i in got
             else {"verdict": "uncertain", "criterion": "none", "reason": "judge returned no verdict"}
             for i in range(len(rows))
         ]
+        if on_done:
+            on_done(rows, verdicts)
+        return verdicts
 
     return await gather_bounded(batches, one, limit)
 
@@ -304,10 +308,22 @@ def run(cfg: dict, rejudge: bool = False) -> dict[str, int]:
                 batches.append((dict(ex, context=ctx[0] if ctx and cfg.get("judge_rubric") in SCHEMAS else ""), [keep[i] for i in part], [notes[i] for i in part]))
     pub.commit()
 
-    async def go(eps, bs):
+    def save(rs, verdicts):
+        for r, v in zip(rs, verdicts):
+            if v is None:
+                counts["budget_stopped"] += 1
+                continue
+            pub.execute(
+                "UPDATE results SET verdict = ?, verdict_reason = ?, judge_model = ?, judge_lineage = ? WHERE id = ?",
+                (v["verdict"], f"{v['criterion']}: {v['reason'][:300]}", tag, lineage.save(pub, lin), r["id"]),
+            )
+            counts[v["verdict"]] += 1
+        pub.commit()  # one commit per batch: a killed run keeps what it judged
+
+    async def go(eps, bs, on_done=None):
         client = Client(eps)
         try:
-            return await judge_batches(client, bs, config.concurrency(cfg, eps), rubric)
+            return await judge_batches(client, bs, config.concurrency(cfg, eps), rubric, on_done)
         finally:
             await client.aclose()
 
@@ -338,7 +354,7 @@ def run(cfg: dict, rejudge: bool = False) -> dict[str, int]:
         tag = f"{ep1['model']} > {ep['model']} {RUBRIC_VERSION}"
         results = final
     else:
-        results = asyncio.run(go(ep, batches))
+        results = asyncio.run(go(ep, batches, save))
     for (ex, rs, _), verdicts in results:
         if isinstance(verdicts, BudgetExceeded):
             counts["budget_stopped"] += len(rs)
@@ -346,15 +362,8 @@ def run(cfg: dict, rejudge: bool = False) -> dict[str, int]:
         if isinstance(verdicts, BaseException):
             counts["errors"] += len(rs)
             continue
-        for r, v in zip(rs, verdicts):
-            if v is None:
-                counts["budget_stopped"] += 1
-                continue
-            pub.execute(
-                "UPDATE results SET verdict = ?, verdict_reason = ?, judge_model = ?, judge_lineage = ? WHERE id = ?",
-                (v["verdict"], f"{v['criterion']}: {v['reason'][:300]}", tag, lineage.save(pub, lin), r["id"]),
-            )
-            counts[v["verdict"]] += 1
+        if ep1:  # two stages save here; one stage saved each batch when it ended
+            save(rs, verdicts)
     pub.commit()
     if batches or counts["check_fail"]:
         lineage.log_run(pub, lin, counts)
