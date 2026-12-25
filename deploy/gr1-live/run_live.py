@@ -22,7 +22,8 @@ STATUS = Path(os.environ.get("STATUS_FILE", ROOT / "gpu" / "STATUS.json"))
 SCHED_DIR = Path(os.environ.get("SCHED_DIR", ROOT / "gpu" / "sched"))
 GPUSCHED = Path(os.environ.get("GPUSCHED", ROOT / "tools" / "gpu" / "gpusched.py"))
 ALLOC_STALE_S = 120  # gpusched treats an older alloc.json as a dead scheduler.
-# Extraction stops after 1 h, so verify, consolidate and export end before the 2 h --max-run-h (split assumed).
+# Extraction stops after 1 h and verify after 1.5 h, so consolidate and export can end before the 2 h --max-run-h
+# (split assumed).
 LIVE_CMD = ["uv", "run", "glassriver", "live", "--stop-after-h", "1"]
 
 

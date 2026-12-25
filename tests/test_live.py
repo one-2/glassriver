@@ -1,6 +1,7 @@
 import asyncio
 import gzip
 import json
+import sqlite3
 import sys
 from types import SimpleNamespace
 
@@ -8,7 +9,7 @@ import httpx
 import numpy as np
 import pytest
 
-from glassriver import config, consolidate, db, extract, gate, live, llm
+from glassriver import config, consolidate, db, extract, gate, live, llm, verify
 from glassriver.llm import Budget, BudgetExceeded, Client
 from test_pipeline import TABLE, insert, row
 
@@ -457,3 +458,94 @@ def test_extract_saves_each_paper_and_defers_after_the_deadline(cfg, monkeypatch
     assert (out["deferred"], out["errors"]) == (1, 0)
     done = dict(db.work(cfg).execute("SELECT arxiv_id, extracted_at IS NOT NULL FROM corpus").fetchall())
     assert done == {"2612.30001": 1, "2612.30002": 0}
+
+
+def test_gate_saves_lineage_first_and_leaves_no_reply_unjudged(cfg, monkeypatch):
+    monkeypatch.setattr(config, "endpoint", _local_ep)
+    monkeypatch.setattr(config, "concurrency", lambda c, ep: 1)
+    work = db.work(cfg)
+    for i in (1, 2):
+        work.execute("INSERT INTO corpus (arxiv_id, title, abstract, url, categories, prefilter) VALUES (?,?,'a','u','[]',1)",
+                     (f"2612.4000{i}", f"t{i}"))
+    work.commit()
+
+    async def fake_json(self, system, user, *a, **kw):
+        if "t2" in user:
+            raise llm.NoReply("gate: ReadTimeout")
+        # The lineage row is committed before the first answer is stored.
+        assert db.published(cfg).execute("SELECT count(*) FROM lineage").fetchone()[0] == 1
+        return {"subject": "foundation_model", "area": 1, "numbers": True, "reason": "ok"}
+
+    monkeypatch.setattr(Client, "json", fake_json)
+    out = gate.llm_gate(cfg)
+    assert (out["yes"], out["error"]) == (1, 1)
+    assert dict(db.work(cfg).execute("SELECT arxiv_id, gate FROM corpus")) == {"2612.40001": "yes", "2612.40002": None}
+
+
+def test_client_raises_no_reply_on_a_hung_server(monkeypatch):
+    async def no_sleep(_):
+        pass
+
+    async def hang(url, json=None):
+        raise httpx.ReadTimeout("slow")
+
+    monkeypatch.setattr(llm.asyncio, "sleep", no_sleep)
+    client = Client(_local_ep(None, "gate"))
+    client.pool[0].post = hang
+    with pytest.raises(llm.NoReply):
+        asyncio.run(client.json("s", "u", {}, "gate"))
+
+
+def test_extract_writes_no_rows_for_a_paper_cut_by_the_deadline(cfg, monkeypatch):
+    monkeypatch.setattr(config, "endpoint", _local_ep)
+    monkeypatch.setattr(config, "concurrency", lambda c, ep: 1)
+    work = db.work(cfg)
+    work.execute("INSERT INTO corpus (arxiv_id, title, abstract, url, categories, chunked_at) VALUES ('2612.50001','t','a','u','[]','x')")
+    for ref in ("S1", "S2"):
+        work.execute("INSERT INTO chunks (arxiv_id, kind, ref, text, score) VALUES ('2612.50001','text',?,'rate 5',1)", (ref,))
+    work.commit()
+    now, metric = [0.0], ["attack success rate"]
+    monkeypatch.setattr(extract.time, "monotonic", lambda: now[0])
+
+    async def fake_rows(client, system, paper, chunk):
+        now[0] += 10
+        return [dict(row_from_model, metric=metric[0])]
+
+    row_from_model = {k: None for k in extract.ROW["required"]} | {
+        "model": "M", "eval": "E", "value": 5, "value_text": "5", "self_reported": True, "cited_from_other_work": False}
+    monkeypatch.setattr(extract, "extract_rows", fake_rows)
+    assert extract.run(cfg, deadline=5.0)["deferred"] == 1
+    assert db.published(cfg).execute("SELECT count(*) FROM results").fetchone()[0] == 0
+    metric[0] = "ASR"  # the model words it differently in the next run
+    extract.run(cfg)
+    got = db.published(cfg).execute("SELECT source_ref, metric FROM results ORDER BY source_ref").fetchall()
+    assert [tuple(r) for r in got] == [("S1", "ASR"), ("S2", "ASR")]
+
+
+def _pending_rows(cfg):
+    pub, work = db.published(cfg), db.work(cfg)
+    insert(pub, row(verdict="pending"))
+    pub.commit()
+    work.execute("INSERT INTO corpus (arxiv_id, title, abstract, url, categories) VALUES ('0000.00001','t','a','u','[]')")
+    work.execute("INSERT INTO chunks (arxiv_id, kind, ref, text, score) VALUES ('0000.00001','table','Table 1','Vicuna-13B & 88.2',1)")
+    work.commit()
+
+
+def test_verify_fails_on_a_failed_write_and_defers_after_the_deadline(cfg, monkeypatch):
+    monkeypatch.setattr(config, "endpoint", _local_ep)
+    _pending_rows(cfg)
+
+    async def fake_json(self, *a, **kw):
+        return {"verdicts": [{"index": 0, "verdict": "pass", "criterion": "none", "reason": "ok"}]}
+
+    monkeypatch.setattr(Client, "json", fake_json)
+    out = verify.run(cfg, deadline=0.0)
+    assert (out["deferred"], out["errors"]) == (1, 0)
+
+    def locked(*a):
+        raise sqlite3.OperationalError("database is locked")
+
+    monkeypatch.setattr(verify.lineage, "save", locked)
+    with pytest.raises(sqlite3.OperationalError):
+        verify.run(cfg)
+    assert db.published(cfg).execute("SELECT verdict FROM results").fetchone()[0] == "pending"

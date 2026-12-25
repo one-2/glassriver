@@ -7,7 +7,7 @@ import re
 import time
 
 from . import config, db, lineage, metrics, provenance
-from .llm import BudgetExceeded, ServerDown, fill, gather_bounded, prompt, scope_with_interp
+from .llm import BudgetExceeded, Deferred, ServerDown, fill, gather_bounded, prompt, scope_with_interp
 from .opencode_llm import make_client
 
 PROMPT_VERSION = "extract-v5"
@@ -380,10 +380,6 @@ INTERP_PAPER = re.compile(
     r"\bprobes?\b|\bprobing\b|steering vector|activation patching|circuit tracing", re.I)
 
 
-class Deferred(Exception):
-    """The chunk was not sent: the run passed its deadline."""
-
-
 def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
         deadline: float | None = None) -> dict[str, int]:
     """`deadline` (time.monotonic): send no new chunk after it. Each paper is saved when its last chunk ends."""
@@ -410,6 +406,7 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
     counts = {"papers": len(ids), "chunks": len(chunks), "rows": 0, "filtered": 0, "metric_failed": 0, "errors": 0,
               "budget_stopped": 0, "deferred": 0}
     failed: set[str] = set()
+    cut: set[str] = set()  # papers the run stopped on (deadline, server down): no rows, the next run does them whole
     stamp = db.now()
     left = {aid: 0 for aid in ids}
     for c in chunks:
@@ -421,6 +418,9 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
 
     def save(aid):
         """Write the rows of one finished paper and commit: a killed run keeps every finished paper."""
+        if aid in cut:  # partial rows would repeat under other strings when the paper is extracted again
+            del got[aid]
+            return
         lineage.save(pub, lin)
         for c, raw_rows in got.pop(aid):
             cited = drop_cited(raw_rows, c)
@@ -476,12 +476,18 @@ def run(cfg: dict, limit: int | None = None, endpoint: str | None = None,
             counts["budget_stopped" if isinstance(e, BudgetExceeded) else
                    "deferred" if isinstance(e, Deferred) else "errors"] += 1
             failed.add(aid)
+            if isinstance(e, (Deferred, ServerDown)):
+                cut.add(aid)
             if isinstance(e, ServerDown):
                 raise
         finally:
             left[aid] -= 1
             if not left[aid]:
-                save(aid)
+                try:
+                    save(aid)
+                except Exception:
+                    pub.rollback()  # the next paper's commit must not write half of this one
+                    raise
 
     async def go():
         try:

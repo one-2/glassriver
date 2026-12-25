@@ -10,7 +10,7 @@ import asyncio
 import re
 
 from . import config, db, lineage
-from .llm import BudgetExceeded, fill, gather_bounded, prompt, ServerDown
+from .llm import BudgetExceeded, fill, gather_bounded, prompt, NoReply
 from .opencode_llm import make_client
 
 KEYWORDS = re.compile(
@@ -101,7 +101,7 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
         user = f"<title>{r['title']}</title>\n<abstract>{r['abstract']}</abstract>"
         try:
             out = await client.json(system, user, SCHEMA, "gate", max_tokens=200)
-        except (BudgetExceeded, ServerDown):
+        except (BudgetExceeded, NoReply):
             raise  # not judged: gate stays NULL and a later run asks again
         except Exception as e:  # noqa: BLE001
             save(r, "error", str(e)[:300])
@@ -124,9 +124,18 @@ def llm_gate(cfg: dict, limit: int | None = None) -> dict[str, int]:
             await client.aclose()
 
     counts = {"yes": 0, "no": 0, "error": 0, "budget_stopped": 0}
+    if rows:  # before the first commit: a killed run must not leave a gate_lineage with no lineage row
+        pub = db.published(cfg)
+        try:
+            lineage.save(pub, lin)
+            pub.commit()
+        finally:
+            pub.close()
     for _, out in asyncio.run(run()):
         if isinstance(out, BudgetExceeded):
             counts["budget_stopped"] += 1
+        elif isinstance(out, NoReply):
+            counts["error"] += 1  # counted, not stored
         elif isinstance(out, BaseException):  # `one` records model errors, so this is a failed write
             raise out
     if rows:

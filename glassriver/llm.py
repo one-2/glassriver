@@ -73,7 +73,15 @@ THINK_TAG = re.compile(r"</?think>")
 THINK_CLOSE = "\n\nI have used my thinking budget. I give the JSON object now.\n" + THINK_END + "\n\n"
 
 
-class ServerDown(RuntimeError):
+class NoReply(RuntimeError):
+    """The last attempt got no answer (timeout or transport error). The item was not judged."""
+
+
+class Deferred(Exception):
+    """The item was not sent: the run passed its deadline."""
+
+
+class ServerDown(NoReply):
     """No connection to the server, also after CONNECT_RETRIES. The client sends nothing more."""
 
 
@@ -306,6 +314,8 @@ class Client:
         if isinstance(last, httpx.ConnectError):
             self.down = f"model server unreachable at {self.base_url}: {last}"
             raise ServerDown(self.down)
+        if isinstance(last, httpx.TransportError):
+            raise NoReply(f"{name}: {type(last).__name__}: {last}")
         raise RuntimeError(f"{name}: {last}")
 
     async def _post(self, http, body: dict, name: str, answer: Answer, worst: float) -> dict:
